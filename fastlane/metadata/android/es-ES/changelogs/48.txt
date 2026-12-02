@@ -1,0 +1,3 @@
+Tu semana, conectada.
+
+El resumen semanal muestra tus plazos y exámenes de StudyDesk. Abre StudyDesk o LimeLog desde sus tarjetas. Nuevos accesos directos: añadir gasto, registro rápido, tareas. Los resúmenes con IA usan ahora tu propia clave de Gemini. Exportar mis datos incluye todo lo de tu cuenta. El bloqueo conserva un formulario a medias. Notificaciones en tu idioma. Vibración háptica suave; la app ahora pide permiso de vibración (VIBRATE).

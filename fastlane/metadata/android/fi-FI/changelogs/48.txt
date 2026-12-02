@@ -1,0 +1,3 @@
+Viikkosi, yhdessä.
+
+Viikkokatsaus näyttää StudyDeskin määräajat ja kokeet. Avaa StudyDesk tai LimeLog suoraan niiden korteista. Uudet pikakuvakkeet: lisää kulu, pikakirjaus, tehtävät. Tekoälyn yhteenvedot toimivat nyt omalla Gemini-avaimellasi. Vie tietoni kattaa kaiken tililläsi. Lukitus säilyttää keskeneräisen lomakkeen. Ilmoitukset ovat sinun kielelläsi. Kevyet värinäpalautteet; sovellus pyytää nyt värinäluvan (VIBRATE).

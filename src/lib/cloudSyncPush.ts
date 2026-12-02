@@ -317,7 +317,41 @@ async function pushWatchlistItem(item: SyncQueueItem, ctx: PushContext): Promise
     updated_at: updatedAt,
   };
   const { error } = await supabase.from('watchlist_items').upsert(row);
+  if (error?.code === '23505') {
+    await adoptServerWatchlistItem(row, local.id);
+    return;
+  }
   if (error) throw error;
+}
+
+/**
+ * v1.22 (NCC#263): the same ticker added on two devices before they synced.
+ * The server keeps one live row per (user, ticker, asset type), so the second
+ * insert is a 23505 that used to be dropped, leaving a local duplicate whose
+ * edits (alert targets) never reached the other device. Instead this device's
+ * edit is written onto the server's row, and the local row takes that row's
+ * id, so there is one entry on both devices.
+ */
+async function adoptServerWatchlistItem(
+  row: { user_id: string; ticker: string; asset_type: string; name: string; notes: string | null; target_above: number | null; target_below: number | null; updated_at: string },
+  localId: string,
+): Promise<void> {
+  const { data, error } = await supabase
+    .from('watchlist_items')
+    .update({ name: row.name, notes: row.notes, target_above: row.target_above, target_below: row.target_below, updated_at: row.updated_at })
+    .eq('user_id', row.user_id)
+    .eq('ticker', row.ticker)
+    .eq('asset_type', row.asset_type)
+    .is('deleted_at', null)
+    .select('id');
+  if (error) throw error;
+  const serverId = (data as { id: string }[] | null)?.[0]?.id;
+  if (!serverId || serverId === localId) return;
+  await db.transaction('rw', db.watchlistItems, async () => {
+    const mine = await db.watchlistItems.get(localId);
+    await db.watchlistItems.delete(localId);
+    if (mine && !(await db.watchlistItems.get(serverId))) await db.watchlistItems.put({ ...mine, id: serverId });
+  });
 }
 
 async function pushGoal(item: SyncQueueItem, ctx: PushContext): Promise<void> {
@@ -669,6 +703,20 @@ async function pushHabit(item: SyncQueueItem, ctx: PushContext): Promise<void> {
     archived_at: local.archivedAt ?? null,
     updated_at: updatedAt,
   };
+  // v1.22 (limecore#113): the habits trigger stamps now() on every write
+  // instead of keeping the newer edit, so an offline edit pushed late beat a
+  // newer one from another device and every device then took the older
+  // version. Until the trigger keeps last-writer-wins like set_updated_at(),
+  // an edit older than the server's row is not sent: the next pull brings the
+  // newer one here. (A narrow race remains between this read and the write.)
+  const { data: current, error: readErr } = await supabase
+    .from('habits')
+    .select('updated_at')
+    .eq('id', row.id)
+    .maybeSingle();
+  if (readErr) throw readErr;
+  const serverStamp = (current as { updated_at?: string } | null)?.updated_at;
+  if (serverStamp && Date.parse(serverStamp) > Date.parse(updatedAt)) return;
   const { error } = await supabase.from('habits').upsert(row);
   if (error) throw error;
 }
@@ -800,6 +848,45 @@ async function pushRecurringRule(item: SyncQueueItem, ctx: PushContext): Promise
   if (error) throw error;
 }
 
+/**
+ * v1.22 (NCC#247) — a rule's materialisation progress, and nothing else.
+ * Materialising used to queue the whole rule stamped "now", so a device
+ * running on a stale copy (opened before its first pull) wrote back an old
+ * template, end date or pause state as the newest edit. This touches only
+ * `last_materialized_date` and sends no `updated_at`: set_updated_at() keeps
+ * the stored stamp, so it never wins a last-writer-wins race, and
+ * recurring_rules_keep_progress keeps the date from moving backwards. A rule
+ * not on the server yet matches no row; its own insert carries progress later.
+ */
+async function pushRecurringRuleProgress(item: SyncQueueItem): Promise<void> {
+  const local: Pick<RecurringRule, 'id' | 'lastMaterializedDate'> = JSON.parse(item.payload);
+  if (!local.lastMaterializedDate) return;
+  const { error } = await supabase
+    .from('recurring_rules')
+    .update({ last_materialized_date: local.lastMaterializedDate })
+    .eq('id', legacyIdToUuid(local.id));
+  if (error) throw error;
+}
+
+/**
+ * v1.22 (NCC#247) — a holding's aggregates, which are derived from its lots
+ * (useFinanceStore.recomputeHoldingAggregates). Writing them used to upsert the
+ * whole holding stamped "now", reverting a rename, sector override or manual
+ * price made on another device. Only the derived columns, with no `updated_at`.
+ */
+async function pushHoldingAggregates(item: SyncQueueItem): Promise<void> {
+  const local: Pick<PortfolioHolding, 'id' | 'quantity' | 'avgCostNative' | 'costCurrency'> = JSON.parse(item.payload);
+  const { error } = await supabase
+    .from('portfolio_holdings')
+    .update({
+      quantity: local.quantity,
+      avg_cost_native: local.avgCostNative ?? null,
+      cost_currency: local.costCurrency ?? null,
+    })
+    .eq('id', legacyIdToUuid(local.id));
+  if (error) throw error;
+}
+
 export const pushHandlers: Record<SyncQueueItem['entityType'], (item: SyncQueueItem, ctx: PushContext) => Promise<void>> = {
   transaction: pushTransaction,
   budget_category: pushBudgetCategory,
@@ -838,6 +925,8 @@ export const pushHandlers: Record<SyncQueueItem['entityType'], (item: SyncQueueI
   habit_completion: pushHabitCompletion,
   work_quality_log: pushWorkQualityLog,
   recurring_rule: pushRecurringRule,
+  recurring_rule_progress: pushRecurringRuleProgress,
+  holding_aggregates: pushHoldingAggregates,
   // grade_import is a local-only snapshot concept — courses sync individually.
   grade_import: async () => {
     /* no-op */

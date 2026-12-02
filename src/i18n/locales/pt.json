@@ -20,6 +20,12 @@
     "ok": "OK"
   },
   "auth": {
+    "bio": {
+      "reason": "Desbloquear o Nexus Command Center",
+      "title": "Nexus: desbloqueio biométrico",
+      "subtitle": "Usa a impressão digital ou o rosto para desbloquear",
+      "cancel": "Usar PIN"
+    },
     "signInSubtitle": "Command Center · Entrar",
     "firstRunSubtitle": "Finanças, treino, estudos e hábitos — uma só pontuação.",
     "firstRunPromise": "Sem conta. Comece agora e sincronize depois.",
@@ -50,6 +56,7 @@
     "errNameRequired": "Digite seu nome.",
     "errPasswordMismatch": "As senhas não coincidem.",
     "errGoogleStart": "Não foi possível iniciar o login com o Google.",
+    "errGoogleFinish": "O início de sessão com o Google não terminou. Tenta novamente.",
     "desktopBrowser": "Conclua o login no seu navegador e volte para cá.",
     "errDesktopNoListener": "O login no computador está indisponível nesta inicialização. Reinicie o Nexus ou entre com e-mail abaixo.",
     "errInvalidCredentials": "E-mail ou senha incorretos.",
@@ -82,6 +89,8 @@
     "switchBody": "Este dispositivo guarda dados de outra conta ou de um convidado. Adicionar os itens não sincronizados à sua conta ou apagá-los aqui? Os itens já sincronizados com a outra conta saem deste dispositivo; continuam na nuvem dela. Sair deixa tudo como está.",
     "switchFooter": "Esses dados não são exibidos nem sincronizados até você escolher.",
     "guestBody": "Este dispositivo guarda dados de uma conta que saiu. Manter os itens não sincronizados como dados de convidado ou apagá-los aqui? Os itens já sincronizados com essa conta saem deste dispositivo de qualquer forma; continuam na nuvem dela.",
+    "othersDataBody": "Este dispositivo contém dados de outra conta, que continuam privados dessa conta. Termine a sessão para os deixar aqui para essa conta, ou elimine-os deste dispositivo para continuar. Tudo o que essa conta ainda não sincronizou será perdido.",
+    "othersDataGuestBody": "Este dispositivo contém dados guardados por uma conta que terminou a sessão, que continuam privados dessa conta. Volte ao início de sessão para os deixar aqui, ou elimine-os deste dispositivo para continuar como convidado. Tudo o que essa conta ainda não sincronizou será perdido.",
     "guestKeep": "Manter como convidado",
     "backToSignIn": "Voltar ao início de sessão"
   },
@@ -131,6 +140,8 @@
     "updateReady": "Reiniciar para atualizar"
   },
   "life": {
+    "narrativeRegenerate": "Gerar o resumo de novo",
+    "narrativeFootnote": "Gerado pelo Gemini a partir das suas pontuações. Não é aconselhamento médico nem financeiro.",
     "notCountedYet": "Ainda não contabilizado",
     "title": "Padrões de vida",
     "thisWeek": "Esta semana",
@@ -257,6 +268,12 @@
     "todayShort": "HOJE"
   },
   "settings": {
+    "computerTitle": "Use o NCC no computador",
+    "computerSameAccount": "Inicie sessão com esta mesma conta e tudo é sincronizado.",
+    "computerWeb": "Aplicação web",
+    "computerWebSub": "nexus.limecore.dev, em qualquer navegador",
+    "computerDesktop": "Aplicação para Windows",
+    "computerDesktopSub": "Transfira o instalador do GitHub",
     "errorReports": "Enviar relatórios de erro",
     "errorReportsSub": "Desativado por padrão · só com conta",
     "errorReportsNote": "Quando o app encontra um erro do qual não consegue se recuperar, ele nos envia qual foi o erro, onde no nosso código, a versão do app e do Android ou do navegador, e a tela aberta. Nunca o que você digitou. Guardados por 90 dias.",
@@ -519,6 +536,15 @@
     "queued": "Na fila local · sincroniza quando houver conexão"
   },
   "dash": {
+    "reviewReadyTitle": "O resumo da sua semana",
+    "reviewReadySub": "Estudo, treino, dinheiro, hábitos e tarefas lado a lado, e o que vence na próxima semana.",
+    "reviewReadyOpen": "Abrir resumo",
+    "computerNoteTitle": "O NCC também funciona no computador",
+    "computerNoteBody": "Abra nexus.limecore.dev ou instale a aplicação para Windows e inicie sessão com esta conta. Tudo é sincronizado.",
+    "computerNoteOpen": "Mostrar",
+    "computerNoteDismiss": "Agora não",
+    "postedToday": "Registado hoje",
+    "postedTodaySub": "Adicionado pelas suas regras recorrentes. Toque num para verificar ou alterar.",
     "habitsToday": "Hábitos de hoje",
     "doneOfTotal": "{{done}} de {{total}} concluídos",
     "buildHabitTitle": "Crie um hábito",
@@ -545,6 +571,7 @@
     "workoutsWk": "Esta semana",
     "onTarget": "No alvo",
     "pushHarder": "Acelere",
+    "noWorkoutsYet": "Nenhum registado esta semana",
     "tasksToday": "Vencem hoje",
     "overdueWarn": "{{count}} atrasadas",
     "allOnTrack": "Tudo em dia",
@@ -673,6 +700,35 @@
     "paceDone": "objetivo alcançado"
   },
   "weeklyReview": {
+    "deadlines": "Exames e prazos",
+    "noDeadlines": "Sem exames nem prazos",
+    "exam": "Exame",
+    "dueToday": "hoje",
+    "dueTomorrow": "amanhã",
+    "dueInDays_one": "daqui a {{count}} dia",
+    "dueInDays_other": "daqui a {{count}} dias",
+    "budgetUsed": "Orçamentos {{pct}}% usados este mês",
+    "habitsKept": "Hábitos cumpridos",
+    "habitsKeptValue": "{{hit}} de {{due}}",
+    "newBests": "Novos recordes",
+    "nextWeek": "Próxima semana",
+    "billsDue": "Contas a vencer",
+    "nothingDue": "Nada agendado",
+    "delta": {
+      "first": "primeira vez neste período",
+      "same": "igual à semana passada",
+      "pct": "{{pct}}% vs semana passada",
+      "count": "{{n}} vs semana passada"
+    },
+    "ins": {
+      "busyNoWorkout": "Semana cheia de tarefas ({{count}} feitas) mas sem treinos registados. A recuperação também conta.",
+      "workouts": "{{count}} treinos esta semana. Boa consistência.",
+      "spendUp": "Despesa subiu {{pct}}% face à semana passada. Vale a pena ver a categoria principal.",
+      "spendDown": "Despesa desceu bastante face à semana passada. Uma fase poupada.",
+      "studied": "Estudou {{hours}} h esta semana. Grande esforço.",
+      "overdue": "{{count}} tarefas em atraso a acumular. Reserve 30 minutos para as organizar.",
+      "light": "Semana leve em tudo. Um recomeço na segunda-feira."
+    },
     "title": "Revisão semanal",
     "week": "Semana",
     "prev": "← Anterior",
@@ -1453,6 +1509,7 @@
     "units_many": "{{count}} unidades",
     "units_other": "{{count}} unidades",
     "depositLabel": "Depósito na carteira",
+    "withdrawLabel": "Levantamento da carteira",
     "entryTitle": "Recorrentes",
     "entrySub": "Renda, salário, depósitos e planos de poupança",
     "addRecurring": "Adicionar recorrente…"
@@ -1485,6 +1542,28 @@
     "customHint": "Preço definido por si: atualize-o quando mudar."
   },
   "notif": {
+    "budget": {
+      "over": "Orçamento ultrapassado",
+      "near": "Perto do orçamento",
+      "body": "{{name}}: {{spent}} / {{limit}} ({{pct}}%)",
+      "view": "Ver categoria"
+    },
+    "news": {
+      "market": "Mercado · {{source}}",
+      "moveTitle": "Movimento do mercado",
+      "moveBody": "{{ticker}}: {{pct}} hoje"
+    },
+    "eod": {
+      "title": "Mercados fechados",
+      "body": "Abre o Nexus para o resumo de hoje.",
+      "recap": "Hoje {{pct}} · {{amount}}",
+      "backupWith": "{{recap}}. Toca para ver os números em direto.",
+      "backupGeneric": "Toca para ver o fecho de hoje."
+    },
+    "weekly": {
+      "title": "A tua semana está pronta",
+      "body": "Toca para rever a tua semana: finanças, estudos, exercício e tarefas."
+    },
     "task": {
       "leadLabel": "Lembrar-me",
       "lead_0": "Na hora do prazo",
@@ -1504,5 +1583,74 @@
     "body": "Se algo falhar, o NCC pode enviar-nos os detalhes técnicos: a versão da app, o erro e o ecrã onde aconteceu. Nunca o que escreve. Pode alterar isto nas Definições.",
     "yes": "Sim, enviar",
     "notNow": "Agora não"
+  },
+  "ql": {
+    "title": "Registo rápido",
+    "task": "Tarefa",
+    "saveExpense": "Guardar despesa",
+    "workQuestion": "Como correu o trabalho hoje?",
+    "workToday": "Trabalho de hoje — toque para alterar",
+    "rateGroup": "Avalie o seu dia de trabalho de 1 a 5",
+    "ratingOf": "{{n}} de 5",
+    "notePh": "Adicionar uma nota… (opcional)",
+    "addNote": "+ Adicionar uma nota",
+    "saveRating": "Guardar avaliação",
+    "updateRating": "Atualizar avaliação"
+  },
+  "notifIntro": {
+    "title": "Mantenha-se a par",
+    "body": "O NCC pode enviar lembretes no dispositivo sobre o que, de outra forma, teria de abrir a app para verificar. São agendados no seu telemóvel.",
+    "tasksSub": "quando algo vence",
+    "budgetsSub": "quando se aproxima ou ultrapassa o limite de uma categoria",
+    "portfolio": "Fecho da carteira",
+    "portfolioSub": "um resumo diário da variação de hoje",
+    "newsSub": "notícias sobre o que detém e grandes movimentos de índices",
+    "muteHint": "Pode desativar cada tipo em Definições → Notificações.",
+    "enable": "Ativar notificações",
+    "alreadyGranted": "Já permiti as notificações",
+    "denied": "As notificações do NCC não estão permitidas. Pode permiti-las nas definições do telemóvel.",
+    "failed": "Não foi possível ativar as notificações. Tente de novo ou use Definições → Notificações."
+  },
+  "share": {
+    "none": "Ainda não partilhado com ninguém.",
+    "canEdit": "Pode editar",
+    "readOnly": "Só leitura"
+  },
+  "sync": {
+    "status": "Estado da sincronização",
+    "allSynced": "Está tudo sincronizado.",
+    "failed": "A última sincronização não foi concluída. As suas alterações estão seguras neste dispositivo.",
+    "conversion": "Uma conversão de moeda ainda está a terminar. Nada é sincronizado até acabar.",
+    "offline": "Está offline. As alterações ficam neste dispositivo e são sincronizadas quando voltar a estar online.",
+    "pending_one": "{{count}} alteração à espera de sincronizar",
+    "pending_other": "{{count}} alterações à espera de sincronizar",
+    "never": "ainda não"
+  },
+  "undo": {
+    "deleted": "«{{name}}» eliminado",
+    "undo": "Anular"
+  },
+  "suite": {
+    "openStudyDesk": "Abrir no StudyDesk",
+    "openLimeLog": "Abrir no LimeLog"
+  },
+  "ai": {
+    "keyLabel": "Chave de API do Gemini",
+    "model": "Modelo",
+    "modelHint": "Predefinição: {{model}}. Altere-o se a Google retirar esse modelo.",
+    "test": "Testar",
+    "testing": "A testar…",
+    "testOk": "A chave funciona.",
+    "needKey": "Adicione a sua própria chave do Gemini para ativar a IA.",
+    "keyHelp": "Obtenha uma chave gratuita em aistudio.google.com. Fica guardada apenas neste dispositivo e só é enviada à Google.",
+    "terms": "Os pedidos vão deste dispositivo diretamente para a Google, nos termos da sua própria conta Google. O nível gratuito da Google pode usar o que envia para melhorar os seus modelos e não está disponível na UE, no Reino Unido nem na Suíça.",
+    "err": {
+      "no-key": "Adicione a sua chave do Gemini nas Definições para obter este resumo.",
+      "invalid-key": "A Google recusou a chave. Verifique-a nas Definições.",
+      "quota": "A quota da sua chave esgotou. Tente mais tarde.",
+      "model": "A Google não conhece esse modelo. Verifique o nome do modelo nas Definições.",
+      "network": "Não foi possível contactar a Google. Verifique a ligação.",
+      "other": "O pedido de IA falhou. Tente mais tarde."
+    }
   }
 }

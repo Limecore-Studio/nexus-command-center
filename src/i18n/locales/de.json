@@ -65,6 +65,8 @@
     "updateReady": "Neu starten und aktualisieren"
   },
   "life": {
+    "narrativeRegenerate": "Zusammenfassung neu erstellen",
+    "narrativeFootnote": "Von Gemini aus deinen Werten erstellt. Keine medizinische oder finanzielle Beratung.",
     "notCountedYet": "Noch nicht gezählt",
     "title": "Lebensmuster",
     "thisWeek": "Diese Woche",
@@ -104,6 +106,12 @@
     }
   },
   "auth": {
+    "bio": {
+      "reason": "Nexus Command Center entsperren",
+      "title": "Nexus: biometrisch entsperren",
+      "subtitle": "Mit Fingerabdruck oder Gesicht entsperren",
+      "cancel": "PIN verwenden"
+    },
     "signInSubtitle": "Command Center · Anmelden",
     "firstRunSubtitle": "Finanzen, Fitness, Studium und Gewohnheiten — ein Score.",
     "firstRunPromise": "Kein Konto nötig. Jetzt starten, später synchronisieren.",
@@ -134,6 +142,7 @@
     "errNameRequired": "Gib deinen Namen ein.",
     "errPasswordMismatch": "Die Passwörter stimmen nicht überein.",
     "errGoogleStart": "Google-Anmeldung konnte nicht gestartet werden.",
+    "errGoogleFinish": "Die Google-Anmeldung wurde nicht abgeschlossen. Versuche es erneut.",
     "desktopBrowser": "Schließe die Anmeldung im Browser ab und komm dann hierher zurück.",
     "errDesktopNoListener": "Die Desktop-Anmeldung ist bei diesem Start nicht verfügbar. Starte Nexus neu oder melde dich unten per E-Mail an.",
     "errInvalidCredentials": "E-Mail oder Passwort ist falsch.",
@@ -166,6 +175,8 @@
     "switchBody": "Auf diesem Gerät liegen Daten eines anderen Kontos oder eines Gasts. Die nicht synchronisierten Einträge zu deinem Konto hinzufügen oder hier löschen? Bereits mit dem anderen Konto synchronisierte Einträge werden vom Gerät entfernt; sie bleiben in seiner Cloud. Abmelden lässt alles unverändert.",
     "switchFooter": "Bis du dich entscheidest, werden diese Daten weder angezeigt noch synchronisiert.",
     "guestBody": "Auf diesem Gerät liegen Daten eines abgemeldeten Kontos. Die nicht synchronisierten Einträge als Gastdaten behalten oder hier löschen? Bereits mit diesem Konto synchronisierte Einträge werden in jedem Fall vom Gerät entfernt; sie bleiben in seiner Cloud.",
+    "othersDataBody": "Auf diesem Gerät sind Daten eines anderen Kontos gespeichert, und sie bleiben privat für dieses Konto. Melde dich ab, um sie hier für dieses Konto zu lassen, oder lösche sie von diesem Gerät, um fortzufahren. Was dieses Konto noch nicht synchronisiert hat, geht dabei verloren.",
+    "othersDataGuestBody": "Auf diesem Gerät sind Daten eines abgemeldeten Kontos gespeichert, und sie bleiben privat für dieses Konto. Geh zurück zur Anmeldung, um sie hier zu lassen, oder lösche sie von diesem Gerät, um als Gast fortzufahren. Was dieses Konto noch nicht synchronisiert hat, geht dabei verloren.",
     "guestKeep": "Als Gast behalten",
     "backToSignIn": "Zurück zur Anmeldung"
   },
@@ -196,6 +207,12 @@
     "languageBody": "Du kannst dies jederzeit in den Einstellungen ändern."
   },
   "settings": {
+    "computerTitle": "NCC am Computer nutzen",
+    "computerSameAccount": "Melde dich mit demselben Konto an, dann wird alles synchronisiert.",
+    "computerWeb": "Web-App",
+    "computerWebSub": "nexus.limecore.dev, in jedem Browser",
+    "computerDesktop": "Windows-App",
+    "computerDesktopSub": "Installationsprogramm von GitHub laden",
     "errorReports": "Fehlerberichte senden",
     "errorReportsSub": "Standardmäßig aus · nur mit Konto",
     "errorReportsNote": "Wenn die App auf einen Fehler stößt, von dem sie sich nicht erholt, sendet sie uns, welcher Fehler es war, wo in unserem Code, die App- und Android- bzw. Browserversion und den geöffneten Bildschirm. Nie, was du eingegeben hast. 90 Tage gespeichert.",
@@ -420,6 +437,15 @@
     "todayShort": "HEUTE"
   },
   "dash": {
+    "reviewReadyTitle": "Dein Wochenrückblick",
+    "reviewReadySub": "Lernen, Training, Geld, Gewohnheiten und Aufgaben nebeneinander, dazu was nächste Woche fällig ist.",
+    "reviewReadyOpen": "Rückblick öffnen",
+    "computerNoteTitle": "NCC läuft auch auf deinem Computer",
+    "computerNoteBody": "Öffne nexus.limecore.dev oder installiere die Windows-App und melde dich mit diesem Konto an. Alles wird synchronisiert.",
+    "computerNoteOpen": "Zeigen",
+    "computerNoteDismiss": "Nicht jetzt",
+    "postedToday": "Heute gebucht",
+    "postedTodaySub": "Von deinen wiederkehrenden Regeln hinzugefügt. Tippe, um zu prüfen oder zu ändern.",
     "habitsToday": "Heutige Gewohnheiten",
     "doneOfTotal": "{{done}} von {{total}} erledigt",
     "buildHabitTitle": "Gewohnheit aufbauen",
@@ -446,6 +472,7 @@
     "workoutsWk": "Diese Woche",
     "onTarget": "Im Plan",
     "pushHarder": "Gib mehr",
+    "noWorkoutsYet": "Diese Woche noch keine erfasst",
     "tasksToday": "Heute fällig",
     "overdueWarn": "{{count}} überfällig",
     "allOnTrack": "Alles im Plan",
@@ -1207,6 +1234,35 @@
     "workoutTargetMore": "Eins mehr"
   },
   "weeklyReview": {
+    "deadlines": "Prüfungen und Fristen",
+    "noDeadlines": "Keine Prüfungen oder Fristen",
+    "exam": "Prüfung",
+    "dueToday": "heute",
+    "dueTomorrow": "morgen",
+    "dueInDays_one": "in {{count}} Tag",
+    "dueInDays_other": "in {{count}} Tagen",
+    "budgetUsed": "Budgets diesen Monat zu {{pct}} % genutzt",
+    "habitsKept": "Gewohnheiten gehalten",
+    "habitsKeptValue": "{{hit}} von {{due}}",
+    "newBests": "Neue Bestwerte",
+    "nextWeek": "Nächste Woche",
+    "billsDue": "Fällige Rechnungen",
+    "nothingDue": "Nichts geplant",
+    "delta": {
+      "first": "erstmals in diesem Zeitraum",
+      "same": "wie letzte Woche",
+      "pct": "{{pct}} % ggü. letzter Woche",
+      "count": "{{n}} ggü. letzter Woche"
+    },
+    "ins": {
+      "busyNoWorkout": "Volle Aufgabenwoche ({{count}} erledigt), aber kein Training. Erholung zählt auch.",
+      "workouts": "{{count}} Trainings diese Woche. Starke Beständigkeit.",
+      "spendUp": "Ausgaben {{pct}} % höher als letzte Woche. Ein Blick auf die größte Kategorie lohnt sich.",
+      "spendDown": "Ausgaben deutlich niedriger als letzte Woche. Eine sparsame Phase.",
+      "studied": "Diese Woche {{hours}} h gelernt. Starker Einsatz.",
+      "overdue": "{{count}} überfällige Aufgaben stapeln sich. Plane 30 Minuten zum Sortieren ein.",
+      "light": "Ruhige Woche in allen Bereichen. Ein frischer Start am Montag."
+    },
     "title": "Wochenrückblick",
     "week": "Woche",
     "prev": "← Zurück",
@@ -1434,6 +1490,7 @@
     "units_one": "{{count}} Stück",
     "units_other": "{{count}} Stück",
     "depositLabel": "Portfolio-Einzahlung",
+    "withdrawLabel": "Portfolio-Auszahlung",
     "entryTitle": "Wiederkehrend",
     "entrySub": "Miete, Gehalt, Einzahlungen und Sparpläne",
     "addRecurring": "Wiederkehrend anlegen…"
@@ -1465,6 +1522,28 @@
     "customHint": "Von dir bepreist: aktualisiere den Preis, wenn er sich ändert."
   },
   "notif": {
+    "budget": {
+      "over": "Budget überschritten",
+      "near": "Budget fast erreicht",
+      "body": "{{name}}: {{spent}} / {{limit}} ({{pct}} %)",
+      "view": "Kategorie ansehen"
+    },
+    "news": {
+      "market": "Markt · {{source}}",
+      "moveTitle": "Marktbewegung",
+      "moveBody": "{{ticker}}: {{pct}} heute"
+    },
+    "eod": {
+      "title": "Börsen geschlossen",
+      "body": "Öffne Nexus für die heutige Zusammenfassung.",
+      "recap": "Heute {{pct}} · {{amount}}",
+      "backupWith": "{{recap}}. Tippe für aktuelle Zahlen.",
+      "backupGeneric": "Tippe für den heutigen Schlussstand."
+    },
+    "weekly": {
+      "title": "Deine Woche ist bereit",
+      "body": "Tippe, um deine Woche anzusehen: Finanzen, Studium, Fitness und Aufgaben."
+    },
     "task": {
       "leadLabel": "Erinnern",
       "lead_0": "Zur Fälligkeit",
@@ -1484,5 +1563,74 @@
     "body": "Wenn etwas schiefgeht, kann NCC uns die technischen Details senden: App-Version, Fehler und den Bildschirm, auf dem er auftrat. Nie das, was du eingibst. Du kannst das in den Einstellungen ändern.",
     "yes": "Ja, senden",
     "notNow": "Nicht jetzt"
+  },
+  "ql": {
+    "title": "Schnellerfassung",
+    "task": "Aufgabe",
+    "saveExpense": "Ausgabe speichern",
+    "workQuestion": "Wie war die Arbeit heute?",
+    "workToday": "Arbeit heute — tippen zum Ändern",
+    "rateGroup": "Bewerte deinen Arbeitstag von 1 bis 5",
+    "ratingOf": "{{n}} von 5",
+    "notePh": "Notiz hinzufügen… (optional)",
+    "addNote": "+ Notiz hinzufügen",
+    "saveRating": "Bewertung speichern",
+    "updateRating": "Bewertung aktualisieren"
+  },
+  "notifIntro": {
+    "title": "Auf dem Laufenden bleiben",
+    "body": "NCC kann dich auf dem Gerät an Dinge erinnern, für die du sonst die App öffnen müsstest. Die Erinnerungen werden auf deinem Handy geplant.",
+    "tasksSub": "wenn etwas fällig ist",
+    "budgetsSub": "wenn du dich einem Kategorielimit näherst oder es überschreitest",
+    "portfolio": "Depot-Tagesabschluss",
+    "portfolioSub": "eine tägliche Zusammenfassung der heutigen Veränderung",
+    "newsSub": "Meldungen zu deinen Werten und großen Indexbewegungen",
+    "muteHint": "Du kannst jede Art unter Einstellungen → Benachrichtigungen ausschalten.",
+    "enable": "Benachrichtigungen einschalten",
+    "alreadyGranted": "Ich habe Benachrichtigungen schon erlaubt",
+    "denied": "Benachrichtigungen sind für NCC nicht erlaubt. Du kannst sie in den Einstellungen deines Handys erlauben.",
+    "failed": "Benachrichtigungen konnten nicht eingeschaltet werden. Versuche es erneut oder nutze Einstellungen → Benachrichtigungen."
+  },
+  "share": {
+    "none": "Noch mit niemandem geteilt.",
+    "canEdit": "Kann bearbeiten",
+    "readOnly": "Nur lesen"
+  },
+  "sync": {
+    "status": "Synchronisierungsstatus",
+    "allSynced": "Alles ist synchronisiert.",
+    "failed": "Die letzte Synchronisierung hat nicht geklappt. Deine Änderungen sind auf diesem Gerät sicher.",
+    "conversion": "Eine Währungsumrechnung läuft noch. Bis sie fertig ist, wird nichts synchronisiert.",
+    "offline": "Du bist offline. Änderungen bleiben auf diesem Gerät und werden synchronisiert, sobald du wieder online bist.",
+    "pending_one": "{{count}} Änderung wartet auf die Synchronisierung",
+    "pending_other": "{{count}} Änderungen warten auf die Synchronisierung",
+    "never": "noch nicht"
+  },
+  "undo": {
+    "deleted": "„{{name}}“ gelöscht",
+    "undo": "Rückgängig"
+  },
+  "suite": {
+    "openStudyDesk": "In StudyDesk öffnen",
+    "openLimeLog": "In LimeLog öffnen"
+  },
+  "ai": {
+    "keyLabel": "Gemini-API-Schlüssel",
+    "model": "Modell",
+    "modelHint": "Standard: {{model}}. Ändere es, wenn Google dieses Modell einstellt.",
+    "test": "Testen",
+    "testing": "Wird getestet…",
+    "testOk": "Der Schlüssel funktioniert.",
+    "needKey": "Füge deinen eigenen Gemini-Schlüssel hinzu, um KI einzuschalten.",
+    "keyHelp": "Einen kostenlosen Schlüssel gibt es unter aistudio.google.com. Er wird nur auf diesem Gerät gespeichert und nur an Google gesendet.",
+    "terms": "Anfragen gehen von diesem Gerät direkt an Google, zu den Bedingungen deines eigenen Google-Kontos. Googles kostenlose Stufe kann Gesendetes zur Verbesserung ihrer Modelle nutzen und wird in der EU, im Vereinigten Königreich und in der Schweiz nicht angeboten.",
+    "err": {
+      "no-key": "Füge in den Einstellungen deinen Gemini-Schlüssel hinzu, um diese Zusammenfassung zu erhalten.",
+      "invalid-key": "Google hat den Schlüssel abgelehnt. Prüfe ihn in den Einstellungen.",
+      "quota": "Das Kontingent deines Schlüssels ist aufgebraucht. Versuche es später erneut.",
+      "model": "Google kennt dieses Modell nicht. Prüfe den Modellnamen in den Einstellungen.",
+      "network": "Google ist nicht erreichbar. Prüfe deine Verbindung.",
+      "other": "Die KI-Anfrage ist fehlgeschlagen. Versuche es später erneut."
+    }
   }
 }

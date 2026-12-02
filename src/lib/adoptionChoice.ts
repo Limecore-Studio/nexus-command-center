@@ -12,9 +12,11 @@
 // lib/adoptionGate.ts holds the result that App.tsx and the sync wait on.
 import { db } from '../db/database';
 import { hasGuestEdits } from '../db/syncQueue';
-import { hasLocalData } from './cloudSync';
 import { getDismissedFromCloud, readDecided, recordDecision, writeDecided } from './adoptionFlag';
 import { GUEST_ID } from './adoptionGate';
+
+// v1.22 (limecore#126): loaded on first use, outside the startup bundle.
+const cloudSync = () => import('./cloudSync');
 
 // v1.2.1 — the last account that answered (or had nothing to answer) on this
 // device. Its own per-account flags cannot tell B that A's data is here, so a
@@ -93,7 +95,7 @@ export async function evaluateAdoption(userId: string, onOwnData?: () => void): 
     if (decided === 'pending') recordDecision(userId);
     return open();
   }
-  const hasData = await hasLocalData();
+  const hasData = await (await cloudSync()).hasLocalData();
   if (previousUserId === userId) onOwnData?.();
   const dismissed = await getDismissedFromCloud(userId);
   // Could not ask (offline, timed out): say nothing now; the `online` event
@@ -113,6 +115,20 @@ export async function evaluateAdoption(userId: string, onOwnData?: () => void): 
 }
 
 export { GUEST_ID };
+
+/**
+ * v1.22 (limecore#94, #105) — is the data on this device another account's?
+ * Then it stays that account's: "Keep" is not offered, only Discard or
+ * signing out (which leaves it here for that account). Keep used to hand it
+ * over: to a guest it showed the signed-out account's data, and into another
+ * account it uploaded that account's unsynced rows. Guest data (or a device
+ * from before the last account was recorded) can still be kept.
+ * `viewer` is the account on screen, or null for a guest.
+ */
+export function heldForAnotherAccount(viewer: string | null): boolean {
+  const last = readLastUserId();
+  return last !== null && last !== GUEST_ID && last !== viewer;
+}
 
 /** v1.19 (limecore#66) — must a guest answer "Existing data found" first?
  *  Only when an account's kept data is on the device. All local, no network. */

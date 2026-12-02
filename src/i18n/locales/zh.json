@@ -65,6 +65,8 @@
     "updateReady": "重启以更新"
   },
   "life": {
+    "narrativeRegenerate": "重新生成摘要",
+    "narrativeFootnote": "由 Gemini 根据你的分数生成。不构成医疗或财务建议。",
     "notCountedYet": "尚未计入",
     "title": "生活模式",
     "thisWeek": "本周",
@@ -104,6 +106,12 @@
     }
   },
   "auth": {
+    "bio": {
+      "reason": "解锁 Nexus Command Center",
+      "title": "Nexus：生物识别解锁",
+      "subtitle": "使用指纹或面部解锁",
+      "cancel": "使用 PIN"
+    },
     "signInSubtitle": "Command Center · 登录",
     "firstRunSubtitle": "财务、健身、学习与习惯——汇成一个评分。",
     "firstRunPromise": "无需账户。现在就开始，之后再同步。",
@@ -134,6 +142,7 @@
     "errNameRequired": "请输入你的姓名。",
     "errPasswordMismatch": "两次输入的密码不一致。",
     "errGoogleStart": "无法启动 Google 登录。",
+    "errGoogleFinish": "Google 登录未完成。请重试。",
     "desktopBrowser": "请在浏览器中完成登录，然后回到这里。",
     "errDesktopNoListener": "本次启动无法使用桌面登录。请重启 Nexus，或在下方使用邮箱登录。",
     "errInvalidCredentials": "邮箱或密码不正确。",
@@ -166,6 +175,8 @@
     "switchBody": "此设备保存着另一个账号或访客的数据。将其未同步的项目添加到你的账号，还是在此删除？已同步到另一个账号的项目会从此设备移除；它们仍保存在其云端。退出登录则一切保持不变。",
     "switchFooter": "在你做出选择之前，这些数据不会显示，也不会同步。",
     "guestBody": "此设备保存着一个已退出账号的数据。将其未同步的项目保留为访客数据，还是在此删除？已同步到该账号的项目无论如何都会从此设备移除；它们仍保存在该账号的云端。",
+    "othersDataBody": "此设备上有另一个账户的数据，这些数据仅属于该账户。退出登录可将其留在此处供该账户使用，或从此设备删除后继续。该账户尚未同步的内容将会丢失。",
+    "othersDataGuestBody": "此设备上有一个已退出登录的账户保留的数据，这些数据仅属于该账户。返回登录可将其留在此处，或从此设备删除后以访客身份继续。该账户尚未同步的内容将会丢失。",
     "guestKeep": "以访客身份保留",
     "backToSignIn": "返回登录"
   },
@@ -196,6 +207,12 @@
     "languageBody": "你可以随时在设置中更改。"
   },
   "settings": {
+    "computerTitle": "在电脑上使用 NCC",
+    "computerSameAccount": "用同一个账户登录，所有内容都会同步。",
+    "computerWeb": "网页版",
+    "computerWebSub": "nexus.limecore.dev，任意浏览器均可",
+    "computerDesktop": "Windows 应用",
+    "computerDesktopSub": "从 GitHub 下载安装程序",
     "errorReports": "发送错误报告",
     "errorReportsSub": "默认关闭 · 仅限账户",
     "errorReportsNote": "当应用遇到无法恢复的错误时，会向我们发送错误类型、出错的代码位置、应用及 Android 或浏览器版本，以及当时打开的页面。绝不包含你输入的内容。保留 90 天。",
@@ -419,6 +436,15 @@
     "todayShort": "今天"
   },
   "dash": {
+    "reviewReadyTitle": "你的本周回顾",
+    "reviewReadySub": "学习、训练、财务、习惯和任务并排呈现，以及下周到期的事项。",
+    "reviewReadyOpen": "打开回顾",
+    "computerNoteTitle": "NCC 也能在电脑上使用",
+    "computerNoteBody": "打开 nexus.limecore.dev 或安装 Windows 应用，并用此账户登录。所有内容都会同步。",
+    "computerNoteOpen": "查看方法",
+    "computerNoteDismiss": "以后再说",
+    "postedToday": "今日已记账",
+    "postedTodaySub": "由你的周期规则添加。点按可查看或修改。",
     "habitsToday": "今日习惯",
     "doneOfTotal": "{{total}} 个中已完成 {{done}}",
     "buildHabitTitle": "建立习惯",
@@ -445,6 +471,7 @@
     "workoutsWk": "本周",
     "onTarget": "达标",
     "pushHarder": "再加把劲",
+    "noWorkoutsYet": "本周尚未记录",
     "tasksToday": "今天",
     "overdueWarn": "{{count}} 项逾期",
     "allOnTrack": "一切正常",
@@ -1206,6 +1233,35 @@
     "workoutTargetMore": "增加一次"
   },
   "weeklyReview": {
+    "deadlines": "考试和截止日期",
+    "noDeadlines": "没有考试或截止日期",
+    "exam": "考试",
+    "dueToday": "今天",
+    "dueTomorrow": "明天",
+    "dueInDays_one": "{{count}} 天后",
+    "dueInDays_other": "{{count}} 天后",
+    "budgetUsed": "本月预算已用 {{pct}}%",
+    "habitsKept": "坚持的习惯",
+    "habitsKeptValue": "{{hit}}/{{due}}",
+    "newBests": "新纪录",
+    "nextWeek": "下周",
+    "billsDue": "待付账单",
+    "nothingDue": "没有安排",
+    "delta": {
+      "first": "本期首次",
+      "same": "与上周持平",
+      "pct": "较上周 {{pct}}%",
+      "count": "较上周 {{n}}"
+    },
+    "ins": {
+      "busyNoWorkout": "任务繁忙的一周（完成 {{count}} 项），但没有记录训练。恢复同样重要。",
+      "workouts": "本周 {{count}} 次训练。坚持得很好。",
+      "spendUp": "支出较上周增加 {{pct}}%。值得看看最高的类别。",
+      "spendDown": "支出较上周大幅下降。节俭的一段时间。",
+      "studied": "本周学习了 {{hours}} 小时。很努力。",
+      "overdue": "{{count}} 项逾期任务正在堆积。抽 30 分钟整理一下。",
+      "light": "各方面都很轻松的一周。周一重新开始。"
+    },
     "title": "每周回顾",
     "week": "周",
     "prev": "← 上一周",
@@ -1421,6 +1477,7 @@
     "buyOf": "买入 {{name}}",
     "units_other": "{{count}} 单位",
     "depositLabel": "投资组合存入",
+    "withdrawLabel": "投资组合取出",
     "entryTitle": "定期",
     "entrySub": "房租、工资、存入和定投计划",
     "addRecurring": "添加定期…"
@@ -1451,6 +1508,28 @@
     "customHint": "由你定价：价格变化时请更新。"
   },
   "notif": {
+    "budget": {
+      "over": "已超出预算",
+      "near": "接近预算",
+      "body": "{{name}}：{{spent}} / {{limit}}（{{pct}}%）",
+      "view": "查看类别"
+    },
+    "news": {
+      "market": "市场 · {{source}}",
+      "moveTitle": "市场波动",
+      "moveBody": "{{ticker}}：今日 {{pct}}"
+    },
+    "eod": {
+      "title": "市场已收盘",
+      "body": "打开 Nexus 查看今日回顾。",
+      "recap": "今日 {{pct}} · {{amount}}",
+      "backupWith": "{{recap}}。点按查看实时数据。",
+      "backupGeneric": "点按查看今日收盘。"
+    },
+    "weekly": {
+      "title": "你的一周总结已就绪",
+      "body": "点按查看你的一周：财务、学习、健身和任务。"
+    },
     "task": {
       "leadLabel": "提醒时间",
       "lead_0": "到期时",
@@ -1470,5 +1549,74 @@
     "body": "出现问题时，NCC 可以把技术细节发给我们：应用版本、错误本身以及出错时所在的页面。绝不包含你输入的内容。你可以在设置中更改。",
     "yes": "好，发送",
     "notNow": "暂不"
+  },
+  "ql": {
+    "title": "快速记录",
+    "task": "任务",
+    "saveExpense": "保存支出",
+    "workQuestion": "今天工作怎么样？",
+    "workToday": "今天的工作 — 点按可更改",
+    "rateGroup": "为你的工作日打分（1 到 5）",
+    "ratingOf": "{{n}} 分（满分 5）",
+    "notePh": "添加备注…（可选）",
+    "addNote": "+ 添加备注",
+    "saveRating": "保存评分",
+    "updateRating": "更新评分"
+  },
+  "notifIntro": {
+    "title": "随时掌握动态",
+    "body": "NCC 可以在设备上提醒你那些原本需要打开应用才能查看的事情。提醒在你的手机上安排。",
+    "tasksSub": "有事项到期时",
+    "budgetsSub": "接近或超出某个类别的限额时",
+    "portfolio": "投资组合收盘",
+    "portfolioSub": "今日变动的每日回顾",
+    "newsSub": "你所持资产的新闻和主要指数变动",
+    "muteHint": "你可以在“设置 → 通知”中关闭每一类通知。",
+    "enable": "开启通知",
+    "alreadyGranted": "我已经允许通知",
+    "denied": "NCC 的通知未被允许。你可以在手机设置中允许。",
+    "failed": "无法开启通知。请重试，或前往“设置 → 通知”。"
+  },
+  "share": {
+    "none": "尚未与任何人共享。",
+    "canEdit": "可编辑",
+    "readOnly": "只读"
+  },
+  "sync": {
+    "status": "同步状态",
+    "allSynced": "全部已同步。",
+    "failed": "上一次同步没有完成。你的更改安全地保存在此设备上。",
+    "conversion": "一次货币转换仍在完成中。完成之前不会同步任何内容。",
+    "offline": "你处于离线状态。更改会保留在此设备上，恢复联网后同步。",
+    "pending_one": "{{count}} 项更改等待同步",
+    "pending_other": "{{count}} 项更改等待同步",
+    "never": "尚未同步"
+  },
+  "undo": {
+    "deleted": "已删除“{{name}}”",
+    "undo": "撤销"
+  },
+  "suite": {
+    "openStudyDesk": "在 StudyDesk 中打开",
+    "openLimeLog": "在 LimeLog 中打开"
+  },
+  "ai": {
+    "keyLabel": "Gemini API 密钥",
+    "model": "模型",
+    "modelHint": "默认：{{model}}。如果 Google 停用该模型，请更改。",
+    "test": "测试",
+    "testing": "正在测试…",
+    "testOk": "密钥可用。",
+    "needKey": "添加你自己的 Gemini 密钥以开启 AI。",
+    "keyHelp": "在 aistudio.google.com 免费获取密钥。密钥只保存在此设备上，只发送给 Google。",
+    "terms": "请求从此设备直接发送给 Google，适用你自己 Google 账户的条款。Google 的免费层可能会用你发送的内容改进其模型，且在欧盟、英国和瑞士不提供。",
+    "err": {
+      "no-key": "在设置中添加 Gemini 密钥即可获取此摘要。",
+      "invalid-key": "Google 拒绝了该密钥。请在设置中检查。",
+      "quota": "你的密钥配额已用完。请稍后再试。",
+      "model": "Google 不认识该模型。请在设置中检查模型名称。",
+      "network": "无法连接到 Google。请检查网络。",
+      "other": "AI 请求失败。请稍后再试。"
+    }
   }
 }

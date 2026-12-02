@@ -12,12 +12,10 @@ import AppHeader from '../components/AppHeader';
 import GoalPaceBar from '../components/GoalPaceBar';
 import { pacingFor } from '../lib/goalPacing';
 import RowActions from '../components/RowActions';
+import { useGoalDataSources } from '../lib/useGoalDataSources';
 import { useGoalsStore } from '../store/useGoalsStore';
-import { useFinanceStore } from '../store/useFinanceStore';
+import { haptic } from '../lib/haptic';
 import { useStudiesStore } from '../store/useStudiesStore';
-import { useFitnessStore } from '../store/useFitnessStore';
-import { useTaskStore } from '../store/useTaskStore';
-import { useSettingsStore } from '../store/useSettingsStore';
 import {
   computeGoalProgress,
   formatGoalValue,
@@ -44,54 +42,10 @@ export default function Goals() {
   const markCompleted = useGoalsStore((s) => s.markCompleted);
   const deleteGoal = useGoalsStore((s) => s.deleteGoal);
 
-  // Pull live data from every relevant module so progress refreshes
-  // automatically when any underlying source changes.
-  const holdings = useFinanceStore((s) => s.holdings);
-  const portfolioLots = useFinanceStore((s) => s.portfolioLots);
-  const stockQuotes = useFinanceStore((s) => s.stockQuotes);
-  const cryptoPrices = useFinanceStore((s) => s.cryptoPrices);
-  const fxRates = useFinanceStore((s) => s.fxRates);
-  const manualAssets = useFinanceStore((s) => s.manualAssets);
-  const transactions = useFinanceStore((s) => s.transactions);
-  const tasks = useTaskStore((s) => s.tasks);
-  const studySessions = useStudiesStore((s) => s.studySessions);
-  const currentImport = useStudiesStore((s) => s.currentImport);
-  const gradeScale = useStudiesStore((s) => s.gradeScale);
-  const workouts = useFitnessStore((s) => s.sessions);
-  const baseCurrency = useSettingsStore((s) => s.baseCurrency);
-
-  const dataSources: DataSources = useMemo(
-    () => ({
-      transactions,
-      holdings,
-      portfolioLots,
-      manualAssets,
-      stockQuotes,
-      cryptoPrices,
-      fxRates,
-      baseCurrency,
-      tasks,
-      studySessions,
-      workouts,
-      currentGpa: currentImport?.calculatedGpa ?? null,
-      gradeScale,
-    }),
-    [
-      transactions,
-      holdings,
-      portfolioLots,
-      manualAssets,
-      stockQuotes,
-      cryptoPrices,
-      fxRates,
-      baseCurrency,
-      tasks,
-      studySessions,
-      workouts,
-      currentImport,
-      gradeScale,
-    ],
-  );
+  // Live data from every relevant module, so progress refreshes when any
+  // source changes. v1.22 (NCC#263): shared with the Dashboard and Life.
+  const dataSources = useGoalDataSources();
+  const baseCurrency = dataSources.baseCurrency;
 
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState<Goal | null>(null);
@@ -159,7 +113,10 @@ export default function Goals() {
                 data={dataSources}
                 baseCurrency={baseCurrency}
                 onEdit={() => setEditing(g)}
-                onComplete={() => markCompleted(g.id, true)}
+                onComplete={() => {
+                  haptic.success(); // v1.22 (limecore#130)
+                  void markCompleted(g.id, true);
+                }}
                 onDelete={() => deleteGoal(g.id)}
               />
             ))}
@@ -388,7 +345,9 @@ function GoalForm({
                 onClick={() => onPickType(gt)}
                 className={`chip text-[0.6875rem] ${goalType === gt ? 'chip-on' : ''}`}
               >
-                {m.icon} {t(`goalTypes.${gt}`, { defaultValue: m.label })}
+                {/* NCC#353: `icon` is a Glyph name, not a character to print. */}
+                <Glyph name={m.icon} size={12} className="inline-block shrink-0 align-[-2px] mr-1" />
+                {t(`goalTypes.${gt}`, { defaultValue: m.label })}
               </button>
             );
           })}

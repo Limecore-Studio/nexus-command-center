@@ -32,7 +32,7 @@ vi.mock('@/lib/keystore', () => ({
   },
 }));
 
-const { useAuthStore } = await import('./useAuthStore');
+const { useAuthStore, whenLocked, lockLeftMs } = await import('./useAuthStore');
 const { clearPin } = await import('../lib/clearPin');
 
 beforeEach(() => {
@@ -178,5 +178,80 @@ describe('Change PIN (Settings)', () => {
     expect(prefs.has('auth.pinFailedAttempts')).toBe(false);
     expect((await useAuthStore.getState().verifyPin('222222')).ok).toBe(true);
     expect((await useAuthStore.getState().verifyPin('123456')).ok).toBe(false);
+  });
+});
+
+// v1.22: a confirmation open when the app locks is answered "cancel"
+// (ConfirmDialog subscribes through whenLocked).
+describe('whenLocked', () => {
+  it('fires on every unlocked → locked change, and never while no lock applies', () => {
+    const fired = vi.fn();
+    useAuthStore.setState({ unlocked: false });
+    const stop = whenLocked(fired);
+    useAuthStore.getState().lock(); // false → false: no app lock in use
+    expect(fired).not.toHaveBeenCalled();
+    useAuthStore.getState().unlock();
+    useAuthStore.getState().lock();
+    expect(fired).toHaveBeenCalledTimes(1);
+    useAuthStore.getState().unlock();
+    useAuthStore.setState({ autoLockMinutes: 1, lastActivity: Date.now() - 120_000 });
+    useAuthStore.getState().bumpActivity(); // auto-lock
+    expect(fired).toHaveBeenCalledTimes(2);
+    stop();
+    useAuthStore.getState().unlock();
+    useAuthStore.getState().lock();
+    expect(fired).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('PIN lockout and the device clock (limecore#99)', () => {
+  it('moving the clock forward does not end a lockout', async () => {
+    await useAuthStore.getState().setPin('123456');
+    for (let i = 0; i < 5; i++) await useAuthStore.getState().verifyPin('000000');
+    expect(useAuthStore.getState().failedAttempts).toBe(5);
+    const realNow = Date.now;
+    try {
+      Date.now = () => realNow() + 24 * 3600 * 1000; // a day ahead
+      const r = await useAuthStore.getState().verifyPin('123456');
+      expect(r.ok).toBe(false);
+      expect(r.locked?.remainingSeconds).toBeGreaterThan(0);
+    } finally {
+      Date.now = realNow;
+    }
+  });
+
+  it('a restart resumes the time left, whatever the clock says', async () => {
+    await useAuthStore.getState().setPin('123456');
+    for (let i = 0; i < 5; i++) await useAuthStore.getState().verifyPin('000000');
+    expect(Number(prefs.get('auth.pinLockLeftMs'))).toBe(30_000);
+    prefs.set('auth.pinLastFailAt', '1'); // a clock long past the lockout
+    await useAuthStore.getState().init();
+    const r = await useAuthStore.getState().verifyPin('123456');
+    expect(r.ok).toBe(false);
+  });
+
+  it('the right PIN after the lockout clears it', async () => {
+    await useAuthStore.getState().setPin('123456');
+    for (let i = 0; i < 5; i++) await useAuthStore.getState().verifyPin('000000');
+    prefs.set('auth.pinLockLeftMs', '0');
+    await useAuthStore.getState().init();
+    expect((await useAuthStore.getState().verifyPin('123456')).ok).toBe(true);
+    expect(prefs.has('auth.pinLockLeftMs')).toBe(false);
+  });
+});
+
+describe('lockout time left for the countdown (NCC#351)', () => {
+  it('is the real time left, whatever the wall clock says', async () => {
+    await useAuthStore.getState().setPin('123456');
+    for (let i = 0; i < 5; i++) await useAuthStore.getState().verifyPin('000000');
+    const realNow = Date.now;
+    try {
+      Date.now = () => realNow() - 24 * 3600 * 1000; // clock set back a day
+      const left = lockLeftMs();
+      expect(left).toBeGreaterThan(0);
+      expect(left).toBeLessThanOrEqual(30_000);
+    } finally {
+      Date.now = realNow;
+    }
   });
 });

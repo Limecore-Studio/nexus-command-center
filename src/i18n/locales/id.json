@@ -20,6 +20,12 @@
     "ok": "OK"
   },
   "auth": {
+    "bio": {
+      "reason": "Buka Nexus Command Center",
+      "title": "Nexus: buka dengan biometrik",
+      "subtitle": "Gunakan sidik jari atau wajah untuk membuka",
+      "cancel": "Gunakan PIN"
+    },
     "signInSubtitle": "Command Center · Masuk",
     "firstRunSubtitle": "Keuangan, kebugaran, studi, dan kebiasaan — satu skor.",
     "firstRunPromise": "Tanpa akun. Mulai sekarang, sinkronkan nanti.",
@@ -50,6 +56,7 @@
     "errNameRequired": "Masukkan namamu.",
     "errPasswordMismatch": "Kata sandi tidak cocok.",
     "errGoogleStart": "Tidak dapat memulai proses masuk dengan Google.",
+    "errGoogleFinish": "Masuk dengan Google tidak selesai. Coba lagi.",
     "desktopBrowser": "Selesaikan proses masuk di peramban, lalu kembali ke sini.",
     "errDesktopNoListener": "Masuk lewat desktop tidak tersedia pada peluncuran ini. Mulai ulang Nexus, atau masuk dengan email di bawah.",
     "errInvalidCredentials": "Email atau kata sandi salah.",
@@ -82,6 +89,8 @@
     "switchBody": "Perangkat ini menyimpan data akun lain atau tamu. Tambahkan item yang belum disinkronkan ke akun Anda, atau hapus di sini? Item yang sudah disinkronkan ke akun lain dihapus dari perangkat ini; item tersebut tetap ada di cloud-nya. Keluar membiarkan semuanya apa adanya.",
     "switchFooter": "Data ini tidak ditampilkan atau disinkronkan sampai Anda memilih.",
     "guestBody": "Perangkat ini menyimpan data dari akun yang telah keluar. Simpan item yang belum disinkronkan sebagai data tamu, atau hapus di sini? Item yang sudah disinkronkan ke akun itu tetap dihapus dari perangkat ini; item tersebut tetap ada di cloud-nya.",
+    "othersDataBody": "Perangkat ini menyimpan data akun lain, dan data itu tetap pribadi untuk akun tersebut. Keluar untuk meninggalkannya di sini bagi akun itu, atau hapus dari perangkat ini untuk melanjutkan. Apa pun yang belum disinkronkan akun itu akan hilang.",
+    "othersDataGuestBody": "Perangkat ini menyimpan data milik akun yang sudah keluar, dan data itu tetap pribadi untuk akun tersebut. Kembali ke halaman masuk untuk meninggalkannya di sini, atau hapus dari perangkat ini untuk melanjutkan sebagai tamu. Apa pun yang belum disinkronkan akun itu akan hilang.",
     "guestKeep": "Simpan sebagai tamu",
     "backToSignIn": "Kembali ke masuk"
   },
@@ -131,6 +140,8 @@
     "updateReady": "Mulai ulang untuk memperbarui"
   },
   "life": {
+    "narrativeRegenerate": "Buat ulang ringkasan",
+    "narrativeFootnote": "Dibuat oleh Gemini dari skor kamu. Bukan saran medis atau keuangan.",
     "notCountedYet": "Belum dihitung",
     "title": "Pola hidup",
     "thisWeek": "Minggu ini",
@@ -257,6 +268,12 @@
     "todayShort": "HARI INI"
   },
   "settings": {
+    "computerTitle": "Gunakan NCC di komputer",
+    "computerSameAccount": "Masuk dengan akun yang sama dan semuanya tersinkron.",
+    "computerWeb": "Aplikasi web",
+    "computerWebSub": "nexus.limecore.dev, di browser apa pun",
+    "computerDesktop": "Aplikasi Windows",
+    "computerDesktopSub": "Unduh penginstal dari GitHub",
     "errorReports": "Kirim laporan kesalahan",
     "errorReportsSub": "Mati secara bawaan · khusus akun",
     "errorReportsNote": "Saat aplikasi mengalami kesalahan yang tidak bisa dipulihkan, aplikasi mengirimkan jenis kesalahan, lokasinya di kode kami, versi aplikasi dan Android atau browser, serta layar yang terbuka. Tidak pernah apa yang Anda masukkan. Disimpan 90 hari.",
@@ -517,6 +534,15 @@
     "queued": "Diantrekan secara lokal · tersinkron saat online"
   },
   "dash": {
+    "reviewReadyTitle": "Ulasan minggumu",
+    "reviewReadySub": "Belajar, latihan, uang, kebiasaan, dan tugas berdampingan, plus apa yang jatuh tempo minggu depan.",
+    "reviewReadyOpen": "Buka ulasan",
+    "computerNoteTitle": "NCC juga bisa dipakai di komputer",
+    "computerNoteBody": "Buka nexus.limecore.dev atau instal aplikasi Windows, lalu masuk dengan akun ini. Semuanya tersinkron.",
+    "computerNoteOpen": "Tunjukkan",
+    "computerNoteDismiss": "Nanti saja",
+    "postedToday": "Dicatat hari ini",
+    "postedTodaySub": "Ditambahkan oleh aturan berulangmu. Ketuk untuk memeriksa atau mengubahnya.",
     "habitsToday": "Kebiasaan hari ini",
     "doneOfTotal": "{{done}} dari {{total}} selesai",
     "buildHabitTitle": "Bangun sebuah kebiasaan",
@@ -543,6 +569,7 @@
     "workoutsWk": "Minggu ini",
     "onTarget": "Sesuai target",
     "pushHarder": "Tambah usaha",
+    "noWorkoutsYet": "Belum ada yang dicatat minggu ini",
     "tasksToday": "Jatuh tempo hari ini",
     "overdueWarn": "{{count}} terlambat",
     "allOnTrack": "Semua sesuai rencana",
@@ -671,6 +698,35 @@
     "paceDone": "target tercapai"
   },
   "weeklyReview": {
+    "deadlines": "Ujian dan tenggat",
+    "noDeadlines": "Tidak ada ujian atau tenggat",
+    "exam": "Ujian",
+    "dueToday": "hari ini",
+    "dueTomorrow": "besok",
+    "dueInDays_one": "dalam {{count}} hari",
+    "dueInDays_other": "dalam {{count}} hari",
+    "budgetUsed": "Anggaran terpakai {{pct}}% bulan ini",
+    "habitsKept": "Kebiasaan terjaga",
+    "habitsKeptValue": "{{hit}} dari {{due}}",
+    "newBests": "Rekor baru",
+    "nextWeek": "Minggu depan",
+    "billsDue": "Tagihan jatuh tempo",
+    "nothingDue": "Tidak ada yang terjadwal",
+    "delta": {
+      "first": "pertama kali di periode ini",
+      "same": "sama dengan minggu lalu",
+      "pct": "{{pct}}% vs minggu lalu",
+      "count": "{{n}} vs minggu lalu"
+    },
+    "ins": {
+      "busyNoWorkout": "Minggu penuh tugas ({{count}} selesai) tapi tanpa latihan. Pemulihan juga penting.",
+      "workouts": "{{count}} latihan minggu ini. Konsistensi yang bagus.",
+      "spendUp": "Pengeluaran naik {{pct}}% dari minggu lalu. Coba lihat kategori teratas.",
+      "spendDown": "Pengeluaran turun tajam dari minggu lalu. Masa hemat.",
+      "studied": "Belajar {{hours}} jam minggu ini. Usaha yang kuat.",
+      "overdue": "{{count}} tugas terlambat menumpuk. Sisihkan 30 menit untuk merapikannya.",
+      "light": "Minggu yang ringan di semua bidang. Awal baru untuk Senin."
+    },
     "title": "Tinjauan mingguan",
     "week": "Minggu",
     "prev": "← Sebelumnya",
@@ -1415,6 +1471,7 @@
     "buyOf": "Beli {{name}}",
     "units_other": "{{count}} unit",
     "depositLabel": "Setoran portofolio",
+    "withdrawLabel": "Penarikan portofolio",
     "entryTitle": "Berulang",
     "entrySub": "Sewa, gaji, setoran, dan rencana tabungan",
     "addRecurring": "Tambah berulang…"
@@ -1445,6 +1502,28 @@
     "customHint": "Harga dari Anda: perbarui saat berubah."
   },
   "notif": {
+    "budget": {
+      "over": "Melebihi anggaran",
+      "near": "Mendekati anggaran",
+      "body": "{{name}}: {{spent}} / {{limit}} ({{pct}}%)",
+      "view": "Lihat kategori"
+    },
+    "news": {
+      "market": "Pasar · {{source}}",
+      "moveTitle": "Pergerakan pasar",
+      "moveBody": "{{ticker}}: {{pct}} hari ini"
+    },
+    "eod": {
+      "title": "Pasar tutup",
+      "body": "Buka Nexus untuk ringkasan hari ini.",
+      "recap": "Hari ini {{pct}} · {{amount}}",
+      "backupWith": "{{recap}}. Ketuk untuk angka terkini.",
+      "backupGeneric": "Ketuk untuk penutupan hari ini."
+    },
+    "weekly": {
+      "title": "Minggumu sudah siap",
+      "body": "Ketuk untuk meninjau minggumu: keuangan, belajar, kebugaran, dan tugas."
+    },
     "task": {
       "leadLabel": "Ingatkan saya",
       "lead_0": "Saat tenggat",
@@ -1464,5 +1543,74 @@
     "body": "Jika ada yang rusak, NCC dapat mengirimi kami detail teknisnya: versi aplikasi, galatnya, dan layar tempat terjadinya. Tidak pernah apa yang kamu ketik. Kamu bisa mengubahnya di Pengaturan.",
     "yes": "Ya, kirim",
     "notNow": "Nanti saja"
+  },
+  "ql": {
+    "title": "Catat cepat",
+    "task": "Tugas",
+    "saveExpense": "Simpan pengeluaran",
+    "workQuestion": "Bagaimana kerja hari ini?",
+    "workToday": "Kerja hari ini — ketuk untuk mengubah",
+    "rateGroup": "Beri nilai hari kerjamu 1 sampai 5",
+    "ratingOf": "{{n}} dari 5",
+    "notePh": "Tambahkan catatan… (opsional)",
+    "addNote": "+ Tambahkan catatan",
+    "saveRating": "Simpan penilaian",
+    "updateRating": "Perbarui penilaian"
+  },
+  "notifIntro": {
+    "title": "Tetap terhubung",
+    "body": "NCC dapat mengirim pengingat di perangkat untuk hal yang biasanya harus kamu cek dengan membuka aplikasi. Pengingat dijadwalkan di ponselmu.",
+    "tasksSub": "saat sesuatu jatuh tempo",
+    "budgetsSub": "saat kamu mendekati atau melewati batas kategori",
+    "portfolio": "Penutupan portofolio",
+    "portfolioSub": "ringkasan harian perubahan hari ini",
+    "newsSub": "berita tentang aset milikmu dan pergerakan indeks besar",
+    "muteHint": "Kamu bisa mematikan tiap jenis di Pengaturan → Notifikasi.",
+    "enable": "Aktifkan notifikasi",
+    "alreadyGranted": "Saya sudah mengizinkan notifikasi",
+    "denied": "Notifikasi untuk NCC tidak diizinkan. Kamu bisa mengizinkannya di pengaturan ponsel.",
+    "failed": "Notifikasi tidak bisa diaktifkan. Coba lagi, atau gunakan Pengaturan → Notifikasi."
+  },
+  "share": {
+    "none": "Belum dibagikan dengan siapa pun.",
+    "canEdit": "Bisa mengedit",
+    "readOnly": "Hanya baca"
+  },
+  "sync": {
+    "status": "Status sinkronisasi",
+    "allSynced": "Semua sudah tersinkron.",
+    "failed": "Sinkronisasi terakhir tidak berhasil. Perubahanmu aman di perangkat ini.",
+    "conversion": "Konversi mata uang masih berjalan. Tidak ada yang disinkronkan sampai selesai.",
+    "offline": "Kamu sedang offline. Perubahan tetap di perangkat ini dan disinkronkan saat kamu online lagi.",
+    "pending_one": "{{count}} perubahan menunggu sinkronisasi",
+    "pending_other": "{{count}} perubahan menunggu sinkronisasi",
+    "never": "belum"
+  },
+  "undo": {
+    "deleted": "“{{name}}” dihapus",
+    "undo": "Urungkan"
+  },
+  "suite": {
+    "openStudyDesk": "Buka di StudyDesk",
+    "openLimeLog": "Buka di LimeLog"
+  },
+  "ai": {
+    "keyLabel": "Kunci API Gemini",
+    "model": "Model",
+    "modelHint": "Bawaan: {{model}}. Ubah jika Google menghentikan model itu.",
+    "test": "Uji",
+    "testing": "Menguji…",
+    "testOk": "Kunci berfungsi.",
+    "needKey": "Tambahkan kunci Gemini milikmu untuk menyalakan AI.",
+    "keyHelp": "Dapatkan kunci gratis di aistudio.google.com. Kunci hanya disimpan di perangkat ini dan hanya dikirim ke Google.",
+    "terms": "Permintaan dikirim dari perangkat ini langsung ke Google, dengan ketentuan akun Google-mu sendiri. Tingkat gratis Google dapat memakai apa yang kamu kirim untuk menyempurnakan modelnya, dan tidak tersedia di UE, Inggris, atau Swiss.",
+    "err": {
+      "no-key": "Tambahkan kunci Gemini di Pengaturan untuk mendapatkan ringkasan ini.",
+      "invalid-key": "Google menolak kunci. Periksa di Pengaturan.",
+      "quota": "Kuota kuncimu habis. Coba lagi nanti.",
+      "model": "Google tidak mengenali model itu. Periksa nama model di Pengaturan.",
+      "network": "Tidak bisa menghubungi Google. Periksa koneksimu.",
+      "other": "Permintaan AI gagal. Coba lagi nanti."
+    }
   }
 }

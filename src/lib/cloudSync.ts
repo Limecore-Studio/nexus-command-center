@@ -30,17 +30,18 @@ import type { Table } from 'dexie';
 import { recordSeen } from './editStamp';
 import { db, SyncQueueItem } from '../db/database';
 import { listPending, pushableFor } from '../db/syncQueue';
-import { generateId } from '../utils/uuid';
+import { generateId, legacyIdToUuid } from '../utils/uuid';
 import type { Transaction, BudgetCategory, PortfolioHolding, PortfolioLot, ManualAsset, WatchlistItem } from '../types/finance';
 import { legacyAssetTypeToAccountType } from '../types/finance';
 import type { WorkoutSession, WorkoutSet } from '../types/fitness';
 import type { Task } from '../types/tasks';
 import type { Goal, GoalType } from '../types/goals';
 import type { RecurringRule } from '../types/recurring';
-import { selectRequeue, REQUEUE_TAG } from './requeueDropped';
+import { selectRequeue, selectPrunable, REQUEUE_TAG, PRUNE_AFTER_DAYS } from './requeueDropped';
 import { hydrateBodyMetricsFromCloud, hydrateBraindumpFromCloud, hydrateHabitsFromCloud, hydratePortfolioCashFromCloud, hydrateStockSalesFromCloud, hydrateStudiesTables, hydrateWorkQualityFromCloud, putFromCloud, removeTombstoned } from './cloudSyncHydrate';
 import { pushHandlers } from './cloudSyncPush';
 import { dueFromServer } from './taskDue';
+import { SHARING_ENABLED } from './sharing';
 import { ENTITY_TABLES } from './liveHints';
 export { hydrateBodyMetricsFromCloud, hydrateBraindumpFromCloud, hydrateHabitsFromCloud, hydrateStudiesFromCloud, hydrateWorkQualityFromCloud } from './cloudSyncHydrate';
 
@@ -93,6 +94,10 @@ const ENTITY_PRIORITY: Record<SyncQueueItem['entityType'], number> = {
   // v1.19 (NCC#202): no FK either way (generated rows keep only a plain
   // recurring_rule_id), so any tier works; with the other parents.
   recurring_rule: 1,
+  // v1.22 (NCC#247): after the row they update has been inserted. A holding's
+  // aggregates follow its lots (tier 2), so they go with them.
+  recurring_rule_progress: 1,
+  holding_aggregates: 2,
 };
 
 // Postgres integrity-constraint violations whose cause is the payload itself, not
@@ -132,13 +137,32 @@ async function hasLiveSession(): Promise<boolean> {
   }
 }
 
+// v1.22 (NCC#249): delete pushed items older than PRUNE_AFTER_DAYS, at most
+// once an hour. `all` is the queue as read before this drain.
+let lastPruneAt = 0;
+async function pruneQueue(all: SyncQueueItem[]): Promise<void> {
+  const nowMs = Date.now();
+  if (nowMs - lastPruneAt < 3_600_000) return;
+  lastPruneAt = nowMs;
+  const cutoff = new Date(nowMs - PRUNE_AFTER_DAYS * 86_400_000).toISOString();
+  const ids = selectPrunable(all, cutoff).map((it) => it.id);
+  if (ids.length > 0) await db.syncQueue.bulkDelete(ids);
+}
+
+/** Test seam. */
+export function resetQueuePrune(): void {
+  lastPruneAt = 0;
+}
+
 export async function pushQueue(userId: string): Promise<PushResult> {
   // NCC#55 — one-time rescue of accounts and transactions dropped by the old
   // manual_assets CHECK. See requeueDropped.ts.
-  const requeue = selectRequeue(await db.syncQueue.toArray());
+  const all = await db.syncQueue.toArray();
+  const requeue = selectRequeue(all);
   for (const it of requeue) {
     await db.syncQueue.update(it.id, { syncedAt: undefined, lastError: undefined, requeuedFor: REQUEUE_TAG });
   }
+  await pruneQueue(all);
   // v1.18.1 (limecore#59 §2): only this user's items; see syncQueue.ts.
   const pending = (await listPending()).filter((q) => pushableFor(q, userId));
   pending.sort((a, b) => {
@@ -160,8 +184,15 @@ export async function pushQueue(userId: string): Promise<PushResult> {
   // row is not refreshed by the pull) instead of being dropped. Holding a
   // row back is the safer side of that trade; losing it is not recoverable.
   let parentFailedAt = Infinity;
+  // v1.22 (NCC#263): an entity whose item failed and stays queued keeps its
+  // later items queued too, in order. Otherwise a delete queued behind a
+  // failed insert ran as a 0-row update, was marked done, and the insert's
+  // retry then brought the row back on every device.
+  const heldBack = new Set<string>();
+  const entityKey = (q: { entityType: string; entityId: string }) => `${q.entityType}:${q.entityId}`;
 
   for (const item of pending) {
+    if (heldBack.has(entityKey(item))) continue;
     result.attempted++;
     const handler = pushHandlers[item.entityType];
     if (!handler) {
@@ -200,6 +231,7 @@ export async function pushQueue(userId: string): Promise<PushResult> {
         await db.syncQueue.update(item.id, { lastError: msg });
         result.errors.push({ entityType: item.entityType, entityId: item.entityId, message: msg });
         parentFailedAt = Math.min(parentFailedAt, priority);
+        heldBack.add(entityKey(item));
       }
       result.failed++;
       // v1.18.1 (NCC#147): no network means every remaining item would fail
@@ -349,9 +381,14 @@ export async function pullAll(_userId: string, only?: ReadonlySet<string>): Prom
     db.transactions
   );
 
+  // v1.22 (limecore#99): while sharing is off, only this account's own rows
+  // come down. RLS still lets a share row expose another account's task or
+  // category, and nothing on this device has accepted one.
+  const ownRowsOnly = SHARING_ENABLED ? [] : [{ column: 'user_id', op: 'eq' as const, value: _userId }];
+
   result.budgetCategories = await pullTable<any, BudgetCategory>(
     'budget_categories',
-    [],
+    ownRowsOnly,
     (r) => ({
       id: r.id,
       name: r.name,
@@ -362,6 +399,7 @@ export async function pullAll(_userId: string, only?: ReadonlySet<string>): Prom
     }),
     async (rows) => {
       await putPulled(db.budgetCategories, rows, ['linkedManualAssetId']);
+      if (!SHARING_ENABLED) await dropForeignRows(db.budgetCategories, _userId);
     },
     db.budgetCategories
   );
@@ -464,9 +502,19 @@ export async function pullAll(_userId: string, only?: ReadonlySet<string>): Prom
       // (e.g. after a session was pruned above, or a set was deleted upstream).
       // Sets carry no syncStatus, so we key off the parent: any set pointing at
       // a session id that isn't in workoutSessions is dead weight.
-      const liveSessionIds = new Set((await db.workoutSessions.toArray()).map((s) => s.id));
+      //
+      // v1.22 (NCC#260): and any set the server no longer has. LimeLog
+      // hard-deletes sets (no tombstone) while their session lives on: un-ticking
+      // or removing a set shifts its position-based ids, and old duplicates are
+      // cleaned up server-side. This pull returned every set of the account, so
+      // a set it did not return is gone, unless its session is still waiting to
+      // be pushed from this device.
+      const sessions = await db.workoutSessions.toArray();
+      const liveSessionIds = new Set(sessions.map((s) => s.id));
+      const pendingSessionIds = new Set(sessions.filter((s) => s.syncStatus === 'pending').map((s) => s.id));
+      const pulledSetIds = new Set(rows.map((r) => r.id));
       const orphanSetIds = (await db.workoutSets.toArray())
-        .filter((st) => !liveSessionIds.has(st.sessionId))
+        .filter((st) => !liveSessionIds.has(st.sessionId) || (!pulledSetIds.has(st.id) && !pendingSessionIds.has(st.sessionId)))
         .map((st) => st.id);
       if (orphanSetIds.length > 0) {
         await db.workoutSets.bulkDelete(orphanSetIds);
@@ -476,7 +524,7 @@ export async function pullAll(_userId: string, only?: ReadonlySet<string>): Prom
 
   result.tasks = await pullTable<any, Task>(
     'tasks',
-    [],
+    ownRowsOnly,
     (r) => ({
       id: r.id,
       title: r.title,
@@ -492,6 +540,7 @@ export async function pullAll(_userId: string, only?: ReadonlySet<string>): Prom
     }),
     async (rows) => {
       await putPulled(db.tasks, rows, ['category']);
+      if (!SHARING_ENABLED) await dropForeignRows(db.tasks, _userId);
     },
     db.tasks
   );
@@ -692,7 +741,14 @@ export async function pullAll(_userId: string, only?: ReadonlySet<string>): Prom
 // ============================================================================
 // Adoption: enqueue every existing local row as an insert for the new user.
 // ============================================================================
-export async function adoptLocalData(userId: string): Promise<number> {
+/** v1.22 (NCC#261): ids the server already has (tombstones included) for the
+ *  tables adopted in full. See resyncLocalData. */
+export interface ServerIds {
+  budget_categories: Set<string>;
+  portfolio_holdings: Set<string>;
+}
+
+export async function adoptLocalData(userId: string, onServer?: ServerIds): Promise<number> {
   const now = new Date().toISOString();
   let count = 0;
 
@@ -739,8 +795,13 @@ export async function adoptLocalData(userId: string): Promise<number> {
     ]);
 
   await enqueueAll('transaction', txs);
-  await enqueueAll('budget_category', budgets);
-  await enqueueAll('portfolio_holding', holdings);
+  // v1.22 (NCC#261): Force Re-sync passes `onServer`. A row the server
+  // already has is not queued: queued at "now", this device's last-pulled
+  // copy would overwrite a newer edit made elsewhere.
+  const missing = <T extends { id: string }>(rows: T[], ids?: Set<string>) =>
+    ids ? rows.filter((r) => !ids.has(r.id) && !ids.has(legacyIdToUuid(r.id))) : rows;
+  await enqueueAll('budget_category', missing(budgets, onServer?.budget_categories));
+  await enqueueAll('portfolio_holding', missing(holdings, onServer?.portfolio_holdings));
   await enqueueAll('portfolio_lot', lots);
   await enqueueAll('manual_asset', manualAssets);
   await enqueueAll('watchlist_item', watchlistItems);
@@ -748,12 +809,20 @@ export async function adoptLocalData(userId: string): Promise<number> {
   // enqueued here — those tables are consumer-read-only for NCC per the
   // suite data contract (LimeLog/StudyDesk own them).
   await enqueueAll('task', tasks);
-  await enqueueAll('course', courses);
+  // v1.22 (NCC#261): never on Force Re-sync. Courses are StudyDesk's: one
+  // the server has is newer there, and one it lacks may have been deleted and
+  // purged. A course made in NCC and not pushed yet is still in the queue.
+  if (!onServer) await enqueueAll('course', courses);
   await enqueueAll('grade', grades);
   await enqueueAll('goal', goals);
   await enqueueAll('stock_sale', stockSales);
   await enqueueAll('portfolio_cash_entry', cashEntries);
   await enqueueAll('work_quality_log', workQualityLogs);
+  // v1.22 (limecore#106): habits, their completions and braindump notes,
+  // which were missing from this list.
+  await enqueueAll('habit', await db.habits.filter((r) => r.syncStatus === 'pending').toArray());
+  await enqueueAll('habit_completion', await db.habitCompletions.filter((r) => r.syncStatus === 'pending').toArray());
+  await enqueueAll('braindump_entry', await db.braindumpEntries.filter((r) => r.syncStatus === 'pending').toArray());
   // v1.19 (NCC#202): unsynced recurring rules, like the rows above.
   await enqueueAll('recurring_rule', await db.recurringRules.filter((r) => r.syncStatus === 'pending').toArray());
 
@@ -762,6 +831,26 @@ export async function adoptLocalData(userId: string): Promise<number> {
   // they are this user's, like the rows queued above.
   await db.syncQueue.filter((q) => !q.syncedAt && q.owner === null).modify({ owner: userId });
   return count;
+}
+
+/**
+ * v1.22 (NCC#261) — Settings → Force Re-sync. Re-queues what never reached
+ * the server, like adoptLocalData, but the tables adopted in full (they have
+ * no per-row sync state) are queued only for rows the server has never had,
+ * and courses not at all. Reads the ids first; if that fails, nothing is
+ * queued and the error is thrown.
+ */
+export async function resyncLocalData(userId: string): Promise<number> {
+  const ids = async (table: string): Promise<Set<string>> => {
+    const { data, error } = await selectAll(supabase, table, {
+      columns: 'id',
+      filter: (q) => q.eq('user_id', userId),
+    });
+    if (error || !data) throw new Error(`${table}: ${error?.message ?? 'no data'}`);
+    return new Set(data.map((r) => r.id));
+  };
+  const [budget_categories, portfolio_holdings] = await Promise.all([ids('budget_categories'), ids('portfolio_holdings')]);
+  return adoptLocalData(userId, { budget_categories, portfolio_holdings });
 }
 
 /** v1.19 (NCC#189): "Keep" on an account switch adopts only unsynced rows.
@@ -803,4 +892,12 @@ export async function hasLocalData(): Promise<boolean> {
     db.grades.filter((r) => r.syncStatus === 'pending').count(),
   ]);
   return counts.some((c) => c > 0);
+}
+
+/** v1.22 (limecore#99): rows another account owns that an earlier pull
+ *  brought in through a share. Rows with no ownerId (made on this device) and
+ *  this account's own rows stay. */
+async function dropForeignRows(table: Table<{ id: string; ownerId?: string }, string>, userId: string): Promise<void> {
+  const foreign = (await table.toArray()).filter((r) => r.ownerId && r.ownerId !== userId).map((r) => r.id);
+  if (foreign.length > 0) await table.bulkDelete(foreign);
 }

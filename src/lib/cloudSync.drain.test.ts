@@ -36,7 +36,23 @@ function client() {
         (server[table] ??= []).push(row);
         return Promise.resolve({ error: null });
       };
-      return { upsert: write, insert: write };
+      const update = (patch: any) => ({
+        eq: (_col: string, id: string) => {
+          calls.push(`${table}:update`);
+          if (timeoutOn.has(table)) {
+            const failed: any = Promise.resolve({ error: { message: 'canceling statement due to statement timeout', code: '57014' } });
+            failed.is = () => failed;
+            return failed;
+          }
+          for (const r of server[table] ?? []) if (r.id === id) Object.assign(r, patch);
+          const done: any = Promise.resolve({ error: null });
+          done.is = () => done;
+          return done;
+        },
+      });
+      // v1.22: pushHabit reads the server's updated_at first (limecore#113).
+      const select = () => ({ eq: () => ({ maybeSingle: async () => ({ data: null, error: null }) }) });
+      return { upsert: write, insert: write, update, select };
     },
   };
 }
@@ -112,7 +128,10 @@ describe('isTransportError', () => {
 describe('pushQueue when the session ends mid-drain (NCC#162)', () => {
   it('keeps items queued on an RLS refusal with no session, and still drops one with a session', async () => {
     let session: unknown = null;
-    const refuse = { upsert: () => Promise.resolve({ error: { code: '42501', message: 'new row violates row-level security policy' } }) };
+    const refuse = {
+      upsert: () => Promise.resolve({ error: { code: '42501', message: 'new row violates row-level security policy' } }),
+      select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null, error: null }) }) }),
+    };
     holder.client = { auth: { getSession: async () => ({ data: { session } }) }, from: () => refuse };
     await habitWithCompletion();
     const r1 = await pushQueue('u1');
@@ -123,5 +142,42 @@ describe('pushQueue when the session ends mid-drain (NCC#162)', () => {
     session = { user: { id: 'u1' } };
     const r2 = await pushQueue('u1');
     expect(r2.errors.every((e) => e.message.includes('[dropped'))).toBe(true);
+  });
+});
+
+// v1.22 (NCC#249): a drain deletes pushed items older than two weeks.
+describe('queue pruning (NCC#249)', () => {
+  it('a drain removes old pushed items and keeps recent and pending ones', async () => {
+    const { resetQueuePrune } = await import('./cloudSync');
+    const { PRUNE_AFTER_DAYS } = await import('./requeueDropped');
+    resetQueuePrune();
+    await db.syncQueue.clear();
+    const longAgo = new Date(Date.now() - (PRUNE_AFTER_DAYS + 1) * 86_400_000).toISOString();
+    const lately = new Date(Date.now() - 86_400_000).toISOString();
+    const base = { entityType: 'goal', operation: 'update', payload: '{}', createdAt: longAgo } as const;
+    await db.syncQueue.bulkAdd([
+      { ...base, id: 'old', entityId: 'g1', syncedAt: longAgo },
+      { ...base, id: 'recent', entityId: 'g2', syncedAt: lately },
+    ]);
+    await pushQueue('user-1');
+    expect((await db.syncQueue.toArray()).map((q) => q.id).sort()).toEqual(['recent']);
+  });
+});
+
+describe('pushQueue keeps one entity in order (NCC#263)', () => {
+  it('holds a delete back while the same row insert is still failing', async () => {
+    const habitId = await habitWithCompletion();
+    await enqueue('habit', habitId, 'delete', { id: habitId });
+    timeoutOn.add('habits');
+    await pushQueue('u1');
+    expect(calls.filter((c) => c.startsWith('habits'))).toEqual(['habits']);
+    expect((await listPending()).filter((q) => q.entityType === 'habit')).toHaveLength(2);
+
+    timeoutOn = new Set();
+    calls = [];
+    await pushQueue('u1');
+    // The insert lands first, then the delete: not the other way round.
+    expect(calls.filter((c) => c.startsWith('habits'))).toEqual(['habits', 'habits:update']);
+    expect(await listPending()).toHaveLength(0);
   });
 });

@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAuthStore } from '../store/useAuthStore';
+import { lockLeftMs, useAuthStore } from '../store/useAuthStore';
 import { authenticateBiometric, biometricCapability } from '../utils/biometric';
 import Glyph from '../components/Glyph';
 
@@ -31,15 +31,19 @@ export default function LockScreen() {
   // Seeding it from Date.now() made the first render impure for no gain.
   const [, setNow] = useState(0);
   useEffect(() => {
-    if (lockedUntil <= Date.now()) return;
-    const id = setInterval(() => setNow(Date.now()), 1000);
+    if (lockLeftMs() <= 0) return;
+    const id = setInterval(() => {
+      setNow(Date.now());
+      if (lockLeftMs() <= 0) clearInterval(id);
+    }, 1000);
     return () => clearInterval(id);
   }, [lockedUntil]);
   // HYG-4: A lockout countdown has to read the clock during render. Holding the
   // clock in state instead would just trade this rule for
   // set-state-in-effect, which is not an improvement.
-  // eslint-disable-next-line react-hooks/purity
-  const secondsLeft = Math.max(0, Math.ceil((lockedUntil - Date.now()) / 1000));
+  // v1.22 (NCC#351): from the monotonic clock the store enforces, so a clock
+  // set back mid-lockout does not lock the keypad for as long as the change.
+  const secondsLeft = Math.ceil(lockLeftMs() / 1000);
   const isLockedOut = secondsLeft > 0;
 
   useEffect(() => {
@@ -139,7 +143,10 @@ export default function LockScreen() {
       return;
     }
     if (!bioAvailable) {
-      setError(bioReason || t('lock.bioUnavailable'));
+      // v1.22 (NCC#298): the plugin's reason is untranslated developer text
+      // ("The user does not have any biometrics enrolled."); log it, show ours.
+      if (bioReason) console.info('[lock] biometrics unavailable:', bioReason);
+      setError(t('lock.bioUnavailable'));
       return;
     }
     if (!hasPin) {
@@ -191,7 +198,7 @@ export default function LockScreen() {
             ? t('lock.bioDisabled')
             : bioAvailable
             ? t('lock.tapOrPin')
-            : bioReason || t('lock.usePin')}
+            : t('lock.usePin')}
         </div>
 
         <div className={`flex flex-col items-center gap-4 desktop:tall:gap-6 w-full ${shake ? 'animate-pulse' : ''}`}>

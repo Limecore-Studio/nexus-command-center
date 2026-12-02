@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { db } from '../db/database';
-import { Transaction, BudgetCategory, PortfolioHolding, PortfolioLot, PortfolioSnapshot, ManualAsset, WatchlistItem, StockSale, PortfolioCashEntry, PortfolioCashEntryType, isManuallyPriced } from '../types/finance';
-import { manualHoldingValueBase } from '../lib/manualValuation';
+import { Transaction, BudgetCategory, PortfolioHolding, PortfolioLot, PortfolioSnapshot, ManualAsset, WatchlistItem, StockSale, PortfolioCashEntry, PortfolioCashEntryType } from '../types/finance';
+import { computeTotalBase } from '../lib/portfolioTotal';
 import { generateId } from '../utils/uuid';
 import { localDateKey } from '../utils/formatters';
 import { enqueue } from '../db/syncQueue';
@@ -28,6 +28,7 @@ const marketNewsApi = () => import('../api/marketNews');
 import { computeDividendCredits, guestDividendKey } from '../lib/dividendRealize';
 import { useSettingsStore } from './useSettingsStore';
 import { useSessionStore } from './useSessionStore';
+import i18n from '../i18n';
 import { checkBudgetThresholds } from '../lib/budgetAlerts';
 // v1.2 follow-up — CTO Account refactor. The BUG-6 budgetAssetBridge helper
 // is no longer wired (and the file removed): in the Account model every
@@ -249,6 +250,20 @@ export const useFinanceStore = create<FinanceStore>((set, get) => ({
     // the cloud portfolio_lots table doesn't carry it) is corrected.
     const lotsWithSold = applySoldShares(portfolioLots, stockSales);
     set({ transactions, budgetCategories, holdings, portfolioLots: lotsWithSold, portfolioSnapshots, manualAssets, watchlist, stockSales, portfolioCashEntries, loading: false });
+    // v1.22 (NCC#251): FX rates came only with a portfolio refresh, which
+    // never runs without holdings or a watchlist, so such a user's
+    // foreign-currency accounts dropped every transaction and fell out of net
+    // worth. Loaded here whenever an account or a cash entry is in another
+    // currency (ensureFxRates serves its 12 h cache first).
+    const base = useSettingsStore.getState().baseCurrency;
+    const foreign = (c?: string) => Boolean(c) && c !== base;
+    if (!get().fxRates && (manualAssets.some((a) => foreign(a.currency)) || portfolioCashEntries.some((e) => foreign(e.currency)))) {
+      void ensureFxRates()
+        .then((p) => {
+          if (p?.rates && !get().fxRates) set({ fxRates: p.rates });
+        })
+        .catch(() => {});
+    }
   },
 
   async addTransaction(t) {
@@ -410,9 +425,16 @@ export const useFinanceStore = create<FinanceStore>((set, get) => ({
     // Cascade lots locally; cloud cascades via FK ON DELETE CASCADE so we
     // just need to drain our local rows + sync queue entries.
     const lots = await db.portfolioLots.where('holdingId').equals(id).toArray();
+    // v1.22 (NCC#250): as deleteLot does, a deleted holding gives its lots'
+    // purchases back to portfolio cash, so the result no longer depends on
+    // deleting the lots first. Not once anything was sold: the sales and
+    // their proceeds stay, and returning the purchases as well would create
+    // money (a closed position deleted to tidy up).
+    const refundBuys = !get().stockSales.some((sale) => sale.holdingId === id);
     for (const lot of lots) {
       await db.portfolioLots.delete(lot.id);
       await enqueue('portfolio_lot', lot.id, 'delete', { id: lot.id });
+      if (refundBuys) await removeCashEntriesFor(set, get, lot.id);
     }
     // v1.19 (NCC#204): a bond's coupon rule goes with it; the coupons and
     // the redemption it already wrote stay, like any past entries.
@@ -567,51 +589,22 @@ export const useFinanceStore = create<FinanceStore>((set, get) => ({
     }
   },
 
+  // v1.22 (NCC#257): a move between an account and the portfolio is a dated
+  // transfer on the account plus a portfolio cash entry with no accountId,
+  // the model recurring deposits already use (recurringMaterialize). It used
+  // to rewrite the account's opening balance, and that whole-row upsert let
+  // two devices lose or create money: the other device's stale balance won,
+  // while this device's cash entry stayed. The transfer moves the derived
+  // balance on every device and app version; without an accountId the cash
+  // entry is not counted as a second move (portfolioCash.isPortfolioMove).
   async depositToPortfolio({ amount, currency, accountId, note }) {
     if (!(amount > 0)) return;
-    const account = get().manualAssets.find((a) => a.id === accountId);
-    if (!account) throw new Error('Account not found.');
-    // Convert the (base-currency) amount into the account's currency to debit it.
-    const amtInAccount = account.currency === currency
-      ? amount
-      : convertSync(amount, currency, account.currency, get().fxRates);
-    if (amtInAccount == null) {
-      throw new Error(`Couldn't convert ${currency} → ${account.currency} (FX rate missing).`);
-    }
-    // Debit the source account by shifting its opening balance (mirrors the
-    // Savings "Invest" sheet — keeps the derived balance consistent).
-    const base = account.startingBalance ?? account.value ?? 0;
-    const newOpening = base - amtInAccount;
-    await get().updateManualAsset(accountId, { startingBalance: newOpening, value: newOpening });
-    // Credit portfolio cash (+) — stored in the amount's currency.
-    // v1.18.1 (NCC#176) — also record what the account was debited, so the
-    // history views add back that, not a re-conversion at a later rate.
-    await addCashEntry(set, get, {
-      type: 'deposit', amount, currency, accountId, note,
-      accountAmount: amtInAccount, accountCurrency: account.currency,
-    });
+    await portfolioMove(set, get, { amount, currency, accountId, note }, 'deposit');
   },
 
   async withdrawFromPortfolio({ amount, currency, accountId, note }) {
     if (!(amount > 0)) return;
-    const account = get().manualAssets.find((a) => a.id === accountId);
-    if (!account) throw new Error('Account not found.');
-    const amtInAccount = account.currency === currency
-      ? amount
-      : convertSync(amount, currency, account.currency, get().fxRates);
-    if (amtInAccount == null) {
-      throw new Error(`Couldn't convert ${currency} → ${account.currency} (FX rate missing).`);
-    }
-    // Credit the destination account.
-    const base = account.startingBalance ?? account.value ?? 0;
-    const newOpening = base + amtInAccount;
-    await get().updateManualAsset(accountId, { startingBalance: newOpening, value: newOpening });
-    // Debit portfolio cash (−).
-    // v1.18.1 (NCC#176) — record what the account was credited (see deposit).
-    await addCashEntry(set, get, {
-      type: 'withdrawal', amount: -amount, currency, accountId, note,
-      accountAmount: -amtInAccount, accountCurrency: account.currency,
-    });
+    await portfolioMove(set, get, { amount, currency, accountId, note }, 'withdrawal');
   },
 
   async addManualAsset(a) {
@@ -806,9 +799,14 @@ export const useFinanceStore = create<FinanceStore>((set, get) => ({
     // counted in the snapshot, not benchmarks.
     const baseCurrency = useSettingsStore.getState().baseCurrency;
     const rates = fxPayload?.rates ?? get().fxRates;
-    const totalBase = computeTotalBase(holdings, stockQuotes, cryptoPrices, rates, baseCurrency, get().portfolioLots);
+    // v1.22 (NCC#263): the merged quotes, so a holding whose fresh fetch
+    // failed is valued from its cached quote; and no snapshot at all while any
+    // holding is still unpriced. A partial total used to overwrite the day's
+    // snapshot (14,000 written as 8,000), and the history showed a dip that
+    // never happened.
+    const { total: totalBase, unpriced } = computeTotalBase(holdings, mergedStockQuotes, mergedCryptoPrices, rates, baseCurrency, get().portfolioLots);
     let nextSnapshots = get().portfolioSnapshots;
-    if (totalBase != null && totalBase > 0) {
+    if (totalBase != null && totalBase > 0 && unpriced === 0) {
       const todayKey = localDateKey(new Date());
       const snapshot: PortfolioSnapshot = {
         date: todayKey,
@@ -1120,7 +1118,8 @@ async function recomputeHoldingAggregates(
       costCurrency: undefined,
     };
     await db.portfolioHoldings.put(updated);
-    await enqueue('portfolio_holding', holdingId, 'update', updated);
+    // v1.22 (NCC#247): only the derived columns; see pushHoldingAggregates.
+    await enqueue('holding_aggregates', holdingId, 'update', { id: holdingId, quantity: holding.quantity });
     setState({
       holdings: getState().holdings.map((h) => (h.id === holdingId ? updated : h)),
     });
@@ -1155,48 +1154,58 @@ async function recomputeHoldingAggregates(
     costCurrency: dominantCurrency,
   };
   await db.portfolioHoldings.put(updated);
-  await enqueue('portfolio_holding', holdingId, 'update', updated);
+  // v1.22 (NCC#247): only the derived columns; see pushHoldingAggregates.
+  await enqueue('holding_aggregates', holdingId, 'update', {
+    id: holdingId,
+    quantity: totalQty,
+    avgCostNative: avgCost,
+    costCurrency: dominantCurrency,
+  });
   setState({
     holdings: getState().holdings.map((h) => (h.id === holdingId ? updated : h)),
   });
 }
 
-function computeTotalBase(
-  holdings: PortfolioHolding[],
-  stockQuotes: QuoteResult[],
-  cryptoPrices: CryptoResult | null,
-  rates: Record<string, number> | null,
-  baseCurrency: string,
-  lots: PortfolioLot[] = [],
-): number | null {
-  let total = 0;
-  let anyPriced = false;
-  for (const h of holdings) {
-    // v1.19 (NCC#204): bonds and custom holdings carry their own price.
-    if (isManuallyPriced(h.assetType)) {
-      const v = manualHoldingValueBase(h, lots, rates, baseCurrency);
-      if (v == null) continue;
-      total += v;
-      anyPriced = true;
-      continue;
-    }
-    if (h.assetType === 'stock' || h.assetType === 'etf') {
-      const q = stockQuotes.find((s) => s.ticker === h.ticker);
-      if (!q) continue;
-      const native = q.quote.c * h.quantity;
-      const conv = convertSync(native, q.currency, baseCurrency, rates);
-      if (conv == null) continue;
-      total += conv;
-      anyPriced = true;
-    } else {
-      const p = cryptoPrices?.prices.find((p) => p.id === h.ticker);
-      if (!p) continue;
-      const nativeEur = p.priceEur * h.quantity;
-      const conv = baseCurrency === 'EUR' ? nativeEur : convertSync(nativeEur, 'EUR', baseCurrency, rates);
-      if (conv == null) continue;
-      total += conv;
-      anyPriced = true;
-    }
+/** v1.22 (NCC#257): see depositToPortfolio. A deposit is a transfer out of
+ *  the account (no destination); a withdrawal a transfer into it (no source).
+ *  The transfer is in the base currency, as every transaction is; the cash
+ *  entry in `currency`. */
+async function portfolioMove(
+  set: (partial: Partial<FinanceStore>) => void,
+  get: () => FinanceStore,
+  input: { amount: number; currency: string; accountId: string; note?: string },
+  kind: 'deposit' | 'withdrawal',
+): Promise<void> {
+  const { amount, currency, accountId, note } = input;
+  if (!get().manualAssets.some((a) => a.id === accountId)) throw new Error('Account not found.');
+  const baseCurrency = useSettingsStore.getState().baseCurrency;
+  const amountBase = currency === baseCurrency ? amount : convertSync(amount, currency, baseCurrency, get().fxRates);
+  if (amountBase == null) {
+    throw new Error(`Couldn't convert ${currency} → ${baseCurrency} (FX rate missing).`);
   }
-  return anyPriced ? total : null;
+  const deposit = kind === 'deposit';
+  // A transfer with one side only is kept a transfer in the cloud by its
+  // description marker, so it needs a description.
+  const description = note?.trim() || i18n.t(deposit ? 'recurring.depositLabel' : 'recurring.withdrawLabel');
+  const tx: Transaction = {
+    id: generateId(),
+    type: 'transfer',
+    amount: amountBase,
+    description,
+    ...(deposit ? { accountId } : { destinationAccountId: accountId }),
+    date: localDateKey(new Date()),
+    syncStatus: 'pending',
+    createdAt: new Date().toISOString(),
+  };
+  await db.transactions.add(tx);
+  await enqueue('transaction', tx.id, 'insert', tx);
+  set({ transactions: [tx, ...get().transactions] });
+  await addCashEntry(set, get, {
+    type: kind,
+    amount: deposit ? amount : -amount,
+    currency,
+    relatedId: tx.id,
+    note,
+  });
 }
+

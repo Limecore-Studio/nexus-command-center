@@ -1,0 +1,3 @@
+Ta semaine, reliée.
+
+Le bilan hebdo affiche tes échéances et examens StudyDesk. Ouvre StudyDesk ou LimeLog depuis leurs cartes. Nouveaux raccourcis : ajouter une dépense, saisie rapide, tâches. Les résumés IA utilisent maintenant ta propre clé Gemini. Exporter mes données couvre tout ton compte. Le verrouillage garde un formulaire en cours. Notifications dans ta langue. Retours haptiques légers ; l'app demande désormais la vibration (VIBRATE).

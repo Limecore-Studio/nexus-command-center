@@ -1,0 +1,3 @@
+Minggumu, terhubung.
+
+Ulasan mingguan menampilkan tenggat dan ujian StudyDesk. Buka StudyDesk atau LimeLog langsung dari kartunya. Pintasan baru: tambah pengeluaran, catat cepat, tugas. Ringkasan AI kini memakai kunci Gemini milikmu sendiri. Ekspor data mencakup semua isi akunmu. Kunci aplikasi menyimpan formulir yang belum selesai. Notifikasi dalam bahasamu. Getaran haptik ringan; aplikasi kini meminta izin getar (VIBRATE).

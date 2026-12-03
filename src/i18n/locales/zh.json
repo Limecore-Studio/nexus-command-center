@@ -103,11 +103,7 @@
       "bone": "骨量",
       "muscle": "肌肉量",
       "bodyAge": "身体年龄"
-    },
-    "durH": "{{h}} 小时",
-    "durHM": "{{h}} 小时 {{m}} 分钟",
-    "durM": "{{m}} 分钟",
-    "studyOfTarget": "本周 {{done}} / {{target}}"
+    }
   },
   "auth": {
     "bio": {
@@ -1234,11 +1230,7 @@
     "workoutTarget": "每周锻炼次数",
     "workoutTargetSub": "你的常规目标。从本周开始生效，此前的周保持原目标。",
     "workoutTargetLess": "减少一次",
-    "workoutTargetMore": "增加一次",
-    "studyTarget": "每周学习时间",
-    "studyTargetSub": "你的常规目标。从本周起生效——过去的周保留各自的目标。",
-    "studyTargetLess": "减少半小时",
-    "studyTargetMore": "增加半小时"
+    "workoutTargetMore": "增加一次"
   },
   "weeklyReview": {
     "deadlines": "考试和截止日期",

@@ -178,11 +178,7 @@
       "bone": "हड्डी का द्रव्यमान",
       "muscle": "मांसपेशी द्रव्यमान",
       "bodyAge": "शरीर की उम्र"
-    },
-    "durH": "{{h}} घं",
-    "durHM": "{{h}} घं {{m}} मि",
-    "durM": "{{m}} मि",
-    "studyOfTarget": "इस सप्ताह {{target}} में से {{done}}"
+    }
   },
   "onboarding": {
     "welcomeTitle": "चलिए आपका लाइफ़ OS सेट करें",
@@ -231,11 +227,7 @@
     "workoutTarget": "प्रति सप्ताह वर्कआउट",
     "workoutTargetSub": "आपका सामान्य लक्ष्य। इस सप्ताह से लागू — पिछले सप्ताह अपना ही रखते हैं।",
     "workoutTargetLess": "एक कम",
-    "workoutTargetMore": "एक अधिक",
-    "studyTarget": "प्रति सप्ताह पढ़ाई का समय",
-    "studyTargetSub": "आपका सामान्य लक्ष्य। इस सप्ताह से लागू — पिछले सप्ताह अपना लक्ष्य रखते हैं।",
-    "studyTargetLess": "आधा घंटा कम",
-    "studyTargetMore": "आधा घंटा ज़्यादा"
+    "workoutTargetMore": "एक अधिक"
   },
   "goalTypes": {
     "net_worth": "शुद्ध संपत्ति",

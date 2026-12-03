@@ -37,6 +37,7 @@ import {
   withStudyTarget,
 } from '../lib/lifeProfile';
 import { formatStudyDuration } from '../lib/studyDuration';
+import '../i18n/lazy/studyTarget'; // life.dur*, lifeProfile.studyTarget* (NCC#360)
 import { startOfWeek } from '../lib/crossDomainSignals';
 import { dateKey } from '../lib/habitStreaks';
 import Glyph from '../components/Glyph';

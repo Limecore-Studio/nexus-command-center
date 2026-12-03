@@ -103,11 +103,7 @@
       "bone": "Luumassa",
       "muscle": "Lihasmassa",
       "bodyAge": "Kehon ikä"
-    },
-    "durH": "{{h}} h",
-    "durHM": "{{h}} h {{m}} min",
-    "durM": "{{m}} min",
-    "studyOfTarget": "{{done}} / {{target}} tällä viikolla"
+    }
   },
   "auth": {
     "bio": {
@@ -1235,11 +1231,7 @@
     "workoutTarget": "Treenejä viikossa",
     "workoutTargetSub": "Normaali tavoitteesi. Voimassa tästä viikosta alkaen — aiemmat säilyttävät omansa.",
     "workoutTargetLess": "Yksi vähemmän",
-    "workoutTargetMore": "Yksi lisää",
-    "studyTarget": "Opiskeluaika viikossa",
-    "studyTargetSub": "Tavallinen tavoitteesi. Pätee tästä viikosta alkaen — menneet viikot pitävät omansa.",
-    "studyTargetLess": "Puoli tuntia vähemmän",
-    "studyTargetMore": "Puoli tuntia enemmän"
+    "workoutTargetMore": "Yksi lisää"
   },
   "weeklyReview": {
     "deadlines": "Kokeet ja määräajat",

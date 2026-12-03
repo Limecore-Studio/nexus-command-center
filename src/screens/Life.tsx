@@ -58,6 +58,7 @@ import { dateKey } from '../lib/habitStreaks';
 import HabitsDashboardStrip from '../components/HabitsDashboardStrip';
 import { DOMAIN } from '../lib/themeColors';
 import { formatStudyDuration } from '../lib/studyDuration';
+import '../i18n/lazy/studyTarget'; // life.dur*, lifeProfile.studyTarget* (NCC#360)
 
 const TONE_BORDER: Record<Insight['tone'], string> = {
   positive: 'border-success/40',

@@ -103,11 +103,7 @@
       "bone": "Masa ósea",
       "muscle": "Masa muscular",
       "bodyAge": "Edad corporal"
-    },
-    "durH": "{{h}} h",
-    "durHM": "{{h}} h {{m}} min",
-    "durM": "{{m}} min",
-    "studyOfTarget": "{{done}} de {{target}} esta semana"
+    }
   },
   "auth": {
     "bio": {
@@ -1242,11 +1238,7 @@
     "workoutTarget": "Entrenamientos por semana",
     "workoutTargetSub": "Tu objetivo normal. Se aplica desde esta semana; las anteriores mantienen el suyo.",
     "workoutTargetLess": "Uno menos",
-    "workoutTargetMore": "Uno más",
-    "studyTarget": "Tiempo de estudio por semana",
-    "studyTargetSub": "Tu objetivo habitual. Se aplica desde esta semana; las semanas pasadas conservan el suyo.",
-    "studyTargetLess": "Media hora menos",
-    "studyTargetMore": "Media hora más"
+    "workoutTargetMore": "Uno más"
   },
   "weeklyReview": {
     "deadlines": "Exámenes y entregas",

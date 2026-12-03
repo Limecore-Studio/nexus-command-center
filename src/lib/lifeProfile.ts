@@ -65,11 +65,13 @@ export const MIN_WEEKLY_WORKOUT_TARGET = 1;
 /** Two a day, every day, is already past anything the score can usefully rank. */
 export const MAX_WEEKLY_WORKOUT_TARGET = 14;
 
-function clampTarget(n: unknown): number | null {
+/** A clamp to [lo, hi] that rounds, and returns null for a non-number. */
+const clampTo = (lo: number, hi: number) => (n: unknown): number | null => {
   const v = Number(n);
-  if (!Number.isFinite(v)) return null;
-  return Math.min(MAX_WEEKLY_WORKOUT_TARGET, Math.max(MIN_WEEKLY_WORKOUT_TARGET, Math.round(v)));
-}
+  return Number.isFinite(v) ? Math.min(hi, Math.max(lo, Math.round(v))) : null;
+};
+
+const clampTarget = clampTo(MIN_WEEKLY_WORKOUT_TARGET, MAX_WEEKLY_WORKOUT_TARGET);
 
 /**
  * The workout target in force for `weekKey`: a per-week override if one exists,
@@ -77,24 +79,15 @@ function clampTarget(n: unknown): number | null {
  * pre-v1.9 default.
  */
 export function weeklyTargetFor(profile: LifeProfile | undefined, weekKey: string): number {
-  if (!profile) return DEFAULT_WEEKLY_WORKOUT_TARGET;
-  const override = profile.weeklyTargetOverrides?.[weekKey];
+  const override = profile?.weeklyTargetOverrides?.[weekKey];
   const clampedOverride = override === undefined ? null : clampTarget(override);
   if (clampedOverride !== null) return clampedOverride;
-  // Rules are kept sorted ascending, so the last one that has taken effect by
-  // `weekKey` wins. Keys are `YYYY-MM-DD`, where lexical order is chronological.
-  let current = DEFAULT_WEEKLY_WORKOUT_TARGET;
-  for (const rule of profile.weeklyTargets ?? []) {
-    if (rule.from <= weekKey) current = rule.target;
-    else break;
-  }
-  return current;
+  return ruleFor(profile?.weeklyTargets, weekKey, DEFAULT_WEEKLY_WORKOUT_TARGET);
 }
 
 /** The baseline in force right now — what Settings shows and edits. */
 export function currentWeeklyTarget(profile: LifeProfile | undefined): number {
-  const rules = profile?.weeklyTargets ?? [];
-  return rules.length ? rules[rules.length - 1].target : DEFAULT_WEEKLY_WORKOUT_TARGET;
+  return lastRule(profile?.weeklyTargets, DEFAULT_WEEKLY_WORKOUT_TARGET);
 }
 
 /**
@@ -109,10 +102,29 @@ export function withWeeklyTarget(
   fromWeekKey: string,
 ): LifeProfile {
   const clamped = clampTarget(target) ?? DEFAULT_WEEKLY_WORKOUT_TARGET;
-  const rules = (profile.weeklyTargets ?? []).filter((r) => r.from !== fromWeekKey);
-  rules.push({ from: fromWeekKey, target: clamped });
-  rules.sort((a, b) => a.from.localeCompare(b.from));
-  return { ...profile, weeklyTargets: rules };
+  return { ...profile, weeklyTargets: withRule(profile.weeklyTargets, fromWeekKey, clamped) };
+}
+
+// Shared by the workout and study targets. Rules are kept sorted ascending, so
+// the last one that has taken effect by `weekKey` wins. Keys are `YYYY-MM-DD`,
+// where lexical order is chronological.
+function ruleFor(rules: WeeklyTargetRule[] | undefined, weekKey: string, fallback: number): number {
+  let current = fallback;
+  for (const rule of rules ?? []) {
+    if (rule.from <= weekKey) current = rule.target;
+    else break;
+  }
+  return current;
+}
+
+function lastRule(rules: WeeklyTargetRule[] | undefined, fallback: number): number {
+  return rules?.length ? rules[rules.length - 1].target : fallback;
+}
+
+function withRule(rules: WeeklyTargetRule[] | undefined, from: string, target: number): WeeklyTargetRule[] {
+  const next = (rules ?? []).filter((r) => r.from !== from);
+  next.push({ from, target });
+  return next.sort((a, b) => a.from.localeCompare(b.from));
 }
 
 /** Set (or, with `null`, clear) the exception for one week. */
@@ -137,14 +149,7 @@ export const MIN_WEEKLY_STUDY_TARGET_MINUTES = 30;
 /** 40 h/week: a full-time load. Past that the score can't tell anyone apart. */
 export const MAX_WEEKLY_STUDY_TARGET_MINUTES = 2400;
 
-function clampStudyTarget(n: unknown): number | null {
-  const v = Number(n);
-  if (!Number.isFinite(v)) return null;
-  return Math.min(
-    MAX_WEEKLY_STUDY_TARGET_MINUTES,
-    Math.max(MIN_WEEKLY_STUDY_TARGET_MINUTES, Math.round(v)),
-  );
-}
+const clampStudyTarget = clampTo(MIN_WEEKLY_STUDY_TARGET_MINUTES, MAX_WEEKLY_STUDY_TARGET_MINUTES);
 
 /**
  * The study target (minutes) in force for `weekKey`: the newest baseline that
@@ -152,18 +157,12 @@ function clampStudyTarget(n: unknown): number | null {
  * week being scored, like `weeklyTargetFor`, so closed weeks never re-score.
  */
 export function studyTargetFor(profile: LifeProfile | undefined, weekKey: string): number {
-  let current = DEFAULT_WEEKLY_STUDY_TARGET_MINUTES;
-  for (const rule of profile?.weeklyStudyTargets ?? []) {
-    if (rule.from <= weekKey) current = rule.target;
-    else break;
-  }
-  return current;
+  return ruleFor(profile?.weeklyStudyTargets, weekKey, DEFAULT_WEEKLY_STUDY_TARGET_MINUTES);
 }
 
 /** The study baseline in force right now — what Settings shows and edits. */
 export function currentStudyTarget(profile: LifeProfile | undefined): number {
-  const rules = profile?.weeklyStudyTargets ?? [];
-  return rules.length ? rules[rules.length - 1].target : DEFAULT_WEEKLY_STUDY_TARGET_MINUTES;
+  return lastRule(profile?.weeklyStudyTargets, DEFAULT_WEEKLY_STUDY_TARGET_MINUTES);
 }
 
 /** Set the study baseline from `fromWeekKey` forward; earlier weeks keep theirs. */
@@ -173,10 +172,7 @@ export function withStudyTarget(
   fromWeekKey: string,
 ): LifeProfile {
   const clamped = clampStudyTarget(minutes) ?? DEFAULT_WEEKLY_STUDY_TARGET_MINUTES;
-  const rules = (profile.weeklyStudyTargets ?? []).filter((r) => r.from !== fromWeekKey);
-  rules.push({ from: fromWeekKey, target: clamped });
-  rules.sort((a, b) => a.from.localeCompare(b.from));
-  return { ...profile, weeklyStudyTargets: rules };
+  return { ...profile, weeklyStudyTargets: withRule(profile.weeklyStudyTargets, fromWeekKey, clamped) };
 }
 
 /** A custom profile must keep at least this many domains enabled… */
@@ -294,12 +290,10 @@ function sanitiseRules(raw: unknown, clamp: (n: unknown) => number | null): Week
  * moving a weight slider or picking a preset silently wiped the workout target
  * (and would have wiped the study target too).
  */
-function targetsOf(p: LifeProfile): Pick<LifeProfile, 'weeklyTargets' | 'weeklyTargetOverrides' | 'weeklyStudyTargets'> {
-  const out: Pick<LifeProfile, 'weeklyTargets' | 'weeklyTargetOverrides' | 'weeklyStudyTargets'> = {};
-  if (p.weeklyTargets) out.weeklyTargets = p.weeklyTargets;
-  if (p.weeklyTargetOverrides) out.weeklyTargetOverrides = p.weeklyTargetOverrides;
-  if (p.weeklyStudyTargets) out.weeklyStudyTargets = p.weeklyStudyTargets;
-  return out;
+function targetsOf(p: LifeProfile): Partial<LifeProfile> {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { preset, domains, ...targets } = p;
+  return targets;
 }
 
 /** A preset's domain mix, keeping the targets already on `current`. */

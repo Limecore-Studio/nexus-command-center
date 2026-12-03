@@ -178,11 +178,7 @@
       "bone": "Massa óssea",
       "muscle": "Massa muscular",
       "bodyAge": "Idade corporal"
-    },
-    "durH": "{{h}} h",
-    "durHM": "{{h}} h {{m}} min",
-    "durM": "{{m}} min",
-    "studyOfTarget": "{{done}} de {{target}} esta semana"
+    }
   },
   "onboarding": {
     "welcomeTitle": "Vamos configurar o sistema da sua vida",
@@ -231,11 +227,7 @@
     "workoutTarget": "Treinos por semana",
     "workoutTargetSub": "O seu objetivo normal. Aplica-se a partir desta semana; as anteriores mantêm o seu.",
     "workoutTargetLess": "Menos um",
-    "workoutTargetMore": "Mais um",
-    "studyTarget": "Tempo de estudo por semana",
-    "studyTargetSub": "Sua meta habitual. Vale a partir desta semana — as semanas passadas mantêm a delas.",
-    "studyTargetLess": "Meia hora a menos",
-    "studyTargetMore": "Meia hora a mais"
+    "workoutTargetMore": "Mais um"
   },
   "goalTypes": {
     "net_worth": "Patrimônio líquido",

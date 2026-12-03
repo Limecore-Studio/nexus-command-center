@@ -178,11 +178,7 @@
       "bone": "Massa tulang",
       "muscle": "Massa otot",
       "bodyAge": "Usia tubuh"
-    },
-    "durH": "{{h}} jam",
-    "durHM": "{{h}} jam {{m}} mnt",
-    "durM": "{{m}} mnt",
-    "studyOfTarget": "{{done}} dari {{target}} minggu ini"
+    }
   },
   "onboarding": {
     "welcomeTitle": "Ayo siapkan sistem operasi hidupmu",
@@ -231,11 +227,7 @@
     "workoutTarget": "Latihan per minggu",
     "workoutTargetSub": "Target normal Anda. Berlaku mulai minggu ini — minggu sebelumnya tetap memakai targetnya.",
     "workoutTargetLess": "Kurangi satu",
-    "workoutTargetMore": "Tambah satu",
-    "studyTarget": "Waktu belajar per minggu",
-    "studyTargetSub": "Target biasamu. Berlaku mulai minggu ini — minggu lalu tetap memakai targetnya.",
-    "studyTargetLess": "Setengah jam lebih sedikit",
-    "studyTargetMore": "Setengah jam lebih banyak"
+    "workoutTargetMore": "Tambah satu"
   },
   "goalTypes": {
     "net_worth": "Kekayaan bersih",

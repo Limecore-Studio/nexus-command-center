@@ -139,15 +139,15 @@
         "r90d": "90 J",
         "r365d": "365 J",
         "rAll": "Tout",
-        "noHistory": "Pas encore d’historique. Actualise une fois par jour pour construire un graphique.",
-        "fewSnapshots": "Instantanés jusqu’ici : {{count}}. Reviens demain."
+        "noHistory": "Pas encore d’historique. Actualisez une fois par jour pour construire un graphique.",
+        "fewSnapshots": "Instantanés jusqu’ici : {{count}}. Revenez demain."
       },
       "pfInsights": {
         "title": "Observations",
         "count": "Observations : {{count}}",
-        "concentration": "{{ticker}} représente {{pct}} % de ton portefeuille.",
-        "crypto": "Les cryptos représentent {{pct}} % de ton portefeuille ({{amount}}).",
-        "cashDrag": "{{pct}} % de ton patrimoine net est en liquidités/épargne ({{amount}}). Envisage de l’investir si ce n’est pas voulu.",
+        "concentration": "{{ticker}} représente {{pct}} % de votre portefeuille.",
+        "crypto": "Les cryptos représentent {{pct}} % de votre portefeuille ({{amount}}).",
+        "cashDrag": "{{pct}} % de votre patrimoine net est en liquidités/épargne ({{amount}}). Envisagez de l’investir si ce n’est pas voulu.",
         "mover": "{{ticker}} {{change}} % sur les 7 derniers jours.",
         "leverage": "Les dettes représentent {{pct}} % du total des actifs ({{amount}})."
       },
@@ -155,7 +155,7 @@
         "title": "Liquidités du portefeuille",
         "deposit": "+ Déposer",
         "withdraw": "Retirer",
-        "negative": "Négatif. Dépose des liquidités pour couvrir tes achats.",
+        "negative": "Négatif. Déposez des liquidités pour couvrir vos achats.",
         "depositHead": "Dépôt du compte → portefeuille",
         "withdrawHead": "Retrait du portefeuille → compte",
         "amount": "Montant ({{currency}})",

@@ -181,3 +181,30 @@ export function overallReport(
     projection: usable.some((s) => s.report.whole === null),
   };
 }
+
+/**
+ * StudyDesk#328 (v1.23), ported to keep this file in step with StudyDesk's
+ * `reportBasis`. The number shown under a subject's report grade must come
+ * from the SAME method as the grade above it. StudyDesk showed the points
+ * mean under every grade, so a course with 1+ (15) and 2+ (12) read "1–2"
+ * over "13.5", and 13.5 is a 1 under the other method.
+ *
+ *   convertThenAverage → { kind: 'whole',  value: 1.5 }   the mean of the
+ *                        whole grades, which is what "1–2" was formed from.
+ *   averageThenConvert → { kind: 'points', value: 13.5 }  the points mean,
+ *                        which is what this method rounds and converts.
+ *
+ * Never show `rep.fine` under a convertThenAverage grade. NCC has no screen
+ * that lists subjects today (only the overall average, which `overallReport`
+ * already forms from whole grades), so nothing here calls this yet; any
+ * subject-level report display added later must use it.
+ */
+export function reportBasis(
+  rep: SubjectReport | null | undefined,
+  report: ReportRule | null | undefined,
+): { kind: 'whole' | 'points'; value: number } | null {
+  if (!rep || !report) return null;
+  return report.method === 'averageThenConvert'
+    ? { kind: 'points', value: rep.fine }
+    : { kind: 'whole', value: rep.value };
+}

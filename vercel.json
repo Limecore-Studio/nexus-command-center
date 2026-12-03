@@ -35,6 +35,10 @@
     {
       "source": "/ecb-api/service/data/:path*",
       "destination": "https://data-api.ecb.europa.eu/service/data/:path*"
+    },
+    {
+      "source": "/nyfed/api/rates/:path*",
+      "destination": "https://markets.newyorkfed.org/api/rates/:path*"
     }
   ],
   "headers": [

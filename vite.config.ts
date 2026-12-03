@@ -74,6 +74,12 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (p) => p.replace(/^\/ecb-api/, ''),
       },
+      // v1.23 (NCC#361) — New York Fed reference rates (fed funds). No auth.
+      '/nyfed': {
+        target: 'https://markets.newyorkfed.org',
+        changeOrigin: true,
+        rewrite: (p) => p.replace(/^\/nyfed/, ''),
+      },
     },
   },
   build: {

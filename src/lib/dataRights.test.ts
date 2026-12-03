@@ -5,13 +5,19 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 // so a session that cannot be refreshed no longer reads as a guest.
 
 const h = vi.hoisted(() => ({
-  session: null as null | { user: { id: string } },
+  session: null as null | { user: { id: string; email?: string } },
   sessionError: null as null | { message: string },
   hang: false,
   stored: null as null | object,
   invokeError: null as null | { message: string },
   invoked: 0,
   signOuts: [] as unknown[],
+  // v1.23 (limecore#136)
+  bodies: [] as unknown[],
+  invokeData: null as unknown,
+  signIns: [] as Array<{ email: string; password: string }>,
+  signInError: null as null | { message: string; code?: string },
+  calls: [] as string[],
 }));
 
 vi.mock('./supabase', () => ({
@@ -23,15 +29,22 @@ vi.mock('./supabase', () => ({
           h.hang
             ? new Promise(() => {}) // offline + expired: the refresh never ends (limecore#124)
             : Promise.resolve({ data: { session: h.session }, error: h.sessionError }),
+        signInWithPassword: async ({ email, password }: { email: string; password: string }) => {
+          h.calls.push('signIn');
+          h.signIns.push({ email, password });
+          return { data: {}, error: h.signInError };
+        },
         signOut: async (opts: unknown) => {
           h.signOuts.push(opts);
           return { error: null };
         },
       },
       functions: {
-        invoke: async () => {
+        invoke: async (_name: string, opts: { body: unknown }) => {
+          h.calls.push('invoke');
           h.invoked++;
-          return { error: h.invokeError };
+          h.bodies.push(opts.body);
+          return { data: h.invokeData, error: h.invokeError };
         },
       },
     };
@@ -58,7 +71,7 @@ vi.mock('@capacitor/preferences', () => ({
   },
 }));
 
-const { deleteAccount, downloadExport, exportableSetting, SESSION_CHECK_MS } = await import('./dataRights');
+const { deleteAccount, downloadExport, exportableSetting, SESSION_CHECK_MS, canReauthWithPassword, ReauthFailedError } = await import('./dataRights');
 const { LAST_USER_KEY } = await import('./adoptionChoice');
 
 // navigator.onLine, switchable per test (Node has no navigator by default).
@@ -73,7 +86,10 @@ const clearLocal = async () => {
 
 beforeEach(() => {
   localStorage.clear();
-  Object.assign(h, { session: null, sessionError: null, hang: false, stored: null, invokeError: null, invoked: 0, signOuts: [] });
+  Object.assign(h, {
+    session: null, sessionError: null, hang: false, stored: null, invokeError: null, invoked: 0, signOuts: [],
+    bodies: [], invokeData: null, signIns: [], signInError: null, calls: [],
+  });
   setOnline(true);
   wiped = 0;
 });
@@ -126,6 +142,67 @@ describe('deleteAccount', () => {
     await expect(deleteAccount({ clearLocal })).rejects.toThrow('boom');
     expect(wiped).toBe(0);
     expect(h.signOuts).toEqual([]);
+  });
+});
+
+describe('deleteAccount, re-authentication (limecore#136)', () => {
+  const user = { id: 'u1', email: 'a@example.com' };
+
+  it('sends { confirm, v: 2 }', async () => {
+    h.session = { user };
+    await deleteAccount({ clearLocal });
+    expect(h.bodies).toEqual([{ confirm: true, v: 2 }]);
+  });
+
+  it('with a password: signs in again as the same email first, then deletes at once', async () => {
+    h.session = { user };
+    expect(await deleteAccount({ clearLocal, password: 'pw' })).toEqual({ deleted: 'account' });
+    expect(h.signIns).toEqual([{ email: 'a@example.com', password: 'pw' }]);
+    expect(h.calls).toEqual(['signIn', 'invoke']);
+    expect(wiped).toBe(1);
+  });
+
+  it('a wrong password sends nothing and wipes nothing', async () => {
+    h.session = { user };
+    h.signInError = { message: 'Invalid login credentials', code: 'invalid_credentials' };
+    const p = deleteAccount({ clearLocal, password: 'nope' });
+    await expect(p).rejects.toBeInstanceOf(ReauthFailedError);
+    expect(h.invoked).toBe(0);
+    expect(wiped).toBe(0);
+    expect(h.signOuts).toEqual([]);
+  });
+
+  it('{ scheduled: true }: wipes the device, signs out locally, and says scheduled', async () => {
+    h.session = { user };
+    h.invokeData = { scheduled: true };
+    expect(await deleteAccount({ clearLocal })).toEqual({ deleted: 'scheduled' });
+    expect(h.signIns).toEqual([]);
+    expect(h.signOuts).toEqual([{ scope: 'local' }]);
+    expect(wiped).toBe(1);
+  });
+
+  it('an older server answer (no scheduled flag) reads as an immediate delete', async () => {
+    h.session = { user };
+    h.invokeData = { success: true };
+    expect(await deleteAccount({ clearLocal })).toEqual({ deleted: 'account' });
+    h.invokeData = null;
+    expect(await deleteAccount({ clearLocal })).toEqual({ deleted: 'account' });
+  });
+
+  it('a server error after a good password still wipes nothing', async () => {
+    h.session = { user };
+    h.invokeError = { message: 'boom' };
+    await expect(deleteAccount({ clearLocal, password: 'pw' })).rejects.toThrow('boom');
+    expect(wiped).toBe(0);
+  });
+
+  it('canReauthWithPassword: email accounts yes, Google-only no', () => {
+    expect(canReauthWithPassword({ email: 'a@x', app_metadata: { providers: ['email'] } })).toBe(true);
+    expect(canReauthWithPassword({ email: 'a@x', app_metadata: { providers: ['google', 'email'] } })).toBe(true);
+    expect(canReauthWithPassword({ email: 'a@x', identities: [{ provider: 'email' }] })).toBe(true);
+    expect(canReauthWithPassword({ email: 'a@x', app_metadata: { providers: ['google'] }, identities: [{ provider: 'google' }] })).toBe(false);
+    expect(canReauthWithPassword({ app_metadata: { providers: ['email'] } })).toBe(false);
+    expect(canReauthWithPassword(null)).toBe(false);
   });
 });
 

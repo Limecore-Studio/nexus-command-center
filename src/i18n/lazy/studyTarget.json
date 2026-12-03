@@ -64,7 +64,7 @@
     },
     "lifeProfile": {
       "studyTarget": "Temps d’étude par semaine",
-      "studyTargetSub": "Ton objectif habituel. S’applique à partir de cette semaine — les semaines passées gardent le leur.",
+      "studyTargetSub": "Votre objectif habituel. S’applique à partir de cette semaine — les semaines passées gardent le leur.",
       "studyTargetLess": "Une demi-heure de moins",
       "studyTargetMore": "Une demi-heure de plus"
     }

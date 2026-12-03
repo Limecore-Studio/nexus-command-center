@@ -7,6 +7,8 @@
 // the line itself for precision. End point gets a small dot.
 
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import '../i18n/lazy/portfolio'; // fin.pfChart.* (NCC#355, loaded with this chart)
 import type { PortfolioSnapshot } from '../types/finance';
 import { SUCCESS, DANGER } from '../lib/themeColors';
 
@@ -28,6 +30,7 @@ function filterRange(snapshots: PortfolioSnapshot[], range: Range): PortfolioSna
 }
 
 export default function PortfolioValueChart({ snapshots, baseCurrency, formatCurrency }: Props) {
+  const { t } = useTranslation();
   const [range, setRange] = useState<Range>('30d');
 
   const filtered = filterRange(snapshots, range);
@@ -39,13 +42,13 @@ export default function PortfolioValueChart({ snapshots, baseCurrency, formatCur
     return (
       <div className="card">
         <div className="flex items-center justify-between mb-2">
-          <span className="font-heading font-semibold text-sm">Portfolio Value</span>
+          <span className="font-heading font-semibold text-sm">{t('fin.pfChart.title')}</span>
           <RangeToggle value={range} onChange={setRange} />
         </div>
         <div className="text-xs text-text-muted text-center py-6">
           {snapshots.length === 0
-            ? 'No history yet — refresh once a day to start building a chart.'
-            : `Only ${snapshots.length} snapshot${snapshots.length === 1 ? '' : 's'} so far. Come back tomorrow.`}
+            ? t('fin.pfChart.noHistory')
+            : t('fin.pfChart.fewSnapshots', { count: snapshots.length })}
         </div>
       </div>
     );
@@ -82,7 +85,7 @@ export default function PortfolioValueChart({ snapshots, baseCurrency, formatCur
   return (
     <div className="card">
       <div className="flex items-center justify-between mb-2">
-        <span className="font-heading font-semibold text-sm">Portfolio Value</span>
+        <span className="font-heading font-semibold text-sm">{t('fin.pfChart.title')}</span>
         <RangeToggle value={range} onChange={setRange} />
       </div>
       <div className="flex items-baseline justify-between mb-1">
@@ -112,7 +115,15 @@ export default function PortfolioValueChart({ snapshots, baseCurrency, formatCur
   );
 }
 
+const RANGE_KEY: Record<Range, string> = {
+  '30d': 'fin.pfChart.r30d',
+  '90d': 'fin.pfChart.r90d',
+  '365d': 'fin.pfChart.r365d',
+  all: 'fin.pfChart.rAll',
+};
+
 function RangeToggle({ value, onChange }: { value: Range; onChange: (r: Range) => void }) {
+  const { t } = useTranslation();
   const ranges: Range[] = ['30d', '90d', '365d', 'all'];
   return (
     <div className="flex gap-1">
@@ -126,7 +137,7 @@ function RangeToggle({ value, onChange }: { value: Range; onChange: (r: Range) =
               : 'border-border text-text-muted'
           }`}
         >
-          {r}
+          {t(RANGE_KEY[r])}
         </button>
       ))}
     </div>

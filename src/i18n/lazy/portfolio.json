@@ -1,0 +1,332 @@
+{
+  "en": {
+    "fin": {
+      "pfChart": {
+        "title": "Portfolio value",
+        "r30d": "30D",
+        "r90d": "90D",
+        "r365d": "365D",
+        "rAll": "All",
+        "noHistory": "No history yet. Refresh once a day to start building a chart.",
+        "fewSnapshots": "Snapshots so far: {{count}}. Come back tomorrow."
+      },
+      "pfInsights": {
+        "title": "Insights",
+        "count": "Observations: {{count}}",
+        "concentration": "{{ticker}} is {{pct}}% of your portfolio.",
+        "crypto": "Crypto is {{pct}}% of your portfolio ({{amount}}).",
+        "cashDrag": "{{pct}}% of net worth is in cash/savings ({{amount}}). Consider deploying it if this is unintentional.",
+        "mover": "{{ticker}} {{change}}% over the past 7 days.",
+        "leverage": "Liabilities are {{pct}}% of total assets ({{amount}})."
+      },
+      "pfCash": {
+        "title": "Portfolio cash",
+        "deposit": "+ Deposit",
+        "withdraw": "Withdraw",
+        "negative": "Negative. Deposit cash to cover your purchases.",
+        "depositHead": "Deposit from account → portfolio",
+        "withdrawHead": "Withdraw portfolio → account",
+        "amount": "Amount ({{currency}})",
+        "noAccount": "No liquid account",
+        "depositBtn": "Deposit"
+      }
+    }
+  },
+  "fi": {
+    "fin": {
+      "pfChart": {
+        "title": "Salkun arvo",
+        "r30d": "30 pv",
+        "r90d": "90 pv",
+        "r365d": "365 pv",
+        "rAll": "Kaikki",
+        "noHistory": "Ei vielä historiaa. Päivitä kerran päivässä, niin kaavio alkaa rakentua.",
+        "fewSnapshots": "Tilannekuvia tähän mennessä: {{count}}. Palaa huomenna."
+      },
+      "pfInsights": {
+        "title": "Havainnot",
+        "count": "Havaintoja: {{count}}",
+        "concentration": "{{ticker}} on {{pct}} % salkustasi.",
+        "crypto": "Krypto on {{pct}} % salkustasi ({{amount}}).",
+        "cashDrag": "{{pct}} % nettovarallisuudesta on käteisenä tai säästöissä ({{amount}}). Harkitse sijoittamista, jos tämä ei ole tarkoituksellista.",
+        "mover": "{{ticker}} {{change}} % viimeisen 7 päivän aikana.",
+        "leverage": "Velat ovat {{pct}} % kokonaisvaroista ({{amount}})."
+      },
+      "pfCash": {
+        "title": "Salkun käteinen",
+        "deposit": "+ Talleta",
+        "withdraw": "Nosta",
+        "negative": "Negatiivinen. Talleta käteistä ostojesi kattamiseksi.",
+        "depositHead": "Talletus tililtä → salkkuun",
+        "withdrawHead": "Nosto salkusta → tilille",
+        "amount": "Summa ({{currency}})",
+        "noAccount": "Ei käteistiliä",
+        "depositBtn": "Talleta"
+      }
+    }
+  },
+  "de": {
+    "fin": {
+      "pfChart": {
+        "title": "Depotwert",
+        "r30d": "30T",
+        "r90d": "90T",
+        "r365d": "365T",
+        "rAll": "Alle",
+        "noHistory": "Noch kein Verlauf. Aktualisiere einmal am Tag, damit ein Diagramm entsteht.",
+        "fewSnapshots": "Bisherige Momentaufnahmen: {{count}}. Schau morgen wieder vorbei."
+      },
+      "pfInsights": {
+        "title": "Einblicke",
+        "count": "Beobachtungen: {{count}}",
+        "concentration": "{{ticker}} macht {{pct}} % deines Depots aus.",
+        "crypto": "Krypto macht {{pct}} % deines Depots aus ({{amount}}).",
+        "cashDrag": "{{pct}} % deines Nettovermögens liegen in Bargeld/Ersparnissen ({{amount}}). Erwäge, es anzulegen, falls das nicht beabsichtigt ist.",
+        "mover": "{{ticker}} {{change}} % in den letzten 7 Tagen.",
+        "leverage": "Verbindlichkeiten betragen {{pct}} % des Gesamtvermögens ({{amount}})."
+      },
+      "pfCash": {
+        "title": "Depot-Bargeld",
+        "deposit": "+ Einzahlen",
+        "withdraw": "Auszahlen",
+        "negative": "Negativ. Zahle Bargeld ein, um deine Käufe zu decken.",
+        "depositHead": "Einzahlung vom Konto → Depot",
+        "withdrawHead": "Auszahlung vom Depot → Konto",
+        "amount": "Betrag ({{currency}})",
+        "noAccount": "Kein liquides Konto",
+        "depositBtn": "Einzahlen"
+      }
+    }
+  },
+  "es": {
+    "fin": {
+      "pfChart": {
+        "title": "Valor de la cartera",
+        "r30d": "30 D",
+        "r90d": "90 D",
+        "r365d": "365 D",
+        "rAll": "Todo",
+        "noHistory": "Aún no hay historial. Actualiza una vez al día para empezar a construir un gráfico.",
+        "fewSnapshots": "Instantáneas hasta ahora: {{count}}. Vuelve mañana."
+      },
+      "pfInsights": {
+        "title": "Observaciones",
+        "count": "Observaciones: {{count}}",
+        "concentration": "{{ticker}} es el {{pct}} % de tu cartera.",
+        "crypto": "Las criptomonedas son el {{pct}} % de tu cartera ({{amount}}).",
+        "cashDrag": "El {{pct}} % de tu patrimonio neto está en efectivo/ahorros ({{amount}}). Considera invertirlo si no es intencionado.",
+        "mover": "{{ticker}} {{change}} % en los últimos 7 días.",
+        "leverage": "Los pasivos son el {{pct}} % de los activos totales ({{amount}})."
+      },
+      "pfCash": {
+        "title": "Efectivo de la cartera",
+        "deposit": "+ Depositar",
+        "withdraw": "Retirar",
+        "negative": "Negativo. Deposita efectivo para cubrir tus compras.",
+        "depositHead": "Depósito de cuenta → cartera",
+        "withdrawHead": "Retiro de cartera → cuenta",
+        "amount": "Importe ({{currency}})",
+        "noAccount": "Sin cuenta líquida",
+        "depositBtn": "Depositar"
+      }
+    }
+  },
+  "fr": {
+    "fin": {
+      "pfChart": {
+        "title": "Valeur du portefeuille",
+        "r30d": "30 J",
+        "r90d": "90 J",
+        "r365d": "365 J",
+        "rAll": "Tout",
+        "noHistory": "Pas encore d’historique. Actualise une fois par jour pour construire un graphique.",
+        "fewSnapshots": "Instantanés jusqu’ici : {{count}}. Reviens demain."
+      },
+      "pfInsights": {
+        "title": "Observations",
+        "count": "Observations : {{count}}",
+        "concentration": "{{ticker}} représente {{pct}} % de ton portefeuille.",
+        "crypto": "Les cryptos représentent {{pct}} % de ton portefeuille ({{amount}}).",
+        "cashDrag": "{{pct}} % de ton patrimoine net est en liquidités/épargne ({{amount}}). Envisage de l’investir si ce n’est pas voulu.",
+        "mover": "{{ticker}} {{change}} % sur les 7 derniers jours.",
+        "leverage": "Les dettes représentent {{pct}} % du total des actifs ({{amount}})."
+      },
+      "pfCash": {
+        "title": "Liquidités du portefeuille",
+        "deposit": "+ Déposer",
+        "withdraw": "Retirer",
+        "negative": "Négatif. Dépose des liquidités pour couvrir tes achats.",
+        "depositHead": "Dépôt du compte → portefeuille",
+        "withdrawHead": "Retrait du portefeuille → compte",
+        "amount": "Montant ({{currency}})",
+        "noAccount": "Aucun compte liquide",
+        "depositBtn": "Déposer"
+      }
+    }
+  },
+  "pt": {
+    "fin": {
+      "pfChart": {
+        "title": "Valor da carteira",
+        "r30d": "30 D",
+        "r90d": "90 D",
+        "r365d": "365 D",
+        "rAll": "Tudo",
+        "noHistory": "Ainda não há histórico. Atualize uma vez por dia para começar a montar um gráfico.",
+        "fewSnapshots": "Registros até agora: {{count}}. Volte amanhã."
+      },
+      "pfInsights": {
+        "title": "Observações",
+        "count": "Observações: {{count}}",
+        "concentration": "{{ticker}} é {{pct}}% da sua carteira.",
+        "crypto": "Cripto é {{pct}}% da sua carteira ({{amount}}).",
+        "cashDrag": "{{pct}}% do patrimônio líquido está em dinheiro/poupança ({{amount}}). Considere investir se isso não for intencional.",
+        "mover": "{{ticker}} {{change}}% nos últimos 7 dias.",
+        "leverage": "Os passivos são {{pct}}% dos ativos totais ({{amount}})."
+      },
+      "pfCash": {
+        "title": "Caixa da carteira",
+        "deposit": "+ Depositar",
+        "withdraw": "Sacar",
+        "negative": "Negativo. Deposite dinheiro para cobrir suas compras.",
+        "depositHead": "Depósito da conta → carteira",
+        "withdrawHead": "Saque da carteira → conta",
+        "amount": "Valor ({{currency}})",
+        "noAccount": "Nenhuma conta líquida",
+        "depositBtn": "Depositar"
+      }
+    }
+  },
+  "id": {
+    "fin": {
+      "pfChart": {
+        "title": "Nilai portofolio",
+        "r30d": "30 H",
+        "r90d": "90 H",
+        "r365d": "365 H",
+        "rAll": "Semua",
+        "noHistory": "Belum ada riwayat. Segarkan sekali sehari untuk mulai membangun grafik.",
+        "fewSnapshots": "Jumlah cuplikan sejauh ini: {{count}}. Kembali lagi besok."
+      },
+      "pfInsights": {
+        "title": "Wawasan",
+        "count": "Pengamatan: {{count}}",
+        "concentration": "{{ticker}} adalah {{pct}}% dari portofoliomu.",
+        "crypto": "Kripto adalah {{pct}}% dari portofoliomu ({{amount}}).",
+        "cashDrag": "{{pct}}% kekayaan bersih ada di kas/tabungan ({{amount}}). Pertimbangkan untuk menginvestasikannya jika ini tidak disengaja.",
+        "mover": "{{ticker}} {{change}}% dalam 7 hari terakhir.",
+        "leverage": "Liabilitas adalah {{pct}}% dari total aset ({{amount}})."
+      },
+      "pfCash": {
+        "title": "Kas portofolio",
+        "deposit": "+ Setor",
+        "withdraw": "Tarik",
+        "negative": "Negatif. Setor kas untuk menutup pembelianmu.",
+        "depositHead": "Setor dari akun → portofolio",
+        "withdrawHead": "Tarik dari portofolio → akun",
+        "amount": "Jumlah ({{currency}})",
+        "noAccount": "Tidak ada akun likuid",
+        "depositBtn": "Setor"
+      }
+    }
+  },
+  "hi": {
+    "fin": {
+      "pfChart": {
+        "title": "पोर्टफ़ोलियो मूल्य",
+        "r30d": "30 दि",
+        "r90d": "90 दि",
+        "r365d": "365 दि",
+        "rAll": "सभी",
+        "noHistory": "अभी कोई इतिहास नहीं। चार्ट बनाना शुरू करने के लिए दिन में एक बार रीफ़्रेश करें।",
+        "fewSnapshots": "अब तक के स्नैपशॉट: {{count}}। कल फिर आएँ।"
+      },
+      "pfInsights": {
+        "title": "अंतर्दृष्टि",
+        "count": "अवलोकन: {{count}}",
+        "concentration": "{{ticker}} आपके पोर्टफ़ोलियो का {{pct}}% है।",
+        "crypto": "क्रिप्टो आपके पोर्टफ़ोलियो का {{pct}}% है ({{amount}})।",
+        "cashDrag": "कुल संपत्ति का {{pct}}% नकद/बचत में है ({{amount}})। अगर यह जानबूझकर नहीं है तो इसे निवेश करने पर विचार करें।",
+        "mover": "{{ticker}} पिछले 7 दिनों में {{change}}%।",
+        "leverage": "देनदारियाँ कुल परिसंपत्तियों का {{pct}}% हैं ({{amount}})।"
+      },
+      "pfCash": {
+        "title": "पोर्टफ़ोलियो नकद",
+        "deposit": "+ जमा करें",
+        "withdraw": "निकालें",
+        "negative": "ऋणात्मक। अपनी खरीद पूरी करने के लिए नकद जमा करें।",
+        "depositHead": "खाते से जमा → पोर्टफ़ोलियो",
+        "withdrawHead": "पोर्टफ़ोलियो से निकासी → खाता",
+        "amount": "राशि ({{currency}})",
+        "noAccount": "कोई तरल खाता नहीं",
+        "depositBtn": "जमा करें"
+      }
+    }
+  },
+  "zh": {
+    "fin": {
+      "pfChart": {
+        "title": "投资组合价值",
+        "r30d": "30天",
+        "r90d": "90天",
+        "r365d": "365天",
+        "rAll": "全部",
+        "noHistory": "暂无历史记录。每天刷新一次即可开始生成图表。",
+        "fewSnapshots": "目前的快照数：{{count}}。明天再来看看。"
+      },
+      "pfInsights": {
+        "title": "洞察",
+        "count": "观察：{{count}}",
+        "concentration": "{{ticker}} 占你投资组合的 {{pct}}%。",
+        "crypto": "加密货币占你投资组合的 {{pct}}%（{{amount}}）。",
+        "cashDrag": "净资产的 {{pct}}% 是现金/储蓄（{{amount}}）。如果这不是有意为之，可以考虑投资。",
+        "mover": "{{ticker}} 过去 7 天 {{change}}%。",
+        "leverage": "负债占总资产的 {{pct}}%（{{amount}}）。"
+      },
+      "pfCash": {
+        "title": "投资组合现金",
+        "deposit": "+ 存入",
+        "withdraw": "取出",
+        "negative": "为负数。请存入现金以支付你的买入。",
+        "depositHead": "从账户存入 → 投资组合",
+        "withdrawHead": "从投资组合取出 → 账户",
+        "amount": "金额（{{currency}}）",
+        "noAccount": "没有流动账户",
+        "depositBtn": "存入"
+      }
+    }
+  },
+  "ar": {
+    "fin": {
+      "pfChart": {
+        "title": "قيمة المحفظة",
+        "r30d": "30 ي",
+        "r90d": "90 ي",
+        "r365d": "365 ي",
+        "rAll": "الكل",
+        "noHistory": "لا يوجد سجل بعد. حدّث مرة يوميًا لبدء إنشاء الرسم البياني.",
+        "fewSnapshots": "اللقطات حتى الآن: {{count}}. عد غدًا."
+      },
+      "pfInsights": {
+        "title": "رؤى",
+        "count": "الملاحظات: {{count}}",
+        "concentration": "{{ticker}} يمثل {{pct}}% من محفظتك.",
+        "crypto": "العملات المشفرة تمثل {{pct}}% من محفظتك ({{amount}}).",
+        "cashDrag": "{{pct}}% من صافي ثروتك نقد/مدخرات ({{amount}}). فكّر في استثماره إن لم يكن ذلك مقصودًا.",
+        "mover": "{{ticker}} {{change}}% خلال آخر 7 أيام.",
+        "leverage": "الالتزامات تمثل {{pct}}% من إجمالي الأصول ({{amount}})."
+      },
+      "pfCash": {
+        "title": "نقد المحفظة",
+        "deposit": "+ إيداع",
+        "withdraw": "سحب",
+        "negative": "سالب. أودِع نقدًا لتغطية مشترياتك.",
+        "depositHead": "إيداع من الحساب ← المحفظة",
+        "withdrawHead": "سحب من المحفظة ← الحساب",
+        "amount": "المبلغ ({{currency}})",
+        "noAccount": "لا يوجد حساب سائل",
+        "depositBtn": "إيداع"
+      }
+    }
+  }
+}

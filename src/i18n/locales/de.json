@@ -103,7 +103,11 @@
       "bone": "Knochenmasse",
       "muscle": "Muskelmasse",
       "bodyAge": "Körperalter"
-    }
+    },
+    "durH": "{{h}} Std.",
+    "durHM": "{{h}} Std. {{m}} Min.",
+    "durM": "{{m}} Min.",
+    "studyOfTarget": "{{done}} von {{target}} diese Woche"
   },
   "auth": {
     "bio": {
@@ -1231,7 +1235,11 @@
     "workoutTarget": "Trainings pro Woche",
     "workoutTargetSub": "Dein normales Ziel. Gilt ab dieser Woche — frühere Wochen behalten ihres.",
     "workoutTargetLess": "Eins weniger",
-    "workoutTargetMore": "Eins mehr"
+    "workoutTargetMore": "Eins mehr",
+    "studyTarget": "Lernzeit pro Woche",
+    "studyTargetSub": "Dein übliches Ziel. Gilt ab dieser Woche — vergangene Wochen behalten ihres.",
+    "studyTargetLess": "Eine halbe Stunde weniger",
+    "studyTargetMore": "Eine halbe Stunde mehr"
   },
   "weeklyReview": {
     "deadlines": "Prüfungen und Fristen",

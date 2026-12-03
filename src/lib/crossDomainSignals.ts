@@ -27,7 +27,7 @@ import type { StudySession } from '../types/studies';
 import type { Transaction, BudgetCategory } from '../types/finance';
 import type { Habit, HabitCompletion } from '../types/habits';
 import { isEligibleOn, dateKey } from './habitStreaks';
-import { type LifeProfile, type DomainKey, weeklyTargetFor } from './lifeProfile';
+import { type LifeProfile, type DomainKey, weeklyTargetFor, studyTargetFor } from './lifeProfile';
 import { parseDateLocal } from '@/utils/formatters';
 
 // ─── Week bucketing ─────────────────────────────────────────────────────
@@ -428,8 +428,10 @@ const DOMAIN_TO_SUBSCORE: Record<DomainKey, keyof Pick<LifeScore, 'workouts' | '
 // `DEFAULT_WEEKLY_WORKOUT_TARGET` there, so a profile that never set one scores
 // exactly as it did before.
 
-/** Weekly study minutes that score 100. */
-const WEEKLY_STUDY_TARGET_MINUTES = 240;
+// v1.23 (NCC#360) — the weekly study target (was the constant 240) moved to
+// the Life Profile too, resolved per week by `studyTargetFor`. Its default is
+// still 240 (`DEFAULT_WEEKLY_STUDY_TARGET_MINUTES`), so nobody's score changes
+// until they set one.
 
 /**
  * Fraction of the week that has elapsed, counting today as a whole day, so
@@ -451,7 +453,8 @@ function weekElapsedFraction(today: Date = new Date()): number {
  * Targets (chosen to feel attainable but not trivial):
  *   - workouts: 3 sessions/week → 100, pace-adjusted for the in-progress week
  *               via `opts.paceFraction` (see below)
- *   - study   : 240 minutes/week → 100
+ *   - study   : the profile's minutes/week (default 240) → 100, pace-adjusted
+ *               like workouts
  *   - habits  : hit ratio 80% → 100
  *   - budget  : adherence ratio ≤ 1.0 → 100, 1.2 → 0 (linear between)
  *   - work    : supplied by computeWorkScore (opts.workScore), 0 when absent
@@ -514,9 +517,13 @@ function lifeScoreForWeek(
   // not at 29%. Past weeks pass no paceFraction and keep scoring against the
   // full target. The v1.8 braindump only named Fitness, so this was left then;
   // the plumbing it needs already exists.
-  const expectedMinutes = WEEKLY_STUDY_TARGET_MINUTES * pace;
+  //
+  // v1.23 (NCC#360) — per-user and per-week, resolved from the scored week
+  // like the workout target above.
+  const studyTarget = studyTargetFor(opts?.profile, study.weekStart);
+  const expectedMinutes = studyTarget * pace;
   const studyScore =
-    study.totalMinutes >= WEEKLY_STUDY_TARGET_MINUTES
+    study.totalMinutes >= studyTarget
       ? 100
       : Math.min(100, (study.totalMinutes / expectedMinutes) * 100);
   const habitsScore = habits.hitRatio != null ? habits.hitRatio * 100 : 0;

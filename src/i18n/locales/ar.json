@@ -178,7 +178,11 @@
       "bone": "كتلة العظام",
       "muscle": "كتلة العضلات",
       "bodyAge": "عمر الجسم"
-    }
+    },
+    "durH": "{{h}} س",
+    "durHM": "{{h}} س {{m}} د",
+    "durM": "{{m}} د",
+    "studyOfTarget": "{{done}} من {{target}} هذا الأسبوع"
   },
   "onboarding": {
     "welcomeTitle": "لنُعِدّ نظام تشغيل حياتك",
@@ -227,7 +231,11 @@
     "workoutTarget": "التمارين في الأسبوع",
     "workoutTargetSub": "هدفك المعتاد. يسري من هذا الأسبوع — والأسابيع السابقة تحتفظ بهدفها.",
     "workoutTargetLess": "واحد أقل",
-    "workoutTargetMore": "واحد أكثر"
+    "workoutTargetMore": "واحد أكثر",
+    "studyTarget": "وقت الدراسة في الأسبوع",
+    "studyTargetSub": "هدفك المعتاد. يسري من هذا الأسبوع — تحتفظ الأسابيع السابقة بأهدافها.",
+    "studyTargetLess": "نصف ساعة أقل",
+    "studyTargetMore": "نصف ساعة أكثر"
   },
   "goalTypes": {
     "net_worth": "صافي الثروة",

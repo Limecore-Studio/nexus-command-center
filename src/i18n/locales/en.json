@@ -103,7 +103,11 @@
       "bone": "Bone mass",
       "muscle": "Muscle mass",
       "bodyAge": "Body age"
-    }
+    },
+    "durH": "{{h}} h",
+    "durHM": "{{h}} h {{m}} min",
+    "durM": "{{m}} min",
+    "studyOfTarget": "{{done}} of {{target}} this week"
   },
   "auth": {
     "bio": {
@@ -1231,7 +1235,11 @@
     "workoutTarget": "Workouts per week",
     "workoutTargetSub": "Your normal target. Applies from this week on — past weeks keep theirs.",
     "workoutTargetLess": "One fewer",
-    "workoutTargetMore": "One more"
+    "workoutTargetMore": "One more",
+    "studyTarget": "Study time per week",
+    "studyTargetSub": "Your normal target. Applies from this week on — past weeks keep theirs.",
+    "studyTargetLess": "Half an hour less",
+    "studyTargetMore": "Half an hour more"
   },
   "weeklyReview": {
     "deadlines": "Exams and deadlines",

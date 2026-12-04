@@ -45,6 +45,8 @@ const ROUTES = Object.freeze([
   { prefix: '/cg/', upstream: 'https://api.coingecko.com', pathPrefix: '/api/v3/' },
   { prefix: '/fx/', upstream: 'https://open.er-api.com' },
   { prefix: '/ecb-api/', upstream: 'https://data-api.ecb.europa.eu' },
+  // v1.23 (NCC#361): fed funds. Reference rates only, as the web rewrite.
+  { prefix: '/nyfed/', upstream: 'https://markets.newyorkfed.org', pathPrefix: '/api/rates/' },
 ]);
 
 const FORWARDED_HEADERS = Object.freeze(['accept', 'accept-language', 'x-finnhub-token']);

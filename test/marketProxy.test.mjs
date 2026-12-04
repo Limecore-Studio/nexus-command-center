@@ -69,6 +69,15 @@ describe('mapProxyRequest: anything else is not a proxy request', () => {
     }
   });
 
+  it('the New York Fed route stays under api/rates (NCC#361)', () => {
+    expect(target('/nyfed/api/rates/unsecured/effr/search.json?startDate=2025-12-03&endDate=2026-12-03'))
+      .toBe('https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2025-12-03&endDate=2026-12-03');
+    expect(mapProxyRequest(at('/nyfed/api/rates/../../api/marketshare/x'))).toBeNull();
+    expect(mapProxyRequest(at('/nyfed/api/pd/x'))).toBeNull();
+    expect(mapProxyRequest(at('/nyfed/'))).toBeNull();
+    expect(mapProxyRequest(at('/nyfed@evil.example/api/rates/x'))).toBeNull();
+  });
+
   it('CoinGecko stays under api/v3, as the web function does', () => {
     expect(mapProxyRequest(at('/cg/api/v3/ping'))).not.toBeNull();
     expect(mapProxyRequest(at('/cg/api/v4/x'))).toBeNull();

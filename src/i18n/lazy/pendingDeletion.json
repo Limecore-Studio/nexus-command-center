@@ -1,0 +1,102 @@
+{
+  "en": {
+    "pendingDeletion": {
+      "title": "Your account will be deleted on {{date}}.",
+      "body": "Your account and its data in all three apps will be erased then. If you didn’t ask for this, or you’ve changed your mind, cancel it now.",
+      "cancel": "Cancel deletion",
+      "cancelling": "Cancelling…",
+      "cancelled": "Deletion cancelled. Your account stays.",
+      "cancelFailed": "Could not cancel the deletion: {{msg}}"
+    }
+  },
+  "fi": {
+    "pendingDeletion": {
+      "title": "Tilisi poistetaan {{date}}.",
+      "body": "Silloin tilisi ja sen tiedot kaikissa kolmessa sovelluksessa poistetaan. Jos et pyytänyt tätä tai muutit mielesi, peru poisto nyt.",
+      "cancel": "Peru poisto",
+      "cancelling": "Perutaan…",
+      "cancelled": "Poisto peruttu. Tilisi säilyy.",
+      "cancelFailed": "Poistoa ei voitu perua: {{msg}}"
+    }
+  },
+  "fr": {
+    "pendingDeletion": {
+      "title": "Votre compte sera supprimé le {{date}}.",
+      "body": "Votre compte et ses données dans les trois applications seront alors effacés. Si vous ne l’avez pas demandé, ou si vous avez changé d’avis, annulez maintenant.",
+      "cancel": "Annuler la suppression",
+      "cancelling": "Annulation…",
+      "cancelled": "Suppression annulée. Votre compte est conservé.",
+      "cancelFailed": "Impossible d’annuler la suppression : {{msg}}"
+    }
+  },
+  "de": {
+    "pendingDeletion": {
+      "title": "Dein Konto wird am {{date}} gelöscht.",
+      "body": "Dann werden dein Konto und seine Daten in allen drei Apps gelöscht. Wenn du das nicht angefordert hast oder es dir anders überlegt hast, brich die Löschung jetzt ab.",
+      "cancel": "Löschung abbrechen",
+      "cancelling": "Wird abgebrochen…",
+      "cancelled": "Löschung abgebrochen. Dein Konto bleibt bestehen.",
+      "cancelFailed": "Die Löschung konnte nicht abgebrochen werden: {{msg}}"
+    }
+  },
+  "es": {
+    "pendingDeletion": {
+      "title": "Tu cuenta se borrará el {{date}}.",
+      "body": "Ese día se borrarán tu cuenta y sus datos en las tres apps. Si no lo pediste, o has cambiado de opinión, cancélalo ahora.",
+      "cancel": "Cancelar el borrado",
+      "cancelling": "Cancelando…",
+      "cancelled": "Borrado cancelado. Tu cuenta se mantiene.",
+      "cancelFailed": "No se pudo cancelar el borrado: {{msg}}"
+    }
+  },
+  "zh": {
+    "pendingDeletion": {
+      "title": "你的账户将于 {{date}} 删除。",
+      "body": "届时你的账户及其在三个应用中的数据都将被删除。如果这不是你本人的请求，或者你改变了主意，请现在取消。",
+      "cancel": "取消删除",
+      "cancelling": "正在取消…",
+      "cancelled": "已取消删除。你的账户将保留。",
+      "cancelFailed": "无法取消删除：{{msg}}"
+    }
+  },
+  "hi": {
+    "pendingDeletion": {
+      "title": "आपका खाता {{date}} को हटा दिया जाएगा।",
+      "body": "तब तीनों ऐप्स में आपका खाता और उसका डेटा मिटा दिया जाएगा। अगर आपने यह अनुरोध नहीं किया था, या आपका इरादा बदल गया है, तो इसे अभी रद्द करें।",
+      "cancel": "हटाना रद्द करें",
+      "cancelling": "रद्द किया जा रहा है…",
+      "cancelled": "हटाना रद्द हो गया। आपका खाता बना रहेगा।",
+      "cancelFailed": "हटाना रद्द नहीं हो सका: {{msg}}"
+    }
+  },
+  "pt": {
+    "pendingDeletion": {
+      "title": "Sua conta será excluída em {{date}}.",
+      "body": "Nessa data, sua conta e os dados dela nos três aplicativos serão apagados. Se você não pediu isso, ou mudou de ideia, cancele agora.",
+      "cancel": "Cancelar exclusão",
+      "cancelling": "Cancelando…",
+      "cancelled": "Exclusão cancelada. Sua conta continua ativa.",
+      "cancelFailed": "Não foi possível cancelar a exclusão: {{msg}}"
+    }
+  },
+  "id": {
+    "pendingDeletion": {
+      "title": "Akun Anda akan dihapus pada {{date}}.",
+      "body": "Pada tanggal itu, akun Anda dan datanya di ketiga aplikasi akan dihapus. Jika Anda tidak memintanya, atau berubah pikiran, batalkan sekarang.",
+      "cancel": "Batalkan penghapusan",
+      "cancelling": "Membatalkan…",
+      "cancelled": "Penghapusan dibatalkan. Akun Anda tetap ada.",
+      "cancelFailed": "Penghapusan tidak dapat dibatalkan: {{msg}}"
+    }
+  },
+  "ar": {
+    "pendingDeletion": {
+      "title": "سيُحذف حسابك في {{date}}.",
+      "body": "في ذلك اليوم سيُمحى حسابك وبياناته في التطبيقات الثلاثة. إذا لم تطلب ذلك، أو غيّرت رأيك، فألغِ الحذف الآن.",
+      "cancel": "إلغاء الحذف",
+      "cancelling": "جارٍ الإلغاء…",
+      "cancelled": "تم إلغاء الحذف. سيبقى حسابك.",
+      "cancelFailed": "تعذّر إلغاء الحذف: {{msg}}"
+    }
+  }
+}

@@ -1,12 +1,13 @@
 // Markets store — v1.4. In-memory only (no Dexie, no cloud). Holds the macro
 // snapshot rendered by the Finance → Markets segment: global indices, EUR FX
 // pairs, central-bank / benchmark rates, and commodities. Data is fetched at
-// runtime from Yahoo Finance (via the existing CapacitorHttp-backed layer) and
-// the ECB Data Portal. Refreshes are gated to once per 5 minutes.
+// runtime from Yahoo Finance (via the existing CapacitorHttp-backed layer), the
+// ECB Data Portal and the New York Fed (api/rates.ts). Refreshes are gated to once per 5 minutes.
 
 import { create } from 'zustand';
 import { Capacitor, CapacitorHttp } from '@capacitor/core';
-import { getYahooQuote, getYahooSparkline } from '../api/yahoo';
+import { getYahooQuote, getYahooSparkline, getYahooHistory } from '../api/yahoo';
+import { fetchEcbRate, fetchFedFunds, summariseRate, type RateSummary } from '../api/rates';
 
 interface MarketIndex {
   ticker: string;
@@ -23,11 +24,19 @@ interface FxRateRow {
   spark: number[];
 }
 
-export interface MacroRate {
-  label: string; // 'ECB Deposit Rate'
-  value: number; // percentage, e.g. 3.25
-  /** Upper bound of the gauge's range, for the dot-fill proportion. */
-  rangeMax: number;
+// v1.23 (NCC#361) — rows are keyed (the UI translates the label) and carry a
+// 1-month change in percentage points plus about a year of history.
+export type MacroRateKey =
+  | 'ecbDeposit'
+  | 'fedFunds'
+  | 'euribor3m'
+  | 'euribor6m'
+  | 'euribor12m'
+  | 'bund10y'
+  | 'us10y';
+
+export interface MacroRate extends RateSummary {
+  key: MacroRateKey;
 }
 
 export interface Commodity {
@@ -81,19 +90,6 @@ const COMMODITY_DEFS: Array<{ ticker: string; label: string }> = [
   { ticker: 'GC=F', label: 'Gold' },
 ];
 
-// ── ECB Data Portal — deposit facility rate + 10Y Bund yield ───────────────
-// Free REST, no auth. Native hits the host directly (CapacitorHttp bypasses
-// CORS); web dev goes through the /ecb-api Vite proxy. Best-effort: any failure
-// just omits that rate row.
-const ECB_BASE = Capacitor.isNativePlatform()
-  ? 'https://data-api.ecb.europa.eu'
-  : '/ecb-api';
-
-const ECB_SERIES = {
-  deposit: '/service/data/FM/B.U2.EUR.4F.KR.DFR.LEV?format=jsondata&lastNObservations=1',
-  bund: '/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y?format=jsondata&lastNObservations=1',
-};
-
 // ── CNN Fear & Greed Index ─────────────────────────────────────────────────
 // Unofficial but stable public endpoint powering CNN's own dashboard. Returns
 // the current composite score (0–100) + a categorical rating. Native only —
@@ -137,41 +133,24 @@ function ratingFromScore(s: number): string {
   return 'Extreme Greed';
 }
 
-async function fetchEcbLatest(pathSuffix: string): Promise<number | null> {
-  const url = `${ECB_BASE}${pathSuffix}`;
-  try {
-    let body: unknown;
-    if (Capacitor.isNativePlatform()) {
-      const res = await CapacitorHttp.request({
-        method: 'GET',
-        url,
-        headers: { Accept: 'application/json' },
-        connectTimeout: 8000,
-        readTimeout: 8000,
-      });
-      if (res.status >= 400) return null;
-      body = typeof res.data === 'string' ? JSON.parse(res.data) : res.data;
-    } else {
-      const resp = await fetch(url, { headers: { Accept: 'application/json' } });
-      if (!resp.ok) return null;
-      body = await resp.json();
-    }
-    // jsondata shape: dataSets[0].series[<key>].observations[<idx>][0] = value.
-    const data = body as {
-      dataSets?: Array<{ series?: Record<string, { observations?: Record<string, Array<number | null>> }> }>;
-    };
-    const series = data.dataSets?.[0]?.series;
-    if (!series) return null;
-    const firstSeries = series[Object.keys(series)[0]];
-    const obs = firstSeries?.observations;
-    if (!obs) return null;
-    const firstObs = obs[Object.keys(obs)[0]];
-    const value = firstObs?.[0];
-    return typeof value === 'number' && isFinite(value) ? value : null;
-  } catch {
-    return null;
+/** US 10Y: today's quote on top of Yahoo's 6-month daily history (^TNX). */
+async function fetchUs10y(force?: boolean): Promise<RateSummary | null> {
+  const [quote, history] = await Promise.all([
+    getYahooQuote('^TNX', { force }).catch(() => null),
+    getYahooHistory('^TNX', { force }).catch(() => null),
+  ]);
+  const points = (history ?? []).map((bar) => ({
+    date: new Date(bar.t * 1000).toISOString().slice(0, 10),
+    value: bar.close,
+  }));
+  if (quote && Number.isFinite(quote.quote.c)) {
+    points.push({ date: new Date().toISOString().slice(0, 10), value: quote.quote.c });
   }
+  return summariseRate(points);
 }
+
+/** Display order: policy rates, then what loans follow, then long yields. */
+const RATE_ORDER: MacroRateKey[] = ['ecbDeposit', 'fedFunds', 'euribor3m', 'euribor6m', 'euribor12m', 'bund10y', 'us10y'];
 
 export const useMarketsStore = create<MarketsState>((set, get) => ({
   indices: [],
@@ -204,7 +183,7 @@ export const useMarketsStore = create<MarketsState>((set, get) => ({
     };
 
     try {
-      const [indexRows, fxRows, commodityRows, treasury, ecbDeposit, ecbBund, vix, fearGreed] = await Promise.all([
+      const [indexRows, fxRows, commodityRows, rateRows, vix, fearGreed] = await Promise.all([
         Promise.all(INDEX_DEFS.map(async (d) => {
           const r = await loadQuote(d.ticker);
           return r ? { ticker: d.ticker, label: d.label, price: r.quote.c, changePercent: r.quote.dp, spark: r.spark } : null;
@@ -217,9 +196,18 @@ export const useMarketsStore = create<MarketsState>((set, get) => ({
           const r = await loadQuote(d.ticker);
           return r ? { label: d.label, price: r.quote.c, currency: r.currency || 'USD', changePercent: r.quote.dp, spark: r.spark } : null;
         })),
-        loadQuote('^TNX'),
-        fetchEcbLatest(ECB_SERIES.deposit),
-        fetchEcbLatest(ECB_SERIES.bund),
+        // v1.23 (NCC#361) — best-effort per row, like everything else here.
+        Promise.all(
+          RATE_ORDER.map(async (key): Promise<MacroRate | null> => {
+            const r =
+              key === 'fedFunds'
+                ? await fetchFedFunds()
+                : key === 'us10y'
+                  ? await fetchUs10y(opts.force)
+                  : await fetchEcbRate(key);
+            return r ? { key, ...r } : null;
+          }),
+        ),
         // v1.7 — VIX (Yahoo) + CNN Fear & Greed. Best-effort; each null on failure.
         loadQuote('^VIX'),
         fetchFearGreed(),
@@ -229,10 +217,7 @@ export const useMarketsStore = create<MarketsState>((set, get) => ({
       const fxRates = fxRows.filter((x): x is FxRateRow => x != null);
       const commodities = commodityRows.filter((x): x is Commodity => x != null);
 
-      const macroRates: MacroRate[] = [];
-      if (ecbDeposit != null) macroRates.push({ label: 'ECB Deposit Rate', value: ecbDeposit, rangeMax: 5 });
-      if (ecbBund != null) macroRates.push({ label: '10Y Bund Yield', value: ecbBund, rangeMax: 5 });
-      if (treasury) macroRates.push({ label: 'US 10Y Treasury', value: treasury.quote.c, rangeMax: 6 });
+      const macroRates = rateRows.filter((x): x is MacroRate => x != null);
 
       const sentiment: SentimentGauge = {
         vix: vix ? { value: vix.quote.c, changePercent: vix.quote.dp } : null,

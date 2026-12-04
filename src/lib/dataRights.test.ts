@@ -5,13 +5,16 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 // so a session that cannot be refreshed no longer reads as a guest.
 
 const h = vi.hoisted(() => ({
-  session: null as null | { user: { id: string } },
+  session: null as null | { user: { id: string; email?: string } },
   sessionError: null as null | { message: string },
   hang: false,
   stored: null as null | object,
   invokeError: null as null | { message: string },
   invoked: 0,
   signOuts: [] as unknown[],
+  // v1.23 (limecore#136)
+  bodies: [] as unknown[],
+  invokeData: null as unknown,
 }));
 
 vi.mock('./supabase', () => ({
@@ -29,9 +32,10 @@ vi.mock('./supabase', () => ({
         },
       },
       functions: {
-        invoke: async () => {
+        invoke: async (_name: string, opts: { body: unknown }) => {
           h.invoked++;
-          return { error: h.invokeError };
+          h.bodies.push(opts.body);
+          return { data: h.invokeData, error: h.invokeError };
         },
       },
     };
@@ -58,7 +62,7 @@ vi.mock('@capacitor/preferences', () => ({
   },
 }));
 
-const { deleteAccount, downloadExport, exportableSetting, SESSION_CHECK_MS } = await import('./dataRights');
+const { deleteAccount, downloadExport, exportableSetting, SESSION_CHECK_MS, readEraseAfter } = await import('./dataRights');
 const { LAST_USER_KEY } = await import('./adoptionChoice');
 
 // navigator.onLine, switchable per test (Node has no navigator by default).
@@ -73,7 +77,10 @@ const clearLocal = async () => {
 
 beforeEach(() => {
   localStorage.clear();
-  Object.assign(h, { session: null, sessionError: null, hang: false, stored: null, invokeError: null, invoked: 0, signOuts: [] });
+  Object.assign(h, {
+    session: null, sessionError: null, hang: false, stored: null, invokeError: null, invoked: 0, signOuts: [],
+    bodies: [], invokeData: null,
+  });
   setOnline(true);
   wiped = 0;
 });
@@ -126,6 +133,55 @@ describe('deleteAccount', () => {
     await expect(deleteAccount({ clearLocal })).rejects.toThrow('boom');
     expect(wiped).toBe(0);
     expect(h.signOuts).toEqual([]);
+  });
+});
+
+describe('deleteAccount, scheduled deletion (limecore#136)', () => {
+  const user = { id: 'u1', email: 'a@example.com' };
+
+  it('sends { confirm, v: 2 } and nothing else', async () => {
+    h.session = { user };
+    await deleteAccount({ clearLocal });
+    expect(h.bodies).toEqual([{ confirm: true, v: 2 }]);
+  });
+
+  it('{ scheduled: true, erase_after }: wipes the device, signs out locally, and returns the date', async () => {
+    h.session = { user };
+    h.invokeData = { scheduled: true, erase_after: '2026-12-11T09:30:00+00:00' };
+    expect(await deleteAccount({ clearLocal })).toEqual({ deleted: 'scheduled', eraseAfter: '2026-12-11T09:30:00+00:00' });
+    expect(h.signOuts).toEqual([{ scope: 'local' }]);
+    expect(wiped).toBe(1);
+  });
+
+  it('{ scheduled: true } without a usable date still reads as scheduled', async () => {
+    h.session = { user };
+    h.invokeData = { scheduled: true };
+    expect(await deleteAccount({ clearLocal })).toEqual({ deleted: 'scheduled', eraseAfter: null });
+    h.invokeData = { scheduled: true, erase_after: 'soon' };
+    expect(await deleteAccount({ clearLocal })).toEqual({ deleted: 'scheduled', eraseAfter: null });
+  });
+
+  it('an older server answer (no scheduled flag) reads as an immediate delete', async () => {
+    h.session = { user };
+    h.invokeData = { success: true };
+    expect(await deleteAccount({ clearLocal })).toEqual({ deleted: 'account' });
+    h.invokeData = null;
+    expect(await deleteAccount({ clearLocal })).toEqual({ deleted: 'account' });
+  });
+
+  it('a server error wipes nothing and keeps the session', async () => {
+    h.session = { user };
+    h.invokeError = { message: 'boom' };
+    await expect(deleteAccount({ clearLocal })).rejects.toThrow('boom');
+    expect(wiped).toBe(0);
+    expect(h.signOuts).toEqual([]);
+  });
+
+  it('readEraseAfter accepts only a parseable time string', () => {
+    expect(readEraseAfter({ erase_after: '2026-12-11T09:30:00Z' })).toBe('2026-12-11T09:30:00Z');
+    expect(readEraseAfter({ erase_after: 12 })).toBeNull();
+    expect(readEraseAfter({ erase_after: 'nope' })).toBeNull();
+    expect(readEraseAfter(null)).toBeNull();
   });
 });
 

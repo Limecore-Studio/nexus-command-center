@@ -49,6 +49,7 @@ import {
   weeklyTargetFor,
   currentWeeklyTarget,
   withWeeklyTargetOverride,
+  studyTargetFor,
   MIN_WEEKLY_WORKOUT_TARGET,
   MAX_WEEKLY_WORKOUT_TARGET,
   type DomainKey,
@@ -56,6 +57,8 @@ import {
 import { dateKey } from '../lib/habitStreaks';
 import HabitsDashboardStrip from '../components/HabitsDashboardStrip';
 import { DOMAIN } from '../lib/themeColors';
+import { formatStudyDuration } from '../lib/studyDuration';
+import '../i18n/lazy/studyTarget'; // life.dur*, lifeProfile.studyTarget* (NCC#360)
 
 const TONE_BORDER: Record<Insight['tone'], string> = {
   positive: 'border-success/40',
@@ -121,6 +124,9 @@ export default function Life() {
   const thisWeekKey = dateKey(startOfWeek(new Date()));
   const weekTarget = weeklyTargetFor(profile, thisWeekKey);
   const baselineTarget = currentWeeklyTarget(profile);
+  // v1.23 (NCC#360) — the study target this week's sub-score is measured
+  // against, shown under it so the 100% isn't a mystery.
+  const studyTarget = studyTargetFor(profile, thisWeekKey);
   const onWeekTarget = (next: number) => {
     // Setting it back to the baseline clears the override rather than storing a
     // redundant entry, so the map only ever holds genuine exceptions.
@@ -301,7 +307,12 @@ export default function Life() {
                             ? workStats.daysLoggedThisWeek > 0
                               ? t('life.avgRating', { avg: workStats.weeklyRatingAvg.toFixed(1), count: workStats.daysLoggedThisWeek, unit: workStats.daysLoggedThisWeek === 1 ? t('life.day') : t('life.days') })
                               : t('life.noRatingsYet')
-                            : undefined
+                            : k === 'studies'
+                              ? t('life.studyOfTarget', {
+                                  done: formatStudyDuration(report.weeks.study[0]?.totalMinutes ?? 0, t),
+                                  target: formatStudyDuration(studyTarget, t),
+                                })
+                              : undefined
                       }
                     />
                   );

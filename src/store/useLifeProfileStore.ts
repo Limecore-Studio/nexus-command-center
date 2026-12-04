@@ -17,7 +17,7 @@ import { useSessionStore } from './useSessionStore';
 import {
   type LifeProfile,
   STUDENT_PROFILE,
-  presetProfile,
+  presetKeepingTargets,
   sanitiseLifeProfile,
   validateLifeProfile,
 } from '../lib/lifeProfile';
@@ -124,6 +124,7 @@ export const useLifeProfileStore = create<LifeProfileStore>((set, get) => ({
   },
 
   async resetToPreset(preset) {
-    await get().setProfile(presetProfile(preset));
+    // NCC#363 — a preset changes the domain mix, not the user's targets.
+    await get().setProfile(presetKeepingTargets(preset, get().profile));
   },
 }));

@@ -23,14 +23,21 @@ import {
   type LifeProfile,
   type LifeProfilePreset,
   enabledDomains,
-  presetProfile,
+  presetKeepingTargets,
   withDomainEnabled,
   withWeight,
   MIN_WEEKLY_WORKOUT_TARGET,
   MAX_WEEKLY_WORKOUT_TARGET,
   currentWeeklyTarget,
   withWeeklyTarget,
+  MIN_WEEKLY_STUDY_TARGET_MINUTES,
+  MAX_WEEKLY_STUDY_TARGET_MINUTES,
+  STUDY_TARGET_STEP_MINUTES,
+  currentStudyTarget,
+  withStudyTarget,
 } from '../lib/lifeProfile';
+import { formatStudyDuration } from '../lib/studyDuration';
+import '../i18n/lazy/studyTarget'; // life.dur*, lifeProfile.studyTarget* (NCC#360)
 import { startOfWeek } from '../lib/crossDomainSignals';
 import { dateKey } from '../lib/habitStreaks';
 import Glyph from '../components/Glyph';
@@ -53,7 +60,6 @@ export default function LifeProfileSettings() {
   const { t } = useTranslation();
   const profile = useLifeProfileStore((s) => s.profile);
   const setProfile = useLifeProfileStore((s) => s.setProfile);
-  const resetToPreset = useLifeProfileStore((s) => s.resetToPreset);
 
   // Local working copy so slider drags feel instant; persistence is debounced.
   const [draft, setDraft] = useState<LifeProfile>(profile);
@@ -91,16 +97,25 @@ export default function LifeProfileSettings() {
     setDraft((d) => withWeeklyTarget(d, next, dateKey(startOfWeek(new Date()))));
   };
 
+  // v1.23 (NCC#360) — same rule for the study target.
+  const studyTarget = currentStudyTarget(draft);
+  const onStudyTarget = (next: number) => {
+    setDraft((d) => withStudyTarget(d, next, dateKey(startOfWeek(new Date()))));
+  };
+
   const onPreset = (preset: LifeProfilePreset) => {
     if (preset === 'custom') {
       // Seed a custom profile from the current weights (mark preset custom).
-      setDraft({ preset: 'custom', domains: { ...draft.domains } });
+      // NCC#363 — keep the targets; only the domain mix changes.
+      setDraft({ ...draft, preset: 'custom', domains: { ...draft.domains } });
       return;
     }
-    const next = presetProfile(preset);
+    // NCC#363 — from the draft, not the store, so a target changed in the last
+    // 400 ms (not yet persisted) survives the preset switch too.
+    const next = presetKeepingTargets(preset, draft);
     setDraft(next);
     lastPersisted.current = JSON.stringify(next);
-    void resetToPreset(preset);
+    void setProfile(next);
   };
 
   return (
@@ -226,6 +241,43 @@ export default function LifeProfileSettings() {
                 aria-label={t('lifeProfile.workoutTargetMore')}
                 disabled={workoutTarget >= MAX_WEEKLY_WORKOUT_TARGET}
                 onClick={() => onWorkoutTarget(workoutTarget + 1)}
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* v1.23 (NCC#360) — the study sub-score used to measure everyone
+            against a hardcoded 240 min/week. Same history rule as the workout
+            target above: applies from this week on. Half-hour steps. */}
+        <div className="card p-3">
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="text-sm">{t('lifeProfile.studyTarget')}</div>
+              <div className="text-[0.625rem] text-text-muted">
+                {t('lifeProfile.studyTargetSub')}
+              </div>
+            </div>
+            <div className="flex items-center gap-2 flex-shrink-0">
+              <button
+                type="button"
+                className="btn-ghost w-9 h-9 flex items-center justify-center text-lg leading-none"
+                aria-label={t('lifeProfile.studyTargetLess')}
+                disabled={studyTarget <= MIN_WEEKLY_STUDY_TARGET_MINUTES}
+                onClick={() => onStudyTarget(studyTarget - STUDY_TARGET_STEP_MINUTES)}
+              >
+                −
+              </button>
+              <span className="text-sm tabular-nums min-w-[4.5rem] text-center whitespace-nowrap" aria-live="polite">
+                {formatStudyDuration(studyTarget, t)}
+              </span>
+              <button
+                type="button"
+                className="btn-ghost w-9 h-9 flex items-center justify-center text-lg leading-none"
+                aria-label={t('lifeProfile.studyTargetMore')}
+                disabled={studyTarget >= MAX_WEEKLY_STUDY_TARGET_MINUTES}
+                onClick={() => onStudyTarget(studyTarget + STUDY_TARGET_STEP_MINUTES)}
               >
                 +
               </button>

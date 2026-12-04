@@ -1,0 +1,142 @@
+{
+  "en": {
+    "life": {
+      "durH": "{{h}} h",
+      "durHM": "{{h}} h {{m}} min",
+      "durM": "{{m}} min",
+      "studyOfTarget": "{{done}} of {{target}} this week"
+    },
+    "lifeProfile": {
+      "studyTarget": "Study time per week",
+      "studyTargetSub": "Your normal target. Applies from this week on — past weeks keep theirs.",
+      "studyTargetLess": "Half an hour less",
+      "studyTargetMore": "Half an hour more"
+    }
+  },
+  "fi": {
+    "life": {
+      "durH": "{{h}} h",
+      "durHM": "{{h}} h {{m}} min",
+      "durM": "{{m}} min",
+      "studyOfTarget": "{{done}} / {{target}} tällä viikolla"
+    },
+    "lifeProfile": {
+      "studyTarget": "Opiskeluaika viikossa",
+      "studyTargetSub": "Tavallinen tavoitteesi. Pätee tästä viikosta alkaen — menneet viikot pitävät omansa.",
+      "studyTargetLess": "Puoli tuntia vähemmän",
+      "studyTargetMore": "Puoli tuntia enemmän"
+    }
+  },
+  "de": {
+    "life": {
+      "durH": "{{h}} Std.",
+      "durHM": "{{h}} Std. {{m}} Min.",
+      "durM": "{{m}} Min.",
+      "studyOfTarget": "{{done}} von {{target}} diese Woche"
+    },
+    "lifeProfile": {
+      "studyTarget": "Lernzeit pro Woche",
+      "studyTargetSub": "Dein übliches Ziel. Gilt ab dieser Woche — vergangene Wochen behalten ihres.",
+      "studyTargetLess": "Eine halbe Stunde weniger",
+      "studyTargetMore": "Eine halbe Stunde mehr"
+    }
+  },
+  "es": {
+    "life": {
+      "durH": "{{h}} h",
+      "durHM": "{{h}} h {{m}} min",
+      "durM": "{{m}} min",
+      "studyOfTarget": "{{done}} de {{target}} esta semana"
+    },
+    "lifeProfile": {
+      "studyTarget": "Tiempo de estudio por semana",
+      "studyTargetSub": "Tu objetivo habitual. Se aplica desde esta semana; las semanas pasadas conservan el suyo.",
+      "studyTargetLess": "Media hora menos",
+      "studyTargetMore": "Media hora más"
+    }
+  },
+  "fr": {
+    "life": {
+      "durH": "{{h}} h",
+      "durHM": "{{h}} h {{m}} min",
+      "durM": "{{m}} min",
+      "studyOfTarget": "{{done}} sur {{target}} cette semaine"
+    },
+    "lifeProfile": {
+      "studyTarget": "Temps d’étude par semaine",
+      "studyTargetSub": "Votre objectif habituel. S’applique à partir de cette semaine — les semaines passées gardent le leur.",
+      "studyTargetLess": "Une demi-heure de moins",
+      "studyTargetMore": "Une demi-heure de plus"
+    }
+  },
+  "pt": {
+    "life": {
+      "durH": "{{h}} h",
+      "durHM": "{{h}} h {{m}} min",
+      "durM": "{{m}} min",
+      "studyOfTarget": "{{done}} de {{target}} esta semana"
+    },
+    "lifeProfile": {
+      "studyTarget": "Tempo de estudo por semana",
+      "studyTargetSub": "Sua meta habitual. Vale a partir desta semana — as semanas passadas mantêm a delas.",
+      "studyTargetLess": "Meia hora a menos",
+      "studyTargetMore": "Meia hora a mais"
+    }
+  },
+  "id": {
+    "life": {
+      "durH": "{{h}} jam",
+      "durHM": "{{h}} jam {{m}} mnt",
+      "durM": "{{m}} mnt",
+      "studyOfTarget": "{{done}} dari {{target}} minggu ini"
+    },
+    "lifeProfile": {
+      "studyTarget": "Waktu belajar per minggu",
+      "studyTargetSub": "Target biasamu. Berlaku mulai minggu ini — minggu lalu tetap memakai targetnya.",
+      "studyTargetLess": "Setengah jam lebih sedikit",
+      "studyTargetMore": "Setengah jam lebih banyak"
+    }
+  },
+  "hi": {
+    "life": {
+      "durH": "{{h}} घं",
+      "durHM": "{{h}} घं {{m}} मि",
+      "durM": "{{m}} मि",
+      "studyOfTarget": "इस सप्ताह {{target}} में से {{done}}"
+    },
+    "lifeProfile": {
+      "studyTarget": "प्रति सप्ताह पढ़ाई का समय",
+      "studyTargetSub": "आपका सामान्य लक्ष्य। इस सप्ताह से लागू — पिछले सप्ताह अपना लक्ष्य रखते हैं।",
+      "studyTargetLess": "आधा घंटा कम",
+      "studyTargetMore": "आधा घंटा ज़्यादा"
+    }
+  },
+  "zh": {
+    "life": {
+      "durH": "{{h}} 小时",
+      "durHM": "{{h}} 小时 {{m}} 分钟",
+      "durM": "{{m}} 分钟",
+      "studyOfTarget": "本周 {{done}} / {{target}}"
+    },
+    "lifeProfile": {
+      "studyTarget": "每周学习时间",
+      "studyTargetSub": "你的常规目标。从本周起生效——过去的周保留各自的目标。",
+      "studyTargetLess": "减少半小时",
+      "studyTargetMore": "增加半小时"
+    }
+  },
+  "ar": {
+    "life": {
+      "durH": "{{h}} س",
+      "durHM": "{{h}} س {{m}} د",
+      "durM": "{{m}} د",
+      "studyOfTarget": "{{done}} من {{target}} هذا الأسبوع"
+    },
+    "lifeProfile": {
+      "studyTarget": "وقت الدراسة في الأسبوع",
+      "studyTargetSub": "هدفك المعتاد. يسري من هذا الأسبوع — تحتفظ الأسابيع السابقة بأهدافها.",
+      "studyTargetLess": "نصف ساعة أقل",
+      "studyTargetMore": "نصف ساعة أكثر"
+    }
+  }
+}

@@ -14,7 +14,6 @@ import { selectAll } from './selectAll';
 import { exportAllowed, GUEST_ID } from './adoptionGate';
 import { readLastUserId } from './adoptionChoice';
 import { saveTextFile } from './saveFile';
-import { withCaptcha } from './captcha';
 import '../i18n/lazy/dataRights'; // settings.* and crash.* copy, loaded with this module
 
 const EXPORT_SCHEMA_VERSION = 1;
@@ -366,55 +365,32 @@ export async function downloadExport(user: { id: string; email?: string } | null
 export const SESSION_CHECK_MS = 8_000;
 export type DeleteResult =
   | { deleted: 'account' }
-  /** v1.23 (limecore#136): the server queued it for 7 days and emailed a cancel link. */
-  | { deleted: 'scheduled' }
+  /**
+   * v1.23 (limecore#136): the server recorded the request and erases the
+   * account after `eraseAfter` (ISO time; null if the answer had none). Until
+   * then, signing in to any Limecore app shows a Cancel banner.
+   */
+  | { deleted: 'scheduled'; eraseAfter: string | null }
   | { deleted: 'local' }
   | { deleted: 'nothing'; reason: 'signed-out' };
 
-/**
- * v1.23 (limecore#136): the re-check before deleting failed (wrong password,
- * rate limit, network). Nothing was sent and nothing was wiped. `cause` is the
- * auth error, for translateAuthError.
- */
-export class ReauthFailedError extends Error {
-  constructor(readonly cause: unknown) {
-    super('Re-authentication failed');
-  }
+/** v1.23 (limecore#136): `erase_after` from the answer, if it is a real time. */
+export function readEraseAfter(data: unknown): string | null {
+  const v = (data as { erase_after?: unknown } | null)?.erase_after;
+  return typeof v === 'string' && !Number.isNaN(Date.parse(v)) ? v : null;
 }
 
 /**
- * v1.23 (limecore#136): whether this account can prove itself with a password
- * here. Google-only accounts have no password, so they take the 7-day route.
- */
-export function canReauthWithPassword(
-  user: { email?: string | null; app_metadata?: { providers?: unknown }; identities?: Array<{ provider?: string }> } | null | undefined,
-): boolean {
-  if (!user?.email) return false;
-  const providers = user.app_metadata?.providers;
-  if (Array.isArray(providers) && providers.includes('email')) return true;
-  return (user.identities ?? []).some((i) => i.provider === 'email');
-}
-
-/**
- * v1.23 (limecore#136): delete-account now asks for proof of a fresh sign-in.
- * With `password`, we sign in again first (same account, same email) so the
- * server sees a sign-in from the last few minutes and erases at once. Without
- * it, or on an older server, the request is the same `{ confirm, v: 2 }` and
- * the server decides: a request without a fresh sign-in is queued for 7 days,
- * with a cancel link emailed to the account, and answers `{ scheduled: true }`.
- * Either way the device is wiped and signed out, as before; signing back in
- * during the 7 days still works if the user cancels.
+ * v1.23 (limecore#136): every delete-account request is now scheduled for
+ * 7 days. The server records it, emails the account a notice, and answers
+ * `{ scheduled: true, erase_after }`; cancelling happens in the apps (see
+ * lib/pendingDeletion). The body stays `{ confirm, v: 2 }`.
  *
- * An older delete-account (no `v` handling) answers as before and is read as an
- * immediate delete, so this ships safely before or after the server change.
+ * An older delete-account answers without `scheduled` and has already erased
+ * the account, so that still reads as an immediate delete. Either way the
+ * device is wiped and signed out.
  */
-export async function deleteAccount({
-  clearLocal,
-  password,
-}: {
-  clearLocal: () => Promise<void>;
-  password?: string;
-}): Promise<DeleteResult> {
+export async function deleteAccount({ clearLocal }: { clearLocal: () => Promise<void> }): Promise<DeleteResult> {
   let session = null;
   let sessionError = false;
   const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
@@ -450,15 +426,6 @@ export async function deleteAccount({
     return { deleted: 'local' };
   }
 
-  if (password !== undefined) {
-    const email = session.user?.email;
-    if (!email) throw new ReauthFailedError(new Error('This account has no email to check'));
-    const { error: authError } = await withCaptcha((captchaToken) =>
-      supabase.auth.signInWithPassword({ email, password, options: { captchaToken } }),
-    );
-    if (authError) throw new ReauthFailedError(authError);
-  }
-
   const { data, error } = await supabase.functions.invoke('delete-account', {
     body: { confirm: true, v: 2 },
   });
@@ -466,14 +433,15 @@ export async function deleteAccount({
   const scheduled = (data as { scheduled?: unknown } | null)?.scheduled === true;
 
   try {
-    // Local scope: the user row is already gone (or, when scheduled, the
-    // device is being handed back anyway), so a global sign-out would only
-    // fail or reach further than this device; this removes the stored session (Preferences on Android,
-    // which the local wipe does not reach) without a request.
+    // Local scope: the user row is already gone (or, when scheduled, this
+    // device is being handed back), so a global sign-out would only fail or
+    // reach further than this device. This removes the stored session
+    // (Preferences on Android, which the local wipe does not reach) without a
+    // request.
     await supabase.auth.signOut({ scope: 'local' });
   } catch {
-    /* not fatal: the account is deleted either way */
+    /* not fatal: the request is recorded either way */
   }
   await clearLocal();
-  return scheduled ? { deleted: 'scheduled' } : { deleted: 'account' };
+  return scheduled ? { deleted: 'scheduled', eraseAfter: readEraseAfter(data) } : { deleted: 'account' };
 }

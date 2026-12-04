@@ -12,18 +12,12 @@
       "exportFailed": "Export failed: {{msg}}",
       "deleteAccount": "Delete my account",
       "deletingAccount": "Deleting…",
-      "deleteAccountNote": "Erases your account and all its data, in all three apps, irreversibly. With your password it happens at once; otherwise it is scheduled for 7 days later and we email you a link to cancel it.",
-      "deleteAccountConfirm1": "Delete your account and everything in it? This cannot be undone.",
+      "deleteAccountNote": "Erases your account and all its data, in all three apps. The deletion happens 7 days after you ask, and we email you a notice. To cancel, sign in to any Limecore app within those 7 days and tap Cancel deletion.",
+      "deleteAccountConfirm1": "Delete your account and everything in it? After 7 days this cannot be undone.",
       "deleteAccountConfirm2": "Last check — this also erases your LimeLog and StudyDesk data. Continue?",
       "deleteAccountFailed": "Deletion failed: {{msg}}",
-      "deleteReauthTitle": "Confirm it’s you",
-      "deleteReauthBody": "Enter the password for {{email}} to delete your account now.",
-      "deletePasswordLabel": "Password",
-      "deleteNow": "Delete now",
-      "deleteLater": "No password? Delete in 7 days instead",
-      "deleteLaterConfirm": "Without a password check, your account is deleted 7 days from now. We’ll email you a link to cancel it until then. This device is cleared and signed out now. Continue?",
-      "deleteWrongPassword": "That password didn’t work. Nothing was deleted.",
-      "deleteScheduledDone": "Deletion scheduled. Your account and its data in all three apps will be erased in 7 days. Check your email for a link to cancel. This device has been cleared and signed out."
+      "deleteScheduledDone": "Deletion scheduled for {{date}}. We emailed you. Sign in within 7 days to cancel. This device has been cleared and signed out.",
+      "deleteScheduledDoneNoDate": "Deletion scheduled for 7 days from now. We emailed you. Sign in within 7 days to cancel. This device has been cleared and signed out."
     },
     "crash": {
       "exportFailed": "Could not save the export. Try again"
@@ -42,18 +36,12 @@
       "exportFailed": "Vienti epäonnistui: {{msg}}",
       "deleteAccount": "Poista tilini",
       "deletingAccount": "Poistetaan…",
-      "deleteAccountNote": "Poistaa tilisi ja kaikki sen tiedot kaikista kolmesta sovelluksesta pysyvästi. Salasanalla poisto tapahtuu heti; muuten se ajoitetaan 7 päivän päähän, ja lähetämme sähköpostiisi linkin sen perumiseen.",
-      "deleteAccountConfirm1": "Poistetaanko tilisi ja kaikki sen sisältö? Tätä ei voi perua.",
+      "deleteAccountNote": "Poistaa tilisi ja kaikki sen tiedot kaikista kolmesta sovelluksesta. Poisto tapahtuu 7 päivää pyynnön jälkeen, ja lähetämme siitä ilmoituksen sähköpostiisi. Voit perua poiston kirjautumalla mihin tahansa Limecore-sovellukseen näiden 7 päivän aikana ja napauttamalla Peru poisto.",
+      "deleteAccountConfirm1": "Poistetaanko tilisi ja kaikki sen sisältö? 7 päivän jälkeen tätä ei voi perua.",
       "deleteAccountConfirm2": "Viimeinen varmistus — tämä poistaa myös LimeLog- ja StudyDesk-tietosi. Jatketaanko?",
       "deleteAccountFailed": "Poisto epäonnistui: {{msg}}",
-      "deleteReauthTitle": "Vahvista henkilöllisyytesi",
-      "deleteReauthBody": "Anna tilin {{email}} salasana, niin tili poistetaan heti.",
-      "deletePasswordLabel": "Salasana",
-      "deleteNow": "Poista nyt",
-      "deleteLater": "Ei salasanaa? Poista 7 päivän kuluttua",
-      "deleteLaterConfirm": "Ilman salasanan tarkistusta tilisi poistetaan 7 päivän kuluttua. Lähetämme sähköpostiisi linkin, jolla voit perua poiston siihen asti. Tämä laite tyhjennetään ja kirjaudutaan ulos nyt. Jatketaanko?",
-      "deleteWrongPassword": "Salasana ei kelvannut. Mitään ei poistettu.",
-      "deleteScheduledDone": "Poisto ajoitettu. Tilisi ja sen tiedot kaikissa kolmessa sovelluksessa poistetaan 7 päivän kuluttua. Sähköpostissasi on linkki poiston perumiseen. Tämä laite on tyhjennetty ja kirjauduttu ulos."
+      "deleteScheduledDone": "Poisto ajoitettu päivälle {{date}}. Lähetimme sinulle sähköpostia. Kirjaudu sisään 7 päivän kuluessa, jos haluat perua poiston. Tämä laite on tyhjennetty ja kirjauduttu ulos.",
+      "deleteScheduledDoneNoDate": "Poisto ajoitettu 7 päivän päähän. Lähetimme sinulle sähköpostia. Kirjaudu sisään 7 päivän kuluessa, jos haluat perua poiston. Tämä laite on tyhjennetty ja kirjauduttu ulos."
     },
     "crash": {
       "exportFailed": "Vientiä ei voitu tallentaa. Yritä uudelleen"
@@ -72,18 +60,12 @@
       "exportFailed": "Échec de l'export : {{msg}}",
       "deleteAccount": "Supprimer mon compte",
       "deletingAccount": "Suppression…",
-      "deleteAccountNote": "Efface votre compte et toutes ses données, dans les trois applications, de façon irréversible. Avec votre mot de passe, c’est immédiat ; sinon, c’est planifié 7 jours plus tard et nous vous envoyons par e-mail un lien pour annuler.",
-      "deleteAccountConfirm1": "Supprimer votre compte et tout son contenu ? C'est irréversible.",
+      "deleteAccountNote": "Efface votre compte et toutes ses données, dans les trois applications. La suppression a lieu 7 jours après votre demande, et nous vous envoyons un e-mail pour vous prévenir. Pour annuler, connectez-vous à n’importe quelle application Limecore pendant ces 7 jours et touchez Annuler la suppression.",
+      "deleteAccountConfirm1": "Supprimer votre compte et tout son contenu ? Passé 7 jours, c’est irréversible.",
       "deleteAccountConfirm2": "Dernière vérification — cela efface aussi vos données LimeLog et StudyDesk. Continuer ?",
       "deleteAccountFailed": "Échec de la suppression : {{msg}}",
-      "deleteReauthTitle": "Confirmez votre identité",
-      "deleteReauthBody": "Saisissez le mot de passe de {{email}} pour supprimer votre compte maintenant.",
-      "deletePasswordLabel": "Mot de passe",
-      "deleteNow": "Supprimer maintenant",
-      "deleteLater": "Pas de mot de passe ? Supprimer dans 7 jours",
-      "deleteLaterConfirm": "Sans vérification du mot de passe, votre compte sera supprimé dans 7 jours. D’ici là, vous pourrez annuler avec le lien envoyé par e-mail. Cet appareil est vidé et déconnecté maintenant. Continuer ?",
-      "deleteWrongPassword": "Ce mot de passe n’a pas fonctionné. Rien n’a été supprimé.",
-      "deleteScheduledDone": "Suppression planifiée. Votre compte et ses données dans les trois applications seront effacés dans 7 jours. Un lien pour annuler vous attend dans vos e-mails. Cet appareil a été vidé et déconnecté."
+      "deleteScheduledDone": "Suppression prévue le {{date}}. Nous vous avons envoyé un e-mail. Connectez-vous dans les 7 jours pour annuler. Cet appareil a été vidé et déconnecté.",
+      "deleteScheduledDoneNoDate": "Suppression prévue dans 7 jours. Nous vous avons envoyé un e-mail. Connectez-vous dans les 7 jours pour annuler. Cet appareil a été vidé et déconnecté."
     },
     "crash": {
       "exportFailed": "Impossible d'enregistrer l'export. Réessayez"
@@ -102,18 +84,12 @@
       "exportFailed": "Export fehlgeschlagen: {{msg}}",
       "deleteAccount": "Konto löschen",
       "deletingAccount": "Wird gelöscht…",
-      "deleteAccountNote": "Löscht dein Konto und alle seine Daten in allen drei Apps unwiderruflich. Mit deinem Passwort sofort; sonst wird es für 7 Tage später geplant, und wir schicken dir per E-Mail einen Link zum Abbrechen.",
-      "deleteAccountConfirm1": "Konto und alle Inhalte löschen? Das lässt sich nicht rückgängig machen.",
+      "deleteAccountNote": "Löscht dein Konto und alle seine Daten in allen drei Apps. Die Löschung erfolgt 7 Tage nach deiner Anfrage, und wir schicken dir eine E-Mail dazu. Zum Abbrechen meldest du dich innerhalb dieser 7 Tage in einer beliebigen Limecore-App an und tippst auf Löschung abbrechen.",
+      "deleteAccountConfirm1": "Konto und alle Inhalte löschen? Nach 7 Tagen lässt sich das nicht mehr rückgängig machen.",
       "deleteAccountConfirm2": "Letzte Prüfung — dies löscht auch deine LimeLog- und StudyDesk-Daten. Fortfahren?",
       "deleteAccountFailed": "Löschen fehlgeschlagen: {{msg}}",
-      "deleteReauthTitle": "Bestätige, dass du es bist",
-      "deleteReauthBody": "Gib das Passwort für {{email}} ein, um dein Konto jetzt zu löschen.",
-      "deletePasswordLabel": "Passwort",
-      "deleteNow": "Jetzt löschen",
-      "deleteLater": "Kein Passwort? Stattdessen in 7 Tagen löschen",
-      "deleteLaterConfirm": "Ohne Passwortprüfung wird dein Konto in 7 Tagen gelöscht. Bis dahin kannst du es über einen Link in einer E-Mail abbrechen. Dieses Gerät wird jetzt geleert und abgemeldet. Fortfahren?",
-      "deleteWrongPassword": "Das Passwort hat nicht funktioniert. Es wurde nichts gelöscht.",
-      "deleteScheduledDone": "Löschung geplant. Dein Konto und seine Daten in allen drei Apps werden in 7 Tagen gelöscht. In deiner E-Mail findest du einen Link zum Abbrechen. Dieses Gerät wurde geleert und abgemeldet."
+      "deleteScheduledDone": "Löschung für den {{date}} geplant. Wir haben dir eine E-Mail geschickt. Melde dich innerhalb von 7 Tagen an, um sie abzubrechen. Dieses Gerät wurde geleert und abgemeldet.",
+      "deleteScheduledDoneNoDate": "Löschung in 7 Tagen geplant. Wir haben dir eine E-Mail geschickt. Melde dich innerhalb von 7 Tagen an, um sie abzubrechen. Dieses Gerät wurde geleert und abgemeldet."
     },
     "crash": {
       "exportFailed": "Der Export konnte nicht gespeichert werden. Versuch es noch einmal"
@@ -132,18 +108,12 @@
       "exportFailed": "Error al exportar: {{msg}}",
       "deleteAccount": "Eliminar mi cuenta",
       "deletingAccount": "Eliminando…",
-      "deleteAccountNote": "Borra tu cuenta y todos sus datos, en las tres apps, de forma irreversible. Con tu contraseña ocurre al instante; si no, se programa para 7 días después y te enviamos por correo un enlace para cancelarlo.",
-      "deleteAccountConfirm1": "¿Eliminar tu cuenta y todo su contenido? Esto no se puede deshacer.",
+      "deleteAccountNote": "Borra tu cuenta y todos sus datos en las tres apps. El borrado se hace 7 días después de que lo pidas, y te avisamos por correo. Para cancelarlo, inicia sesión en cualquier app de Limecore durante esos 7 días y toca Cancelar el borrado.",
+      "deleteAccountConfirm1": "¿Eliminar tu cuenta y todo su contenido? Pasados 7 días, no se puede deshacer.",
       "deleteAccountConfirm2": "Última comprobación: esto también borra tus datos de LimeLog y StudyDesk. ¿Continuar?",
       "deleteAccountFailed": "Error al eliminar: {{msg}}",
-      "deleteReauthTitle": "Confirma que eres tú",
-      "deleteReauthBody": "Introduce la contraseña de {{email}} para borrar tu cuenta ahora.",
-      "deletePasswordLabel": "Contraseña",
-      "deleteNow": "Borrar ahora",
-      "deleteLater": "¿Sin contraseña? Borrar dentro de 7 días",
-      "deleteLaterConfirm": "Sin comprobar la contraseña, tu cuenta se borrará dentro de 7 días. Hasta entonces podrás cancelarlo con el enlace que te enviaremos por correo. Este dispositivo se vacía y se cierra la sesión ahora. ¿Continuar?",
-      "deleteWrongPassword": "Esa contraseña no ha funcionado. No se ha borrado nada.",
-      "deleteScheduledDone": "Borrado programado. Tu cuenta y sus datos en las tres apps se borrarán dentro de 7 días. Revisa tu correo para encontrar el enlace de cancelación. Este dispositivo se ha vaciado y se ha cerrado la sesión."
+      "deleteScheduledDone": "Borrado programado para el {{date}}. Te hemos enviado un correo. Inicia sesión en los próximos 7 días para cancelarlo. Este dispositivo se ha vaciado y se ha cerrado la sesión.",
+      "deleteScheduledDoneNoDate": "Borrado programado para dentro de 7 días. Te hemos enviado un correo. Inicia sesión en los próximos 7 días para cancelarlo. Este dispositivo se ha vaciado y se ha cerrado la sesión."
     },
     "crash": {
       "exportFailed": "No se pudo guardar la exportación. Inténtalo de nuevo"
@@ -162,18 +132,12 @@
       "exportFailed": "导出失败：{{msg}}",
       "deleteAccount": "删除我的账户",
       "deletingAccount": "正在删除…",
-      "deleteAccountNote": "永久删除你的账户及其在三个应用中的全部数据。输入密码会立即删除；否则将安排在 7 天后删除，并通过邮件发送取消链接。",
-      "deleteAccountConfirm1": "删除你的账户及其中所有内容？此操作无法撤销。",
+      "deleteAccountNote": "删除你的账户及其在三个应用中的所有数据。删除会在你提出请求 7 天后执行，我们会发邮件通知你。如需取消，请在这 7 天内登录任一 Limecore 应用并点按“取消删除”。",
+      "deleteAccountConfirm1": "删除你的账户及其中所有内容？7 天后将无法撤销。",
       "deleteAccountConfirm2": "最后确认 — 这同时会抹除你的 LimeLog 和 StudyDesk 数据。继续吗？",
       "deleteAccountFailed": "删除失败：{{msg}}",
-      "deleteReauthTitle": "确认是你本人",
-      "deleteReauthBody": "输入 {{email}} 的密码以立即删除你的账户。",
-      "deletePasswordLabel": "密码",
-      "deleteNow": "立即删除",
-      "deleteLater": "没有密码？改为 7 天后删除",
-      "deleteLaterConfirm": "未经密码验证，你的账户将在 7 天后删除。在此之前，你可以通过邮件中的链接取消。此设备现在会被清空并退出登录。继续吗？",
-      "deleteWrongPassword": "密码不正确。未删除任何内容。",
-      "deleteScheduledDone": "已安排删除。你的账户及其在三个应用中的数据将在 7 天后删除。请查看邮件中的取消链接。此设备已清空并退出登录。"
+      "deleteScheduledDone": "已安排在 {{date}} 删除。我们已给你发送邮件。如需取消，请在 7 天内登录。此设备已清空并退出登录。",
+      "deleteScheduledDoneNoDate": "已安排在 7 天后删除。我们已给你发送邮件。如需取消，请在 7 天内登录。此设备已清空并退出登录。"
     },
     "crash": {
       "exportFailed": "无法保存导出文件。请重试"
@@ -192,18 +156,12 @@
       "exportFailed": "निर्यात विफल: {{msg}}",
       "deleteAccount": "मेरा खाता हटाएँ",
       "deletingAccount": "हटाया जा रहा है…",
-      "deleteAccountNote": "आपका खाता और उसका सारा डेटा, तीनों ऐप्स में, हमेशा के लिए मिटा देता है। पासवर्ड के साथ यह तुरंत होता है; वरना 7 दिन बाद के लिए तय होता है और हम रद्द करने का लिंक ईमेल करते हैं।",
-      "deleteAccountConfirm1": "अपना खाता और उसमें मौजूद सब कुछ हटाएँ? यह पूर्ववत नहीं किया जा सकता।",
+      "deleteAccountNote": "तीनों ऐप्स से आपका खाता और उसका सारा डेटा मिटा देता है। अनुरोध के 7 दिन बाद खाता हटाया जाता है, और हम आपको ईमेल से सूचना भेजते हैं। रद्द करने के लिए इन 7 दिनों में किसी भी Limecore ऐप में साइन इन करें और “हटाना रद्द करें” पर टैप करें।",
+      "deleteAccountConfirm1": "अपना खाता और उसमें मौजूद सब कुछ हटाएँ? 7 दिन बाद इसे पूर्ववत नहीं किया जा सकता।",
       "deleteAccountConfirm2": "अंतिम पुष्टि — इससे आपका LimeLog और StudyDesk डेटा भी मिट जाएगा। जारी रखें?",
       "deleteAccountFailed": "हटाना विफल: {{msg}}",
-      "deleteReauthTitle": "पुष्टि करें कि यह आप हैं",
-      "deleteReauthBody": "अपना खाता अभी हटाने के लिए {{email}} का पासवर्ड दर्ज करें।",
-      "deletePasswordLabel": "पासवर्ड",
-      "deleteNow": "अभी हटाएँ",
-      "deleteLater": "पासवर्ड नहीं है? 7 दिन बाद हटाएँ",
-      "deleteLaterConfirm": "पासवर्ड जाँच के बिना आपका खाता 7 दिन बाद हटेगा। तब तक आप ईमेल में भेजे गए लिंक से इसे रद्द कर सकते हैं। यह डिवाइस अभी साफ़ होगा और साइन आउट हो जाएगा। जारी रखें?",
-      "deleteWrongPassword": "वह पासवर्ड काम नहीं किया। कुछ भी नहीं हटाया गया।",
-      "deleteScheduledDone": "हटाना तय हो गया। तीनों ऐप्स में आपका खाता और उसका डेटा 7 दिन बाद मिटा दिया जाएगा। रद्द करने का लिंक आपके ईमेल में है। यह डिवाइस साफ़ कर दिया गया है और साइन आउट हो गया है।"
+      "deleteScheduledDone": "खाता {{date}} को हटाया जाएगा। हमने आपको ईमेल भेजा है। रद्द करने के लिए 7 दिनों के भीतर साइन इन करें। यह डिवाइस साफ़ कर दिया गया है और साइन आउट हो गया है।",
+      "deleteScheduledDoneNoDate": "खाता 7 दिन बाद हटाया जाएगा। हमने आपको ईमेल भेजा है। रद्द करने के लिए 7 दिनों के भीतर साइन इन करें। यह डिवाइस साफ़ कर दिया गया है और साइन आउट हो गया है।"
     },
     "crash": {
       "exportFailed": "एक्सपोर्ट सहेजा नहीं जा सका। फिर से कोशिश करें"
@@ -222,18 +180,12 @@
       "exportFailed": "Falha na exportação: {{msg}}",
       "deleteAccount": "Excluir minha conta",
       "deletingAccount": "Excluindo…",
-      "deleteAccountNote": "Apaga sua conta e todos os dados dela, nos três aplicativos, de forma irreversível. Com sua senha, acontece na hora; senão, fica agendado para 7 dias depois e enviamos por e-mail um link para cancelar.",
-      "deleteAccountConfirm1": "Excluir sua conta e tudo o que há nela? Isso não pode ser desfeito.",
+      "deleteAccountNote": "Apaga sua conta e todos os dados dela nos três aplicativos. A exclusão acontece 7 dias depois do pedido, e enviamos um aviso por e-mail. Para cancelar, entre em qualquer app Limecore nesses 7 dias e toque em Cancelar exclusão.",
+      "deleteAccountConfirm1": "Excluir sua conta e tudo o que há nela? Depois de 7 dias, isso não pode ser desfeito.",
       "deleteAccountConfirm2": "Última verificação — isso também apaga seus dados do LimeLog e do StudyDesk. Continuar?",
       "deleteAccountFailed": "Falha na exclusão: {{msg}}",
-      "deleteReauthTitle": "Confirme que é você",
-      "deleteReauthBody": "Digite a senha de {{email}} para apagar sua conta agora.",
-      "deletePasswordLabel": "Senha",
-      "deleteNow": "Apagar agora",
-      "deleteLater": "Sem senha? Apagar daqui a 7 dias",
-      "deleteLaterConfirm": "Sem a verificação da senha, sua conta será apagada daqui a 7 dias. Até lá, você pode cancelar pelo link que enviaremos por e-mail. Este dispositivo é limpo e desconectado agora. Continuar?",
-      "deleteWrongPassword": "Essa senha não funcionou. Nada foi apagado.",
-      "deleteScheduledDone": "Exclusão agendada. Sua conta e os dados dela nos três aplicativos serão apagados daqui a 7 dias. Veja seu e-mail para o link de cancelamento. Este dispositivo foi limpo e desconectado."
+      "deleteScheduledDone": "Exclusão agendada para {{date}}. Enviamos um e-mail para você. Entre em até 7 dias para cancelar. Este dispositivo foi limpo e desconectado.",
+      "deleteScheduledDoneNoDate": "Exclusão agendada para daqui a 7 dias. Enviamos um e-mail para você. Entre em até 7 dias para cancelar. Este dispositivo foi limpo e desconectado."
     },
     "crash": {
       "exportFailed": "Não foi possível salvar a exportação. Tente novamente"
@@ -252,18 +204,12 @@
       "exportFailed": "Ekspor gagal: {{msg}}",
       "deleteAccount": "Hapus akun saya",
       "deletingAccount": "Menghapus…",
-      "deleteAccountNote": "Menghapus akun Anda dan seluruh datanya, di ketiga aplikasi, secara permanen. Dengan kata sandi, langsung terhapus; jika tidak, dijadwalkan 7 hari kemudian dan kami mengirim tautan pembatalan lewat email.",
-      "deleteAccountConfirm1": "Hapus akun Anda beserta seluruh isinya? Tindakan ini tidak dapat dibatalkan.",
+      "deleteAccountNote": "Menghapus akun Anda beserta seluruh datanya di ketiga aplikasi. Penghapusan dilakukan 7 hari setelah Anda memintanya, dan kami mengirimkan pemberitahuan lewat email. Untuk membatalkan, masuk ke aplikasi Limecore mana pun dalam 7 hari tersebut lalu ketuk Batalkan penghapusan.",
+      "deleteAccountConfirm1": "Hapus akun Anda beserta seluruh isinya? Setelah 7 hari, tindakan ini tidak dapat dibatalkan.",
       "deleteAccountConfirm2": "Pemeriksaan terakhir — ini juga menghapus data LimeLog dan StudyDesk Anda. Lanjutkan?",
       "deleteAccountFailed": "Penghapusan gagal: {{msg}}",
-      "deleteReauthTitle": "Pastikan ini Anda",
-      "deleteReauthBody": "Masukkan kata sandi {{email}} untuk menghapus akun Anda sekarang.",
-      "deletePasswordLabel": "Kata sandi",
-      "deleteNow": "Hapus sekarang",
-      "deleteLater": "Tidak punya kata sandi? Hapus dalam 7 hari",
-      "deleteLaterConfirm": "Tanpa pemeriksaan kata sandi, akun Anda dihapus 7 hari dari sekarang. Sampai saat itu Anda bisa membatalkannya lewat tautan yang kami kirim ke email. Perangkat ini dikosongkan dan keluar dari akun sekarang. Lanjutkan?",
-      "deleteWrongPassword": "Kata sandi itu tidak berhasil. Tidak ada yang dihapus.",
-      "deleteScheduledDone": "Penghapusan dijadwalkan. Akun Anda dan datanya di ketiga aplikasi akan dihapus dalam 7 hari. Cek email Anda untuk tautan pembatalan. Perangkat ini sudah dikosongkan dan keluar dari akun."
+      "deleteScheduledDone": "Penghapusan dijadwalkan pada {{date}}. Kami sudah mengirimi Anda email. Masuk dalam 7 hari untuk membatalkannya. Perangkat ini sudah dikosongkan dan keluar dari akun.",
+      "deleteScheduledDoneNoDate": "Penghapusan dijadwalkan 7 hari lagi. Kami sudah mengirimi Anda email. Masuk dalam 7 hari untuk membatalkannya. Perangkat ini sudah dikosongkan dan keluar dari akun."
     },
     "crash": {
       "exportFailed": "Ekspor tidak dapat disimpan. Coba lagi"
@@ -282,18 +228,12 @@
       "exportFailed": "فشل التصدير: {{msg}}",
       "deleteAccount": "حذف حسابي",
       "deletingAccount": "جارٍ الحذف…",
-      "deleteAccountNote": "يمحو حسابك وكل بياناته في التطبيقات الثلاثة نهائيًا. بكلمة المرور يتم ذلك فورًا؛ وإلا يُجدول بعد 7 أيام ونرسل إليك رابطًا للإلغاء عبر البريد.",
-      "deleteAccountConfirm1": "حذف حسابك وكل ما فيه؟ لا يمكن التراجع عن هذا.",
+      "deleteAccountNote": "يمحو حسابك وكل بياناته في التطبيقات الثلاثة. يتم الحذف بعد 7 أيام من طلبك، ونرسل إليك إشعارًا بالبريد الإلكتروني. للإلغاء، سجّل الدخول إلى أي تطبيق من Limecore خلال هذه الأيام السبعة واضغط على «إلغاء الحذف».",
+      "deleteAccountConfirm1": "حذف حسابك وكل ما فيه؟ بعد 7 أيام لا يمكن التراجع عن هذا.",
       "deleteAccountConfirm2": "تأكيد أخير — سيمحو هذا أيضًا بيانات LimeLog وStudyDesk. المتابعة؟",
       "deleteAccountFailed": "فشل الحذف: {{msg}}",
-      "deleteReauthTitle": "أكّد أنك أنت",
-      "deleteReauthBody": "أدخل كلمة مرور {{email}} لحذف حسابك الآن.",
-      "deletePasswordLabel": "كلمة المرور",
-      "deleteNow": "احذف الآن",
-      "deleteLater": "لا توجد كلمة مرور؟ احذف بعد 7 أيام بدلًا من ذلك",
-      "deleteLaterConfirm": "من دون التحقق بكلمة المرور، سيُحذف حسابك بعد 7 أيام. يمكنك الإلغاء حتى ذلك الحين عبر الرابط الذي نرسله إلى بريدك. سيُمسح هذا الجهاز ويُسجَّل الخروج الآن. هل تريد المتابعة؟",
-      "deleteWrongPassword": "لم تنجح كلمة المرور هذه. لم يُحذف شيء.",
-      "deleteScheduledDone": "تمت جدولة الحذف. سيُمحى حسابك وبياناته في التطبيقات الثلاثة بعد 7 أيام. تحقّق من بريدك للعثور على رابط الإلغاء. تم مسح هذا الجهاز وتسجيل الخروج."
+      "deleteScheduledDone": "تمت جدولة الحذف في {{date}}. أرسلنا إليك رسالة بالبريد الإلكتروني. سجّل الدخول خلال 7 أيام للإلغاء. تم مسح هذا الجهاز وتسجيل الخروج.",
+      "deleteScheduledDoneNoDate": "تمت جدولة الحذف بعد 7 أيام. أرسلنا إليك رسالة بالبريد الإلكتروني. سجّل الدخول خلال 7 أيام للإلغاء. تم مسح هذا الجهاز وتسجيل الخروج."
     },
     "crash": {
       "exportFailed": "تعذّر حفظ ملف التصدير. حاول مرة أخرى"

@@ -5,6 +5,8 @@
 //   - Each insight has a tone (info / warn / good) for color-coding.
 
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+import '../i18n/lazy/portfolio'; // fin.pfInsights.* (NCC#355, loaded with this card)
 import { formatMoney } from '../lib/currencies';
 import { formatLocale } from '../utils/formatters';
 import { useFinanceStore } from '../store/useFinanceStore';
@@ -25,6 +27,7 @@ function fmt(amount: number, currency: string): string {
 }
 
 export default function InsightsCard() {
+  const { t } = useTranslation();
   const holdings = useFinanceStore((s) => s.holdings);
   const portfolioLots = useFinanceStore((s) => s.portfolioLots);
   const stockQuotes = useFinanceStore((s) => s.stockQuotes);
@@ -80,7 +83,7 @@ export default function InsightsCard() {
         out.push({
           id: 'concentration',
           tone: pct >= 50 ? 'warn' : 'info',
-          text: `${top.ticker.toUpperCase()} is ${pct.toFixed(0)}% of your portfolio.`,
+          text: t('fin.pfInsights.concentration', { ticker: top.ticker.toUpperCase(), pct: pct.toFixed(0) }),
         });
       }
     }
@@ -92,7 +95,7 @@ export default function InsightsCard() {
         out.push({
           id: 'crypto',
           tone: pct >= 50 ? 'warn' : 'info',
-          text: `Crypto is ${pct.toFixed(0)}% of your portfolio (${fmt(cryptoBase, baseCurrency)}).`,
+          text: t('fin.pfInsights.crypto', { pct: pct.toFixed(0), amount: fmt(cryptoBase, baseCurrency) }),
         });
       }
     }
@@ -104,7 +107,7 @@ export default function InsightsCard() {
         out.push({
           id: 'cash-drag',
           tone: 'info',
-          text: `${pct.toFixed(0)}% of net worth is in cash/savings (${fmt(liquidBase, baseCurrency)}). Consider deploying if this is unintentional.`,
+          text: t('fin.pfInsights.cashDrag', { pct: pct.toFixed(0), amount: fmt(liquidBase, baseCurrency) }),
         });
       }
     }
@@ -127,7 +130,10 @@ export default function InsightsCard() {
       out.push({
         id: 'mover',
         tone: topMover.pct >= 0 ? 'good' : 'warn',
-        text: `${topMover.ticker.toUpperCase()} ${topMover.pct >= 0 ? '+' : ''}${topMover.pct.toFixed(1)}% over the past 7 days.`,
+        text: t('fin.pfInsights.mover', {
+          ticker: topMover.ticker.toUpperCase(),
+          change: `${topMover.pct >= 0 ? '+' : ''}${topMover.pct.toFixed(1)}`,
+        }),
       });
     }
 
@@ -138,22 +144,22 @@ export default function InsightsCard() {
         out.push({
           id: 'leverage',
           tone: 'warn',
-          text: `Liabilities are ${pct.toFixed(0)}% of total assets (${fmt(liabBase, baseCurrency)}).`,
+          text: t('fin.pfInsights.leverage', { pct: pct.toFixed(0), amount: fmt(liabBase, baseCurrency) }),
         });
       }
     }
 
     return out;
-  }, [holdings, portfolioLots, stockQuotes, cryptoPrices, sparklines, fxRates, manualAssets, transactions, portfolioCashEntries, baseCurrency]);
+  }, [holdings, portfolioLots, stockQuotes, cryptoPrices, sparklines, fxRates, manualAssets, transactions, portfolioCashEntries, baseCurrency, t]);
 
   if (insights.length === 0) return null;
 
   return (
     <div className="card">
       <div className="flex items-center justify-between mb-2">
-        <span className="font-heading font-semibold text-sm">Insights</span>
+        <span className="font-heading font-semibold text-sm">{t('fin.pfInsights.title')}</span>
         <span className="text-[0.5625rem] uppercase tracking-wider text-text-muted">
-          {insights.length} observation{insights.length === 1 ? '' : 's'}
+          {t('fin.pfInsights.count', { count: insights.length })}
         </span>
       </div>
       <div className="space-y-1.5">

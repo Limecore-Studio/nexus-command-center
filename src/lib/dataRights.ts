@@ -365,9 +365,31 @@ export async function downloadExport(user: { id: string; email?: string } | null
 export const SESSION_CHECK_MS = 8_000;
 export type DeleteResult =
   | { deleted: 'account' }
+  /**
+   * v1.23 (limecore#136): the server recorded the request and erases the
+   * account after `eraseAfter` (ISO time; null if the answer had none). Until
+   * then, signing in to any Limecore app shows a Cancel banner.
+   */
+  | { deleted: 'scheduled'; eraseAfter: string | null }
   | { deleted: 'local' }
   | { deleted: 'nothing'; reason: 'signed-out' };
 
+/** v1.23 (limecore#136): `erase_after` from the answer, if it is a real time. */
+export function readEraseAfter(data: unknown): string | null {
+  const v = (data as { erase_after?: unknown } | null)?.erase_after;
+  return typeof v === 'string' && !Number.isNaN(Date.parse(v)) ? v : null;
+}
+
+/**
+ * v1.23 (limecore#136): every delete-account request is now scheduled for
+ * 7 days. The server records it, emails the account a notice, and answers
+ * `{ scheduled: true, erase_after }`; cancelling happens in the apps (see
+ * lib/pendingDeletion). The body stays `{ confirm, v: 2 }`.
+ *
+ * An older delete-account answers without `scheduled` and has already erased
+ * the account, so that still reads as an immediate delete. Either way the
+ * device is wiped and signed out.
+ */
 export async function deleteAccount({ clearLocal }: { clearLocal: () => Promise<void> }): Promise<DeleteResult> {
   let session = null;
   let sessionError = false;
@@ -404,19 +426,22 @@ export async function deleteAccount({ clearLocal }: { clearLocal: () => Promise<
     return { deleted: 'local' };
   }
 
-  const { error } = await supabase.functions.invoke('delete-account', {
-    body: { confirm: true },
+  const { data, error } = await supabase.functions.invoke('delete-account', {
+    body: { confirm: true, v: 2 },
   });
   if (error) throw new Error(error.message || 'Account deletion failed');
+  const scheduled = (data as { scheduled?: unknown } | null)?.scheduled === true;
 
   try {
-    // Local scope: the user row is already gone, so a global sign-out would
-    // only fail; this removes the stored session (Preferences on Android,
-    // which the local wipe does not reach) without a request.
+    // Local scope: the user row is already gone (or, when scheduled, this
+    // device is being handed back), so a global sign-out would only fail or
+    // reach further than this device. This removes the stored session
+    // (Preferences on Android, which the local wipe does not reach) without a
+    // request.
     await supabase.auth.signOut({ scope: 'local' });
   } catch {
-    /* not fatal: the account is deleted either way */
+    /* not fatal: the request is recorded either way */
   }
   await clearLocal();
-  return { deleted: 'account' };
+  return scheduled ? { deleted: 'scheduled', eraseAfter: readEraseAfter(data) } : { deleted: 'account' };
 }

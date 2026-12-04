@@ -4,6 +4,8 @@ import { useConfirm } from '../../components/ConfirmDialog';
 import { useSessionStore } from '../../store/useSessionStore';
 import { clearAllLocalData } from '../../db/database';
 import { downloadExport, deleteAccount } from '../../lib/dataRights';
+import { formatEraseDate } from '../../lib/pendingDeletion';
+import { formatLocale } from '../../utils/formatters';
 import { Section } from './parts';
 
 // Settings > Your data (GDPR Art. 17 / 20). Split out of Settings.tsx with
@@ -33,9 +35,12 @@ export default function YourDataSection() {
   };
 
   // ── GDPR Art. 17 — erasure ────────────────────────────────────────────────
-  // Two confirmations, because this is irreversible, there is no recovery
-  // window, and one account spans all three apps — so this erases LimeLog and
-  // StudyDesk data too, which the second confirmation says explicitly.
+  // Two confirmations, because one account spans all three apps, so this
+  // erases LimeLog and StudyDesk data too, which the second one says.
+  //
+  // v1.23 (limecore#136): the server schedules every request for 7 days and
+  // emails the account a notice. Cancelling is the banner shown on the next
+  // sign-in (components/PendingDeletionBanner).
   const onDeleteAccount = async () => {
     if (!(await confirm({ message: t('settings.deleteAccountConfirm1') }))) return;
     if (!(await confirm({ message: t('settings.deleteAccountConfirm2') }))) return;
@@ -56,6 +61,12 @@ export default function YourDataSection() {
       }
       if (result.deleted === 'local') {
         await confirm({ message: t('settings.deleteGuestDone'), confirmLabel: t('settings.deleteOk'), destructive: false, alert: true });
+      }
+      if (result.deleted === 'scheduled') {
+        const message = result.eraseAfter
+          ? t('settings.deleteScheduledDone', { date: formatEraseDate(result.eraseAfter, formatLocale()) })
+          : t('settings.deleteScheduledDoneNoDate');
+        await confirm({ message, confirmLabel: t('settings.deleteOk'), destructive: false, alert: true });
       }
       location.reload();
     } catch (e) {

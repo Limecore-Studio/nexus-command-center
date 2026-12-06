@@ -160,7 +160,7 @@
     "day": "hari",
     "days": "hari",
     "per100": "/ 100",
-    "weekTarget": "Target minggu ini",
+    "weekTarget": "Latihan minggu ini",
     "weekTargetAdjusted": "Disesuaikan untuk minggu ini — biasanya {{baseline}}",
     "weekTargetLess": "Kurangi satu minggu ini",
     "weekTargetMore": "Tambah satu minggu ini",

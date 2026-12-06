@@ -85,7 +85,7 @@
     "day": "day",
     "days": "days",
     "per100": "/ 100",
-    "weekTarget": "This week’s target",
+    "weekTarget": "Workouts this week",
     "weekTargetAdjusted": "Adjusted for this week — your usual is {{baseline}}",
     "weekTargetLess": "One fewer this week",
     "weekTargetMore": "One more this week",

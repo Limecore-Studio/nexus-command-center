@@ -85,7 +85,7 @@
     "day": "天",
     "days": "天",
     "per100": "/ 100",
-    "weekTarget": "本周目标",
+    "weekTarget": "本周训练次数",
     "weekTargetAdjusted": "已为本周调整 — 平时是 {{baseline}}",
     "weekTargetLess": "本周减少一次",
     "weekTargetMore": "本周增加一次",

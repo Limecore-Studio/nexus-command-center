@@ -19,6 +19,7 @@ import {
   MAX_WEEKLY_STUDY_TARGET_MINUTES,
 } from './lifeProfile';
 import type { StudySession } from '../types/studies';
+import { withStudyBaseline, withStudyTargetThisWeek } from './studyTargetEdit';
 import { formatStudyDuration } from './studyDuration';
 
 // Wednesday 2026-12-02, noon local. Weeks start Monday: this week is 11-30,
@@ -180,5 +181,43 @@ describe('formatStudyDuration', () => {
     expect(formatStudyDuration(130, t)).toBe('life.durHM:{"h":2,"m":10}');
     expect(formatStudyDuration(45, t)).toBe('life.durM:{"m":45}');
     expect(formatStudyDuration(0, t)).toBe('life.durM:{"m":0}');
+  });
+});
+
+// NCC#374 — the Life page adjusts the study target for this week only.
+describe('withStudyTargetThisWeek', () => {
+  const W = '2026-11-30';
+  const NEXT = '2026-12-07';
+  const base = withStudyTarget(STUDENT_PROFILE, 300, '2026-01-05');
+
+  it('changes this week and restores the usual from next week', () => {
+    const p = withStudyTargetThisWeek(base, 120, W, NEXT);
+    expect(studyTargetFor(p, W)).toBe(120);
+    expect(studyTargetFor(p, NEXT)).toBe(300);
+    expect(studyTargetFor(p, '2026-11-23')).toBe(300);
+    expect(currentStudyTarget(p)).toBe(300);
+  });
+
+  it('stepping again keeps one restore rule; back to usual leaves no exception', () => {
+    let p = withStudyTargetThisWeek(base, 120, W, NEXT);
+    p = withStudyTargetThisWeek(p, 150, W, NEXT);
+    expect(p.weeklyStudyTargets?.filter((r) => r.from === NEXT)).toEqual([{ from: NEXT, target: 300 }]);
+    p = withStudyTargetThisWeek(p, 300, W, NEXT);
+    expect(studyTargetFor(p, W)).toBe(300);
+    expect(p.weeklyStudyTargets?.some((r) => r.from === NEXT)).toBe(false);
+  });
+
+  it('a new baseline from Settings ends the pending restore', () => {
+    let p = withStudyTargetThisWeek(base, 120, W, NEXT);
+    p = withStudyBaseline(p, 600, W);
+    expect(studyTargetFor(p, W)).toBe(600);
+    expect(studyTargetFor(p, NEXT)).toBe(600);
+    expect(currentStudyTarget(p)).toBe(600);
+  });
+
+  it('survives sanitising (the future-dated rule is kept)', () => {
+    const p = sanitiseLifeProfile(withStudyTargetThisWeek(base, 120, W, NEXT));
+    expect(studyTargetFor(p, W)).toBe(120);
+    expect(studyTargetFor(p, NEXT)).toBe(300);
   });
 });

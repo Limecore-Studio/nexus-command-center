@@ -1,0 +1,3 @@
+Vos objectifs, vos taux.
+
+Fixez votre propre objectif d’étude hebdomadaire pour le score Life. Marchés affiche maintenant l’Euribor 3, 6 et 12 mois et le taux de la Fed américaine, chacun avec sa variation sur un mois. L’écran Portefeuille est traduit. La suppression du compte a désormais lieu 7 jours après la demande : nous vous prévenons par e-mail, et vous pouvez l’annuler dans l’application d’ici là. Nouveau : une édition de bureau pour Linux (.deb et AppImage).

@@ -1,0 +1,3 @@
+Suas metas, suas taxas.
+
+Defina sua própria meta semanal de estudo para a pontuação Life. Mercados agora mostra a Euribor de 3, 6 e 12 meses e a taxa do Fed dos EUA, cada uma com a variação do mês. A tela Carteira está traduzida. A exclusão da conta agora acontece 7 dias depois do pedido: enviamos um e-mail, e você pode cancelar no app até lá. Novo: uma edição para desktop Linux (.deb e AppImage).

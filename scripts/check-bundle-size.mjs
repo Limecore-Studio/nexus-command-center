@@ -45,7 +45,10 @@ import { fileURLToPath } from 'node:url';
 // v1.23: on the owner's decision (2026-12-04, "Approve 945 KiB"), 7 KiB of
 // headroom over the v1.22.0 measurement for the v1.23 work, as limecore#126
 // did for v1.22. The v1.23 release PR sets it back to the measured size.
-const BUDGET_KIB = 945; // v1.23 headroom; measured 937.8 KiB on release/v1.22.0 (2026-12-02)
+// v1.23.0 release: the v1.23 work used 1.0 KiB of that headroom (937.8 ->
+// 938.8 KiB, 961311 B), and the budget returns to the measured size, rounded
+// up to the next 0.1 KiB.
+const BUDGET_KIB = 938.8; // measured 961311 B on release/v1.23-prep (2026-12-06)
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');

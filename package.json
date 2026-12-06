@@ -1,6 +1,6 @@
 {
   "name": "nexus-dashboard",
-  "version": "1.22.0",
+  "version": "1.23.0",
   "desktopName": "nexus-command-center.desktop",
   "private": true,
   "type": "module",

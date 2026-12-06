@@ -1,9 +1,13 @@
-// NCC#373 — relative times ("5 min ago", "in 4 days", "tomorrow") from the
-// platform, in the app's formatting locale. Intl.RelativeTimeFormat knows the
-// grammar of every language the app ships (Finnish "4 päivän päästä", Arabic
-// dual forms), which a catalogue string with a {{count}} could not, and costs
-// no catalogue bytes.
-import { formatLocale } from './formatters';
+// NCC#373 — shared on-demand copy for components that only lazy screens use
+// (cash-flow forecast, heatmap, donut, news, share dialog, AI summary), plus
+// the relative-time helpers those screens share. They live in this module,
+// not a utils file of their own, so the build makes one shared chunk instead
+// of two: every lazy chunk is a filename in the startup preload map.
+import { registerLazyStrings } from '../lazyStrings';
+import STRINGS from './ui.json';
+import { formatLocale } from '../../utils/formatters';
+
+registerLazyStrings(STRINGS);
 
 type Style = 'long' | 'short' | 'narrow';
 
@@ -19,16 +23,6 @@ export function timeAgo(unixSeconds: number, style: Style = 'short'): string {
 /** "today", "tomorrow", "in 4 days", "2 days ago" for a day offset. */
 export function relativeDays(days: number, style: Style = 'long'): string {
   return new Intl.RelativeTimeFormat(formatLocale(), { numeric: 'auto', style }).format(days, 'day');
-}
-
-/** "5 min", "2 h 10 min" as a duration, in the app locale. */
-export function durationMinutes(minutes: number): string {
-  const h = Math.floor(minutes / 60);
-  const m = Math.round(minutes % 60);
-  const unit = (n: number, u: 'hour' | 'minute') =>
-    new Intl.NumberFormat(formatLocale(), { style: 'unit', unit: u, unitDisplay: 'narrow' }).format(n);
-  if (h === 0) return unit(m, 'minute');
-  return m > 0 ? `${unit(h, 'hour')} ${unit(m, 'minute')}` : unit(h, 'hour');
 }
 
 /** How old cached data is — "now", "5 min ago", "2 hr. ago". It was English

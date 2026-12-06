@@ -8,7 +8,7 @@
 // Per-holding rows tappable to open the detail sheet.
 
 import { useMemo } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import type { PortfolioHolding } from '../types/finance';
 import type { DividendEvent } from '../api/stockDetail';
 import { convertSync } from '../api/fxRates';
@@ -127,11 +127,7 @@ export default function DividendTracker({
         )}
         {soon && soon.nextExDiv && (
           <div className="text-[0.625rem] text-text-muted mt-1">
-            <Trans
-              i18nKey="fin.pfDiv.nextExDiv"
-              values={{ ticker: soon.ticker, date: formatShortDate(soon.nextExDiv) }}
-              components={{ b: <span className="text-text font-medium" /> }}
-            />
+            {t('fin.pfDiv.nextExDiv', { ticker: soon.ticker, date: formatShortDate(soon.nextExDiv) })}
           </div>
         )}
       </div>

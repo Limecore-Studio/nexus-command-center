@@ -39,7 +39,7 @@
         "badge": "Projected annual",
         "income": "Projected income · trailing 12 months",
         "realizedYtd": "Realized this year:",
-        "nextExDiv": "Next ex-dividend date: <b>{{ticker}}</b> on {{date}}",
+        "nextExDiv": "Next ex-dividend date: {{ticker}} on {{date}}",
         "perShare": "{{amount}} {{currency}}/share · trailing 12 months",
         "exDiv": "Ex-div. {{date}}"
       },
@@ -81,6 +81,35 @@
         "news": "Recent news",
         "noNews": "No recent news.",
         "cryptoNote": "CoinGecko does not provide the fundamentals Finnhub has, so this sheet goes into detail only for stocks and ETFs."
+      },
+      "insSheet": {
+        "empty": "No rating computed yet. Pull to refresh on the Insights tab.",
+        "partial": "Partial coverage: one or more signals lacked data.",
+        "partialShort": "(partial coverage)",
+        "noData": "no data",
+        "pillTitle": "{{tab}} · composite {{score}} · {{tier}}",
+        "rsi": "RSI (14)",
+        "sma": "SMA cross",
+        "momentum": "Momentum",
+        "volume": "Volume",
+        "sentiment": "Sentiment",
+        "peVsSector": "P/E vs. sector",
+        "pbRatio": "P/B",
+        "psVsSector": "P/S vs. sector",
+        "pegRatio": "PEG",
+        "debtToEquity": "Debt/equity",
+        "revenueGrowth": "Revenue growth YoY",
+        "earningsSurprise": "Earnings surprises",
+        "analystConsensus": "Analyst consensus",
+        "techNote": "Technical signals are heuristics, not investment advice. The composite weights the available signals 25/25/20/15/15 (SMA/momentum/RSI/volume/sentiment).",
+        "fundNote": "Fundamental signals use Finnhub metrics and sector median benchmarks (P/E vs. sector, P/B, P/S, PEG, debt/equity, YoY revenue growth, earnings-surprise history, analyst consensus). Composite weights: analysts 20%, earnings 15%, growth 15%, and 10% each for P/E, P/B, P/S, PEG and D/E."
+      },
+      "insShort": {
+        "momentum": "Mom",
+        "volume": "Vol",
+        "sentiment": "News",
+        "revenueGrowth": "Rev",
+        "analystConsensus": "Anl"
       }
     }
   },
@@ -124,7 +153,7 @@
         "badge": "Ennuste vuodessa",
         "income": "Ennustetut tulot · edelliset 12 kk",
         "realizedYtd": "Toteutunut tänä vuonna:",
-        "nextExDiv": "Seuraava irtoamispäivä: <b>{{ticker}}</b> {{date}}",
+        "nextExDiv": "Seuraava irtoamispäivä: {{ticker}} {{date}}",
         "perShare": "{{amount}} {{currency}}/osake · edelliset 12 kk",
         "exDiv": "Irtoaa {{date}}"
       },
@@ -166,6 +195,35 @@
         "news": "Tuoreet uutiset",
         "noNews": "Ei tuoreita uutisia.",
         "cryptoNote": "CoinGecko ei tarjoa Finnhubin kaltaisia tunnuslukuja, joten tämä näkymä näyttää yksityiskohdat vain osakkeille ja ETF:ille."
+      },
+      "insSheet": {
+        "empty": "Arviota ei ole vielä laskettu. Päivitä vetämällä Analyysit-välilehdellä.",
+        "partial": "Osittainen kattavuus: yhdeltä tai useammalta signaalilta puuttui tietoja.",
+        "partialShort": "(osittainen kattavuus)",
+        "noData": "ei tietoja",
+        "pillTitle": "{{tab}} · yhdistelmä {{score}} · {{tier}}",
+        "rsi": "RSI (14)",
+        "sma": "SMA-risteys",
+        "momentum": "Momentum",
+        "volume": "Vaihto",
+        "sentiment": "Uutissävy",
+        "peVsSector": "P/E vs. toimiala",
+        "pbRatio": "P/B",
+        "psVsSector": "P/S vs. toimiala",
+        "pegRatio": "PEG",
+        "debtToEquity": "Velka/oma pääoma",
+        "revenueGrowth": "Liikevaihdon kasvu v/v",
+        "earningsSurprise": "Tulosyllätykset",
+        "analystConsensus": "Analyytikkojen konsensus",
+        "techNote": "Tekniset signaalit ovat nyrkkisääntöjä, eivät sijoitusneuvontaa. Yhdistelmä painottaa saatavilla olevia signaaleja 25/25/20/15/15 (SMA/momentum/RSI/vaihto/uutissävy).",
+        "fundNote": "Fundamenttisignaalit perustuvat Finnhubin tunnuslukuihin ja toimialojen mediaaneihin (P/E vs. toimiala, P/B, P/S, PEG, velka/oma pääoma, liikevaihdon kasvu v/v, tulosyllätyshistoria, analyytikkojen konsensus). Yhdistelmän painot: analyytikot 20 %, tulos 15 %, kasvu 15 % sekä P/E, P/B, P/S, PEG ja D/E kukin 10 %."
+      },
+      "insShort": {
+        "momentum": "Mom",
+        "volume": "Vaihto",
+        "sentiment": "Uut.",
+        "revenueGrowth": "Kasvu",
+        "analystConsensus": "Anal."
       }
     }
   },
@@ -209,7 +267,7 @@
         "badge": "Jährliche Prognose",
         "income": "Prognostiziertes Einkommen · letzte 12 Monate",
         "realizedYtd": "Realisiert dieses Jahr:",
-        "nextExDiv": "Nächster Ex-Tag: <b>{{ticker}}</b> am {{date}}",
+        "nextExDiv": "Nächster Ex-Tag: {{ticker}} am {{date}}",
         "perShare": "{{amount}} {{currency}}/Aktie · letzte 12 Monate",
         "exDiv": "Ex-Tag {{date}}"
       },
@@ -251,6 +309,35 @@
         "news": "Aktuelle Nachrichten",
         "noNews": "Keine aktuellen Nachrichten.",
         "cryptoNote": "CoinGecko liefert nicht die Kennzahlen, die Finnhub hat, daher zeigt diese Ansicht Details nur für Aktien und ETFs."
+      },
+      "insSheet": {
+        "empty": "Noch keine Bewertung berechnet. Zum Aktualisieren auf dem Tab „Einblicke“ nach unten ziehen.",
+        "partial": "Teilweise Abdeckung: Für ein oder mehrere Signale fehlten Daten.",
+        "partialShort": "(teilweise Abdeckung)",
+        "noData": "keine Daten",
+        "pillTitle": "{{tab}} · Gesamtwert {{score}} · {{tier}}",
+        "rsi": "RSI (14)",
+        "sma": "SMA-Kreuzung",
+        "momentum": "Momentum",
+        "volume": "Volumen",
+        "sentiment": "Stimmung",
+        "peVsSector": "KGV vs. Branche",
+        "pbRatio": "KBV",
+        "psVsSector": "KUV vs. Branche",
+        "pegRatio": "PEG",
+        "debtToEquity": "Verschuldungsgrad",
+        "revenueGrowth": "Umsatzwachstum ggü. Vorjahr",
+        "earningsSurprise": "Gewinnüberraschungen",
+        "analystConsensus": "Analystenkonsens",
+        "techNote": "Technische Signale sind Faustregeln, keine Anlageberatung. Der Gesamtwert gewichtet die verfügbaren Signale 25/25/20/15/15 (SMA/Momentum/RSI/Volumen/Stimmung).",
+        "fundNote": "Fundamentale Signale nutzen Finnhub-Kennzahlen und Branchenmediane (KGV vs. Branche, KBV, KUV, PEG, Verschuldungsgrad, Umsatzwachstum, Gewinnüberraschungen, Analystenkonsens). Gewichtung: Analysten 20 %, Gewinne 15 %, Wachstum 15 % und je 10 % für KGV, KBV, KUV, PEG und Verschuldung."
+      },
+      "insShort": {
+        "momentum": "Mom",
+        "volume": "Vol",
+        "sentiment": "News",
+        "revenueGrowth": "Ums",
+        "analystConsensus": "Anal"
       }
     }
   },
@@ -294,7 +381,7 @@
         "badge": "Previsión anual",
         "income": "Ingresos previstos · últimos 12 meses",
         "realizedYtd": "Realizado este año:",
-        "nextExDiv": "Próxima fecha ex-dividendo: <b>{{ticker}}</b> el {{date}}",
+        "nextExDiv": "Próxima fecha ex-dividendo: {{ticker}} el {{date}}",
         "perShare": "{{amount}} {{currency}}/acción · últimos 12 meses",
         "exDiv": "Ex-div. {{date}}"
       },
@@ -336,6 +423,35 @@
         "news": "Noticias recientes",
         "noNews": "No hay noticias recientes.",
         "cryptoNote": "CoinGecko no ofrece los fundamentales que tiene Finnhub, así que esta ficha solo entra en detalle para acciones y ETF."
+      },
+      "insSheet": {
+        "empty": "Aún no hay calificación. Desliza para actualizar en la pestaña Análisis.",
+        "partial": "Cobertura parcial: faltaron datos para una o más señales.",
+        "partialShort": "(cobertura parcial)",
+        "noData": "sin datos",
+        "pillTitle": "{{tab}} · compuesto {{score}} · {{tier}}",
+        "rsi": "RSI (14)",
+        "sma": "Cruce de SMA",
+        "momentum": "Impulso",
+        "volume": "Volumen",
+        "sentiment": "Sentimiento",
+        "peVsSector": "PER vs. sector",
+        "pbRatio": "P/VC",
+        "psVsSector": "P/V vs. sector",
+        "pegRatio": "PEG",
+        "debtToEquity": "Deuda/patrimonio",
+        "revenueGrowth": "Crecimiento de ingresos interanual",
+        "earningsSurprise": "Sorpresas en resultados",
+        "analystConsensus": "Consenso de analistas",
+        "techNote": "Las señales técnicas son heurísticas, no asesoramiento de inversión. El compuesto pondera las señales disponibles 25/25/20/15/15 (SMA/impulso/RSI/volumen/sentimiento).",
+        "fundNote": "Las señales fundamentales usan métricas de Finnhub y medianas del sector (PER vs. sector, P/VC, P/V, PEG, deuda/patrimonio, crecimiento de ingresos, historial de sorpresas, consenso de analistas). Ponderación: analistas 20 %, resultados 15 %, crecimiento 15 % y 10 % cada uno para PER, P/VC, P/V, PEG y D/P."
+      },
+      "insShort": {
+        "momentum": "Imp",
+        "volume": "Vol",
+        "sentiment": "Not",
+        "revenueGrowth": "Ing",
+        "analystConsensus": "Anal"
       }
     }
   },
@@ -379,7 +495,7 @@
         "badge": "Prévision annuelle",
         "income": "Revenus prévus · 12 derniers mois",
         "realizedYtd": "Réalisé cette année :",
-        "nextExDiv": "Prochain détachement : <b>{{ticker}}</b> le {{date}}",
+        "nextExDiv": "Prochain détachement : {{ticker}} le {{date}}",
         "perShare": "{{amount}} {{currency}}/action · 12 derniers mois",
         "exDiv": "Détach. {{date}}"
       },
@@ -421,6 +537,35 @@
         "news": "Actualités récentes",
         "noNews": "Aucune actualité récente.",
         "cryptoNote": "CoinGecko ne fournit pas les fondamentaux de Finnhub ; cette fiche n'est détaillée que pour les actions et les ETF."
+      },
+      "insSheet": {
+        "empty": "Aucune note calculée pour l'instant. Tirez pour actualiser dans l'onglet Analyses.",
+        "partial": "Couverture partielle : des données manquaient pour un ou plusieurs signaux.",
+        "partialShort": "(couverture partielle)",
+        "noData": "aucune donnée",
+        "pillTitle": "{{tab}} · composite {{score}} · {{tier}}",
+        "rsi": "RSI (14)",
+        "sma": "Croisement de MM",
+        "momentum": "Momentum",
+        "volume": "Volume",
+        "sentiment": "Sentiment",
+        "peVsSector": "PER vs secteur",
+        "pbRatio": "P/B",
+        "psVsSector": "P/S vs secteur",
+        "pegRatio": "PEG",
+        "debtToEquity": "Dette/fonds propres",
+        "revenueGrowth": "Croissance du CA sur un an",
+        "earningsSurprise": "Surprises sur résultats",
+        "analystConsensus": "Consensus des analystes",
+        "techNote": "Les signaux techniques sont des heuristiques, pas un conseil en investissement. Le composite pondère les signaux disponibles 25/25/20/15/15 (MM/momentum/RSI/volume/sentiment).",
+        "fundNote": "Les signaux fondamentaux utilisent les données Finnhub et les médianes sectorielles (PER vs secteur, P/B, P/S, PEG, dette/fonds propres, croissance du CA, historique des surprises, consensus des analystes). Pondération : analystes 20 %, résultats 15 %, croissance 15 % et 10 % chacun pour PER, P/B, P/S, PEG et D/FP."
+      },
+      "insShort": {
+        "momentum": "Mom",
+        "volume": "Vol",
+        "sentiment": "Actu",
+        "revenueGrowth": "CA",
+        "analystConsensus": "Anal"
       }
     }
   },
@@ -464,7 +609,7 @@
         "badge": "Previsão anual",
         "income": "Rendimento previsto · últimos 12 meses",
         "realizedYtd": "Realizado este ano:",
-        "nextExDiv": "Próxima data ex-dividendo: <b>{{ticker}}</b> em {{date}}",
+        "nextExDiv": "Próxima data ex-dividendo: {{ticker}} em {{date}}",
         "perShare": "{{amount}} {{currency}}/ação · últimos 12 meses",
         "exDiv": "Ex-div. {{date}}"
       },
@@ -506,6 +651,35 @@
         "news": "Notícias recentes",
         "noNews": "Sem notícias recentes.",
         "cryptoNote": "A CoinGecko não fornece os fundamentos que a Finnhub tem, por isso esta ficha só detalha ações e ETFs."
+      },
+      "insSheet": {
+        "empty": "Ainda não há classificação. Puxe para atualizar no separador Análises.",
+        "partial": "Cobertura parcial: faltaram dados para um ou mais sinais.",
+        "partialShort": "(cobertura parcial)",
+        "noData": "sem dados",
+        "pillTitle": "{{tab}} · composto {{score}} · {{tier}}",
+        "rsi": "RSI (14)",
+        "sma": "Cruzamento de MM",
+        "momentum": "Momento",
+        "volume": "Volume",
+        "sentiment": "Sentimento",
+        "peVsSector": "P/L vs. setor",
+        "pbRatio": "P/VPA",
+        "psVsSector": "P/V vs. setor",
+        "pegRatio": "PEG",
+        "debtToEquity": "Dívida/capital próprio",
+        "revenueGrowth": "Crescimento da receita anual",
+        "earningsSurprise": "Surpresas nos resultados",
+        "analystConsensus": "Consenso dos analistas",
+        "techNote": "Os sinais técnicos são heurísticas, não aconselhamento de investimento. O composto pondera os sinais disponíveis 25/25/20/15/15 (MM/momento/RSI/volume/sentimento).",
+        "fundNote": "Os sinais fundamentais usam métricas da Finnhub e medianas do setor (P/L vs. setor, P/VPA, P/V, PEG, dívida/capital próprio, crescimento da receita, histórico de surpresas, consenso dos analistas). Ponderação: analistas 20%, resultados 15%, crescimento 15% e 10% cada para P/L, P/VPA, P/V, PEG e D/CP."
+      },
+      "insShort": {
+        "momentum": "Mom",
+        "volume": "Vol",
+        "sentiment": "Not",
+        "revenueGrowth": "Rec",
+        "analystConsensus": "Anal"
       }
     }
   },
@@ -549,7 +723,7 @@
         "badge": "Proyeksi tahunan",
         "income": "Proyeksi pendapatan · 12 bulan terakhir",
         "realizedYtd": "Terealisasi tahun ini:",
-        "nextExDiv": "Tanggal ex-dividen berikutnya: <b>{{ticker}}</b> pada {{date}}",
+        "nextExDiv": "Tanggal ex-dividen berikutnya: {{ticker}} pada {{date}}",
         "perShare": "{{amount}} {{currency}}/saham · 12 bulan terakhir",
         "exDiv": "Ex-div. {{date}}"
       },
@@ -591,6 +765,35 @@
         "news": "Berita terbaru",
         "noNews": "Tidak ada berita terbaru.",
         "cryptoNote": "CoinGecko tidak menyediakan data fundamental seperti Finnhub, jadi detail lembar ini hanya untuk saham dan ETF."
+      },
+      "insSheet": {
+        "empty": "Belum ada peringkat. Tarik untuk menyegarkan di tab Wawasan.",
+        "partial": "Cakupan sebagian: satu atau lebih sinyal kekurangan data.",
+        "partialShort": "(cakupan sebagian)",
+        "noData": "tidak ada data",
+        "pillTitle": "{{tab}} · komposit {{score}} · {{tier}}",
+        "rsi": "RSI (14)",
+        "sma": "Persilangan SMA",
+        "momentum": "Momentum",
+        "volume": "Volume",
+        "sentiment": "Sentimen",
+        "peVsSector": "P/E vs. sektor",
+        "pbRatio": "P/B",
+        "psVsSector": "P/S vs. sektor",
+        "pegRatio": "PEG",
+        "debtToEquity": "Utang/ekuitas",
+        "revenueGrowth": "Pertumbuhan pendapatan YoY",
+        "earningsSurprise": "Kejutan laba",
+        "analystConsensus": "Konsensus analis",
+        "techNote": "Sinyal teknis adalah heuristik, bukan saran investasi. Komposit membobot sinyal yang tersedia 25/25/20/15/15 (SMA/momentum/RSI/volume/sentimen).",
+        "fundNote": "Sinyal fundamental memakai metrik Finnhub dan median sektor (P/E vs. sektor, P/B, P/S, PEG, utang/ekuitas, pertumbuhan pendapatan YoY, riwayat kejutan laba, konsensus analis). Bobot komposit: analis 20%, laba 15%, pertumbuhan 15%, dan masing-masing 10% untuk P/E, P/B, P/S, PEG, dan D/E."
+      },
+      "insShort": {
+        "momentum": "Mom",
+        "volume": "Vol",
+        "sentiment": "Brt",
+        "revenueGrowth": "Pend",
+        "analystConsensus": "Anls"
       }
     }
   },
@@ -634,7 +837,7 @@
         "badge": "अनुमानित वार्षिक",
         "income": "अनुमानित आय · पिछले 12 महीने",
         "realizedYtd": "इस वर्ष प्राप्त:",
-        "nextExDiv": "अगली एक्स-डिविडेंड तिथि: <b>{{ticker}}</b>, {{date}}",
+        "nextExDiv": "अगली एक्स-डिविडेंड तिथि: {{ticker}}, {{date}}",
         "perShare": "{{amount}} {{currency}}/शेयर · पिछले 12 महीने",
         "exDiv": "एक्स-डिव {{date}}"
       },
@@ -676,6 +879,35 @@
         "news": "ताज़ा समाचार",
         "noNews": "कोई ताज़ा समाचार नहीं।",
         "cryptoNote": "CoinGecko वे मूलभूत आँकड़े नहीं देता जो Finnhub देता है, इसलिए यह शीट केवल शेयरों और ETF का विवरण दिखाती है।"
+      },
+      "insSheet": {
+        "empty": "अभी कोई रेटिंग नहीं बनी। अंतर्दृष्टि टैब पर रीफ़्रेश के लिए नीचे खींचें।",
+        "partial": "आंशिक कवरेज: एक या अधिक संकेतों का डेटा नहीं मिला।",
+        "partialShort": "(आंशिक कवरेज)",
+        "noData": "डेटा नहीं",
+        "pillTitle": "{{tab}} · संयुक्त {{score}} · {{tier}}",
+        "rsi": "RSI (14)",
+        "sma": "SMA क्रॉस",
+        "momentum": "गति",
+        "volume": "वॉल्यूम",
+        "sentiment": "भावना",
+        "peVsSector": "P/E बनाम सेक्टर",
+        "pbRatio": "P/B",
+        "psVsSector": "P/S बनाम सेक्टर",
+        "pegRatio": "PEG",
+        "debtToEquity": "कर्ज़/इक्विटी",
+        "revenueGrowth": "सालाना राजस्व वृद्धि",
+        "earningsSurprise": "आय में चौंकाने वाले नतीजे",
+        "analystConsensus": "विश्लेषकों की सहमति",
+        "techNote": "तकनीकी संकेत अनुमान हैं, निवेश सलाह नहीं। संयुक्त स्कोर उपलब्ध संकेतों को 25/25/20/15/15 (SMA/गति/RSI/वॉल्यूम/भावना) भार देता है।",
+        "fundNote": "मूलभूत संकेत Finnhub के आँकड़ों और सेक्टर माध्यिका पर आधारित हैं (P/E बनाम सेक्टर, P/B, P/S, PEG, कर्ज़/इक्विटी, सालाना राजस्व वृद्धि, आय के नतीजों का इतिहास, विश्लेषकों की सहमति)। भार: विश्लेषक 20%, आय 15%, वृद्धि 15%, और P/E, P/B, P/S, PEG व D/E प्रत्येक 10%।"
+      },
+      "insShort": {
+        "momentum": "गति",
+        "volume": "वॉल्यू",
+        "sentiment": "समाचार",
+        "revenueGrowth": "राजस्व",
+        "analystConsensus": "विश्ले"
       }
     }
   },
@@ -719,7 +951,7 @@
         "badge": "年度预测",
         "income": "预计收入 · 过去 12 个月",
         "realizedYtd": "今年已实现：",
-        "nextExDiv": "下一个除息日：<b>{{ticker}}</b> {{date}}",
+        "nextExDiv": "下一个除息日：{{ticker}} {{date}}",
         "perShare": "{{amount}} {{currency}}/股 · 过去 12 个月",
         "exDiv": "除息 {{date}}"
       },
@@ -761,6 +993,35 @@
         "news": "近期新闻",
         "noNews": "暂无近期新闻。",
         "cryptoNote": "CoinGecko 不提供 Finnhub 那样的基本面数据，因此此页仅对股票和 ETF 显示详情。"
+      },
+      "insSheet": {
+        "empty": "尚未计算评级。在“洞察”标签页下拉刷新。",
+        "partial": "部分覆盖：一个或多个信号缺少数据。",
+        "partialShort": "（部分覆盖）",
+        "noData": "无数据",
+        "pillTitle": "{{tab}} · 综合 {{score}} · {{tier}}",
+        "rsi": "RSI (14)",
+        "sma": "均线交叉",
+        "momentum": "动量",
+        "volume": "成交量",
+        "sentiment": "情绪",
+        "peVsSector": "市盈率对比行业",
+        "pbRatio": "市净率",
+        "psVsSector": "市销率对比行业",
+        "pegRatio": "PEG",
+        "debtToEquity": "负债权益比",
+        "revenueGrowth": "营收同比增长",
+        "earningsSurprise": "业绩超预期",
+        "analystConsensus": "分析师共识",
+        "techNote": "技术信号只是经验法则，不构成投资建议。综合分按 25/25/20/15/15（均线/动量/RSI/成交量/情绪）加权可用信号。",
+        "fundNote": "基本面信号基于 Finnhub 指标和行业中位数（市盈率对比行业、市净率、市销率、PEG、负债权益比、营收同比增长、业绩超预期记录、分析师共识）。权重：分析师 20%、业绩 15%、增长 15%，市盈率、市净率、市销率、PEG 和负债比各 10%。"
+      },
+      "insShort": {
+        "momentum": "动量",
+        "volume": "量",
+        "sentiment": "新闻",
+        "revenueGrowth": "营收",
+        "analystConsensus": "分析"
       }
     }
   },
@@ -804,7 +1065,7 @@
         "badge": "التقدير السنوي",
         "income": "الدخل المتوقع · آخر 12 شهرًا",
         "realizedYtd": "المحقق هذا العام:",
-        "nextExDiv": "تاريخ الاستحقاق التالي: <b>{{ticker}}</b> في {{date}}",
+        "nextExDiv": "تاريخ الاستحقاق التالي: {{ticker}} في {{date}}",
         "perShare": "{{amount}} {{currency}}/سهم · آخر 12 شهرًا",
         "exDiv": "الاستحقاق {{date}}"
       },
@@ -846,6 +1107,35 @@
         "news": "أحدث الأخبار",
         "noNews": "لا توجد أخبار حديثة.",
         "cryptoNote": "لا يوفر CoinGecko البيانات الأساسية التي يوفرها Finnhub، لذا تعرض هذه الصفحة التفاصيل للأسهم وصناديق ETF فقط."
+      },
+      "insSheet": {
+        "empty": "لم يُحسب تقييم بعد. اسحب للتحديث في تبويب التحليلات.",
+        "partial": "تغطية جزئية: نقصت البيانات لإشارة أو أكثر.",
+        "partialShort": "(تغطية جزئية)",
+        "noData": "لا بيانات",
+        "pillTitle": "{{tab}} · المركّب {{score}} · {{tier}}",
+        "rsi": "RSI (14)",
+        "sma": "تقاطع المتوسطات",
+        "momentum": "الزخم",
+        "volume": "الحجم",
+        "sentiment": "المعنويات",
+        "peVsSector": "مكرر الربحية مقابل القطاع",
+        "pbRatio": "السعر/القيمة الدفترية",
+        "psVsSector": "السعر/المبيعات مقابل القطاع",
+        "pegRatio": "PEG",
+        "debtToEquity": "الدين/حقوق الملكية",
+        "revenueGrowth": "نمو الإيرادات السنوي",
+        "earningsSurprise": "مفاجآت الأرباح",
+        "analystConsensus": "إجماع المحللين",
+        "techNote": "الإشارات الفنية تقديرات تقريبية وليست نصيحة استثمارية. يرجّح المركّب الإشارات المتاحة بنسب 25/25/20/15/15 (المتوسطات/الزخم/RSI/الحجم/المعنويات).",
+        "fundNote": "تعتمد الإشارات الأساسية على مقاييس Finnhub ووسيط القطاع (مكرر الربحية مقابل القطاع، السعر/القيمة الدفترية، السعر/المبيعات، PEG، الدين/حقوق الملكية، نمو الإيرادات، سجل مفاجآت الأرباح، إجماع المحللين). الأوزان: المحللون 20٪، الأرباح 15٪، النمو 15٪، و10٪ لكل من مكرر الربحية والقيمة الدفترية والمبيعات وPEG والدين."
+      },
+      "insShort": {
+        "momentum": "زخم",
+        "volume": "حجم",
+        "sentiment": "أخبار",
+        "revenueGrowth": "إيراد",
+        "analystConsensus": "محلل"
       }
     }
   }

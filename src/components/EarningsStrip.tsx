@@ -9,7 +9,7 @@
 import { useTranslation } from 'react-i18next';
 import type { EarningsEvent } from '../api/stockDetail';
 import { formatLocale, formatShortDate } from '../utils/formatters';
-import { relativeDays } from '../utils/relativeTime';
+import { relativeDays } from '../i18n/lazy/ui';
 import '../i18n/lazy/portfolio'; // fin.pfEarn.* (NCC#373, loaded with this strip)
 
 interface Props {

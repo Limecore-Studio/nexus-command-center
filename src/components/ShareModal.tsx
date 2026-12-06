@@ -17,6 +17,7 @@ import {
   describeShareError,
 } from '../lib/sharing';
 import Glyph from './Glyph';
+import '../i18n/lazy/ui'; // ui.share.* (NCC#373)
 
 interface Props {
   title: string;
@@ -70,14 +71,14 @@ export default function ShareModal({
     setSuccess(null);
     const trimmed = email.trim();
     if (!trimmed) {
-      setError('Enter an email address.');
+      setError(t('ui.share.enterEmail'));
       return;
     }
     setWorking(true);
     try {
       await invite(subjectId, trimmed, permission);
       setEmail('');
-      setSuccess('Invited.');
+      setSuccess(t('ui.share.invited'));
       await refresh();
     } catch (e) {
       setError(describeShareError(e));
@@ -113,14 +114,14 @@ export default function ShareModal({
           <h2 className="font-heading font-bold text-base">{title}</h2>
           <button
             onClick={onClose}
-            aria-label="Close"
+            aria-label={t('common.close')}
             className="text-text-muted active:text-text px-2 -me-2"
           >
             <Glyph name="close" size={14} />
           </button>
         </div>
         <p className="text-[0.625rem] text-text-muted mb-3">
-          People you invite see this on their own sign-in. Invite limit: 50 per day.
+          {t('ui.share.intro')}
         </p>
 
         {/* Current shares */}
@@ -143,7 +144,7 @@ export default function ShareModal({
               </div>
               <div className="flex-1 min-w-0">
                 <div className="text-sm truncate">
-                  {s.display_name || 'User'}
+                  {s.display_name || t('ui.share.user')}
                 </div>
                 <div className="text-[0.625rem] text-text-muted">
                   {s.permission === 'write' ? t('share.canEdit') : t('share.readOnly')}
@@ -151,7 +152,7 @@ export default function ShareModal({
               </div>
               <button
                 onClick={() => onRevoke(s.user_id, s.display_name ?? '')}
-                aria-label="Revoke access"
+                aria-label={t('ui.share.revoke')}
                 disabled={working}
                 className="text-danger px-2 py-1 text-sm active:bg-danger/10 rounded-sm"
               >
@@ -169,7 +170,7 @@ export default function ShareModal({
             inputMode="email"
             autoCapitalize="off"
             autoCorrect="off"
-            placeholder="someone@example.com"
+            placeholder={t('ui.share.emailPh')}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             disabled={working}
@@ -195,7 +196,7 @@ export default function ShareModal({
             onClick={onInvite}
             disabled={working || !email.trim()}
           >
-            {working ? 'Working…' : 'Invite'}
+            {working ? t('ui.share.working') : t('ui.share.invite')}
           </button>
         </div>
 

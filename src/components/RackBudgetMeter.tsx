@@ -4,7 +4,7 @@
 // StatCard. Callers gate on the active theme.
 import { useTranslation } from 'react-i18next';
 import Meter from './Meter';
-import { formatCurrency } from '../utils/formatters';
+import { formatCurrency, monthNames } from '../utils/formatters';
 import { useSettingsStore } from '../store/useSettingsStore';
 
 interface Props {
@@ -24,8 +24,9 @@ export default function RackBudgetMeter({ spent, limit, lastMonthSpent }: Props)
   const { t } = useTranslation();
   const pct = limit > 0 ? Math.round((spent / limit) * 100) : 0;
   const now = new Date();
-  const month = now.toLocaleDateString(undefined, { month: 'long' });
-  const prevMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1).toLocaleDateString(undefined, { month: 'short' });
+  // NCC#373: in the app language, not the device's.
+  const month = monthNames('long')[now.getMonth()];
+  const prevMonth = monthNames('short')[(now.getMonth() + 11) % 12];
   const hasPeak = lastMonthSpent != null && lastMonthSpent > 0 && limit > 0;
   const peakPct = hasPeak ? Math.round((lastMonthSpent / limit) * 100) : null;
   return (

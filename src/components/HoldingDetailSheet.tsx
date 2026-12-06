@@ -10,7 +10,7 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatLocale } from '../utils/formatters';
-import { timeAgo } from '../utils/relativeTime';
+import { timeAgo } from '../i18n/lazy/ui';
 import '../i18n/lazy/portfolio'; // fin.pfDetail.* (NCC#373, loaded with this sheet)
 import BottomSheet from './BottomSheet';
 import SparkLine from './SparkLine';

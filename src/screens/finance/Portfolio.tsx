@@ -21,7 +21,7 @@ import PortfolioCashCard from '../../components/PortfolioCashCard';
 import { useFinanceStore } from '../../store/useFinanceStore';
 import { useSettingsStore } from '../../store/useSettingsStore';
 import { formatLocale } from '../../utils/formatters';
-import { formatCacheAge } from '../../utils/relativeTime';
+import { formatCacheAge } from '../../i18n/lazy/ui';
 import '../../i18n/lazy/portfolio'; // fin.port.cls* (NCC#373)
 import { convertSync, normalizeCurrency } from '../../api/fxRates';
 import { holdingValueBase } from '../../lib/positionValue';

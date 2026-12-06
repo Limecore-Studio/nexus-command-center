@@ -128,7 +128,7 @@ export default function HoldingDetailSheet({ holding, onClose, inline = false }:
               {profile?.name || holding.name}
             </div>
             <div className="text-[0.625rem] uppercase tracking-wider text-text-muted">
-              {profile?.exchange || holding.assetType.toUpperCase()}
+              {profile?.exchange || t(`fin.assetClass.${holding.assetType}`, { defaultValue: holding.assetType })}
               {profile?.country && ` · ${profile.country}`}
               {profile?.finnhubIndustry && ` · ${profile.finnhubIndustry}`}
               {holding.sectorOverride && !profile?.finnhubIndustry && ` · ${holding.sectorOverride}`}
@@ -169,7 +169,7 @@ export default function HoldingDetailSheet({ holding, onClose, inline = false }:
                 {t('fin.pfDetail.noFundamentals')}
               </div>
             ) : (
-              <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-x-3 gap-y-2 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2 text-xs">
                 <Metric label={t('fin.pfDetail.pe')} value={fmtNum(metric.peNormalized, 1)} />
                 <Metric label={t('fin.pfDetail.pb')} value={fmtNum(metric.pbRatio, 2)} />
                 <Metric label={t('fin.pfDetail.beta')} value={fmtNum(metric.beta, 2)} />

@@ -1,5 +1,6 @@
 import { ReactNode, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { useTranslation } from 'react-i18next';
 
 interface BottomSheetProps {
   open: boolean;
@@ -51,6 +52,7 @@ interface BottomSheetProps {
  *   in the app without touching PageTransition's visual behavior.
  */
 export default function BottomSheet({ open, onClose, title, children }: BottomSheetProps) {
+  const { t } = useTranslation();
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -84,7 +86,7 @@ export default function BottomSheet({ open, onClose, title, children }: BottomSh
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close"
+          aria-label={t('common.close')}
           className="w-full flex justify-center pt-3 pb-2 press-spring"
           style={{ touchAction: 'manipulation' }}
         >
@@ -99,7 +101,7 @@ export default function BottomSheet({ open, onClose, title, children }: BottomSh
               double-tap-zoom delay so the dismiss feels snappy. */}
           <button
             onClick={onClose}
-            aria-label="Close"
+            aria-label={t('common.close')}
             className="text-text-muted text-3xl leading-none active:text-text press-spring w-11 h-11 flex items-center justify-center rounded-sm -me-2"
             style={{ touchAction: 'manipulation' }}
           >

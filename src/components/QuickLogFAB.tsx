@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+
 interface QuickLogFABProps {
   onClick: () => void;
 }
@@ -14,13 +16,14 @@ interface QuickLogFABProps {
  * that panels and chips are square.
  */
 export default function QuickLogFAB({ onClick }: QuickLogFABProps) {
+  const { t } = useTranslation();
   return (
     <button
       onClick={onClick}
       // bottom = nav-bar height (~5.5rem) + safe-area-inset + 1rem gap
       style={{ bottom: 'calc(env(safe-area-inset-bottom, 0px) + 7rem)' }}
       className="fixed end-5 w-14 h-14 rounded-full bg-primary text-bg z-20 flex items-center justify-center animate-pop-in press-spring"
-      aria-label="Quick log"
+      aria-label={t('ql.title')}
     >
       <svg
         viewBox="0 0 24 24"

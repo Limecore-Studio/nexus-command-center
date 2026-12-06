@@ -533,7 +533,9 @@
     "notLogged": "Non enregistré",
     "markTitleDone": "Marquer {{title}} fait",
     "addToHabit": "Ajouter {{amt}} à {{title}}",
-    "subtract": "Retirer {{amt}}"
+    "subtract": "Retirer {{amt}}",
+    "ringDone": "Habitude accomplie",
+    "ringProgress": "Progression de l'habitude : {{pct}} %"
   },
   "tasks": {
     "new": "Nouveau",
@@ -1395,7 +1397,7 @@
     "statusOver": "Retard",
     "statusToday": "Aujourd’hui",
     "peak": "Crête {{pct}} % · {{month}}",
-    "master": "Master · valeur totale",
+    "master": "Bus principal · valeur totale",
     "allocation": "Canaux · répartition",
     "tickEqual": "Repère = poids égal",
     "weightAria": "{{ticker}} : {{pct}} % du portefeuille",

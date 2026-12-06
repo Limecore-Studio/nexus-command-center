@@ -8,7 +8,10 @@
 // this ticker" message and keep the logo + identity header.
 
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { formatLocale } from '../utils/formatters';
+import { timeAgo } from '../utils/relativeTime';
+import '../i18n/lazy/portfolio'; // fin.pfDetail.* (NCC#373, loaded with this sheet)
 import BottomSheet from './BottomSheet';
 import SparkLine from './SparkLine';
 import { useFinanceStore } from '../store/useFinanceStore';
@@ -37,22 +40,20 @@ function fmtNum(n: number | undefined, digits = 2): string {
   return n.toLocaleString(formatLocale(), { maximumFractionDigits: digits, minimumFractionDigits: 0 });
 }
 
-// Compact market cap formatter (Finnhub returns millions of USD).
+// Compact market cap (Finnhub returns millions of USD): "$1.2T" in English,
+// "1,2 bilj. $" in Finnish (NCC#373; the T/B/M suffixes were English).
 function fmtMarketCap(millions: number | undefined): string {
   if (millions == null) return '—';
-  if (millions >= 1_000_000) return `$${(millions / 1_000_000).toFixed(2)}T`;
-  if (millions >= 1_000) return `$${(millions / 1_000).toFixed(1)}B`;
-  return `$${millions.toFixed(0)}M`;
+  return new Intl.NumberFormat(formatLocale(), {
+    style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 1,
+  }).format(millions * 1_000_000);
 }
 
-function relativeTime(unixSeconds: number): string {
-  const diff = Date.now() / 1000 - unixSeconds;
-  if (diff < 3600) return `${Math.max(1, Math.round(diff / 60))}m ago`;
-  if (diff < 86400) return `${Math.round(diff / 3600)}h ago`;
-  return `${Math.round(diff / 86400)}d ago`;
-}
+const pct = (n: number, digits: number) =>
+  new Intl.NumberFormat(formatLocale(), { style: 'percent', minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n / 100);
 
 export default function HoldingDetailSheet({ holding, onClose, inline = false }: Props) {
+  const { t } = useTranslation();
   const open = holding != null;
   const tickerKey = holding ? holding.ticker.toUpperCase() : '';
   const profile = useFinanceStore((s) => (tickerKey ? s.companyProfiles[tickerKey] : undefined));
@@ -139,7 +140,7 @@ export default function HoldingDetailSheet({ holding, onClose, inline = false }:
                 {stockQuote.currency} {fmtNum(stockQuote.quote.c)}
               </div>
               <div className={`text-xs ${dayChange >= 0 ? 'text-success' : 'text-danger'}`}>
-                {dayChange >= 0 ? '↑' : '↓'} {Math.abs(dayChange).toFixed(2)}%
+                {dayChange >= 0 ? '↑' : '↓'} {pct(Math.abs(dayChange), 2)}
               </div>
             </div>
           )}
@@ -149,7 +150,7 @@ export default function HoldingDetailSheet({ holding, onClose, inline = false }:
         {sparkline && sparkline.length >= 2 && (
           <div>
             <div className="text-[0.625rem] uppercase tracking-wider text-text-muted mb-1">
-              7-day price
+              {t('fin.pfDetail.price7d')}
             </div>
             <SparkLine data={sparkline} height={48} trend={trend} />
           </div>
@@ -159,28 +160,28 @@ export default function HoldingDetailSheet({ holding, onClose, inline = false }:
         {isEquity && (
           <div>
             <div className="text-[0.625rem] uppercase tracking-wider text-text-muted mb-2">
-              Fundamentals
+              {t('fin.pfDetail.fundamentals')}
             </div>
             {loading && !metric ? (
-              <div className="text-xs text-text-muted text-center py-3">Loading…</div>
+              <div className="text-xs text-text-muted text-center py-3">{t('common.loading')}</div>
             ) : !metric ? (
               <div className="text-xs text-text-muted text-center py-3">
-                Fundamentals unavailable for this ticker.
+                {t('fin.pfDetail.noFundamentals')}
               </div>
             ) : (
-              <div className="grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
-                <Metric label="P/E (norm.)" value={fmtNum(metric.peNormalized, 1)} />
-                <Metric label="P/B" value={fmtNum(metric.pbRatio, 2)} />
-                <Metric label="Beta" value={fmtNum(metric.beta, 2)} />
-                <Metric label="EPS (annual)" value={fmtNum(metric.epsAnnual, 2)} />
-                <Metric label="ROE" value={metric.roe != null ? `${metric.roe.toFixed(1)}%` : '—'} />
+              <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-x-3 gap-y-2 text-xs">
+                <Metric label={t('fin.pfDetail.pe')} value={fmtNum(metric.peNormalized, 1)} />
+                <Metric label={t('fin.pfDetail.pb')} value={fmtNum(metric.pbRatio, 2)} />
+                <Metric label={t('fin.pfDetail.beta')} value={fmtNum(metric.beta, 2)} />
+                <Metric label={t('fin.pfDetail.eps')} value={fmtNum(metric.epsAnnual, 2)} />
+                <Metric label={t('fin.pfDetail.roe')} value={metric.roe != null ? pct(metric.roe, 1) : '—'} />
                 <Metric
-                  label="Div yield"
-                  value={metric.dividendYield != null ? `${metric.dividendYield.toFixed(2)}%` : '—'}
+                  label={t('fin.pfDetail.divYield')}
+                  value={metric.dividendYield != null ? pct(metric.dividendYield, 2) : '—'}
                 />
-                <Metric label="Market cap" value={fmtMarketCap(metric.marketCap)} />
+                <Metric label={t('fin.pfDetail.marketCap')} value={fmtMarketCap(metric.marketCap)} />
                 <Metric
-                  label="52w range"
+                  label={t('fin.pfDetail.range52w')}
                   value={
                     metric.low52w != null && metric.high52w != null
                       ? `${fmtNum(metric.low52w)} – ${fmtNum(metric.high52w)}`
@@ -195,12 +196,12 @@ export default function HoldingDetailSheet({ holding, onClose, inline = false }:
         {/* Analyst recommendations bar */}
         {isEquity && latestRec && recTotal > 0 && (
           <div>
-            <div className="flex items-center justify-between mb-1">
+            <div className="flex flex-wrap items-center justify-between gap-x-2 mb-1">
               <div className="text-[0.625rem] uppercase tracking-wider text-text-muted">
-                Analyst consensus
+                {t('fin.pfDetail.consensus')}
               </div>
               <div className="text-[0.5625rem] text-text-muted">
-                {recTotal} analysts · {latestRec.period.slice(0, 7)}
+                {t('fin.pfDetail.analysts', { count: recTotal, period: latestRec.period.slice(0, 7) })}
               </div>
             </div>
             <div className="flex w-full h-3 rounded-sm overflow-hidden">
@@ -215,12 +216,12 @@ export default function HoldingDetailSheet({ holding, onClose, inline = false }:
               <RecSeg n={latestRec.sell} total={recTotal} color={DANGER} />
               <RecSeg n={latestRec.strongSell} total={recTotal} color="#8F3A33" />
             </div>
-            <div className="flex justify-between text-[0.5625rem] mt-1 text-text-muted">
-              <span>Strong Buy {latestRec.strongBuy}</span>
-              <span>Buy {latestRec.buy}</span>
-              <span>Hold {latestRec.hold}</span>
-              <span>Sell {latestRec.sell}</span>
-              <span>SS {latestRec.strongSell}</span>
+            <div className="flex flex-wrap justify-between gap-x-2 gap-y-0.5 text-[0.5625rem] mt-1 text-text-muted">
+              <span>{t('fin.pfDetail.strongBuy')} {latestRec.strongBuy}</span>
+              <span>{t('fin.pfDetail.buy')} {latestRec.buy}</span>
+              <span>{t('fin.pfDetail.hold')} {latestRec.hold}</span>
+              <span>{t('fin.pfDetail.sell')} {latestRec.sell}</span>
+              <span>{t('fin.pfDetail.strongSell')} {latestRec.strongSell}</span>
             </div>
           </div>
         )}
@@ -229,13 +230,13 @@ export default function HoldingDetailSheet({ holding, onClose, inline = false }:
         {isEquity && (
           <div>
             <div className="text-[0.625rem] uppercase tracking-wider text-text-muted mb-2">
-              Recent news
+              {t('fin.pfDetail.news')}
             </div>
             {loading && !news ? (
-              <div className="text-xs text-text-muted text-center py-3">Loading…</div>
+              <div className="text-xs text-text-muted text-center py-3">{t('common.loading')}</div>
             ) : !news || news.length === 0 ? (
               <div className="text-xs text-text-muted text-center py-3">
-                No recent news.
+                {t('fin.pfDetail.noNews')}
               </div>
             ) : (
               <div className="space-y-2">
@@ -251,7 +252,7 @@ export default function HoldingDetailSheet({ holding, onClose, inline = false }:
                       {n.headline}
                     </div>
                     <div className="text-[0.625rem] text-text-muted mt-0.5">
-                      {n.source} · {relativeTime(n.datetime)}
+                      {n.source} · {timeAgo(n.datetime)}
                     </div>
                   </a>
                 ))}
@@ -263,7 +264,7 @@ export default function HoldingDetailSheet({ holding, onClose, inline = false }:
         {/* Crypto sheet stays minimal — Finnhub doesn't cover crypto */}
         {!isEquity && (
           <div className="text-xs text-text-muted text-center py-3">
-            CoinGecko doesn't ship the deep fundamentals Finnhub provides — this sheet is informational for stocks and ETFs.
+            {t('fin.pfDetail.cryptoNote')}
           </div>
         )}
     </div>
@@ -279,9 +280,9 @@ export default function HoldingDetailSheet({ holding, onClose, inline = false }:
 
 function Metric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex justify-between items-baseline">
-      <span className="text-text-muted text-[0.625rem] uppercase tracking-wider">{label}</span>
-      <span className="font-medium tabular-nums">{value}</span>
+    <div className="flex justify-between items-baseline gap-2">
+      <span className="text-text-muted text-[0.625rem] uppercase tracking-wider min-w-0">{label}</span>
+      <span className="font-medium tabular-nums flex-shrink-0">{value}</span>
     </div>
   );
 }

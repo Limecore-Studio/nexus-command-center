@@ -533,7 +533,9 @@
     "notLogged": "No registrado",
     "markTitleDone": "Marcar {{title}} como hecho",
     "addToHabit": "Añadir {{amt}} a {{title}}",
-    "subtract": "Restar {{amt}}"
+    "subtract": "Restar {{amt}}",
+    "ringDone": "Hábito completado",
+    "ringProgress": "Progreso del hábito: {{pct}} %"
   },
   "tasks": {
     "new": "Nueva",

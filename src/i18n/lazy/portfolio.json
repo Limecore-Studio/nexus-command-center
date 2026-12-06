@@ -29,6 +29,58 @@
         "amount": "Amount ({{currency}})",
         "noAccount": "No liquid account",
         "depositBtn": "Deposit"
+      },
+      "port": {
+        "clsBonds": "Bonds",
+        "clsOther": "Other"
+      },
+      "pfDiv": {
+        "title": "Dividends",
+        "badge": "Projected annual",
+        "income": "Projected income · trailing 12 months",
+        "realizedYtd": "Realized this year:",
+        "nextExDiv": "Next ex-dividend date: <b>{{ticker}}</b> on {{date}}",
+        "perShare": "{{amount}} {{currency}}/share · trailing 12 months",
+        "exDiv": "Ex-div. {{date}}"
+      },
+      "pfEarn": {
+        "title": "Earnings calendar",
+        "next": "Next {{count}}",
+        "bmo": "Before open",
+        "amc": "After close",
+        "dmh": "During hours"
+      },
+      "pfReal": {
+        "title": "Realized P/L",
+        "sales": "Sales: {{count}}",
+        "partial": "Partial: some sales are in currencies without a live exchange rate.",
+        "history": "Sale history",
+        "closed": "Closed positions",
+        "closedCount": "Positions: {{count}}",
+        "investedProceeds": "Invested {{invested}} → proceeds {{proceeds}}"
+      },
+      "pfDetail": {
+        "price7d": "7-day price",
+        "fundamentals": "Fundamentals",
+        "noFundamentals": "Fundamentals are not available for this ticker.",
+        "pe": "P/E (norm.)",
+        "pb": "P/B",
+        "beta": "Beta",
+        "eps": "EPS (annual)",
+        "roe": "ROE",
+        "divYield": "Div. yield",
+        "marketCap": "Market cap",
+        "range52w": "52-week range",
+        "consensus": "Analyst consensus",
+        "analysts": "Analysts: {{count}} · {{period}}",
+        "strongBuy": "Strong buy",
+        "buy": "Buy",
+        "hold": "Hold",
+        "sell": "Sell",
+        "strongSell": "Strong sell",
+        "news": "Recent news",
+        "noNews": "No recent news.",
+        "cryptoNote": "CoinGecko does not provide the fundamentals Finnhub has, so this sheet goes into detail only for stocks and ETFs."
       }
     }
   },
@@ -62,6 +114,58 @@
         "amount": "Summa ({{currency}})",
         "noAccount": "Ei käteistiliä",
         "depositBtn": "Talleta"
+      },
+      "port": {
+        "clsBonds": "Joukkovelkakirjat",
+        "clsOther": "Muut"
+      },
+      "pfDiv": {
+        "title": "Osingot",
+        "badge": "Ennuste vuodessa",
+        "income": "Ennustetut tulot · edelliset 12 kk",
+        "realizedYtd": "Toteutunut tänä vuonna:",
+        "nextExDiv": "Seuraava irtoamispäivä: <b>{{ticker}}</b> {{date}}",
+        "perShare": "{{amount}} {{currency}}/osake · edelliset 12 kk",
+        "exDiv": "Irtoaa {{date}}"
+      },
+      "pfEarn": {
+        "title": "Tuloskalenteri",
+        "next": "Seuraavat {{count}}",
+        "bmo": "Ennen avausta",
+        "amc": "Sulkemisen jälkeen",
+        "dmh": "Kaupankäynnin aikana"
+      },
+      "pfReal": {
+        "title": "Toteutunut voitto/tappio",
+        "sales": "Myyntejä: {{count}}",
+        "partial": "Osittainen: osa myynneistä on valuutoissa, joille ei ole ajantasaista kurssia.",
+        "history": "Myyntihistoria",
+        "closed": "Suljetut positiot",
+        "closedCount": "Positioita: {{count}}",
+        "investedProceeds": "Sijoitettu {{invested}} → myyntitulot {{proceeds}}"
+      },
+      "pfDetail": {
+        "price7d": "Hinta 7 päivää",
+        "fundamentals": "Tunnusluvut",
+        "noFundamentals": "Tälle tunnukselle ei ole saatavilla tunnuslukuja.",
+        "pe": "P/E (norm.)",
+        "pb": "P/B",
+        "beta": "Beta",
+        "eps": "EPS (vuosi)",
+        "roe": "ROE",
+        "divYield": "Osinkotuotto",
+        "marketCap": "Markkina-arvo",
+        "range52w": "52 viikon vaihteluväli",
+        "consensus": "Analyytikkojen konsensus",
+        "analysts": "Analyytikoita: {{count}} · {{period}}",
+        "strongBuy": "Vahva osto",
+        "buy": "Osta",
+        "hold": "Pidä",
+        "sell": "Myy",
+        "strongSell": "Vahva myynti",
+        "news": "Tuoreet uutiset",
+        "noNews": "Ei tuoreita uutisia.",
+        "cryptoNote": "CoinGecko ei tarjoa Finnhubin kaltaisia tunnuslukuja, joten tämä näkymä näyttää yksityiskohdat vain osakkeille ja ETF:ille."
       }
     }
   },
@@ -95,6 +199,58 @@
         "amount": "Betrag ({{currency}})",
         "noAccount": "Kein liquides Konto",
         "depositBtn": "Einzahlen"
+      },
+      "port": {
+        "clsBonds": "Anleihen",
+        "clsOther": "Sonstiges"
+      },
+      "pfDiv": {
+        "title": "Dividenden",
+        "badge": "Jährliche Prognose",
+        "income": "Prognostiziertes Einkommen · letzte 12 Monate",
+        "realizedYtd": "Realisiert dieses Jahr:",
+        "nextExDiv": "Nächster Ex-Tag: <b>{{ticker}}</b> am {{date}}",
+        "perShare": "{{amount}} {{currency}}/Aktie · letzte 12 Monate",
+        "exDiv": "Ex-Tag {{date}}"
+      },
+      "pfEarn": {
+        "title": "Quartalszahlen-Kalender",
+        "next": "Nächste {{count}}",
+        "bmo": "Vor Börsenöffnung",
+        "amc": "Nach Börsenschluss",
+        "dmh": "Während der Handelszeit"
+      },
+      "pfReal": {
+        "title": "Realisierter G/V",
+        "sales": "Verkäufe: {{count}}",
+        "partial": "Unvollständig: Einige Verkäufe sind in Währungen ohne aktuellen Wechselkurs.",
+        "history": "Verkaufshistorie",
+        "closed": "Geschlossene Positionen",
+        "closedCount": "Positionen: {{count}}",
+        "investedProceeds": "Investiert {{invested}} → Erlös {{proceeds}}"
+      },
+      "pfDetail": {
+        "price7d": "Kurs 7 Tage",
+        "fundamentals": "Kennzahlen",
+        "noFundamentals": "Für dieses Kürzel sind keine Kennzahlen verfügbar.",
+        "pe": "KGV (norm.)",
+        "pb": "KBV",
+        "beta": "Beta",
+        "eps": "EPS (jährlich)",
+        "roe": "EKR",
+        "divYield": "Div.-Rendite",
+        "marketCap": "Marktkapitalisierung",
+        "range52w": "52-Wochen-Spanne",
+        "consensus": "Analystenkonsens",
+        "analysts": "Analysten: {{count}} · {{period}}",
+        "strongBuy": "Starker Kauf",
+        "buy": "Kaufen",
+        "hold": "Halten",
+        "sell": "Verkaufen",
+        "strongSell": "Starker Verkauf",
+        "news": "Aktuelle Nachrichten",
+        "noNews": "Keine aktuellen Nachrichten.",
+        "cryptoNote": "CoinGecko liefert nicht die Kennzahlen, die Finnhub hat, daher zeigt diese Ansicht Details nur für Aktien und ETFs."
       }
     }
   },
@@ -128,6 +284,58 @@
         "amount": "Importe ({{currency}})",
         "noAccount": "Sin cuenta líquida",
         "depositBtn": "Depositar"
+      },
+      "port": {
+        "clsBonds": "Bonos",
+        "clsOther": "Otros"
+      },
+      "pfDiv": {
+        "title": "Dividendos",
+        "badge": "Previsión anual",
+        "income": "Ingresos previstos · últimos 12 meses",
+        "realizedYtd": "Realizado este año:",
+        "nextExDiv": "Próxima fecha ex-dividendo: <b>{{ticker}}</b> el {{date}}",
+        "perShare": "{{amount}} {{currency}}/acción · últimos 12 meses",
+        "exDiv": "Ex-div. {{date}}"
+      },
+      "pfEarn": {
+        "title": "Calendario de resultados",
+        "next": "Próximos {{count}}",
+        "bmo": "Antes de la apertura",
+        "amc": "Tras el cierre",
+        "dmh": "Durante la sesión"
+      },
+      "pfReal": {
+        "title": "P/G realizado",
+        "sales": "Ventas: {{count}}",
+        "partial": "Parcial: algunas ventas están en divisas sin tipo de cambio actual.",
+        "history": "Historial de ventas",
+        "closed": "Posiciones cerradas",
+        "closedCount": "Posiciones: {{count}}",
+        "investedProceeds": "Invertido {{invested}} → ingresos {{proceeds}}"
+      },
+      "pfDetail": {
+        "price7d": "Precio 7 días",
+        "fundamentals": "Fundamentales",
+        "noFundamentals": "No hay datos fundamentales para este ticker.",
+        "pe": "PER (norm.)",
+        "pb": "P/VC",
+        "beta": "Beta",
+        "eps": "BPA (anual)",
+        "roe": "ROE",
+        "divYield": "Rent. por div.",
+        "marketCap": "Capitalización",
+        "range52w": "Rango de 52 semanas",
+        "consensus": "Consenso de analistas",
+        "analysts": "Analistas: {{count}} · {{period}}",
+        "strongBuy": "Compra fuerte",
+        "buy": "Comprar",
+        "hold": "Mantener",
+        "sell": "Vender",
+        "strongSell": "Venta fuerte",
+        "news": "Noticias recientes",
+        "noNews": "No hay noticias recientes.",
+        "cryptoNote": "CoinGecko no ofrece los fundamentales que tiene Finnhub, así que esta ficha solo entra en detalle para acciones y ETF."
       }
     }
   },
@@ -161,6 +369,58 @@
         "amount": "Montant ({{currency}})",
         "noAccount": "Aucun compte liquide",
         "depositBtn": "Déposer"
+      },
+      "port": {
+        "clsBonds": "Obligations",
+        "clsOther": "Autres"
+      },
+      "pfDiv": {
+        "title": "Dividendes",
+        "badge": "Prévision annuelle",
+        "income": "Revenus prévus · 12 derniers mois",
+        "realizedYtd": "Réalisé cette année :",
+        "nextExDiv": "Prochain détachement : <b>{{ticker}}</b> le {{date}}",
+        "perShare": "{{amount}} {{currency}}/action · 12 derniers mois",
+        "exDiv": "Détach. {{date}}"
+      },
+      "pfEarn": {
+        "title": "Calendrier des résultats",
+        "next": "{{count}} prochains",
+        "bmo": "Avant l'ouverture",
+        "amc": "Après la clôture",
+        "dmh": "Pendant la séance"
+      },
+      "pfReal": {
+        "title": "P/P réalisés",
+        "sales": "Ventes : {{count}}",
+        "partial": "Partiel : certaines ventes sont dans des devises sans taux de change actuel.",
+        "history": "Historique des ventes",
+        "closed": "Positions clôturées",
+        "closedCount": "Positions : {{count}}",
+        "investedProceeds": "Investi {{invested}} → produit {{proceeds}}"
+      },
+      "pfDetail": {
+        "price7d": "Cours sur 7 jours",
+        "fundamentals": "Fondamentaux",
+        "noFundamentals": "Aucun fondamental disponible pour ce symbole.",
+        "pe": "PER (norm.)",
+        "pb": "P/B",
+        "beta": "Bêta",
+        "eps": "BPA (annuel)",
+        "roe": "ROE",
+        "divYield": "Rendement div.",
+        "marketCap": "Capitalisation",
+        "range52w": "Fourchette 52 semaines",
+        "consensus": "Consensus des analystes",
+        "analysts": "Analystes : {{count}} · {{period}}",
+        "strongBuy": "Achat fort",
+        "buy": "Acheter",
+        "hold": "Conserver",
+        "sell": "Vendre",
+        "strongSell": "Vente forte",
+        "news": "Actualités récentes",
+        "noNews": "Aucune actualité récente.",
+        "cryptoNote": "CoinGecko ne fournit pas les fondamentaux de Finnhub ; cette fiche n'est détaillée que pour les actions et les ETF."
       }
     }
   },
@@ -194,6 +454,58 @@
         "amount": "Valor ({{currency}})",
         "noAccount": "Nenhuma conta líquida",
         "depositBtn": "Depositar"
+      },
+      "port": {
+        "clsBonds": "Obrigações",
+        "clsOther": "Outros"
+      },
+      "pfDiv": {
+        "title": "Dividendos",
+        "badge": "Previsão anual",
+        "income": "Rendimento previsto · últimos 12 meses",
+        "realizedYtd": "Realizado este ano:",
+        "nextExDiv": "Próxima data ex-dividendo: <b>{{ticker}}</b> em {{date}}",
+        "perShare": "{{amount}} {{currency}}/ação · últimos 12 meses",
+        "exDiv": "Ex-div. {{date}}"
+      },
+      "pfEarn": {
+        "title": "Calendário de resultados",
+        "next": "Próximos {{count}}",
+        "bmo": "Antes da abertura",
+        "amc": "Após o fecho",
+        "dmh": "Durante a sessão"
+      },
+      "pfReal": {
+        "title": "Lucro/prejuízo realizado",
+        "sales": "Vendas: {{count}}",
+        "partial": "Parcial: algumas vendas estão em moedas sem taxa de câmbio atual.",
+        "history": "Histórico de vendas",
+        "closed": "Posições fechadas",
+        "closedCount": "Posições: {{count}}",
+        "investedProceeds": "Investido {{invested}} → receita {{proceeds}}"
+      },
+      "pfDetail": {
+        "price7d": "Preço 7 dias",
+        "fundamentals": "Fundamentos",
+        "noFundamentals": "Não há fundamentos disponíveis para este ticker.",
+        "pe": "P/L (norm.)",
+        "pb": "P/VPA",
+        "beta": "Beta",
+        "eps": "LPA (anual)",
+        "roe": "ROE",
+        "divYield": "Div. yield",
+        "marketCap": "Valor de mercado",
+        "range52w": "Intervalo de 52 semanas",
+        "consensus": "Consenso dos analistas",
+        "analysts": "Analistas: {{count}} · {{period}}",
+        "strongBuy": "Compra forte",
+        "buy": "Comprar",
+        "hold": "Manter",
+        "sell": "Vender",
+        "strongSell": "Venda forte",
+        "news": "Notícias recentes",
+        "noNews": "Sem notícias recentes.",
+        "cryptoNote": "A CoinGecko não fornece os fundamentos que a Finnhub tem, por isso esta ficha só detalha ações e ETFs."
       }
     }
   },
@@ -227,6 +539,58 @@
         "amount": "Jumlah ({{currency}})",
         "noAccount": "Tidak ada akun likuid",
         "depositBtn": "Setor"
+      },
+      "port": {
+        "clsBonds": "Obligasi",
+        "clsOther": "Lainnya"
+      },
+      "pfDiv": {
+        "title": "Dividen",
+        "badge": "Proyeksi tahunan",
+        "income": "Proyeksi pendapatan · 12 bulan terakhir",
+        "realizedYtd": "Terealisasi tahun ini:",
+        "nextExDiv": "Tanggal ex-dividen berikutnya: <b>{{ticker}}</b> pada {{date}}",
+        "perShare": "{{amount}} {{currency}}/saham · 12 bulan terakhir",
+        "exDiv": "Ex-div. {{date}}"
+      },
+      "pfEarn": {
+        "title": "Kalender laba",
+        "next": "{{count}} berikutnya",
+        "bmo": "Sebelum pembukaan",
+        "amc": "Setelah penutupan",
+        "dmh": "Selama jam bursa"
+      },
+      "pfReal": {
+        "title": "Untung/rugi terealisasi",
+        "sales": "Penjualan: {{count}}",
+        "partial": "Sebagian: beberapa penjualan dalam mata uang tanpa kurs terkini.",
+        "history": "Riwayat penjualan",
+        "closed": "Posisi tertutup",
+        "closedCount": "Posisi: {{count}}",
+        "investedProceeds": "Diinvestasikan {{invested}} → hasil {{proceeds}}"
+      },
+      "pfDetail": {
+        "price7d": "Harga 7 hari",
+        "fundamentals": "Fundamental",
+        "noFundamentals": "Data fundamental tidak tersedia untuk ticker ini.",
+        "pe": "P/E (norm.)",
+        "pb": "P/B",
+        "beta": "Beta",
+        "eps": "EPS (tahunan)",
+        "roe": "ROE",
+        "divYield": "Imbal hasil div.",
+        "marketCap": "Kapitalisasi pasar",
+        "range52w": "Rentang 52 minggu",
+        "consensus": "Konsensus analis",
+        "analysts": "Analis: {{count}} · {{period}}",
+        "strongBuy": "Beli kuat",
+        "buy": "Beli",
+        "hold": "Tahan",
+        "sell": "Jual",
+        "strongSell": "Jual kuat",
+        "news": "Berita terbaru",
+        "noNews": "Tidak ada berita terbaru.",
+        "cryptoNote": "CoinGecko tidak menyediakan data fundamental seperti Finnhub, jadi detail lembar ini hanya untuk saham dan ETF."
       }
     }
   },
@@ -260,6 +624,58 @@
         "amount": "राशि ({{currency}})",
         "noAccount": "कोई तरल खाता नहीं",
         "depositBtn": "जमा करें"
+      },
+      "port": {
+        "clsBonds": "बॉन्ड",
+        "clsOther": "अन्य"
+      },
+      "pfDiv": {
+        "title": "लाभांश",
+        "badge": "अनुमानित वार्षिक",
+        "income": "अनुमानित आय · पिछले 12 महीने",
+        "realizedYtd": "इस वर्ष प्राप्त:",
+        "nextExDiv": "अगली एक्स-डिविडेंड तिथि: <b>{{ticker}}</b>, {{date}}",
+        "perShare": "{{amount}} {{currency}}/शेयर · पिछले 12 महीने",
+        "exDiv": "एक्स-डिव {{date}}"
+      },
+      "pfEarn": {
+        "title": "आय कैलेंडर",
+        "next": "अगले {{count}}",
+        "bmo": "बाज़ार खुलने से पहले",
+        "amc": "बाज़ार बंद होने के बाद",
+        "dmh": "कारोबार के दौरान"
+      },
+      "pfReal": {
+        "title": "प्राप्त लाभ/हानि",
+        "sales": "बिक्री: {{count}}",
+        "partial": "आंशिक: कुछ बिक्री ऐसी मुद्राओं में है जिनकी ताज़ा विनिमय दर नहीं है।",
+        "history": "बिक्री इतिहास",
+        "closed": "बंद पोज़िशन",
+        "closedCount": "पोज़िशन: {{count}}",
+        "investedProceeds": "निवेश {{invested}} → प्राप्ति {{proceeds}}"
+      },
+      "pfDetail": {
+        "price7d": "7 दिन का भाव",
+        "fundamentals": "मूलभूत आँकड़े",
+        "noFundamentals": "इस टिकर के लिए मूलभूत आँकड़े उपलब्ध नहीं हैं।",
+        "pe": "P/E (सामान्य)",
+        "pb": "P/B",
+        "beta": "बीटा",
+        "eps": "EPS (वार्षिक)",
+        "roe": "ROE",
+        "divYield": "लाभांश प्रतिफल",
+        "marketCap": "बाज़ार पूंजीकरण",
+        "range52w": "52 सप्ताह की सीमा",
+        "consensus": "विश्लेषकों की सहमति",
+        "analysts": "विश्लेषक: {{count}} · {{period}}",
+        "strongBuy": "मज़बूत खरीद",
+        "buy": "खरीदें",
+        "hold": "रखें",
+        "sell": "बेचें",
+        "strongSell": "मज़बूत बिक्री",
+        "news": "ताज़ा समाचार",
+        "noNews": "कोई ताज़ा समाचार नहीं।",
+        "cryptoNote": "CoinGecko वे मूलभूत आँकड़े नहीं देता जो Finnhub देता है, इसलिए यह शीट केवल शेयरों और ETF का विवरण दिखाती है।"
       }
     }
   },
@@ -293,6 +709,58 @@
         "amount": "金额（{{currency}}）",
         "noAccount": "没有流动账户",
         "depositBtn": "存入"
+      },
+      "port": {
+        "clsBonds": "债券",
+        "clsOther": "其他"
+      },
+      "pfDiv": {
+        "title": "股息",
+        "badge": "年度预测",
+        "income": "预计收入 · 过去 12 个月",
+        "realizedYtd": "今年已实现：",
+        "nextExDiv": "下一个除息日：<b>{{ticker}}</b> {{date}}",
+        "perShare": "{{amount}} {{currency}}/股 · 过去 12 个月",
+        "exDiv": "除息 {{date}}"
+      },
+      "pfEarn": {
+        "title": "财报日历",
+        "next": "接下来 {{count}} 个",
+        "bmo": "开盘前",
+        "amc": "收盘后",
+        "dmh": "交易时段内"
+      },
+      "pfReal": {
+        "title": "已实现盈亏",
+        "sales": "卖出次数：{{count}}",
+        "partial": "部分：有些卖出所用货币没有实时汇率。",
+        "history": "卖出记录",
+        "closed": "已平仓持仓",
+        "closedCount": "持仓：{{count}}",
+        "investedProceeds": "投入 {{invested}} → 回收 {{proceeds}}"
+      },
+      "pfDetail": {
+        "price7d": "7 日价格",
+        "fundamentals": "基本面",
+        "noFundamentals": "该代码暂无基本面数据。",
+        "pe": "市盈率（标准化）",
+        "pb": "市净率",
+        "beta": "贝塔",
+        "eps": "每股收益（年度）",
+        "roe": "净资产收益率",
+        "divYield": "股息率",
+        "marketCap": "市值",
+        "range52w": "52 周区间",
+        "consensus": "分析师共识",
+        "analysts": "分析师：{{count}} · {{period}}",
+        "strongBuy": "强力买入",
+        "buy": "买入",
+        "hold": "持有",
+        "sell": "卖出",
+        "strongSell": "强力卖出",
+        "news": "近期新闻",
+        "noNews": "暂无近期新闻。",
+        "cryptoNote": "CoinGecko 不提供 Finnhub 那样的基本面数据，因此此页仅对股票和 ETF 显示详情。"
       }
     }
   },
@@ -326,6 +794,58 @@
         "amount": "المبلغ ({{currency}})",
         "noAccount": "لا يوجد حساب سائل",
         "depositBtn": "إيداع"
+      },
+      "port": {
+        "clsBonds": "سندات",
+        "clsOther": "أخرى"
+      },
+      "pfDiv": {
+        "title": "توزيعات الأرباح",
+        "badge": "التقدير السنوي",
+        "income": "الدخل المتوقع · آخر 12 شهرًا",
+        "realizedYtd": "المحقق هذا العام:",
+        "nextExDiv": "تاريخ الاستحقاق التالي: <b>{{ticker}}</b> في {{date}}",
+        "perShare": "{{amount}} {{currency}}/سهم · آخر 12 شهرًا",
+        "exDiv": "الاستحقاق {{date}}"
+      },
+      "pfEarn": {
+        "title": "تقويم الأرباح",
+        "next": "التالية {{count}}",
+        "bmo": "قبل الافتتاح",
+        "amc": "بعد الإغلاق",
+        "dmh": "أثناء التداول"
+      },
+      "pfReal": {
+        "title": "الربح/الخسارة المحققة",
+        "sales": "المبيعات: {{count}}",
+        "partial": "جزئي: بعض المبيعات بعملات ليس لها سعر صرف حالي.",
+        "history": "سجل المبيعات",
+        "closed": "المراكز المغلقة",
+        "closedCount": "المراكز: {{count}}",
+        "investedProceeds": "المستثمر {{invested}} ← العائد {{proceeds}}"
+      },
+      "pfDetail": {
+        "price7d": "السعر خلال 7 أيام",
+        "fundamentals": "الأساسيات",
+        "noFundamentals": "لا تتوفر بيانات أساسية لهذا الرمز.",
+        "pe": "مكرر الربحية (معدل)",
+        "pb": "السعر/القيمة الدفترية",
+        "beta": "بيتا",
+        "eps": "ربحية السهم (سنوي)",
+        "roe": "العائد على حقوق الملكية",
+        "divYield": "عائد التوزيعات",
+        "marketCap": "القيمة السوقية",
+        "range52w": "نطاق 52 أسبوعًا",
+        "consensus": "إجماع المحللين",
+        "analysts": "المحللون: {{count}} · {{period}}",
+        "strongBuy": "شراء قوي",
+        "buy": "شراء",
+        "hold": "احتفاظ",
+        "sell": "بيع",
+        "strongSell": "بيع قوي",
+        "news": "أحدث الأخبار",
+        "noNews": "لا توجد أخبار حديثة.",
+        "cryptoNote": "لا يوفر CoinGecko البيانات الأساسية التي يوفرها Finnhub، لذا تعرض هذه الصفحة التفاصيل للأسهم وصناديق ETF فقط."
       }
     }
   }

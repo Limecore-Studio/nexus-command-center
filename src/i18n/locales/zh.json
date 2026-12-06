@@ -531,7 +531,9 @@
     "notLogged": "未记录",
     "markTitleDone": "将 {{title}} 标记为完成",
     "addToHabit": "为 {{title}} 增加 {{amt}}",
-    "subtract": "减少 {{amt}}"
+    "subtract": "减少 {{amt}}",
+    "ringDone": "习惯已完成",
+    "ringProgress": "习惯进度 {{pct}}%"
   },
   "tasks": {
     "new": "新建",

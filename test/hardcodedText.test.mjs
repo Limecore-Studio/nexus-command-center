@@ -10,15 +10,15 @@ import { scanAll, scanFile } from '../scripts/find-hardcoded-text.mjs';
 // a deliberate exception carries `i18n-ignore` on its line or the line above.
 // Run `node scripts/find-hardcoded-text.mjs` to list the hits.
 
-const fixture = (src) => {
+const fixture = (src, checks) => {
   const dir = mkdtempSync(join(tmpdir(), 'ncc-i18n-'));
   const file = join(dir, 'Fixture.tsx');
   writeFileSync(file, src);
-  return scanFile(file).map((h) => `${h.kind} ${h.text}`);
+  return scanFile(file, checks).map((h) => `${h.kind} ${h.text}`);
 };
 
 describe('hardcoded JSX text', () => {
-  it('src/screens and src/components have none', () => {
+  it('src/screens and src/components have none, and src formats nothing without the app locale', () => {
     expect(scanAll().map((h) => `${h.file}:${h.line} ${h.kind} ${h.text}`)).toEqual([]);
   });
 
@@ -54,5 +54,35 @@ describe('hardcoded JSX text', () => {
         </div>
       );
     `)).toEqual([]);
+  });
+
+  // NCC#378: toLocale*String / Intl formatters need formatLocale(), or the
+  // device locale leaks in (AM/PM in a Finnish UI).
+  it('flags locale-less formatting', () => {
+    expect(fixture(`
+      const d = new Date();
+      export const a = d.toLocaleTimeString(undefined, { hour: '2-digit' });
+      export const b = (5).toLocaleString();
+      export const c = d.toLocaleDateString([], { month: 'short' });
+      export const e = new Intl.NumberFormat(undefined, { style: 'percent' });
+      export const f = Intl.DateTimeFormat().format(d);
+    `, { text: false, locale: true })).toEqual([
+      'locale toLocaleTimeString(undefined)',
+      'locale toLocaleString()',
+      'locale toLocaleDateString([])',
+      'locale Intl.NumberFormat(undefined)',
+      'locale Intl.DateTimeFormat()',
+    ]);
+  });
+
+  it('allows an explicit locale, the device time zone and marked exceptions', () => {
+    expect(fixture(`
+      const d = new Date();
+      export const a = d.toLocaleTimeString(formatLocale(), { hour: '2-digit' });
+      export const b = d.toLocaleDateString('en-CA'); // date key, not display
+      export const c = new Intl.NumberFormat(formatLocale());
+      export const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      export const e = d.toLocaleString(); // i18n-ignore
+    `, { text: false, locale: true })).toEqual([]);
   });
 });

@@ -98,14 +98,6 @@ export function formatShortDate(iso: string): string {
     .format(parseDateLocal(iso));
 }
 
-export function formatCacheAge(minutes: number): string {
-  if (minutes < 1) return 'just now';
-  if (minutes < 60) return `${Math.round(minutes)}m old`;
-  const h = Math.floor(minutes / 60);
-  const m = Math.round(minutes % 60);
-  return m > 0 ? `${h}h ${m}m old` : `${h}h old`;
-}
-
 export function isToday(iso: string): boolean {
   const d = parseDateLocal(iso);
   const t = new Date();

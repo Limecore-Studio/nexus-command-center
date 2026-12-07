@@ -4,6 +4,9 @@
 // next 30 / 60 days. Pure derivation — no store of its own, no persistence.
 
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
+import '../i18n/lazy/ui'; // ui.cff.* (NCC#373)
 import { useFinanceStore } from '../store/useFinanceStore';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { useRecurringStore } from '../store/useRecurringStore';
@@ -11,6 +14,7 @@ import { detectRecurring, projectCashFlow } from '../lib/cashFlowForecast';
 import { formatShortDate, formatLocale } from '../utils/formatters';
 
 export default function CashFlowForecastCard() {
+  const { t } = useTranslation();
   const transactions = useFinanceStore((s) => s.transactions);
   const budgetCategories = useFinanceStore((s) => s.budgetCategories);
   const baseCurrency = useSettingsStore((s) => s.baseCurrency);
@@ -43,8 +47,8 @@ export default function CashFlowForecastCard() {
 
   return (
     <div className="card">
-      <div className="flex items-center justify-between mb-3">
-        <span className="font-heading font-semibold text-sm">Cash Flow Forecast</span>
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <span className="font-heading font-semibold text-sm min-w-0">{t('ui.cff.title')}</span>
         {/* 30 / 60d toggle — local only, no persistence. Mirrors the segmented
             pill language used by the Finance tab spine. */}
         <div className="panel-2 p-0.5 flex text-[0.625rem] font-heading font-semibold uppercase tracking-wider">
@@ -57,7 +61,7 @@ export default function CashFlowForecastCard() {
                 forecastDays === d ? 'bg-surface2 text-text shadow-[inset_0_-2px_0_var(--signal)]' : 'text-text-muted'
               }`}
             >
-              {d}d
+              {days(d)}
             </button>
           ))}
         </div>
@@ -65,9 +69,9 @@ export default function CashFlowForecastCard() {
 
       {!enough ? (
         <div className="text-xs text-text-muted text-center py-4">
-          Not enough transaction history to forecast yet.
+          {t('ui.cff.notEnough')}
           <div className="text-[0.625rem] mt-1">
-            Patterns appear here after a few recurring payments land.
+            {t('ui.cff.notEnoughHint')}
           </div>
         </div>
       ) : (
@@ -75,7 +79,7 @@ export default function CashFlowForecastCard() {
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs text-text-muted flex items-center gap-1.5">
-                <span className="text-success" aria-hidden>↑</span> Expected income
+                <span className="text-success" aria-hidden>↑</span> {t('ui.cff.income')}
               </span>
               <span className="text-sm font-heading font-semibold text-success">
                 +{money.format(projection.projectedIncome)}
@@ -83,7 +87,7 @@ export default function CashFlowForecastCard() {
             </div>
             <div className="flex items-center justify-between">
               <span className="text-xs text-text-muted flex items-center gap-1.5">
-                <span className="text-danger" aria-hidden>↓</span> Expected expenses
+                <span className="text-danger" aria-hidden>↓</span> {t('ui.cff.expenses')}
               </span>
               <span className="text-sm font-heading font-semibold text-text">
                 −{money.format(projection.projectedExpenses)}
@@ -95,7 +99,7 @@ export default function CashFlowForecastCard() {
 
           <div className="flex items-center justify-between">
             <span className="text-[0.625rem] uppercase tracking-[0.15em] text-text-muted">
-              Net projected · {forecastDays}d
+              {t('ui.cff.net', { period: days(forecastDays) })}
             </span>
             <span
               className={`font-heading font-bold text-lg ${net >= 0 ? 'text-success' : 'text-danger'}`}
@@ -110,10 +114,7 @@ export default function CashFlowForecastCard() {
             onClick={() => setExpanded((e) => !e)}
             className="w-full flex items-center justify-between mt-3 text-[0.6875rem] text-text-muted active:text-text"
           >
-            <span>
-              {projection.recurringItems.length} recurring item
-              {projection.recurringItems.length === 1 ? '' : 's'} detected
-            </span>
+            <span>{t('ui.cff.items', { count: projection.recurringItems.length })}</span>
             <span className="text-[0.625rem] uppercase tracking-wider">{expanded ? '▲' : '▼'}</span>
           </button>
 
@@ -133,8 +134,8 @@ export default function CashFlowForecastCard() {
                   <div className="flex-1 min-w-0">
                     <div className="text-xs truncate">{r.label}</div>
                     <div className="text-[0.625rem] text-text-muted">
-                      every {r.rule ? ruleCadenceLabel(r.rule) : cadenceLabel(r.intervalDays)} · next {formatShortDate(r.nextExpected)}
-                      {r.confidence === 'medium' && ' · low confidence'}
+                      {r.rule ? ruleCadenceLabel(t, r.rule) : cadenceLabel(t, r.intervalDays)} · {t('ui.cff.next', { date: formatShortDate(r.nextExpected) })}
+                      {r.confidence === 'medium' && ` · ${t('ui.cff.lowConf')}`}
                     </div>
                   </div>
                   <span
@@ -155,14 +156,20 @@ export default function CashFlowForecastCard() {
   );
 }
 
-// v1.19 (NCC#202): an explicit rule's own cadence. English like the rest of
-// this card (its strings are NCC#114's).
-function ruleCadenceLabel(c: { every: number; unit: 'day' | 'week' | 'month' }): string {
-  return c.every === 1 ? c.unit : `${c.every} ${c.unit}s`;
+const unitFmt = (n: number, unit: 'day' | 'week' | 'month') =>
+  new Intl.NumberFormat(formatLocale(), { style: 'unit', unit, unitDisplay: 'long' }).format(n);
+const days = (n: number) =>
+  new Intl.NumberFormat(formatLocale(), { style: 'unit', unit: 'day', unitDisplay: 'narrow' }).format(n);
+
+// v1.19 (NCC#202): an explicit rule's own cadence. NCC#373: in the app
+// language ("Weekly", "Every 2 weeks"), it was English.
+function ruleCadenceLabel(t: TFunction, c: { every: number; unit: 'day' | 'week' | 'month' }): string {
+  if (c.every === 1) return t(c.unit === 'day' ? 'ui.cff.daily' : c.unit === 'week' ? 'ui.cff.weekly' : 'ui.cff.monthly');
+  return t('ui.cff.every', { period: unitFmt(c.every, c.unit) });
 }
 
-function cadenceLabel(intervalDays: 7 | 14 | 30): string {
-  if (intervalDays === 7) return 'week';
-  if (intervalDays === 14) return '2 weeks';
-  return 'month';
+function cadenceLabel(t: TFunction, intervalDays: 7 | 14 | 30): string {
+  if (intervalDays === 7) return t('ui.cff.weekly');
+  if (intervalDays === 14) return t('ui.cff.every', { period: unitFmt(2, 'week') });
+  return t('ui.cff.monthly');
 }

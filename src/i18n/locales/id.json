@@ -629,7 +629,9 @@
     "notLogged": "Belum tercatat",
     "markTitleDone": "Tandai {{title}} selesai",
     "addToHabit": "Tambahkan {{amt}} ke {{title}}",
-    "subtract": "Kurangi {{amt}}"
+    "subtract": "Kurangi {{amt}}",
+    "ringDone": "Kebiasaan selesai",
+    "ringProgress": "Progres kebiasaan {{pct}}%"
   },
   "addhabit": {
     "editTitle": "Ubah kebiasaan",
@@ -1379,7 +1381,7 @@
     "statusOver": "Terlambat",
     "statusToday": "Hari ini",
     "peak": "Puncak {{pct}}% · {{month}}",
-    "master": "Master · nilai total",
+    "master": "Utama · nilai total",
     "allocation": "Kanal · alokasi",
     "tickEqual": "Tanda = bobot sama",
     "weightAria": "{{ticker}}: {{pct}}% dari portofolio",

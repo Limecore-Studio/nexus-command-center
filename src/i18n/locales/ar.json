@@ -634,7 +634,9 @@
     "notLogged": "غير مُسجَّل",
     "markTitleDone": "وضع علامة منجز على {{title}}",
     "addToHabit": "إضافة {{amt}} إلى {{title}}",
-    "subtract": "طرح {{amt}}"
+    "subtract": "طرح {{amt}}",
+    "ringDone": "اكتملت العادة",
+    "ringProgress": "تقدّم العادة {{pct}}٪"
   },
   "addhabit": {
     "editTitle": "تعديل العادة",

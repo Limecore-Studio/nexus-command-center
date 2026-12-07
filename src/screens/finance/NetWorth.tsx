@@ -50,19 +50,19 @@ function fmt(amount: number, currency: string): string {
 // to 'credit_card'). Net Worth keeps using this for the inline asset
 // editor — the full Account-aware UI lands in the dedicated AccountDetail
 // refactor pass.
-const ASSET_META: Record<ManualAssetType, { icon: string; label: string }> = {
+const ASSET_META: Record<ManualAssetType, { icon: string }> = {
   // `icon` is a Glyph name (components/Glyph.tsx), not a character. This map
   // is keyed by account type and never persisted, so it takes clean names.
-  checking: { icon: 'bank', label: 'Checking' },
-  savings: { icon: 'savings', label: 'Savings' },
-  cash: { icon: 'cash', label: 'Cash' },
-  credit_card: { icon: 'card', label: 'Credit Card' },
-  investment: { icon: 'investment', label: 'Investment' },
-  property: { icon: 'property', label: 'Property' },
-  vehicle: { icon: 'vehicle', label: 'Vehicle' },
-  loan: { icon: 'loan', label: 'Loan' },
-  other: { icon: 'other', label: 'Other' },
-  custom: { icon: 'custom', label: 'Custom' },
+  checking: { icon: 'bank' },
+  savings: { icon: 'savings' },
+  cash: { icon: 'cash' },
+  credit_card: { icon: 'card' },
+  investment: { icon: 'investment' },
+  property: { icon: 'property' },
+  vehicle: { icon: 'vehicle' },
+  loan: { icon: 'loan' },
+  other: { icon: 'other' },
+  custom: { icon: 'custom' },
 };
 
 // Cash-ish account types that count toward the "Liquid" breakdown cell.
@@ -441,7 +441,7 @@ export default function NetWorth() {
                     point={selectedPoint}
                     currency={effectiveTrendCurrency}
                     formatCurrency={fmt}
-                    typeLabel={(k) => ASSET_META[k as ManualAssetType]?.label ?? k}
+                    typeLabel={(k) => t(`fin.acctType.${k}`, { defaultValue: k })}
                   />
                 </div>
               )}

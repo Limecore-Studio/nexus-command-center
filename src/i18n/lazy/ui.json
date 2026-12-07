@@ -1,0 +1,502 @@
+{
+  "en": {
+    "ui": {
+      "recent": "Recent",
+      "noData": "No data",
+      "lifeRingAria": "Life score breakdown",
+      "news": {
+        "title": "Market news",
+        "count": "Stories: {{count}}"
+      },
+      "cff": {
+        "title": "Cash flow forecast",
+        "notEnough": "Not enough transaction history to forecast yet.",
+        "notEnoughHint": "Patterns appear here after a few recurring payments land.",
+        "income": "Expected income",
+        "expenses": "Expected expenses",
+        "net": "Net projected · {{period}}",
+        "items": "Recurring items detected: {{count}}",
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "monthly": "Monthly",
+        "every": "Every {{period}}",
+        "next": "next {{date}}",
+        "lowConf": "low confidence"
+      },
+      "heat": {
+        "aria": "Activity heatmap",
+        "less": "Less",
+        "more": "More",
+        "total": "{{total}} · last {{period}}",
+        "workout": "Workouts: {{count}}",
+        "task": "Tasks: {{count}}"
+      },
+      "narrative": {
+        "title": "This week in a nutshell",
+        "refreshing": "Refreshing…",
+        "failed": "Couldn't generate a summary. Tap to retry.",
+        "badge": "AI"
+      },
+      "share": {
+        "intro": "People you invite see this when they sign in. Invite limit: 50 per day.",
+        "enterEmail": "Enter an email address.",
+        "invited": "Invited.",
+        "user": "User",
+        "revoke": "Revoke access",
+        "emailPh": "name@example.com",
+        "working": "Working…",
+        "invite": "Invite"
+      }
+    }
+  },
+  "fi": {
+    "ui": {
+      "recent": "Viimeisimmät",
+      "noData": "Ei tietoja",
+      "lifeRingAria": "Elämäpisteiden erittely",
+      "news": {
+        "title": "Markkinauutiset",
+        "count": "Uutisia: {{count}}"
+      },
+      "cff": {
+        "title": "Kassavirtaennuste",
+        "notEnough": "Tapahtumahistoriaa ei ole vielä tarpeeksi ennusteeseen.",
+        "notEnoughHint": "Toistuvat maksut näkyvät tässä, kun niitä on kertynyt muutama.",
+        "income": "Odotetut tulot",
+        "expenses": "Odotetut menot",
+        "net": "Ennustettu netto · {{period}}",
+        "items": "Tunnistettuja toistuvia eriä: {{count}}",
+        "daily": "Päivittäin",
+        "weekly": "Viikoittain",
+        "monthly": "Kuukausittain",
+        "every": "Väli {{period}}",
+        "next": "seuraava {{date}}",
+        "lowConf": "epävarma"
+      },
+      "heat": {
+        "aria": "Aktiivisuuskartta",
+        "less": "Vähemmän",
+        "more": "Enemmän",
+        "total": "{{total}} · viimeiset {{period}}",
+        "workout": "Treenejä: {{count}}",
+        "task": "Tehtäviä: {{count}}"
+      },
+      "narrative": {
+        "title": "Viikko pähkinänkuoressa",
+        "refreshing": "Päivitetään…",
+        "failed": "Yhteenvetoa ei voitu luoda. Yritä uudelleen napauttamalla.",
+        "badge": "AI"
+      },
+      "share": {
+        "intro": "Kutsumasi henkilöt näkevät tämän kirjautuessaan. Kutsuraja: 50 päivässä.",
+        "enterEmail": "Anna sähköpostiosoite.",
+        "invited": "Kutsuttu.",
+        "user": "Käyttäjä",
+        "revoke": "Poista käyttöoikeus",
+        "emailPh": "nimi@esimerkki.fi",
+        "working": "Käsitellään…",
+        "invite": "Kutsu"
+      }
+    }
+  },
+  "de": {
+    "ui": {
+      "recent": "Zuletzt",
+      "noData": "Keine Daten",
+      "lifeRingAria": "Aufschlüsselung des Life Score",
+      "news": {
+        "title": "Marktnachrichten",
+        "count": "Meldungen: {{count}}"
+      },
+      "cff": {
+        "title": "Cashflow-Prognose",
+        "notEnough": "Noch nicht genug Buchungen für eine Prognose.",
+        "notEnoughHint": "Muster erscheinen hier, sobald einige wiederkehrende Zahlungen eingegangen sind.",
+        "income": "Erwartete Einnahmen",
+        "expenses": "Erwartete Ausgaben",
+        "net": "Prognostizierter Saldo · {{period}}",
+        "items": "Erkannte wiederkehrende Posten: {{count}}",
+        "daily": "Täglich",
+        "weekly": "Wöchentlich",
+        "monthly": "Monatlich",
+        "every": "Alle {{period}}",
+        "next": "nächste {{date}}",
+        "lowConf": "unsicher"
+      },
+      "heat": {
+        "aria": "Aktivitäts-Heatmap",
+        "less": "Weniger",
+        "more": "Mehr",
+        "total": "{{total}} · letzte {{period}}",
+        "workout": "Workouts: {{count}}",
+        "task": "Aufgaben: {{count}}"
+      },
+      "narrative": {
+        "title": "Diese Woche in Kürze",
+        "refreshing": "Wird aktualisiert…",
+        "failed": "Zusammenfassung konnte nicht erstellt werden. Zum Wiederholen tippen.",
+        "badge": "KI"
+      },
+      "share": {
+        "intro": "Eingeladene Personen sehen dies, wenn sie sich anmelden. Limit: 50 Einladungen pro Tag.",
+        "enterEmail": "Gib eine E-Mail-Adresse ein.",
+        "invited": "Eingeladen.",
+        "user": "Nutzer",
+        "revoke": "Zugriff entziehen",
+        "emailPh": "name@beispiel.de",
+        "working": "Wird bearbeitet…",
+        "invite": "Einladen"
+      }
+    }
+  },
+  "es": {
+    "ui": {
+      "recent": "Recientes",
+      "noData": "Sin datos",
+      "lifeRingAria": "Desglose de la puntuación vital",
+      "news": {
+        "title": "Noticias del mercado",
+        "count": "Noticias: {{count}}"
+      },
+      "cff": {
+        "title": "Previsión de flujo de caja",
+        "notEnough": "Aún no hay suficiente historial para una previsión.",
+        "notEnoughHint": "Los patrones aparecen aquí tras algunos pagos recurrentes.",
+        "income": "Ingresos previstos",
+        "expenses": "Gastos previstos",
+        "net": "Neto previsto · {{period}}",
+        "items": "Elementos recurrentes detectados: {{count}}",
+        "daily": "Diario",
+        "weekly": "Semanal",
+        "monthly": "Mensual",
+        "every": "Cada {{period}}",
+        "next": "siguiente {{date}}",
+        "lowConf": "confianza baja"
+      },
+      "heat": {
+        "aria": "Mapa de actividad",
+        "less": "Menos",
+        "more": "Más",
+        "total": "{{total}} · últimas {{period}}",
+        "workout": "Entrenamientos: {{count}}",
+        "task": "Tareas: {{count}}"
+      },
+      "narrative": {
+        "title": "Esta semana en pocas palabras",
+        "refreshing": "Actualizando…",
+        "failed": "No se pudo generar el resumen. Toca para reintentar.",
+        "badge": "IA"
+      },
+      "share": {
+        "intro": "Las personas que invites lo verán al iniciar sesión. Límite: 50 invitaciones al día.",
+        "enterEmail": "Introduce una dirección de correo.",
+        "invited": "Invitación enviada.",
+        "user": "Usuario",
+        "revoke": "Revocar acceso",
+        "emailPh": "nombre@ejemplo.com",
+        "working": "Procesando…",
+        "invite": "Invitar"
+      }
+    }
+  },
+  "fr": {
+    "ui": {
+      "recent": "Récents",
+      "noData": "Aucune donnée",
+      "lifeRingAria": "Détail du score de vie",
+      "news": {
+        "title": "Actualités des marchés",
+        "count": "Articles : {{count}}"
+      },
+      "cff": {
+        "title": "Prévision de trésorerie",
+        "notEnough": "Pas encore assez d'historique pour une prévision.",
+        "notEnoughHint": "Les tendances apparaissent ici après quelques paiements récurrents.",
+        "income": "Revenus attendus",
+        "expenses": "Dépenses attendues",
+        "net": "Solde prévu · {{period}}",
+        "items": "Éléments récurrents détectés : {{count}}",
+        "daily": "Quotidien",
+        "weekly": "Hebdomadaire",
+        "monthly": "Mensuel",
+        "every": "Intervalle : {{period}}",
+        "next": "prochain {{date}}",
+        "lowConf": "fiabilité faible"
+      },
+      "heat": {
+        "aria": "Carte d'activité",
+        "less": "Moins",
+        "more": "Plus",
+        "total": "{{total}} · {{period}} derniers",
+        "workout": "Séances : {{count}}",
+        "task": "Tâches : {{count}}"
+      },
+      "narrative": {
+        "title": "Cette semaine en bref",
+        "refreshing": "Actualisation…",
+        "failed": "Impossible de générer le résumé. Touchez pour réessayer.",
+        "badge": "IA"
+      },
+      "share": {
+        "intro": "Les personnes invitées le voient à leur connexion. Limite : 50 invitations par jour.",
+        "enterEmail": "Saisissez une adresse e-mail.",
+        "invited": "Invitation envoyée.",
+        "user": "Utilisateur",
+        "revoke": "Retirer l'accès",
+        "emailPh": "nom@exemple.fr",
+        "working": "En cours…",
+        "invite": "Inviter"
+      }
+    }
+  },
+  "pt": {
+    "ui": {
+      "recent": "Recentes",
+      "noData": "Sem dados",
+      "lifeRingAria": "Detalhe da pontuação de vida",
+      "news": {
+        "title": "Notícias do mercado",
+        "count": "Notícias: {{count}}"
+      },
+      "cff": {
+        "title": "Previsão de fluxo de caixa",
+        "notEnough": "Ainda não há histórico suficiente para uma previsão.",
+        "notEnoughHint": "Os padrões aparecem aqui após alguns pagamentos recorrentes.",
+        "income": "Receitas previstas",
+        "expenses": "Despesas previstas",
+        "net": "Saldo previsto · {{period}}",
+        "items": "Itens recorrentes detetados: {{count}}",
+        "daily": "Diário",
+        "weekly": "Semanal",
+        "monthly": "Mensal",
+        "every": "A cada {{period}}",
+        "next": "próximo {{date}}",
+        "lowConf": "confiança baixa"
+      },
+      "heat": {
+        "aria": "Mapa de atividade",
+        "less": "Menos",
+        "more": "Mais",
+        "total": "{{total}} · últimas {{period}}",
+        "workout": "Treinos: {{count}}",
+        "task": "Tarefas: {{count}}"
+      },
+      "narrative": {
+        "title": "Esta semana em resumo",
+        "refreshing": "A atualizar…",
+        "failed": "Não foi possível gerar o resumo. Toque para tentar novamente.",
+        "badge": "IA"
+      },
+      "share": {
+        "intro": "As pessoas que convidar veem isto ao iniciar sessão. Limite: 50 convites por dia.",
+        "enterEmail": "Introduza um endereço de e-mail.",
+        "invited": "Convite enviado.",
+        "user": "Utilizador",
+        "revoke": "Revogar acesso",
+        "emailPh": "nome@exemplo.com",
+        "working": "A processar…",
+        "invite": "Convidar"
+      }
+    }
+  },
+  "id": {
+    "ui": {
+      "recent": "Terbaru",
+      "noData": "Tidak ada data",
+      "lifeRingAria": "Rincian skor hidup",
+      "news": {
+        "title": "Berita pasar",
+        "count": "Berita: {{count}}"
+      },
+      "cff": {
+        "title": "Prakiraan arus kas",
+        "notEnough": "Riwayat transaksi belum cukup untuk prakiraan.",
+        "notEnoughHint": "Pola muncul di sini setelah beberapa pembayaran berulang masuk.",
+        "income": "Pemasukan diperkirakan",
+        "expenses": "Pengeluaran diperkirakan",
+        "net": "Proyeksi bersih · {{period}}",
+        "items": "Item berulang terdeteksi: {{count}}",
+        "daily": "Harian",
+        "weekly": "Mingguan",
+        "monthly": "Bulanan",
+        "every": "Setiap {{period}}",
+        "next": "berikutnya {{date}}",
+        "lowConf": "keyakinan rendah"
+      },
+      "heat": {
+        "aria": "Peta aktivitas",
+        "less": "Sedikit",
+        "more": "Banyak",
+        "total": "{{total}} · {{period}} terakhir",
+        "workout": "Latihan: {{count}}",
+        "task": "Tugas: {{count}}"
+      },
+      "narrative": {
+        "title": "Minggu ini secara singkat",
+        "refreshing": "Menyegarkan…",
+        "failed": "Ringkasan gagal dibuat. Ketuk untuk mencoba lagi.",
+        "badge": "AI"
+      },
+      "share": {
+        "intro": "Orang yang Anda undang melihat ini saat masuk. Batas undangan: 50 per hari.",
+        "enterEmail": "Masukkan alamat email.",
+        "invited": "Undangan terkirim.",
+        "user": "Pengguna",
+        "revoke": "Cabut akses",
+        "emailPh": "nama@contoh.com",
+        "working": "Memproses…",
+        "invite": "Undang"
+      }
+    }
+  },
+  "hi": {
+    "ui": {
+      "recent": "हाल के",
+      "noData": "डेटा नहीं",
+      "lifeRingAria": "लाइफ़ स्कोर का विवरण",
+      "news": {
+        "title": "बाज़ार समाचार",
+        "count": "समाचार: {{count}}"
+      },
+      "cff": {
+        "title": "नकदी प्रवाह पूर्वानुमान",
+        "notEnough": "पूर्वानुमान के लिए अभी पर्याप्त लेन-देन इतिहास नहीं है।",
+        "notEnoughHint": "कुछ आवर्ती भुगतान आने के बाद पैटर्न यहाँ दिखेंगे।",
+        "income": "अपेक्षित आय",
+        "expenses": "अपेक्षित खर्च",
+        "net": "अनुमानित शुद्ध · {{period}}",
+        "items": "पहचानी गई आवर्ती मदें: {{count}}",
+        "daily": "रोज़ाना",
+        "weekly": "साप्ताहिक",
+        "monthly": "मासिक",
+        "every": "हर {{period}}",
+        "next": "अगला {{date}}",
+        "lowConf": "कम भरोसा"
+      },
+      "heat": {
+        "aria": "गतिविधि हीटमैप",
+        "less": "कम",
+        "more": "ज़्यादा",
+        "total": "{{total}} · पिछले {{period}}",
+        "workout": "वर्कआउट: {{count}}",
+        "task": "कार्य: {{count}}"
+      },
+      "narrative": {
+        "title": "यह सप्ताह संक्षेप में",
+        "refreshing": "रीफ़्रेश हो रहा है…",
+        "failed": "सारांश नहीं बन सका। फिर से कोशिश करने के लिए टैप करें।",
+        "badge": "AI"
+      },
+      "share": {
+        "intro": "आप जिन्हें आमंत्रित करते हैं वे साइन इन करने पर इसे देखते हैं। सीमा: प्रतिदिन 50 आमंत्रण।",
+        "enterEmail": "ईमेल पता दर्ज करें।",
+        "invited": "आमंत्रण भेजा गया।",
+        "user": "उपयोगकर्ता",
+        "revoke": "पहुँच हटाएँ",
+        "emailPh": "naam@example.com",
+        "working": "काम जारी है…",
+        "invite": "आमंत्रित करें"
+      }
+    }
+  },
+  "zh": {
+    "ui": {
+      "recent": "最近",
+      "noData": "无数据",
+      "lifeRingAria": "生活分数明细",
+      "news": {
+        "title": "市场新闻",
+        "count": "新闻：{{count}}"
+      },
+      "cff": {
+        "title": "现金流预测",
+        "notEnough": "交易记录尚不足以进行预测。",
+        "notEnoughHint": "出现几笔定期付款后，这里会显示规律。",
+        "income": "预计收入",
+        "expenses": "预计支出",
+        "net": "预计净额 · {{period}}",
+        "items": "检测到的定期项目：{{count}}",
+        "daily": "每天",
+        "weekly": "每周",
+        "monthly": "每月",
+        "every": "每 {{period}}",
+        "next": "下次 {{date}}",
+        "lowConf": "可信度低"
+      },
+      "heat": {
+        "aria": "活动热力图",
+        "less": "少",
+        "more": "多",
+        "total": "{{total}} · 过去 {{period}}",
+        "workout": "训练：{{count}}",
+        "task": "任务：{{count}}"
+      },
+      "narrative": {
+        "title": "本周概览",
+        "refreshing": "正在刷新…",
+        "failed": "无法生成摘要，点按重试。",
+        "badge": "AI"
+      },
+      "share": {
+        "intro": "你邀请的人登录后即可看到。邀请上限：每天 50 个。",
+        "enterEmail": "请输入电子邮件地址。",
+        "invited": "已邀请。",
+        "user": "用户",
+        "revoke": "撤销访问权限",
+        "emailPh": "name@example.com",
+        "working": "处理中…",
+        "invite": "邀请"
+      }
+    }
+  },
+  "ar": {
+    "ui": {
+      "recent": "الأخيرة",
+      "noData": "لا بيانات",
+      "lifeRingAria": "تفصيل نقاط الحياة",
+      "news": {
+        "title": "أخبار السوق",
+        "count": "الأخبار: {{count}}"
+      },
+      "cff": {
+        "title": "توقع التدفق النقدي",
+        "notEnough": "لا يوجد سجل معاملات كافٍ للتوقع بعد.",
+        "notEnoughHint": "تظهر الأنماط هنا بعد بضع دفعات متكررة.",
+        "income": "الدخل المتوقع",
+        "expenses": "المصروفات المتوقعة",
+        "net": "الصافي المتوقع · {{period}}",
+        "items": "البنود المتكررة المكتشفة: {{count}}",
+        "daily": "يوميًا",
+        "weekly": "أسبوعيًا",
+        "monthly": "شهريًا",
+        "every": "كل {{period}}",
+        "next": "التالي {{date}}",
+        "lowConf": "ثقة منخفضة"
+      },
+      "heat": {
+        "aria": "خريطة النشاط",
+        "less": "أقل",
+        "more": "أكثر",
+        "total": "{{total}} · آخر {{period}}",
+        "workout": "التمارين: {{count}}",
+        "task": "المهام: {{count}}"
+      },
+      "narrative": {
+        "title": "هذا الأسبوع باختصار",
+        "refreshing": "جارٍ التحديث…",
+        "failed": "تعذّر إنشاء الملخص. انقر لإعادة المحاولة.",
+        "badge": "ذكاء"
+      },
+      "share": {
+        "intro": "يرى من تدعوهم هذا عند تسجيل الدخول. الحد: 50 دعوة يوميًا.",
+        "enterEmail": "أدخل عنوان بريد إلكتروني.",
+        "invited": "تمت الدعوة.",
+        "user": "مستخدم",
+        "revoke": "إلغاء الوصول",
+        "emailPh": "name@example.com",
+        "working": "جارٍ العمل…",
+        "invite": "دعوة"
+      }
+    }
+  }
+}

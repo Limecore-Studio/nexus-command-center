@@ -630,7 +630,9 @@
     "notLogged": "दर्ज नहीं",
     "markTitleDone": "{{title}} पूरा चिह्नित करें",
     "addToHabit": "{{title}} में {{amt}} जोड़ें",
-    "subtract": "{{amt}} घटाएँ"
+    "subtract": "{{amt}} घटाएँ",
+    "ringDone": "आदत पूरी हुई",
+    "ringProgress": "आदत की प्रगति {{pct}}%"
   },
   "addhabit": {
     "editTitle": "आदत बदलें",
@@ -1387,7 +1389,7 @@
     "statusOver": "देर",
     "statusToday": "आज",
     "peak": "शिखर {{pct}}% · {{month}}",
-    "master": "मास्टर · कुल मूल्य",
+    "master": "मुख्य · कुल मूल्य",
     "allocation": "चैनल · आवंटन",
     "tickEqual": "निशान = बराबर भार",
     "weightAria": "{{ticker}}: पोर्टफ़ोलियो का {{pct}}%",

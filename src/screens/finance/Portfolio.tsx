@@ -20,7 +20,9 @@ import RealizedPnLSection from '../../components/RealizedPnLSection';
 import PortfolioCashCard from '../../components/PortfolioCashCard';
 import { useFinanceStore } from '../../store/useFinanceStore';
 import { useSettingsStore } from '../../store/useSettingsStore';
-import { formatCacheAge, formatLocale } from '../../utils/formatters';
+import { formatLocale } from '../../utils/formatters';
+import { formatCacheAge } from '../../i18n/lazy/ui';
+import '../../i18n/lazy/portfolio'; // fin.port.cls* (NCC#373)
 import { convertSync, normalizeCurrency } from '../../api/fxRates';
 import { holdingValueBase } from '../../lib/positionValue';
 import type { PortfolioHolding, PortfolioLot } from '../../types/finance';
@@ -797,7 +799,7 @@ function HoldingRow({
         <div className="flex flex-col min-w-0 w-[68px]">
           <span className="text-sm font-medium truncate">{holding.ticker.toUpperCase()}</span>
           <span className="text-[0.5625rem] uppercase tracking-wider text-text-muted truncate">
-            {holding.assetType === 'etf' ? `ETF · ${currency}` : holding.assetType === 'bond' ? `${t('bonds.bond')} · ${currency}` : currency}
+            {holding.assetType === 'etf' ? `${t('fin.assetClass.etf')} · ${currency}` : holding.assetType === 'bond' ? `${t('bonds.bond')} · ${currency}` : currency}
             {weightLabel && (
               <>
                 {' · '}

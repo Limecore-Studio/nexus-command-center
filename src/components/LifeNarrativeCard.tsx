@@ -12,6 +12,7 @@ import { db } from '../db/database';
 import { generateLifeNarrative, type NarrativeInput } from '../lib/aiNarrative';
 import type { AiError } from '../lib/aiProvider';
 import Glyph from './Glyph';
+import '../i18n/lazy/ui'; // ui.narrative.* (NCC#373)
 
 const DRIFT_THRESHOLD = 5;
 const NARRATIVE_ID = 1;
@@ -80,13 +81,13 @@ export default function LifeNarrativeCard({ input }: { input: NarrativeInput }) 
 
   return (
     <div className="panel p-4 border-s-2 border-primary/40">
-      <div className="flex items-center justify-between mb-2">
-        <span className="text-[0.625rem] uppercase tracking-wider text-text-muted flex items-center gap-1.5">
-          <Glyph name="sparkle" size={11} className="text-primary" /> This week, in a nutshell
+      <div className="flex items-center justify-between gap-2 mb-2">
+        <span className="text-[0.625rem] uppercase tracking-wider text-text-muted flex items-center gap-1.5 min-w-0">
+          <Glyph name="sparkle" size={11} className="text-primary" /> {t('ui.narrative.title')}
         </span>
         <span className="flex items-center gap-1.5">
           <span className="text-[0.5rem] uppercase tracking-[0.15em] text-primary border border-primary/40 rounded-sm px-1 py-0.5">
-            AI
+            {t('ui.narrative.badge')}
           </span>
           {text && (
             <button
@@ -111,7 +112,7 @@ export default function LifeNarrativeCard({ input }: { input: NarrativeInput }) 
       ) : (
         <p className="text-sm leading-relaxed text-text">
           {text}
-          {loading && <span className="text-text-muted"> · refreshing…</span>}
+          {loading && <span className="text-text-muted"> · {t('ui.narrative.refreshing')}</span>}
         </p>
       )}
 
@@ -121,7 +122,7 @@ export default function LifeNarrativeCard({ input }: { input: NarrativeInput }) 
           onClick={() => generate(true)}
           className="text-[0.6875rem] text-text-muted active:text-text mt-1"
         >
-          Couldn't generate a summary — tap to retry
+          {t('ui.narrative.failed')}
         </button>
       )}
 

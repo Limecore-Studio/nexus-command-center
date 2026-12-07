@@ -5,7 +5,9 @@
 //
 // No legend rendering here — the parent owns layout. We expose the palette
 // so the parent can render swatches that match the slice colors.
+import { useTranslation } from 'react-i18next';
 import { CATEGORICAL } from '../lib/themeColors';
+import '../i18n/lazy/ui'; // ui.noData (NCC#373)
 
 
 interface DonutSlice {
@@ -38,6 +40,7 @@ export default function DonutChart({
   centerTop,
   centerBottom,
 }: DonutProps) {
+  const { t } = useTranslation();
   const total = data.reduce((acc, d) => acc + d.value, 0);
   if (total <= 0) {
     // Empty state — render a hollow ring outline so the slot doesn't collapse.
@@ -46,7 +49,7 @@ export default function DonutChart({
         style={{ width: size, height: size }}
         className="flex items-center justify-center text-[0.625rem] text-text-muted"
       >
-        no data
+        {t('ui.noData')}
       </div>
     );
   }

@@ -1,5 +1,6 @@
 import { ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useSessionStore, userInitials } from '../store/useSessionStore';
 import SyncDot from './SyncDot';
 
@@ -20,6 +21,7 @@ interface AppHeaderProps {
  * not readings.
  */
 export default function AppHeader({ title, back, backLabel, action, showAvatar = true }: AppHeaderProps) {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const user = useSessionStore((s) => s.user);
   const initials = userInitials(user);
@@ -38,9 +40,9 @@ export default function AppHeader({ title, back, backLabel, action, showAvatar =
           <button
             onClick={() => navigate(back)}
             className="chip h-8 press-spring flex-shrink-0"
-            aria-label={backLabel ?? 'Back'}
+            aria-label={backLabel ?? t('common.back')}
           >
-            <span aria-hidden>←</span> {backLabel ?? 'Back'}
+            <span aria-hidden>←</span> {backLabel ?? t('common.back')}
           </button>
         )}
         <h1 className="font-heading font-bold text-xl tracking-tight truncate">{title}</h1>
@@ -53,7 +55,7 @@ export default function AppHeader({ title, back, backLabel, action, showAvatar =
           <button
             onClick={() => navigate('/settings')}
             className="w-9 h-9 rounded-full bg-surface2 border border-border flex items-center justify-center font-mono text-[0.625rem] font-medium tracking-wider text-text-muted press-spring flex-shrink-0"
-            aria-label="Account"
+            aria-label={t('settings.account')}
           >
             {initials}
           </button>

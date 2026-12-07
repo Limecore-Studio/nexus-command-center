@@ -14,6 +14,8 @@
 // Center slot shows the composite score number — the page's hero metric.
 
 import { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import '../i18n/lazy/ui'; // ui.lifeRingAria (NCC#373)
 import { DOMAIN, TRACK_DEFAULT } from '../lib/themeColors';
 
 export interface RingSegment {
@@ -48,6 +50,7 @@ export default function LifeScoreRing({
   strokeWidth,
   children,
 }: LifeScoreRingProps) {
+  const { t } = useTranslation();
   const sw = strokeWidth ?? Math.max(6, Math.round(size * 0.05));
   const cx = size / 2;
   const cy = size / 2;
@@ -105,7 +108,7 @@ export default function LifeScoreRing({
         viewBox={`0 0 ${size} ${size}`}
         style={{ transform: 'rotate(-90deg)' }}
         role="img"
-        aria-label="Life score breakdown"
+        aria-label={t('ui.lifeRingAria')}
       >
         <circle cx={cx} cy={cy} r={r} fill="none" stroke={TRACK_DEFAULT} strokeWidth={sw} />
         {arcs.map((a) => (

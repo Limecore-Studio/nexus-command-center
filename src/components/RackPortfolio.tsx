@@ -47,9 +47,9 @@ export function RackMasterBus({ total, dayChange, dayPct, snapshots, baseCurrenc
 
   return (
     <div className="panel px-3 py-2.5">
-      <div className="flex items-center justify-between">
-        <span className="sec">{t('rack.master')}</span>
-        <span className={`font-mono text-xs tabular-nums ${up ? 'text-success' : 'text-danger'}`}>
+      <div className="flex items-center justify-between gap-2">
+        <span className="sec min-w-0 truncate">{t('rack.master')}</span>
+        <span className={`font-mono text-xs tabular-nums flex-shrink-0 ${up ? 'text-success' : 'text-danger'}`}>
           {up ? '+' : '−'}{Math.abs(dayPct).toFixed(2)}%
         </span>
       </div>
@@ -76,14 +76,21 @@ export function RackMasterBus({ total, dayChange, dayPct, snapshots, baseCurrenc
         )}
       </div>
       {cost != null && pl != null && (
-        <div className="flex items-center justify-between mt-2 text-[0.6875rem]">
-          <span className="sec text-[0.625rem]">{t('fin.port.cost')}</span>
-          <span className="font-mono tabular-nums">{fmt(cost, baseCurrency)}</span>
-          <span className="sec text-[0.625rem]">{t('fin.port.totalPL')}</span>
-          <span className={`font-mono tabular-nums ${pl >= 0 ? 'text-success' : 'text-danger'}`}>
-            {pl >= 0 ? '+' : '−'}{fmt(Math.abs(pl), baseCurrency)}
-            {plPct != null && ` (${pl >= 0 ? '+' : ''}${plPct.toFixed(1)}%)`}
-          </span>
+        // NCC#373: one row of label-value-label-value ran together in Finnish
+        // ("Hankintahinta" + "Voitto/tappio yht."). Two columns, each label
+        // above its value, wrap instead of overlapping.
+        <div className="grid grid-cols-2 gap-x-3 mt-2 text-[0.6875rem]">
+          <div className="min-w-0">
+            <div className="sec text-[0.625rem] truncate">{t('fin.port.cost')}</div>
+            <div className="font-mono tabular-nums break-words">{fmt(cost, baseCurrency)}</div>
+          </div>
+          <div className="min-w-0 text-end">
+            <div className="sec text-[0.625rem] truncate">{t('fin.port.totalPL')}</div>
+            <div className={`font-mono tabular-nums break-words ${pl >= 0 ? 'text-success' : 'text-danger'}`}>
+              {pl >= 0 ? '+' : '−'}{fmt(Math.abs(pl), baseCurrency)}
+              {plPct != null && ` (${pl >= 0 ? '+' : ''}${plPct.toFixed(1)}%)`}
+            </div>
+          </div>
         </div>
       )}
       {note && <div className="text-[0.625rem] text-text-muted mt-1.5">{note}</div>}

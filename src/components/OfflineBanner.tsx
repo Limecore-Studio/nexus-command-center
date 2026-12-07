@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useSyncStore } from '../store/useSyncStore';
 
 /**
@@ -8,13 +9,14 @@ import { useSyncStore } from '../store/useSyncStore';
  * never feels glued to the screen edge.
  */
 export default function OfflineBanner() {
+  const { t } = useTranslation();
   const isOnline = useSyncStore((s) => s.isOnline);
   if (isOnline) return null;
   return (
     <div className="px-3 pt-2 safe-top">
       <div className="max-w-md mx-auto">
         <div className="panel text-warning text-xs py-1.5 px-4 text-center border border-warning/40 animate-fade-in-up" style={{ background: 'rgba(210, 153, 34, 0.08)' }}>
-          Offline — showing local data · writes queued for sync
+          {t('sync.offline')}
         </div>
       </div>
     </div>

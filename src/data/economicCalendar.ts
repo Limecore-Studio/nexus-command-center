@@ -4,16 +4,23 @@
 // events with a days-until countdown badge. No network call — these dates are
 // published a year+ in advance by the ECB / Fed / Eurostat / BLS.
 //
-// SOURCES (verify against the official calendars when extending into 2027):
-//   ECB GC monetary policy meetings:
+// SOURCES. Take every date from these official calendars; never estimate one
+// from a pattern ("first Friday"), because they have exceptions:
+//   ECB GC monetary policy meetings (the decision is Day 2):
 //     https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
-//   FOMC meetings:
+//   FOMC meetings (the decision is the last day):
 //     https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
-//   US NFP (BLS Employment Situation): first Friday of the month (mostly)
-//   EU CPI flash (Eurostat HICP flash estimate): ~1st of the following month
+//   US NFP (BLS Employment Situation):
+//     https://www.bls.gov/schedule/news_release/empsit.htm
+//   US CPI (BLS Consumer Price Index):
+//     https://www.bls.gov/schedule/news_release/cpi.htm
+//   EU CPI flash (Eurostat "Flash estimate inflation euro area"):
+//     https://ec.europa.eu/eurostat/news/release-calendar
 //
-// Dates below cover H2 2026. They are scheduled decision/release days and may
-// shift slightly — the countdown UI degrades gracefully either way.
+// Dates below cover H2 2026 and all of 2027. They are scheduled
+// decision/release days and may shift slightly; the countdown UI degrades
+// gracefully either way. economicCalendar.test.ts fails once the last event
+// is under 60 days away (NCC#366): extend the list before it runs out.
 
 type CalendarEventType = 'ecb' | 'fomc' | 'cpi' | 'nfp' | 'gdp';
 type CalendarRegion = 'EU' | 'US';
@@ -25,7 +32,7 @@ interface CalendarEvent {
   region: CalendarRegion;
 }
 
-const ECONOMIC_CALENDAR: CalendarEvent[] = [
+export const ECONOMIC_CALENDAR: CalendarEvent[] = [
   { date: '2026-07-01', label: 'EU CPI Flash Est.', type: 'cpi', region: 'EU' },
   { date: '2026-07-03', label: 'US NFP Release', type: 'nfp', region: 'US' },
   { date: '2026-07-29', label: 'FOMC Decision', type: 'fomc', region: 'US' },
@@ -42,6 +49,59 @@ const ECONOMIC_CALENDAR: CalendarEvent[] = [
   { date: '2026-12-04', label: 'US NFP Release', type: 'nfp', region: 'US' },
   { date: '2026-12-09', label: 'FOMC Decision', type: 'fomc', region: 'US' },
   { date: '2026-12-17', label: 'ECB Meeting', type: 'ecb', region: 'EU' },
+  // 2027 (NCC#366, fetched 2026-12-07 from the official calendars above).
+  { date: '2027-01-06', label: 'EU CPI Flash Est.', type: 'cpi', region: 'EU' },
+  { date: '2027-01-08', label: 'US NFP Release', type: 'nfp', region: 'US' },
+  { date: '2027-01-13', label: 'US CPI Release', type: 'cpi', region: 'US' },
+  { date: '2027-01-27', label: 'FOMC Decision', type: 'fomc', region: 'US' },
+  { date: '2027-02-02', label: 'EU CPI Flash Est.', type: 'cpi', region: 'EU' },
+  { date: '2027-02-04', label: 'ECB Meeting', type: 'ecb', region: 'EU' },
+  { date: '2027-02-05', label: 'US NFP Release', type: 'nfp', region: 'US' },
+  { date: '2027-02-11', label: 'US CPI Release', type: 'cpi', region: 'US' },
+  { date: '2027-03-02', label: 'EU CPI Flash Est.', type: 'cpi', region: 'EU' },
+  { date: '2027-03-05', label: 'US NFP Release', type: 'nfp', region: 'US' },
+  { date: '2027-03-10', label: 'US CPI Release', type: 'cpi', region: 'US' },
+  { date: '2027-03-17', label: 'FOMC Decision', type: 'fomc', region: 'US' },
+  { date: '2027-03-18', label: 'ECB Meeting', type: 'ecb', region: 'EU' },
+  { date: '2027-04-01', label: 'EU CPI Flash Est.', type: 'cpi', region: 'EU' },
+  { date: '2027-04-02', label: 'US NFP Release', type: 'nfp', region: 'US' },
+  { date: '2027-04-13', label: 'US CPI Release', type: 'cpi', region: 'US' },
+  { date: '2027-04-28', label: 'FOMC Decision', type: 'fomc', region: 'US' },
+  { date: '2027-04-29', label: 'ECB Meeting', type: 'ecb', region: 'EU' },
+  { date: '2027-05-03', label: 'EU CPI Flash Est.', type: 'cpi', region: 'EU' },
+  { date: '2027-05-07', label: 'US NFP Release', type: 'nfp', region: 'US' },
+  { date: '2027-05-12', label: 'US CPI Release', type: 'cpi', region: 'US' },
+  { date: '2027-06-01', label: 'EU CPI Flash Est.', type: 'cpi', region: 'EU' },
+  { date: '2027-06-04', label: 'US NFP Release', type: 'nfp', region: 'US' },
+  { date: '2027-06-09', label: 'FOMC Decision', type: 'fomc', region: 'US' },
+  { date: '2027-06-10', label: 'US CPI Release', type: 'cpi', region: 'US' },
+  { date: '2027-06-10', label: 'ECB Meeting', type: 'ecb', region: 'EU' },
+  { date: '2027-07-01', label: 'EU CPI Flash Est.', type: 'cpi', region: 'EU' },
+  { date: '2027-07-02', label: 'US NFP Release', type: 'nfp', region: 'US' },
+  { date: '2027-07-14', label: 'US CPI Release', type: 'cpi', region: 'US' },
+  { date: '2027-07-22', label: 'ECB Meeting', type: 'ecb', region: 'EU' },
+  { date: '2027-07-28', label: 'FOMC Decision', type: 'fomc', region: 'US' },
+  { date: '2027-08-03', label: 'EU CPI Flash Est.', type: 'cpi', region: 'EU' },
+  { date: '2027-08-06', label: 'US NFP Release', type: 'nfp', region: 'US' },
+  { date: '2027-08-11', label: 'US CPI Release', type: 'cpi', region: 'US' },
+  { date: '2027-09-01', label: 'EU CPI Flash Est.', type: 'cpi', region: 'EU' },
+  { date: '2027-09-03', label: 'US NFP Release', type: 'nfp', region: 'US' },
+  { date: '2027-09-09', label: 'ECB Meeting', type: 'ecb', region: 'EU' },
+  { date: '2027-09-14', label: 'US CPI Release', type: 'cpi', region: 'US' },
+  { date: '2027-09-15', label: 'FOMC Decision', type: 'fomc', region: 'US' },
+  { date: '2027-10-01', label: 'EU CPI Flash Est.', type: 'cpi', region: 'EU' },
+  { date: '2027-10-08', label: 'US NFP Release', type: 'nfp', region: 'US' },
+  { date: '2027-10-14', label: 'US CPI Release', type: 'cpi', region: 'US' },
+  { date: '2027-10-27', label: 'FOMC Decision', type: 'fomc', region: 'US' },
+  { date: '2027-10-28', label: 'ECB Meeting', type: 'ecb', region: 'EU' },
+  { date: '2027-11-04', label: 'EU CPI Flash Est.', type: 'cpi', region: 'EU' },
+  { date: '2027-11-05', label: 'US NFP Release', type: 'nfp', region: 'US' },
+  { date: '2027-11-10', label: 'US CPI Release', type: 'cpi', region: 'US' },
+  { date: '2027-11-17', label: 'FOMC Decision', type: 'fomc', region: 'US' },
+  { date: '2027-12-01', label: 'EU CPI Flash Est.', type: 'cpi', region: 'EU' },
+  { date: '2027-12-03', label: 'US NFP Release', type: 'nfp', region: 'US' },
+  { date: '2027-12-10', label: 'US CPI Release', type: 'cpi', region: 'US' },
+  { date: '2027-12-16', label: 'ECB Meeting', type: 'ecb', region: 'EU' },
 ];
 
 interface UpcomingEvent extends CalendarEvent {

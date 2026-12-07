@@ -85,7 +85,7 @@
     "day": "päivä",
     "days": "päivää",
     "per100": "/ 100",
-    "weekTarget": "Tämän viikon tavoite",
+    "weekTarget": "Treenit tällä viikolla",
     "weekTargetAdjusted": "Säädetty tälle viikolle — tavallisesti {{baseline}}",
     "weekTargetLess": "Yksi vähemmän tällä viikolla",
     "weekTargetMore": "Yksi lisää tällä viikolla",

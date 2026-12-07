@@ -121,7 +121,7 @@ function lastRule(rules: WeeklyTargetRule[] | undefined, fallback: number): numb
   return rules?.length ? rules[rules.length - 1].target : fallback;
 }
 
-function withRule(rules: WeeklyTargetRule[] | undefined, from: string, target: number): WeeklyTargetRule[] {
+export function withRule(rules: WeeklyTargetRule[] | undefined, from: string, target: number): WeeklyTargetRule[] {
   const next = (rules ?? []).filter((r) => r.from !== from);
   next.push({ from, target });
   return next.sort((a, b) => a.from.localeCompare(b.from));
@@ -149,7 +149,7 @@ export const MIN_WEEKLY_STUDY_TARGET_MINUTES = 30;
 /** 40 h/week: a full-time load. Past that the score can't tell anyone apart. */
 export const MAX_WEEKLY_STUDY_TARGET_MINUTES = 2400;
 
-const clampStudyTarget = clampTo(MIN_WEEKLY_STUDY_TARGET_MINUTES, MAX_WEEKLY_STUDY_TARGET_MINUTES);
+export const clampStudyTarget = clampTo(MIN_WEEKLY_STUDY_TARGET_MINUTES, MAX_WEEKLY_STUDY_TARGET_MINUTES);
 
 /**
  * The study target (minutes) in force for `weekKey`: the newest baseline that

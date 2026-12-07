@@ -34,9 +34,9 @@ import {
   MAX_WEEKLY_STUDY_TARGET_MINUTES,
   STUDY_TARGET_STEP_MINUTES,
   currentStudyTarget,
-  withStudyTarget,
 } from '../lib/lifeProfile';
 import { formatStudyDuration } from '../lib/studyDuration';
+import { withStudyBaseline } from '../lib/studyTargetEdit';
 import '../i18n/lazy/studyTarget'; // life.dur*, lifeProfile.studyTarget* (NCC#360)
 import { startOfWeek } from '../lib/crossDomainSignals';
 import { dateKey } from '../lib/habitStreaks';
@@ -100,7 +100,7 @@ export default function LifeProfileSettings() {
   // v1.23 (NCC#360) — same rule for the study target.
   const studyTarget = currentStudyTarget(draft);
   const onStudyTarget = (next: number) => {
-    setDraft((d) => withStudyTarget(d, next, dateKey(startOfWeek(new Date()))));
+    setDraft((d) => withStudyBaseline(d, next, dateKey(startOfWeek(new Date()))));
   };
 
   const onPreset = (preset: LifeProfilePreset) => {

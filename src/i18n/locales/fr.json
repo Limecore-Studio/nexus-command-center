@@ -85,7 +85,7 @@
     "day": "jour",
     "days": "jours",
     "per100": "/ 100",
-    "weekTarget": "Objectif de la semaine",
+    "weekTarget": "Séances cette semaine",
     "weekTargetAdjusted": "Ajusté pour cette semaine — d’habitude {{baseline}}",
     "weekTargetLess": "Un de moins cette semaine",
     "weekTargetMore": "Un de plus cette semaine",

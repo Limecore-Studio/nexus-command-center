@@ -4,7 +4,10 @@
       "durH": "{{h}} h",
       "durHM": "{{h}} h {{m}} min",
       "durM": "{{m}} min",
-      "studyOfTarget": "{{done}} of {{target}} this week"
+      "studyOfTarget": "{{done}} of {{target}} this week",
+      "studyWeekTarget": "Study time this week",
+      "studyWeekLess": "Half an hour less this week",
+      "studyWeekMore": "Half an hour more this week"
     },
     "lifeProfile": {
       "studyTarget": "Study time per week",
@@ -18,7 +21,10 @@
       "durH": "{{h}} h",
       "durHM": "{{h}} h {{m}} min",
       "durM": "{{m}} min",
-      "studyOfTarget": "{{done}} / {{target}} tällä viikolla"
+      "studyOfTarget": "{{done}} / {{target}} tällä viikolla",
+      "studyWeekTarget": "Opiskeluaika tällä viikolla",
+      "studyWeekLess": "Puoli tuntia vähemmän tällä viikolla",
+      "studyWeekMore": "Puoli tuntia enemmän tällä viikolla"
     },
     "lifeProfile": {
       "studyTarget": "Opiskeluaika viikossa",
@@ -32,7 +38,10 @@
       "durH": "{{h}} Std.",
       "durHM": "{{h}} Std. {{m}} Min.",
       "durM": "{{m}} Min.",
-      "studyOfTarget": "{{done}} von {{target}} diese Woche"
+      "studyOfTarget": "{{done}} von {{target}} diese Woche",
+      "studyWeekTarget": "Lernzeit diese Woche",
+      "studyWeekLess": "Diese Woche eine halbe Stunde weniger",
+      "studyWeekMore": "Diese Woche eine halbe Stunde mehr"
     },
     "lifeProfile": {
       "studyTarget": "Lernzeit pro Woche",
@@ -46,7 +55,10 @@
       "durH": "{{h}} h",
       "durHM": "{{h}} h {{m}} min",
       "durM": "{{m}} min",
-      "studyOfTarget": "{{done}} de {{target}} esta semana"
+      "studyOfTarget": "{{done}} de {{target}} esta semana",
+      "studyWeekTarget": "Tiempo de estudio esta semana",
+      "studyWeekLess": "Media hora menos esta semana",
+      "studyWeekMore": "Media hora más esta semana"
     },
     "lifeProfile": {
       "studyTarget": "Tiempo de estudio por semana",
@@ -60,7 +72,10 @@
       "durH": "{{h}} h",
       "durHM": "{{h}} h {{m}} min",
       "durM": "{{m}} min",
-      "studyOfTarget": "{{done}} sur {{target}} cette semaine"
+      "studyOfTarget": "{{done}} sur {{target}} cette semaine",
+      "studyWeekTarget": "Temps d'étude cette semaine",
+      "studyWeekLess": "Une demi-heure de moins cette semaine",
+      "studyWeekMore": "Une demi-heure de plus cette semaine"
     },
     "lifeProfile": {
       "studyTarget": "Temps d’étude par semaine",
@@ -74,7 +89,10 @@
       "durH": "{{h}} h",
       "durHM": "{{h}} h {{m}} min",
       "durM": "{{m}} min",
-      "studyOfTarget": "{{done}} de {{target}} esta semana"
+      "studyOfTarget": "{{done}} de {{target}} esta semana",
+      "studyWeekTarget": "Tempo de estudo esta semana",
+      "studyWeekLess": "Menos meia hora esta semana",
+      "studyWeekMore": "Mais meia hora esta semana"
     },
     "lifeProfile": {
       "studyTarget": "Tempo de estudo por semana",
@@ -88,7 +106,10 @@
       "durH": "{{h}} jam",
       "durHM": "{{h}} jam {{m}} mnt",
       "durM": "{{m}} mnt",
-      "studyOfTarget": "{{done}} dari {{target}} minggu ini"
+      "studyOfTarget": "{{done}} dari {{target}} minggu ini",
+      "studyWeekTarget": "Waktu belajar minggu ini",
+      "studyWeekLess": "Setengah jam lebih sedikit minggu ini",
+      "studyWeekMore": "Setengah jam lebih banyak minggu ini"
     },
     "lifeProfile": {
       "studyTarget": "Waktu belajar per minggu",
@@ -102,7 +123,10 @@
       "durH": "{{h}} घं",
       "durHM": "{{h}} घं {{m}} मि",
       "durM": "{{m}} मि",
-      "studyOfTarget": "इस सप्ताह {{target}} में से {{done}}"
+      "studyOfTarget": "इस सप्ताह {{target}} में से {{done}}",
+      "studyWeekTarget": "इस सप्ताह पढ़ाई का समय",
+      "studyWeekLess": "इस सप्ताह आधा घंटा कम",
+      "studyWeekMore": "इस सप्ताह आधा घंटा ज़्यादा"
     },
     "lifeProfile": {
       "studyTarget": "प्रति सप्ताह पढ़ाई का समय",
@@ -116,7 +140,10 @@
       "durH": "{{h}} 小时",
       "durHM": "{{h}} 小时 {{m}} 分钟",
       "durM": "{{m}} 分钟",
-      "studyOfTarget": "本周 {{done}} / {{target}}"
+      "studyOfTarget": "本周 {{done}} / {{target}}",
+      "studyWeekTarget": "本周学习时间",
+      "studyWeekLess": "本周少半小时",
+      "studyWeekMore": "本周多半小时"
     },
     "lifeProfile": {
       "studyTarget": "每周学习时间",
@@ -130,7 +157,10 @@
       "durH": "{{h}} س",
       "durHM": "{{h}} س {{m}} د",
       "durM": "{{m}} د",
-      "studyOfTarget": "{{done}} من {{target}} هذا الأسبوع"
+      "studyOfTarget": "{{done}} من {{target}} هذا الأسبوع",
+      "studyWeekTarget": "وقت الدراسة هذا الأسبوع",
+      "studyWeekLess": "نصف ساعة أقل هذا الأسبوع",
+      "studyWeekMore": "نصف ساعة أكثر هذا الأسبوع"
     },
     "lifeProfile": {
       "studyTarget": "وقت الدراسة في الأسبوع",

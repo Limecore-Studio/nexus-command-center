@@ -25,7 +25,7 @@ import { useFinanceStore } from '../store/useFinanceStore';
 import { useFitnessStore } from '../store/useFitnessStore';
 import { useBodyMetricsStore } from '../store/useBodyMetricsStore';
 import { bodySummary } from '../lib/bodyScale';
-import { formatShortDate } from '../utils/formatters';
+import { formatShortDate, formatNumber, formatPercent } from '../utils/formatters';
 import { useStudiesStore } from '../store/useStudiesStore';
 import { useHabitsStore } from '../store/useHabitsStore';
 import { useGoalsStore } from '../store/useGoalsStore';
@@ -212,7 +212,7 @@ export default function Life() {
     const study = order(w.study);
     const habitsW = order(w.habits);
     const finance = order(w.finance);
-    const pct = (v: number) => `${Math.round(v)}%`;
+    const pct = (v: number) => formatPercent(Math.round(v), 0);
     return {
       weekStarts: lifeScores.map((s) => s.weekStart),
       series: [
@@ -318,7 +318,7 @@ export default function Life() {
                           ? t('life.notCountedYet')
                           : k === 'work'
                             ? workStats.daysLoggedThisWeek > 0
-                              ? t('life.avgRating', { avg: workStats.weeklyRatingAvg.toFixed(1), count: workStats.daysLoggedThisWeek, unit: workStats.daysLoggedThisWeek === 1 ? t('life.day') : t('life.days') })
+                              ? t('life.avgRating', { avg: formatNumber(workStats.weeklyRatingAvg, 1), count: workStats.daysLoggedThisWeek, unit: workStats.daysLoggedThisWeek === 1 ? t('life.day') : t('life.days') })
                               : t('life.noRatingsYet')
                             : k === 'studies'
                               ? t('life.studyOfTarget', {

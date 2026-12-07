@@ -43,6 +43,38 @@ export function formatCurrency(amount: number, currency: string): string {
   }).format(amount);
 }
 
+/* v1.24 (NCC#375) — `toFixed` ignores the locale, so Finnish and German
+ * read "21.2%" where they write "21,2 %". Every user-visible decimal goes
+ * through these instead. Fixed fraction digits, like toFixed. */
+const nf = (o: Intl.NumberFormatOptions) => new Intl.NumberFormat(formatLocale(), o);
+const fixed = (d: number) => ({ minimumFractionDigits: d, maximumFractionDigits: d });
+
+/** A plain number with `digits` decimals: en "3.40", fi "3,40". */
+export function formatNumber(n: number, digits = 1): string {
+  return nf(fixed(digits)).format(n);
+}
+
+/** `n` is already a percentage (21.2 means 21.2 %): en "21.2%", fi "21,2 %". */
+export function formatPercent(n: number, digits = 1): string {
+  return nf({ style: 'percent', ...fixed(digits) }).format(n / 100);
+}
+
+/** Hours in the locale's short unit: en "1.5h", fi "1,5 t", de "1,5 Std.". */
+export function formatHours(h: number, digits = 1): string {
+  return nf({ style: 'unit', unit: 'hour', unitDisplay: 'narrow', ...fixed(digits) }).format(h);
+}
+
+/** A duration in minutes as hours and minutes: en "2h 5m", fi "2 t 5 min".
+ *  Zero is "0m", never "0h00". */
+export function formatMinutes(total: number): string {
+  const min = Math.max(0, Math.round(total));
+  const unit = (n: number, u: 'hour' | 'minute') => nf({ style: 'unit', unit: u, unitDisplay: 'narrow' }).format(n);
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  if (h === 0) return unit(m, 'minute');
+  return m === 0 ? unit(h, 'hour') : `${unit(h, 'hour')} ${unit(m, 'minute')}`;
+}
+
 /** v1.18.1 (NCC#145) — a stored date as a Date in LOCAL time. A date-only
  *  "YYYY-MM-DD" is local midnight; `new Date("YYYY-MM-DD")` is UTC midnight,
  *  which west of UTC is the previous evening, so this week's Monday expense

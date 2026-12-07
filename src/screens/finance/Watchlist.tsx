@@ -10,7 +10,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { formatMoney } from '../../lib/currencies';
-import { formatLocale } from '../../utils/formatters';
+import { formatLocale, formatPercent } from '../../utils/formatters';
 import { useTranslation } from 'react-i18next';
 import AppHeader from '../../components/AppHeader';
 import RowActions from '../../components/RowActions';
@@ -331,7 +331,7 @@ export default function Watchlist() {
                     {r.price != null ? fmt(r.price, r.currency) : '—'}
                   </span>
                   <span className={`text-[0.625rem] whitespace-nowrap ${r.dayPct >= 0 ? 'text-success' : 'text-danger'}`}>
-                    {r.dayPct >= 0 ? '↑' : '↓'} {Math.abs(r.dayPct).toFixed(2)}%
+                    {r.dayPct >= 0 ? '↑' : '↓'} {formatPercent(Math.abs(r.dayPct), 2)}
                   </span>
                   {r.alert && (
                     <span className={`text-[0.5625rem] uppercase tracking-wider px-1 py-0.5 rounded-sm border mt-0.5 ${

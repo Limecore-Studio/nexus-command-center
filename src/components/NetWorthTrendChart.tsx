@@ -24,6 +24,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { NetWorthPoint, NetWorthTrend } from '../lib/netWorthTrend';
 import { PRIMARY, GROUND } from '../lib/themeColors';
+import { formatPercent } from '../utils/formatters';
 
 interface Props {
   trend: NetWorthTrend;
@@ -128,7 +129,7 @@ export default function NetWorthTrendChart({
         {points.length > 1 && (
           <span className={`text-xs font-medium tabular-nums ${change >= 0 ? 'text-success' : 'text-danger'}`}>
             {change >= 0 ? '↑' : '↓'} {formatCurrency(Math.abs(change), currency)}
-            {changePct != null && ` (${changePct.toFixed(1)}%)`}
+            {changePct != null && ` (${formatPercent(changePct, 1)})`}
             <span className="text-text-muted"> · {t('fin.nwt.overWindow', { count: points.length })}</span>
           </span>
         )}

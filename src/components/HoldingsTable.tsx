@@ -26,6 +26,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatMoney } from '../lib/currencies';
 import type { PortfolioHolding } from '../types/finance';
+import { formatPercent } from '../utils/formatters';
 
 /** Mirrors Portfolio.tsx's per-position metrics; passed in, never recomputed
  *  here. The FX + cost-basis maths lives in one place (`metricsFor`) and this
@@ -140,7 +141,7 @@ export default function HoldingsTable({ rows, totalBase, baseCurrency, onSelect 
     setSort((s) => (s.key === key ? { key, dir: s.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: key === 'position' || key === 'sector' ? 'asc' : 'desc' }));
 
   const money = (n: number | null) => (n == null ? DASH : formatMoney(n, baseCurrency));
-  const pct = (n: number | null) => (n == null ? DASH : `${n >= 0 ? '+' : ''}${n.toFixed(2)}%`);
+  const pct = (n: number | null) => (n == null ? DASH : `${n >= 0 ? '+' : ''}${formatPercent(n, 2)}`);
   const tone = (n: number | null | undefined) =>
     n == null || n === 0 ? 'text-text-muted' : n > 0 ? 'text-success' : 'text-danger';
 
@@ -272,7 +273,7 @@ export default function HoldingsTable({ rows, totalBase, baseCurrency, onSelect 
                 <div className="text-[0.625rem] opacity-80">{pct(r.plPct)}</div>
               </div>
               <div role="cell" className="relative self-center text-end text-xs tabular-nums text-text-muted">
-                {alloc == null ? DASH : `${alloc.toFixed(1)}%`}
+                {alloc == null ? DASH : formatPercent(alloc, 1)}
               </div>
             </div>
           );

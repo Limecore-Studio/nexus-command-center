@@ -99,12 +99,19 @@ describe('pullAll', () => {
   }, 30_000);
 
   it('prunes nothing when a later page fails — a partial pull is never treated as complete', async () => {
-    const w = workouts(1200);
+    // What matters here is that a SECOND page exists and fails, not how big the
+    // first one is. NCC#371: this test used to seed 1,200 rows (2,400 with the
+    // sets) to get past the real 1000-row cap, and that fake-indexeddb work, not
+    // the pull, is what ran past vitest's 5 s default under full-suite load. A
+    // 10-row server cap gives the same two-page shape with 1% of the writes.
+    const w = workouts(12);
     await db.workoutSessions.bulkPut(w.localSessions as any);
     await db.workoutSets.bulkPut(w.localSets as any);
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     holder.client = fakeClient(
       { workout_sessions: w.cloudSessions, workout_sets: w.cloudSets },
       {
+        maxRows: 10,
         failWhen: (req) =>
           req.table === 'workout_sessions' && req.gt
             ? { code: '57014', message: 'canceling statement due to statement timeout' }
@@ -114,9 +121,14 @@ describe('pullAll', () => {
 
     const result = await pullAll(USER);
 
+    warn.mockRestore();
+    // The failing request really was a later page, after a full first one.
+    const sessionReqs = holder.client.requests.filter((r: any) => r.table === 'workout_sessions');
+    expect(sessionReqs.length).toBe(2);
+    expect(sessionReqs[1].gt).not.toBeNull();
     expect(result.errors.some((e) => e.startsWith('workout_sessions:'))).toBe(true);
-    expect(await db.workoutSessions.count()).toBe(1200);
-    expect(await db.workoutSets.count()).toBe(1200);
+    expect(await db.workoutSessions.count()).toBe(12);
+    expect(await db.workoutSets.count()).toBe(12);
   });
 
   it('still prunes a session that really was deleted upstream', async () => {

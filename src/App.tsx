@@ -50,8 +50,6 @@ import { checkForDesktopUpdate } from './lib/desktopUpdate';
 const Login = lazy(() => import('./screens/auth/Login'));
 const ReferralPrompt = lazy(() => import('./components/ReferralPrompt'));
 const NotificationsExplainerModal = lazy(() => import('./components/NotificationsExplainerModal'));
-// v1.23 (limecore#136): renders nothing without a signed-in account.
-const PendingDeletionBanner = lazy(() => import('./components/PendingDeletionBanner'));
 const Signup = lazy(() => import('./screens/auth/Signup'));
 const Onboarding = lazy(() => import('./screens/Onboarding'));
 const FinanceOverview = lazy(() => import('./screens/finance/FinanceOverview'));
@@ -624,13 +622,8 @@ export default function App() {
           nothing once the user has dismissed it once via either path
           ("Enable Notifications" or "Not Now"). Native-only — see the
           component for the rationale. */}
-      {/* v1.23 (limecore#136): PendingDeletionBanner, a scheduled account
-          deletion with Cancel. Checks on sign-in, cold start and every return
-          to the foreground. Shares this boundary to stay inside the startup
-          budget; both render nothing while loading. */}
       <Suspense fallback={null}>
         <NotificationsExplainerModal />
-        <PendingDeletionBanner />
       </Suspense>
       <NotificationBridge />
       <Routes>

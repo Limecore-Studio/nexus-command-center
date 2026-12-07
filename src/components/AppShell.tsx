@@ -28,6 +28,8 @@ import { useHabitsStore } from '../store/useHabitsStore';
 // v1.21 (NCC#245): once-only notes, usually rendering nothing, load as
 // chunks after the first frame instead of in the startup bundle.
 const PolicyUpdatedNote = lazy(() => import('./PolicyUpdatedNote'));
+// v1.23 (limecore#136): renders nothing without a signed-in account.
+const PendingDeletionBanner = lazy(() => import('./PendingDeletionBanner'));
 const FdroidUpdateNote = lazy(() => import('./FdroidUpdateNote'));
 
 // v1.19 (NCC#202): the recurring engine loads on demand, outside the startup
@@ -393,6 +395,10 @@ export default function AppShell() {
       {/* Wrapper so the banner + main stay a column inside the row. On phone
           it is a transparent passthrough — flex-1 column inside a column. */}
       <div className="flex flex-1 min-w-0 flex-col">
+        {/* v1.23 (limecore#136): a scheduled account deletion, with Cancel.
+            First in the column, in flow (NCC#381): it pushes the header down
+            rather than covering it. Strips here use `top-strip` (index.css). */}
+        {signedIn && <Suspense fallback={null}><PendingDeletionBanner /></Suspense>}
         <OfflineBanner />
         {/* v1.16 (limecore#16) — once, for people who used the app under the old policy. */}
         <Suspense fallback={null}><PolicyUpdatedNote /></Suspense>

@@ -239,6 +239,18 @@
 }
 
 @layer components {
+  /* ─── NCC#381 — the strips above the scroll area ───────────────────────
+   * OfflineBanner, PolicyUpdatedNote and PendingDeletionBanner stack at the
+   * top of the shell's column, in flow, above <main>. `pt-2 safe-top` on one
+   * element cannot work: both set padding-top and the utility wins, so the
+   * inset was lost and the strip sat under the status bar. Here the FIRST
+   * strip takes the inset plus 0.5rem, later ones only 0.5rem, and <main>
+   * drops its own inset while a strip is above it (the strip already cleared
+   * the status bar), so the gap is never doubled. */
+  .top-strip { padding-top: calc(env(safe-area-inset-top) + 0.5rem); }
+  .top-strip ~ .top-strip { padding-top: 0.5rem; }
+  .top-strip ~ main { padding-top: 0; }
+
   /* ─── v1.9 Item 14 — the desktop card grid ────────────────────────────
    *
    * Every screen that tiles cards uses this one class, so the app has a

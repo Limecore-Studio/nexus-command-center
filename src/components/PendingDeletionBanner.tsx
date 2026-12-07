@@ -22,8 +22,10 @@ const EMPTY: View = { uid: null, eraseAfter: null, error: null, cancelled: false
  * while this one sits in the background. Signing in alone never cancels: only
  * the button does.
  *
- * Floats at the top like OfflineBanner, in the danger tone, because the
- * consequence is the whole account in all three apps.
+ * Sits at the top of the shell like OfflineBanner, in the danger tone, because
+ * the consequence is the whole account in all three apps. In flow, not fixed
+ * (NCC#381): it pushes the header down instead of covering its controls, and
+ * `top-strip` keeps it below the status bar.
  */
 export default function PendingDeletionBanner() {
   const { t } = useTranslation();
@@ -78,8 +80,8 @@ export default function PendingDeletionBanner() {
 
   if (cancelled) {
     return (
-      <div className="fixed inset-x-0 top-0 z-[900] px-3 pt-2 safe-top pointer-events-none">
-        <div role="status" className="max-w-md mx-auto panel border-success/40 text-xs py-2 px-4 text-center animate-fade-in-up pointer-events-auto">
+      <div className="top-strip px-3">
+        <div role="status" className="max-w-md mx-auto panel border-success/40 text-xs py-2 px-4 text-center animate-fade-in-up">
           {t('pendingDeletion.cancelled')}
         </div>
       </div>
@@ -88,9 +90,9 @@ export default function PendingDeletionBanner() {
   if (!eraseAfter) return null;
 
   return (
-    <div className="fixed inset-x-0 top-0 z-[900] px-3 pt-2 safe-top pointer-events-none">
-      {/* Opaque panel first, tint inside it: the banner floats over content. */}
-      <div role="alert" className="max-w-md mx-auto panel border-danger/50 overflow-hidden animate-fade-in-up pointer-events-auto">
+    <div className="top-strip px-3">
+      {/* Opaque panel first, tint inside it. */}
+      <div role="alert" className="max-w-md mx-auto panel border-danger/50 overflow-hidden animate-fade-in-up">
         <div className="bg-danger/[0.08] py-3 px-4">
           <div className="text-xs font-heading font-semibold text-danger">
             {t('pendingDeletion.title', { date: formatEraseDate(eraseAfter, formatLocale()) })}

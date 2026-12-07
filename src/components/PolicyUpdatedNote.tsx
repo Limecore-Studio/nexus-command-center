@@ -14,7 +14,7 @@ export default function PolicyUpdatedNote() {
     setDue(false);
   };
   return (
-    <div className="px-3 pt-2 safe-top">
+    <div className="top-strip px-3">
       <aside aria-label={t('policy.eyebrow')} className="panel max-w-md mx-auto p-3 animate-fade-in-up">
         <div className="sec">{t('policy.eyebrow')}</div>
         <p className="text-xs text-text mt-1.5">{t('policy.body')}</p>

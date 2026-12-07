@@ -498,6 +498,23 @@
 
   .stat-box {
     @apply bg-surface border border-border rounded-md p-3 flex flex-col gap-0.5;
+    /* NCC#393 — a grid item's min-width is its content by default, so a long
+       figure ("12 345,67 kr") widened its half of a 2-up grid past the screen
+       instead of shrinking. min-width: 0 keeps it in its track; the container
+       lets .readout-fit size the figure to the box it actually got. */
+    min-width: 0;
+    container-type: inline-size;
+  }
+  /* NCC#393 — the figure shrinks to fit its box. --chars is its length, set by
+     StatCard; IBM Plex Mono advances 0.6em a character, so N characters need
+     N × 0.6em. Short values keep the full readout-lg size; nothing goes below
+     0.875rem, and past that it wraps rather than spills. Where container units
+     are missing (very old WebViews) the figure keeps readout-lg and wraps. */
+  .readout-fit { overflow-wrap: anywhere; }
+  @supports (width: 1cqi) {
+    .readout-fit.readout-lg {
+      font-size: clamp(0.875rem, calc(100cqi / (var(--chars, 1) * 0.6)), 1.75rem);
+    }
   }
 
   .alert {

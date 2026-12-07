@@ -13,6 +13,8 @@
 // row below explains the colour scale and shows the visible total.
 
 import { useEffect, useMemo, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+import '../i18n/lazy/ui'; // ui.heat.* (NCC#373)
 import { localDateKey, monthNames, formatLocale } from '../utils/formatters';
 import { PRIMARY, SUCCESS, WARNING, DANGER, RULE } from '../lib/themeColors';
 
@@ -25,8 +27,8 @@ interface HeatmapCalendarProps {
   weeks?: number;
   // Colour family — pick to match the module (cyan/green/amber/red).
   tint?: HeatmapTint;
-  // Label for the legend total ("workouts", "tasks", "€"…). Singular noun;
-  // we pluralise naively by appending 's' unless it's a currency symbol.
+  // What the values count: 'workout', 'task', 'min', or a currency (symbol
+  // or ISO code). NCC#373: worded through i18n/Intl, it was English "+s".
   unit?: string;
   // Optional override for the upper bound. If omitted we use max(data) in
   // the visible window. Useful when the consumer wants a fixed scale across
@@ -60,6 +62,7 @@ export default function HeatmapCalendar({
   unit,
   maxValue,
 }: HeatmapCalendarProps) {
+  const { t } = useTranslation();
   const { columns, total, max, monthMarkers } = useMemo(() => {
     // Walk backwards from today aligned to end-of-week (Saturday), so the
     // rightmost column always ends on the most recent Saturday — the same
@@ -124,12 +127,15 @@ export default function HeatmapCalendar({
   };
 
   const formatTotal = (n: number): string => {
-    if (unit === '€' || unit === '$' || unit === '£') {
-      return `${unit}${n.toLocaleString(formatLocale(), { maximumFractionDigits: 0 })}`;
-    }
-    const noun = unit ? `${unit}${n === 1 ? '' : 's'}` : '';
-    return `${n.toLocaleString(formatLocale())} ${noun}`.trim();
+    const loc = formatLocale();
+    const SYMBOL: Record<string, string> = { '€': 'EUR', $: 'USD', '£': 'GBP' };
+    const currency = SYMBOL[unit ?? ''] ?? (/^[A-Z]{3}$/.test(unit ?? '') ? unit : undefined);
+    if (currency) return new Intl.NumberFormat(loc, { style: 'currency', currency, maximumFractionDigits: 0 }).format(n);
+    if (unit === 'min') return new Intl.NumberFormat(loc, { style: 'unit', unit: 'minute', unitDisplay: 'short' }).format(n);
+    if (unit === 'workout' || unit === 'task') return t(`ui.heat.${unit}`, { count: n.toLocaleString(loc) });
+    return n.toLocaleString(loc);
   };
+  const period = new Intl.NumberFormat(formatLocale(), { style: 'unit', unit: 'week', unitDisplay: 'short' }).format(weeks);
 
   // Cell size keeps the whole 53-week grid roughly 700px wide — wider than
   // a phone, so the parent provides horizontal scroll. Touch users get to
@@ -170,7 +176,7 @@ export default function HeatmapCalendar({
             width={columns.length * colW}
             height={7 * colW}
             shapeRendering="crispEdges"
-            aria-label="Activity heatmap"
+            aria-label={t('ui.heat.aria')}
           >
             {columns.map((col, ci) =>
               col.map((cell, ri) => {
@@ -197,8 +203,7 @@ export default function HeatmapCalendar({
                     strokeWidth={0.5}
                   >
                     <title>
-                      {cell.key}: {cell.value}
-                      {unit ? ` ${unit}${cell.value === 1 ? '' : 's'}` : ''}
+                      {cell.key}: {formatTotal(cell.value)}
                     </title>
                   </rect>
                 );
@@ -208,10 +213,10 @@ export default function HeatmapCalendar({
         </div>
       </div>
       {/* Legend */}
-      <div className="flex items-center justify-between mt-2 text-[0.5625rem] uppercase tracking-wider text-text-muted">
-        <span>{formatTotal(total)} last {weeks}w</span>
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mt-2 text-[0.5625rem] uppercase tracking-wider text-text-muted">
+        <span>{t('ui.heat.total', { total: formatTotal(total), period })}</span>
         <div className="flex items-center gap-1">
-          <span>Less</span>
+          <span>{t('ui.heat.less')}</span>
           {[1, 2, 3, 4].map((lv) => (
             <span
               key={lv}
@@ -224,7 +229,7 @@ export default function HeatmapCalendar({
               }}
             />
           ))}
-          <span>More</span>
+          <span>{t('ui.heat.more')}</span>
         </div>
       </div>
     </div>

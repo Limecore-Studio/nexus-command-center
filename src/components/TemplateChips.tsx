@@ -3,6 +3,8 @@
 // stable for new users.
 
 import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import '../i18n/lazy/ui'; // ui.recent (NCC#373)
 
 interface TemplateChipsProps<T> {
   templates: T[];
@@ -18,12 +20,13 @@ export default function TemplateChips<T extends { id: string }>({
   templates,
   label,
   onPick,
-  title = 'Recent',
+  title,
 }: TemplateChipsProps<T>) {
+  const { t: tr } = useTranslation();
   if (templates.length === 0) return null;
   return (
     <div>
-      <div className="sec mb-2">{title}</div>
+      <div className="sec mb-2">{title ?? tr('ui.recent')}</div>
       <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4">
         {templates.map((t) => (
           <button

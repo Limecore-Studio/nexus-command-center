@@ -6,8 +6,10 @@
 // straight from useFinanceStore; renders nothing until the first sale exists.
 
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { formatMoney } from '../lib/currencies';
-import { formatLocale } from '../utils/formatters';
+import { formatLocale, formatShortDate } from '../utils/formatters';
+import '../i18n/lazy/portfolio'; // fin.pfReal.* (NCC#373, loaded with this section)
 import { useFinanceStore } from '../store/useFinanceStore';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { convertSync } from '../api/fxRates';
@@ -21,6 +23,7 @@ function fmt(amount: number, currency: string): string {
 }
 
 export default function RealizedPnLSection() {
+  const { t } = useTranslation();
   const stockSales = useFinanceStore((s) => s.stockSales);
   const holdings = useFinanceStore((s) => s.holdings);
   const portfolioLots = useFinanceStore((s) => s.portfolioLots);
@@ -91,42 +94,42 @@ export default function RealizedPnLSection() {
         onClick={() => setShowHistory((v) => !v)}
         className="card text-start w-full active:bg-surface2/40"
       >
-        <div className="flex items-center justify-between">
-          <div>
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
             <div className="text-[0.625rem] uppercase tracking-[0.15em] text-text-muted">
-              Realized P&L
+              {t('fin.pfReal.title')}
             </div>
             <div className={`font-heading font-bold text-xl ${realized.totalBase >= 0 ? 'text-success' : 'text-danger'}`}>
-              {realized.totalBase >= 0 ? '+' : '−'}{fmt(realized.totalBase, baseCurrency)}
+              {realized.totalBase >= 0 ? '+' : '−'}{fmt(Math.abs(realized.totalBase), baseCurrency)}
             </div>
           </div>
-          <span className="text-[0.625rem] uppercase tracking-wider text-text-muted">
-            {stockSales.length} sale{stockSales.length === 1 ? '' : 's'} {showHistory ? '▲' : '▼'}
+          <span className="text-[0.625rem] uppercase tracking-wider text-text-muted flex-shrink-0">
+            {t('fin.pfReal.sales', { count: stockSales.length })} {showHistory ? '▲' : '▼'}
           </span>
         </div>
         {realized.partial && (
           <div className="text-[0.625rem] text-text-muted mt-1">
-            Partial — some sales in currencies without a live FX rate.
+            {t('fin.pfReal.partial')}
           </div>
         )}
       </button>
 
       {showHistory && (
         <div className="card">
-          <div className="font-heading font-semibold text-sm mb-2">Sale history</div>
+          <div className="font-heading font-semibold text-sm mb-2">{t('fin.pfReal.history')}</div>
           {sortedSales.map((s) => (
             <div
               key={s.id}
-              className="flex items-center justify-between py-1.5 border-b border-border/40 last:border-0 text-xs"
+              className="flex items-center justify-between gap-2 py-1.5 border-b border-border/40 last:border-0 text-xs"
             >
               <div className="min-w-0">
                 <div className="font-medium">{s.ticker.toUpperCase()}</div>
                 <div className="text-[0.625rem] text-text-muted">
-                  {s.soldAt} · {s.sharesSold} sh @ {fmt(s.salePricePerShare, s.currency)}
+                  {s.soldAt ? formatShortDate(s.soldAt) : ''} · {s.sharesSold.toLocaleString(formatLocale())} × {fmt(s.salePricePerShare, s.currency)}
                 </div>
               </div>
               <div className={`text-end whitespace-nowrap ${s.realizedGainLoss >= 0 ? 'text-success' : 'text-danger'}`}>
-                {s.realizedGainLoss >= 0 ? '+' : '−'}{fmt(s.realizedGainLoss, s.currency)}
+                {s.realizedGainLoss >= 0 ? '+' : '−'}{fmt(Math.abs(s.realizedGainLoss), s.currency)}
               </div>
             </div>
           ))}
@@ -138,11 +141,11 @@ export default function RealizedPnLSection() {
         <div className="card" style={{ opacity: 0.85 }}>
           <button
             onClick={() => setShowClosed((v) => !v)}
-            className="flex items-center justify-between w-full text-start"
+            className="flex items-center justify-between gap-2 w-full text-start"
           >
-            <span className="font-heading font-semibold text-sm">Closed positions</span>
-            <span className="text-[0.625rem] uppercase tracking-wider text-text-muted">
-              {closed.length} · {showClosed ? '▲' : '▼'}
+            <span className="font-heading font-semibold text-sm min-w-0">{t('fin.pfReal.closed')}</span>
+            <span className="text-[0.625rem] uppercase tracking-wider text-text-muted flex-shrink-0">
+              {t('fin.pfReal.closedCount', { count: closed.length })} {showClosed ? '▲' : '▼'}
             </span>
           </button>
           {showClosed && (
@@ -150,16 +153,16 @@ export default function RealizedPnLSection() {
               {closed.map((c) => (
                 <div
                   key={c.id}
-                  className="flex items-center justify-between py-1.5 border-t border-border/40 first:border-t-0 text-xs"
+                  className="flex items-center justify-between gap-2 py-1.5 border-t border-border/40 first:border-t-0 text-xs"
                 >
                   <div className="min-w-0">
                     <div className="font-medium">{c.ticker}</div>
                     <div className="text-[0.625rem] text-text-muted">
-                      Invested {fmt(c.invested, baseCurrency)} → Proceeds {fmt(c.proceeds, baseCurrency)}
+                      {t('fin.pfReal.investedProceeds', { invested: fmt(c.invested, baseCurrency), proceeds: fmt(c.proceeds, baseCurrency) })}
                     </div>
                   </div>
                   <div className={`text-end whitespace-nowrap ${c.gl >= 0 ? 'text-success' : 'text-danger'}`}>
-                    {c.gl >= 0 ? '+' : '−'}{fmt(c.gl, baseCurrency)}
+                    {c.gl >= 0 ? '+' : '−'}{fmt(Math.abs(c.gl), baseCurrency)}
                   </div>
                 </div>
               ))}

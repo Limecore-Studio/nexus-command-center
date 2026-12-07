@@ -11,6 +11,7 @@ import SparkLine from './SparkLine';
 import { useMarketsStore, type MacroRate, type SentimentGauge } from '../store/useMarketsStore';
 import { upcomingEvents, EVENT_ICONS } from '../data/economicCalendar';
 import Glyph from './Glyph';
+import '../i18n/lazy/markets'; // markets.rate.* (NCC#361, loaded with this segment)
 
 export default function MarketsSegment() {
   const { t } = useTranslation();
@@ -79,8 +80,9 @@ export default function MarketsSegment() {
       {macroRates.length > 0 && (
         <Section title={t('markets.rates')}>
           {macroRates.map((r) => (
-            <RateRow key={r.label} rate={r} />
+            <RateRow key={r.key} rate={r} />
           ))}
+          <div className="text-[0.5625rem] text-text-muted mt-1.5">{t('markets.rate.source')}</div>
         </Section>
       )}
 
@@ -223,25 +225,55 @@ function CommodityRow({ label, value, change }: { label: string; value: string; 
   );
 }
 
-// ── Rate row: label · 10-dot gauge · value ─────────────────────────────────
+// ── Rate row: label + note · year sparkline · value + 1-month change ─────────
+// v1.23 (NCC#361). Laid out like QuoteRow above, with one deliberate
+// difference: the line and the change are neutral ink, not green/red. A rate
+// going up is good news for a saver and bad news for a borrower, so the row
+// shows direction without passing judgement.
+const MONTHLY: ReadonlySet<MacroRate['key']> = new Set(['euribor3m', 'euribor6m', 'euribor12m']);
+
+function rateNote(rate: MacroRate, t: TFunction): string {
+  if (MONTHLY.has(rate.key)) {
+    // `YYYY-MM` → "Nov 2026 average": the ECB publishes Euribor monthly.
+    const [y, m] = rate.asOf.split('-').map(Number);
+    const month = new Date(y, m - 1, 1).toLocaleDateString(formatLocale(), { month: 'short', year: 'numeric' });
+    return t('markets.rate.monthlyAvg', { month });
+  }
+  if (rate.key === 'fedFunds') return t('markets.rate.upperBound');
+  if (rate.key === 'ecbDeposit') return t('markets.rate.policy');
+  return t('markets.rate.yield');
+}
+
 function RateRow({ rate }: { rate: MacroRate }) {
-  const filled = Math.max(0, Math.min(10, Math.round((rate.value / rate.rangeMax) * 10)));
+  const { t } = useTranslation();
+  const c = rate.change1m;
+  const flat = c == null || Math.abs(c) < 0.005;
+  const arrow = flat ? '→' : c > 0 ? '↑' : '↓';
   return (
     <div className="flex items-center gap-2 py-1.5 border-b border-border/30 last:border-0">
-      <div className="flex-1 min-w-0 text-xs font-heading font-semibold truncate">{rate.label}</div>
-      <div className="flex gap-0.5" aria-hidden>
-        {Array.from({ length: 10 }).map((_, i) => (
-          <span
-            key={i}
-            className={`w-1.5 h-1.5 rounded-full ${i < filled ? 'bg-primary' : 'bg-surface2'}`}
-          />
-        ))}
+      <div className="w-28 flex-shrink-0 min-w-0">
+        <div className="text-xs font-heading font-semibold truncate">{t(`markets.rate.${rate.key}`)}</div>
+        <div className="text-[0.625rem] text-text-muted truncate">{rateNote(rate, t)}</div>
       </div>
-      <span className="text-xs font-heading font-semibold text-text w-12 text-end">
-        {rate.value.toFixed(2)}%
-      </span>
+      <div className="flex-1 min-w-0 h-5">
+        {rate.spark.length >= 2 ? <SparkLine data={rate.spark} height={20} trend="flat" /> : <div className="h-5" />}
+      </div>
+      <div className="w-16 flex-shrink-0 text-end leading-tight">
+        <div className="text-xs font-heading font-semibold tabular-nums">{fmtNum(rate.value)}%</div>
+        <div
+          className="text-[0.625rem] font-heading tabular-nums text-text-muted whitespace-nowrap"
+          aria-label={c == null ? undefined : t('markets.rate.changeAria', { change: fmtSigned(c) })}
+        >
+          {c == null ? '—' : `${fmtSigned(c)} ${t('markets.rate.pp')} ${arrow}`}
+        </div>
+      </div>
     </div>
   );
+}
+
+function fmtSigned(n: number): string {
+  const body = Math.abs(n).toLocaleString(formatLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return n > 0.004 ? `+${body}` : n < -0.004 ? `−${body}` : body;
 }
 
 // ── Change % arrow pill ────────────────────────────────────────────────────

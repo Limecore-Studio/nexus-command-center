@@ -1,5 +1,7 @@
+import { useTranslation } from 'react-i18next';
 import BottomSheet from './BottomSheet';
-import { TIER_LABEL } from '../lib/insightTiers';
+import { formatLocale } from '../utils/formatters';
+import { TIER_KEY } from '../i18n/lazy/portfolio'; // + fin.insSheet.* (NCC#373)
 import type { CompositeRating, CompositeBreakdown } from '../lib/insightsScore';
 import type { FundamentalRating, FundamentalBreakdown } from '../lib/fundamentalsScore';
 import type { SignalResult } from '../lib/insightSignals';
@@ -30,40 +32,20 @@ interface Props {
   rating: AnyRating | null;
 }
 
-const TECHNICAL_LABEL: Record<keyof CompositeBreakdown, string> = {
-  rsi:       'RSI(14)',
-  sma:       'SMA cross',
-  momentum:  'Momentum',
-  volume:    'Volume',
-  sentiment: 'Sentiment',
-};
-
-const FUNDAMENTAL_LABEL: Record<keyof FundamentalBreakdown, string> = {
-  peVsSector:       'P/E vs sector',
-  pbRatio:          'P/B',
-  psVsSector:       'P/S vs sector',
-  pegRatio:         'PEG',
-  debtToEquity:     'Debt / equity',
-  revenueGrowth:    'Revenue growth YoY',
-  earningsSurprise: 'Earnings surprises',
-  analystConsensus: 'Analyst consensus',
-};
-
-const TECHNICAL_FOOTNOTE =
-  'Technical signals are heuristic — not investment advice. Composite blends ' +
-  'available signals weighted 25/25/20/15/15 (SMA/Momentum/RSI/Volume/Sentiment).';
-const FUNDAMENTAL_FOOTNOTE =
-  'Fundamental signals draw on Finnhub metrics + sector benchmark medians ' +
-  '(P/E vs sector, P/B, P/S, PEG, debt/equity, YoY revenue growth, ' +
-  'earnings-surprise history, analyst consensus). Composite weights ' +
-  '20% analyst / 15% earnings / 15% growth / 10% each P/E, P/B, P/S, PEG, D/E.';
+// NCC#373: labels and footnotes come from the lazy portfolio catalogue
+// (fin.insSheet.<key>), keyed by the breakdown field names.
+const TECHNICAL_KEYS: (keyof CompositeBreakdown)[] = ['rsi', 'sma', 'momentum', 'volume', 'sentiment'];
+const FUNDAMENTAL_KEYS: (keyof FundamentalBreakdown)[] = [
+  'peVsSector', 'pbRatio', 'psVsSector', 'pegRatio', 'debtToEquity', 'revenueGrowth', 'earningsSurprise', 'analystConsensus',
+];
 
 export default function InsightsBreakdownSheet({ open, onClose, rating }: Props) {
+  const { t } = useTranslation();
   if (!rating) {
     return (
-      <BottomSheet open={open} onClose={onClose} title="Insights">
+      <BottomSheet open={open} onClose={onClose} title={t('fin.ov.insights')}>
         <div className="text-xs text-text-muted py-6 text-center">
-          No rating computed yet — pull to refresh from the Insights tab.
+          {t('fin.insSheet.empty')}
         </div>
       </BottomSheet>
     );
@@ -71,34 +53,35 @@ export default function InsightsBreakdownSheet({ open, onClose, rating }: Props)
 
   const { rating: r } = rating;
   const isFundamental = rating.kind === 'fundamental';
-  const labels: Record<string, string> = isFundamental ? FUNDAMENTAL_LABEL : TECHNICAL_LABEL;
+  const known: string[] = isFundamental ? FUNDAMENTAL_KEYS : TECHNICAL_KEYS;
+  const labelFor = (key: string) => (known.includes(key) ? t(`fin.insSheet.${key}`) : key);
   const entries = Object.entries(r.breakdown) as [string, SignalResult][];
-  const tabPrefix = isFundamental ? 'Fundamental' : 'Technical';
-  const footnote = isFundamental ? FUNDAMENTAL_FOOTNOTE : TECHNICAL_FOOTNOTE;
+  const tabPrefix = isFundamental ? t('fin.ins.fundamental') : t('fin.ins.technical');
+  const footnote = isFundamental ? t('fin.insSheet.fundNote') : t('fin.insSheet.techNote');
 
   return (
     <BottomSheet
       open={open}
       onClose={onClose}
-      title={`${r.ticker} · ${TIER_LABEL[r.tier]}`}
+      title={`${r.ticker} · ${t(TIER_KEY[r.tier])}`}
     >
       <div className="space-y-3">
-        <div className="flex items-baseline justify-between">
+        <div className="flex items-baseline justify-between gap-2">
           <div className="font-heading font-bold text-3xl tracking-tight">
             {r.score >= 0 ? '+' : ''}{r.score.toFixed(0)}
           </div>
           <div className="text-[0.625rem] text-text-muted uppercase tracking-wider">
-            {tabPrefix} · {new Date(r.computedAt).toLocaleTimeString()}
+            {tabPrefix} · {new Date(r.computedAt).toLocaleTimeString(formatLocale(), { hour: '2-digit', minute: '2-digit' })}
           </div>
         </div>
         {r.partial && (
           <div className="alert alert-warn">
-            Partial coverage — one or more signals lacked data.
+            {t('fin.insSheet.partial')}
           </div>
         )}
         <div className="space-y-2.5 stagger-children">
           {entries.map(([key, signal]) => (
-            <SignalRow key={key} label={labels[key] ?? key} signal={signal} />
+            <SignalRow key={key} label={labelFor(key)} signal={signal} />
           ))}
         </div>
         <div className="text-[0.625rem] text-text-muted text-center">
@@ -118,8 +101,8 @@ function SignalRow({ label, signal }: SignalRowProps) {
   if (!signal.available) {
     return (
       <div className="panel-2 p-3 opacity-60">
-        <div className="flex items-baseline justify-between">
-          <div className="font-heading font-semibold text-sm">{label}</div>
+        <div className="flex items-baseline justify-between gap-2">
+          <div className="font-heading font-semibold text-sm min-w-0">{label}</div>
           <div className="text-text-muted text-xs">—</div>
         </div>
         <div className="text-[0.625rem] text-text-muted mt-0.5">{signal.detail}</div>

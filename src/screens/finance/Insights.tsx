@@ -4,6 +4,8 @@ import AppHeader from '../../components/AppHeader';
 import { Pill } from '../../components/ui/Pill';
 import InsightsBreakdownSheet from '../../components/InsightsBreakdownSheet';
 import RatingPill from '../../components/RatingPill';
+import { formatLocale } from '../../utils/formatters';
+import '../../i18n/lazy/portfolio'; // fin.insSheet.*, fin.insShort.* (NCC#373)
 import { useInsightsStore } from '../../store/useInsightsStore';
 import { useFinanceStore } from '../../store/useFinanceStore';
 import { useSettingsStore } from '../../store/useSettingsStore';
@@ -181,7 +183,7 @@ export default function Insights() {
           </div>
           {lastAt && (
             <div className="text-[0.625rem] text-text-muted/70 mt-1.5">
-              {t('fin.ins.lastComputed', { time: new Date(lastAt).toLocaleTimeString() })}
+              {t('fin.ins.lastComputed', { time: new Date(lastAt).toLocaleTimeString(formatLocale(), { hour: '2-digit', minute: '2-digit' }) })}
               {failed.length > 0 && (
                 <span className="text-warning"> · {t('fin.ins.skipped', { count: failed.length })}</span>
               )}
@@ -254,9 +256,9 @@ export default function Insights() {
                               ? 'text-danger'
                               : 'text-text-muted'
                       }`}
-                      title={!signal.available ? `${key}: no data` : `${key}: ${signal.score >= 0 ? '+' : ''}${signal.score.toFixed(0)}`}
+                      title={`${t(`fin.insSheet.${key}`, { defaultValue: key })}: ${!signal.available ? t('fin.insSheet.noData') : `${signal.score >= 0 ? '+' : ''}${signal.score.toFixed(0)}`}`}
                     >
-                      {shortLabel(key)}
+                      {SHORT_KEYS.has(key) ? t(`fin.insShort.${key}`) : shortLabel(key)}
                     </span>
                   ))}
                 </div>
@@ -275,6 +277,10 @@ export default function Insights() {
   );
 }
 
+// NCC#373: the word abbreviations are translated (fin.insShort.*); the rest
+// are ratio symbols, the same in every language.
+const SHORT_KEYS = new Set(['momentum', 'volume', 'sentiment', 'revenueGrowth', 'analystConsensus']);
+
 /** Compact 3-4 char labels for the row signal-availability strip. Falls
  *  back to the first 3 chars of the key for anything not in the map. */
 function shortLabel(key: string): string {
@@ -282,18 +288,13 @@ function shortLabel(key: string): string {
     // Technical
     rsi: 'RSI',
     sma: 'SMA',
-    momentum: 'Mom',
-    volume: 'Vol',
-    sentiment: 'News',
     // Fundamental
     peVsSector: 'P/E',
     pbRatio: 'P/B',
     psVsSector: 'P/S',
     pegRatio: 'PEG',
     debtToEquity: 'D/E',
-    revenueGrowth: 'Rev',
     earningsSurprise: 'EPS',
-    analystConsensus: 'Anlst',
   };
   return map[key] ?? key.slice(0, 3);
 }

@@ -1,0 +1,3 @@
+Tus metas, tus tipos.
+
+Fija tu propia meta semanal de estudio para la puntuación Life. Mercados muestra ahora el Euríbor a 3, 6 y 12 meses y el tipo de la Fed de EE. UU., cada uno con su cambio mensual. La pantalla de Cartera está traducida. Eliminar tu cuenta ahora ocurre 7 días después de pedirlo: te avisamos por correo y puedes cancelarlo en la app hasta entonces. Nuevo: una edición de escritorio para Linux (.deb y AppImage).

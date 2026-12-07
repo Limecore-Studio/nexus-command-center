@@ -1,0 +1,3 @@
+Target Anda, suku bunga terkini.
+
+Tetapkan target belajar mingguan Anda sendiri untuk skor Life. Pasar kini menampilkan Euribor 3, 6, dan 12 bulan serta suku bunga Fed AS, masing-masing dengan perubahan bulanannya. Layar Portofolio sudah diterjemahkan. Penghapusan akun kini dilakukan 7 hari setelah Anda memintanya: kami mengirim email, dan Anda dapat membatalkannya di aplikasi sampai saat itu. Baru: edisi desktop Linux (.deb dan AppImage).

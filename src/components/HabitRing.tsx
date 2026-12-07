@@ -25,6 +25,7 @@
 //     when the ring needs to be especially chunky/thin.
 
 import { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { PRIMARY, SUCCESS, TRACK_DEFAULT, TRACK_REST } from '../lib/themeColors';
 
 type HabitRingState = 'rest' | 'idle' | 'partial' | 'done';
@@ -58,6 +59,7 @@ export default function HabitRing({
   children,
   ariaLabel,
 }: HabitRingProps) {
+  const { t } = useTranslation();
   const sw = strokeWidth ?? Math.max(3, Math.round(size * 0.075));
   const cx = size / 2;
   const cy = size / 2;
@@ -97,10 +99,10 @@ export default function HabitRing({
         aria-label={
           ariaLabel ??
           (state === 'done'
-            ? 'Habit completed'
+            ? t('habits.ringDone')
             : state === 'rest'
-              ? 'Rest day'
-              : `Habit progress ${Math.round(clamped * 100)}%`)
+              ? t('habits.rest')
+              : t('habits.ringProgress', { pct: Math.round(clamped * 100) }))
         }
         // Rotate -90deg so the arc starts at 12 o'clock instead of 3 o'clock.
         style={{ transform: 'rotate(-90deg)' }}

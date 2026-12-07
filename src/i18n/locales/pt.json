@@ -160,7 +160,7 @@
     "day": "dia",
     "days": "dias",
     "per100": "/ 100",
-    "weekTarget": "Objetivo desta semana",
+    "weekTarget": "Treinos esta semana",
     "weekTargetAdjusted": "Ajustado para esta semana — o habitual é {{baseline}}",
     "weekTargetLess": "Menos um esta semana",
     "weekTargetMore": "Mais um esta semana",
@@ -631,7 +631,9 @@
     "notLogged": "Não registrado",
     "markTitleDone": "Marcar {{title}} como feito",
     "addToHabit": "Adicionar {{amt}} a {{title}}",
-    "subtract": "Subtrair {{amt}}"
+    "subtract": "Subtrair {{amt}}",
+    "ringDone": "Hábito concluído",
+    "ringProgress": "Progresso do hábito: {{pct}}%"
   },
   "addhabit": {
     "editTitle": "Editar hábito",
@@ -1395,7 +1397,7 @@
     "statusOver": "Atrasada",
     "statusToday": "Hoje",
     "peak": "Pico {{pct}}% · {{month}}",
-    "master": "Master · valor total",
+    "master": "Principal · valor total",
     "allocation": "Canais · alocação",
     "tickEqual": "Marca = peso igual",
     "weightAria": "{{ticker}}: {{pct}}% da carteira",

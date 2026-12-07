@@ -1,0 +1,3 @@
+Omat tavoitteet, ajankohtaiset korot.
+
+Aseta oma viikoittainen opiskelutavoitteesi Elämä-pisteisiin. Markkinat näyttää nyt 3, 6 ja 12 kuukauden Euriborin sekä Yhdysvaltain ohjauskoron kuukausimuutoksineen. Salkku-näkymä on käännetty. Tilin poisto tapahtuu nyt 7 päivää pyynnön jälkeen: saat sähköpostin, ja voit perua poiston sovelluksessa siihen asti. Uutta: Linux-työpöytäversio (.deb ja AppImage).

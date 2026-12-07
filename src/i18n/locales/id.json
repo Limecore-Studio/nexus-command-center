@@ -160,7 +160,7 @@
     "day": "hari",
     "days": "hari",
     "per100": "/ 100",
-    "weekTarget": "Target minggu ini",
+    "weekTarget": "Latihan minggu ini",
     "weekTargetAdjusted": "Disesuaikan untuk minggu ini — biasanya {{baseline}}",
     "weekTargetLess": "Kurangi satu minggu ini",
     "weekTargetMore": "Tambah satu minggu ini",
@@ -629,7 +629,9 @@
     "notLogged": "Belum tercatat",
     "markTitleDone": "Tandai {{title}} selesai",
     "addToHabit": "Tambahkan {{amt}} ke {{title}}",
-    "subtract": "Kurangi {{amt}}"
+    "subtract": "Kurangi {{amt}}",
+    "ringDone": "Kebiasaan selesai",
+    "ringProgress": "Progres kebiasaan {{pct}}%"
   },
   "addhabit": {
     "editTitle": "Ubah kebiasaan",
@@ -1379,7 +1381,7 @@
     "statusOver": "Terlambat",
     "statusToday": "Hari ini",
     "peak": "Puncak {{pct}}% · {{month}}",
-    "master": "Master · nilai total",
+    "master": "Utama · nilai total",
     "allocation": "Kanal · alokasi",
     "tickEqual": "Tanda = bobot sama",
     "weightAria": "{{ticker}}: {{pct}}% dari portofolio",

@@ -1,6 +1,7 @@
 {
   "name": "nexus-dashboard",
-  "version": "1.22.0",
+  "version": "1.23.0",
+  "desktopName": "nexus-command-center.desktop",
   "private": true,
   "type": "module",
   "main": "electron/main.cjs",
@@ -22,7 +23,8 @@
     "cap:open": "cap open android",
     "icons": "node scripts/build-icons.mjs && capacitor-assets generate --android",
     "electron:dev": "electron .",
-    "electron:build": "npm run build && node electron/build.cjs --win --publish never && npm run check:desktop-paths"
+    "electron:build": "npm run build && node electron/build.cjs --win --publish never && npm run check:desktop-paths",
+    "electron:build:linux": "npm run build && node electron/build.cjs --linux --publish never"
   },
   "dependencies": {
     "@aparajita/capacitor-biometric-auth": "^10.0.0",
@@ -78,11 +80,32 @@
     "files": [
       "dist/**/*",
       "electron/**/*",
+      "resources/icon.png",
       "!**/node_modules/**/{android,ios}/**"
     ],
     "win": {
       "target": "nsis",
       "icon": "resources/icon.ico"
+    },
+    "linux": {
+      "syncDesktopName": true,
+      "target": [
+        "deb",
+        "AppImage"
+      ],
+      "icon": "resources/icon-512.png",
+      "category": "Office",
+      "synopsis": "Suite hub: tasks, habits, finances, study and training",
+      "maintainer": "Limecore Studio",
+      "executableName": "nexus-command-center",
+      "artifactName": "NexusCommandCenter-Desktop-${version}-${arch}.${ext}",
+      "desktop": {
+        "entry": {
+          "StartupWMClass": "nexus-command-center",
+          "Comment": "Your Limecore suite hub",
+          "MimeType": "x-scheme-handler/nexus;"
+        }
+      }
     },
     "nsis": {
       "oneClick": false,

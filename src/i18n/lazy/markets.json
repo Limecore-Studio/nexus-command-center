@@ -1,0 +1,202 @@
+{
+  "en": {
+    "markets": {
+      "rate": {
+        "ecbDeposit": "ECB deposit rate",
+        "fedFunds": "Fed funds rate",
+        "euribor3m": "Euribor 3M",
+        "euribor6m": "Euribor 6M",
+        "euribor12m": "Euribor 12M",
+        "bund10y": "Germany 10Y",
+        "us10y": "US 10Y",
+        "monthlyAvg": "{{month}} average",
+        "upperBound": "Target, upper bound",
+        "policy": "Policy rate",
+        "yield": "Yield",
+        "pp": "pp",
+        "changeAria": "{{change}} percentage points in a month",
+        "source": "1-month change. Sources: ECB (Euribor as monthly averages), New York Fed, Yahoo Finance."
+      }
+    }
+  },
+  "fi": {
+    "markets": {
+      "rate": {
+        "ecbDeposit": "EKP:n talletuskorko",
+        "fedFunds": "Fedin ohjauskorko",
+        "euribor3m": "Euribor 3 kk",
+        "euribor6m": "Euribor 6 kk",
+        "euribor12m": "Euribor 12 kk",
+        "bund10y": "Saksa 10 v",
+        "us10y": "USA 10 v",
+        "monthlyAvg": "{{month}} keskiarvo",
+        "upperBound": "Tavoitteen yläraja",
+        "policy": "Ohjauskorko",
+        "yield": "Tuotto",
+        "pp": "%-yks.",
+        "changeAria": "{{change}} prosenttiyksikköä kuukaudessa",
+        "source": "Muutos kuukaudessa. Lähteet: EKP (Euribor kuukausikeskiarvoina), New Yorkin Fed, Yahoo Finance."
+      }
+    }
+  },
+  "de": {
+    "markets": {
+      "rate": {
+        "ecbDeposit": "EZB-Einlagenzins",
+        "fedFunds": "Fed-Leitzins",
+        "euribor3m": "Euribor 3M",
+        "euribor6m": "Euribor 6M",
+        "euribor12m": "Euribor 12M",
+        "bund10y": "Deutschland 10J",
+        "us10y": "USA 10J",
+        "monthlyAvg": "Durchschnitt {{month}}",
+        "upperBound": "Zielspanne, Obergrenze",
+        "policy": "Leitzins",
+        "yield": "Rendite",
+        "pp": "Pp.",
+        "changeAria": "{{change}} Prozentpunkte in einem Monat",
+        "source": "Veränderung über 1 Monat. Quellen: EZB (Euribor als Monatsdurchschnitt), New York Fed, Yahoo Finance."
+      }
+    }
+  },
+  "es": {
+    "markets": {
+      "rate": {
+        "ecbDeposit": "Tipo de depósito del BCE",
+        "fedFunds": "Tipo de la Fed",
+        "euribor3m": "Euríbor 3M",
+        "euribor6m": "Euríbor 6M",
+        "euribor12m": "Euríbor 12M",
+        "bund10y": "Alemania 10A",
+        "us10y": "EE. UU. 10A",
+        "monthlyAvg": "Media de {{month}}",
+        "upperBound": "Objetivo, límite superior",
+        "policy": "Tipo oficial",
+        "yield": "Rendimiento",
+        "pp": "pp",
+        "changeAria": "{{change}} puntos porcentuales en un mes",
+        "source": "Cambio en 1 mes. Fuentes: BCE (Euríbor como media mensual), Fed de Nueva York, Yahoo Finance."
+      }
+    }
+  },
+  "fr": {
+    "markets": {
+      "rate": {
+        "ecbDeposit": "Taux de dépôt BCE",
+        "fedFunds": "Taux des fonds fédéraux",
+        "euribor3m": "Euribor 3M",
+        "euribor6m": "Euribor 6M",
+        "euribor12m": "Euribor 12M",
+        "bund10y": "Allemagne 10 ans",
+        "us10y": "États-Unis 10 ans",
+        "monthlyAvg": "Moyenne {{month}}",
+        "upperBound": "Cible, borne haute",
+        "policy": "Taux directeur",
+        "yield": "Rendement",
+        "pp": "pt",
+        "changeAria": "{{change}} points de pourcentage en un mois",
+        "source": "Variation sur 1 mois. Sources : BCE (Euribor en moyennes mensuelles), Fed de New York, Yahoo Finance."
+      }
+    }
+  },
+  "pt": {
+    "markets": {
+      "rate": {
+        "ecbDeposit": "Taxa de depósito do BCE",
+        "fedFunds": "Taxa dos Fed Funds",
+        "euribor3m": "Euribor 3M",
+        "euribor6m": "Euribor 6M",
+        "euribor12m": "Euribor 12M",
+        "bund10y": "Alemanha 10A",
+        "us10y": "EUA 10A",
+        "monthlyAvg": "Média de {{month}}",
+        "upperBound": "Meta, limite superior",
+        "policy": "Taxa básica",
+        "yield": "Rendimento",
+        "pp": "p.p.",
+        "changeAria": "{{change}} pontos percentuais em um mês",
+        "source": "Variação em 1 mês. Fontes: BCE (Euribor em médias mensais), Fed de Nova York, Yahoo Finance."
+      }
+    }
+  },
+  "id": {
+    "markets": {
+      "rate": {
+        "ecbDeposit": "Suku bunga deposito ECB",
+        "fedFunds": "Suku bunga Fed",
+        "euribor3m": "Euribor 3B",
+        "euribor6m": "Euribor 6B",
+        "euribor12m": "Euribor 12B",
+        "bund10y": "Jerman 10T",
+        "us10y": "AS 10T",
+        "monthlyAvg": "Rata-rata {{month}}",
+        "upperBound": "Target, batas atas",
+        "policy": "Suku bunga kebijakan",
+        "yield": "Imbal hasil",
+        "pp": "poin",
+        "changeAria": "{{change}} poin persentase dalam sebulan",
+        "source": "Perubahan 1 bulan. Sumber: ECB (Euribor sebagai rata-rata bulanan), Fed New York, Yahoo Finance."
+      }
+    }
+  },
+  "hi": {
+    "markets": {
+      "rate": {
+        "ecbDeposit": "ईसीबी जमा दर",
+        "fedFunds": "फ़ेड फ़ंड दर",
+        "euribor3m": "यूरिबोर 3M",
+        "euribor6m": "यूरिबोर 6M",
+        "euribor12m": "यूरिबोर 12M",
+        "bund10y": "जर्मनी 10 वर्ष",
+        "us10y": "अमेरिका 10 वर्ष",
+        "monthlyAvg": "{{month}} औसत",
+        "upperBound": "लक्ष्य, ऊपरी सीमा",
+        "policy": "नीतिगत दर",
+        "yield": "प्रतिफल",
+        "pp": "pp",
+        "changeAria": "एक महीने में {{change}} प्रतिशत अंक",
+        "source": "1 महीने का बदलाव। स्रोत: ईसीबी (यूरिबोर मासिक औसत के रूप में), न्यूयॉर्क फ़ेड, Yahoo Finance।"
+      }
+    }
+  },
+  "zh": {
+    "markets": {
+      "rate": {
+        "ecbDeposit": "欧央行存款利率",
+        "fedFunds": "联邦基金利率",
+        "euribor3m": "Euribor 3个月",
+        "euribor6m": "Euribor 6个月",
+        "euribor12m": "Euribor 12个月",
+        "bund10y": "德国10年期",
+        "us10y": "美国10年期",
+        "monthlyAvg": "{{month}}平均",
+        "upperBound": "目标区间上限",
+        "policy": "政策利率",
+        "yield": "收益率",
+        "pp": "个百分点",
+        "changeAria": "一个月内变动 {{change}} 个百分点",
+        "source": "1 个月变动。来源：欧央行（Euribor 为月均值）、纽约联储、Yahoo Finance。"
+      }
+    }
+  },
+  "ar": {
+    "markets": {
+      "rate": {
+        "ecbDeposit": "سعر الإيداع لدى المركزي الأوروبي",
+        "fedFunds": "سعر الفائدة الفيدرالية",
+        "euribor3m": "يوريبور 3 أشهر",
+        "euribor6m": "يوريبور 6 أشهر",
+        "euribor12m": "يوريبور 12 شهرًا",
+        "bund10y": "ألمانيا 10 سنوات",
+        "us10y": "الولايات المتحدة 10 سنوات",
+        "monthlyAvg": "متوسط {{month}}",
+        "upperBound": "الهدف، الحد الأعلى",
+        "policy": "سعر الفائدة الرئيسي",
+        "yield": "العائد",
+        "pp": "نقطة",
+        "changeAria": "{{change}} نقطة مئوية خلال شهر",
+        "source": "التغير خلال شهر. المصادر: البنك المركزي الأوروبي (يوريبور كمتوسطات شهرية)، الاحتياطي الفيدرالي في نيويورك، Yahoo Finance."
+      }
+    }
+  }
+}

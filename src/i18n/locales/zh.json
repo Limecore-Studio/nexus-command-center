@@ -85,7 +85,7 @@
     "day": "天",
     "days": "天",
     "per100": "/ 100",
-    "weekTarget": "本周目标",
+    "weekTarget": "本周训练次数",
     "weekTargetAdjusted": "已为本周调整 — 平时是 {{baseline}}",
     "weekTargetLess": "本周减少一次",
     "weekTargetMore": "本周增加一次",
@@ -531,7 +531,9 @@
     "notLogged": "未记录",
     "markTitleDone": "将 {{title}} 标记为完成",
     "addToHabit": "为 {{title}} 增加 {{amt}}",
-    "subtract": "减少 {{amt}}"
+    "subtract": "减少 {{amt}}",
+    "ringDone": "习惯已完成",
+    "ringProgress": "习惯进度 {{pct}}%"
   },
   "tasks": {
     "new": "新建",

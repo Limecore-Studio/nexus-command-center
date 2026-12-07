@@ -85,7 +85,7 @@
     "day": "Tag",
     "days": "Tage",
     "per100": "/ 100",
-    "weekTarget": "Ziel dieser Woche",
+    "weekTarget": "Workouts diese Woche",
     "weekTargetAdjusted": "Für diese Woche angepasst — normal sind {{baseline}}",
     "weekTargetLess": "Diese Woche eins weniger",
     "weekTargetMore": "Diese Woche eins mehr",
@@ -532,7 +532,9 @@
     "notLogged": "Nicht erfasst",
     "markTitleDone": "{{title}} als erledigt markieren",
     "addToHabit": "{{amt}} zu {{title}} hinzufügen",
-    "subtract": "{{amt}} abziehen"
+    "subtract": "{{amt}} abziehen",
+    "ringDone": "Gewohnheit erledigt",
+    "ringProgress": "Fortschritt der Gewohnheit {{pct}} %"
   },
   "tasks": {
     "new": "Neu",
@@ -1387,7 +1389,7 @@
     "statusOver": "Überfällig",
     "statusToday": "Heute",
     "peak": "Spitze {{pct}} % · {{month}}",
-    "master": "Master · Gesamtwert",
+    "master": "Summe · Gesamtwert",
     "allocation": "Kanäle · Aufteilung",
     "tickEqual": "Marke = Gleichgewichtung",
     "weightAria": "{{ticker}}: {{pct}} % des Portfolios",

@@ -1,0 +1,1142 @@
+{
+  "en": {
+    "fin": {
+      "pfChart": {
+        "title": "Portfolio value",
+        "r30d": "30D",
+        "r90d": "90D",
+        "r365d": "365D",
+        "rAll": "All",
+        "noHistory": "No history yet. Refresh once a day to start building a chart.",
+        "fewSnapshots": "Snapshots so far: {{count}}. Come back tomorrow."
+      },
+      "pfInsights": {
+        "title": "Insights",
+        "count": "Observations: {{count}}",
+        "concentration": "{{ticker}} is {{pct}}% of your portfolio.",
+        "crypto": "Crypto is {{pct}}% of your portfolio ({{amount}}).",
+        "cashDrag": "{{pct}}% of net worth is in cash/savings ({{amount}}). Consider deploying it if this is unintentional.",
+        "mover": "{{ticker}} {{change}}% over the past 7 days.",
+        "leverage": "Liabilities are {{pct}}% of total assets ({{amount}})."
+      },
+      "pfCash": {
+        "title": "Portfolio cash",
+        "deposit": "+ Deposit",
+        "withdraw": "Withdraw",
+        "negative": "Negative. Deposit cash to cover your purchases.",
+        "depositHead": "Deposit from account → portfolio",
+        "withdrawHead": "Withdraw portfolio → account",
+        "amount": "Amount ({{currency}})",
+        "noAccount": "No liquid account",
+        "depositBtn": "Deposit"
+      },
+      "port": {
+        "clsBonds": "Bonds",
+        "clsOther": "Other"
+      },
+      "pfDiv": {
+        "title": "Dividends",
+        "badge": "Projected annual",
+        "income": "Projected income · trailing 12 months",
+        "realizedYtd": "Realized this year:",
+        "nextExDiv": "Next ex-dividend date: {{ticker}} on {{date}}",
+        "perShare": "{{amount}} {{currency}}/share · trailing 12 months",
+        "exDiv": "Ex-div. {{date}}"
+      },
+      "pfEarn": {
+        "title": "Earnings calendar",
+        "next": "Next {{count}}",
+        "bmo": "Before open",
+        "amc": "After close",
+        "dmh": "During hours"
+      },
+      "pfReal": {
+        "title": "Realized P/L",
+        "sales": "Sales: {{count}}",
+        "partial": "Partial: some sales are in currencies without a live exchange rate.",
+        "history": "Sale history",
+        "closed": "Closed positions",
+        "closedCount": "Positions: {{count}}",
+        "investedProceeds": "Invested {{invested}} → proceeds {{proceeds}}"
+      },
+      "pfDetail": {
+        "price7d": "7-day price",
+        "fundamentals": "Fundamentals",
+        "noFundamentals": "Fundamentals are not available for this ticker.",
+        "pe": "P/E (norm.)",
+        "pb": "P/B",
+        "beta": "Beta",
+        "eps": "EPS (annual)",
+        "roe": "ROE",
+        "divYield": "Div. yield",
+        "marketCap": "Market cap",
+        "range52w": "52-week range",
+        "consensus": "Analyst consensus",
+        "analysts": "Analysts: {{count}} · {{period}}",
+        "strongBuy": "Strong buy",
+        "buy": "Buy",
+        "hold": "Hold",
+        "sell": "Sell",
+        "strongSell": "Strong sell",
+        "news": "Recent news",
+        "noNews": "No recent news.",
+        "cryptoNote": "CoinGecko does not provide the fundamentals Finnhub has, so this sheet goes into detail only for stocks and ETFs."
+      },
+      "insSheet": {
+        "empty": "No rating computed yet. Pull to refresh on the Insights tab.",
+        "partial": "Partial coverage: one or more signals lacked data.",
+        "partialShort": "(partial coverage)",
+        "noData": "no data",
+        "pillTitle": "{{tab}} · composite {{score}} · {{tier}}",
+        "rsi": "RSI (14)",
+        "sma": "SMA cross",
+        "momentum": "Momentum",
+        "volume": "Volume",
+        "sentiment": "Sentiment",
+        "peVsSector": "P/E vs. sector",
+        "pbRatio": "P/B",
+        "psVsSector": "P/S vs. sector",
+        "pegRatio": "PEG",
+        "debtToEquity": "Debt/equity",
+        "revenueGrowth": "Revenue growth YoY",
+        "earningsSurprise": "Earnings surprises",
+        "analystConsensus": "Analyst consensus",
+        "techNote": "Technical signals are heuristics, not investment advice. The composite weights the available signals 25/25/20/15/15 (SMA/momentum/RSI/volume/sentiment).",
+        "fundNote": "Fundamental signals use Finnhub metrics and sector median benchmarks (P/E vs. sector, P/B, P/S, PEG, debt/equity, YoY revenue growth, earnings-surprise history, analyst consensus). Composite weights: analysts 20%, earnings 15%, growth 15%, and 10% each for P/E, P/B, P/S, PEG and D/E."
+      },
+      "insShort": {
+        "momentum": "Mom",
+        "volume": "Vol",
+        "sentiment": "News",
+        "revenueGrowth": "Rev",
+        "analystConsensus": "Anl"
+      }
+    }
+  },
+  "fi": {
+    "fin": {
+      "pfChart": {
+        "title": "Salkun arvo",
+        "r30d": "30 pv",
+        "r90d": "90 pv",
+        "r365d": "365 pv",
+        "rAll": "Kaikki",
+        "noHistory": "Ei vielä historiaa. Päivitä kerran päivässä, niin kaavio alkaa rakentua.",
+        "fewSnapshots": "Tilannekuvia tähän mennessä: {{count}}. Palaa huomenna."
+      },
+      "pfInsights": {
+        "title": "Havainnot",
+        "count": "Havaintoja: {{count}}",
+        "concentration": "{{ticker}} on {{pct}} % salkustasi.",
+        "crypto": "Krypto on {{pct}} % salkustasi ({{amount}}).",
+        "cashDrag": "{{pct}} % nettovarallisuudesta on käteisenä tai säästöissä ({{amount}}). Harkitse sijoittamista, jos tämä ei ole tarkoituksellista.",
+        "mover": "{{ticker}} {{change}} % viimeisen 7 päivän aikana.",
+        "leverage": "Velat ovat {{pct}} % kokonaisvaroista ({{amount}})."
+      },
+      "pfCash": {
+        "title": "Salkun käteinen",
+        "deposit": "+ Talleta",
+        "withdraw": "Nosta",
+        "negative": "Negatiivinen. Talleta käteistä ostojesi kattamiseksi.",
+        "depositHead": "Talletus tililtä → salkkuun",
+        "withdrawHead": "Nosto salkusta → tilille",
+        "amount": "Summa ({{currency}})",
+        "noAccount": "Ei käteistiliä",
+        "depositBtn": "Talleta"
+      },
+      "port": {
+        "clsBonds": "Joukkovelkakirjat",
+        "clsOther": "Muut"
+      },
+      "pfDiv": {
+        "title": "Osingot",
+        "badge": "Ennuste vuodessa",
+        "income": "Ennustetut tulot · edelliset 12 kk",
+        "realizedYtd": "Toteutunut tänä vuonna:",
+        "nextExDiv": "Seuraava irtoamispäivä: {{ticker}} {{date}}",
+        "perShare": "{{amount}} {{currency}}/osake · edelliset 12 kk",
+        "exDiv": "Irtoaa {{date}}"
+      },
+      "pfEarn": {
+        "title": "Tuloskalenteri",
+        "next": "Seuraavat {{count}}",
+        "bmo": "Ennen avausta",
+        "amc": "Sulkemisen jälkeen",
+        "dmh": "Kaupankäynnin aikana"
+      },
+      "pfReal": {
+        "title": "Toteutunut voitto/tappio",
+        "sales": "Myyntejä: {{count}}",
+        "partial": "Osittainen: osa myynneistä on valuutoissa, joille ei ole ajantasaista kurssia.",
+        "history": "Myyntihistoria",
+        "closed": "Suljetut positiot",
+        "closedCount": "Positioita: {{count}}",
+        "investedProceeds": "Sijoitettu {{invested}} → myyntitulot {{proceeds}}"
+      },
+      "pfDetail": {
+        "price7d": "Hinta 7 päivää",
+        "fundamentals": "Tunnusluvut",
+        "noFundamentals": "Tälle tunnukselle ei ole saatavilla tunnuslukuja.",
+        "pe": "P/E (norm.)",
+        "pb": "P/B",
+        "beta": "Beta",
+        "eps": "EPS (vuosi)",
+        "roe": "ROE",
+        "divYield": "Osinkotuotto",
+        "marketCap": "Markkina-arvo",
+        "range52w": "52 viikon vaihteluväli",
+        "consensus": "Analyytikkojen konsensus",
+        "analysts": "Analyytikoita: {{count}} · {{period}}",
+        "strongBuy": "Vahva osto",
+        "buy": "Osta",
+        "hold": "Pidä",
+        "sell": "Myy",
+        "strongSell": "Vahva myynti",
+        "news": "Tuoreet uutiset",
+        "noNews": "Ei tuoreita uutisia.",
+        "cryptoNote": "CoinGecko ei tarjoa Finnhubin kaltaisia tunnuslukuja, joten tämä näkymä näyttää yksityiskohdat vain osakkeille ja ETF:ille."
+      },
+      "insSheet": {
+        "empty": "Arviota ei ole vielä laskettu. Päivitä vetämällä Analyysit-välilehdellä.",
+        "partial": "Osittainen kattavuus: yhdeltä tai useammalta signaalilta puuttui tietoja.",
+        "partialShort": "(osittainen kattavuus)",
+        "noData": "ei tietoja",
+        "pillTitle": "{{tab}} · yhdistelmä {{score}} · {{tier}}",
+        "rsi": "RSI (14)",
+        "sma": "SMA-risteys",
+        "momentum": "Momentum",
+        "volume": "Vaihto",
+        "sentiment": "Uutissävy",
+        "peVsSector": "P/E vs. toimiala",
+        "pbRatio": "P/B",
+        "psVsSector": "P/S vs. toimiala",
+        "pegRatio": "PEG",
+        "debtToEquity": "Velka/oma pääoma",
+        "revenueGrowth": "Liikevaihdon kasvu v/v",
+        "earningsSurprise": "Tulosyllätykset",
+        "analystConsensus": "Analyytikkojen konsensus",
+        "techNote": "Tekniset signaalit ovat nyrkkisääntöjä, eivät sijoitusneuvontaa. Yhdistelmä painottaa saatavilla olevia signaaleja 25/25/20/15/15 (SMA/momentum/RSI/vaihto/uutissävy).",
+        "fundNote": "Fundamenttisignaalit perustuvat Finnhubin tunnuslukuihin ja toimialojen mediaaneihin (P/E vs. toimiala, P/B, P/S, PEG, velka/oma pääoma, liikevaihdon kasvu v/v, tulosyllätyshistoria, analyytikkojen konsensus). Yhdistelmän painot: analyytikot 20 %, tulos 15 %, kasvu 15 % sekä P/E, P/B, P/S, PEG ja D/E kukin 10 %."
+      },
+      "insShort": {
+        "momentum": "Mom",
+        "volume": "Vaihto",
+        "sentiment": "Uut.",
+        "revenueGrowth": "Kasvu",
+        "analystConsensus": "Anal."
+      }
+    }
+  },
+  "de": {
+    "fin": {
+      "pfChart": {
+        "title": "Depotwert",
+        "r30d": "30T",
+        "r90d": "90T",
+        "r365d": "365T",
+        "rAll": "Alle",
+        "noHistory": "Noch kein Verlauf. Aktualisiere einmal am Tag, damit ein Diagramm entsteht.",
+        "fewSnapshots": "Bisherige Momentaufnahmen: {{count}}. Schau morgen wieder vorbei."
+      },
+      "pfInsights": {
+        "title": "Einblicke",
+        "count": "Beobachtungen: {{count}}",
+        "concentration": "{{ticker}} macht {{pct}} % deines Depots aus.",
+        "crypto": "Krypto macht {{pct}} % deines Depots aus ({{amount}}).",
+        "cashDrag": "{{pct}} % deines Nettovermögens liegen in Bargeld/Ersparnissen ({{amount}}). Erwäge, es anzulegen, falls das nicht beabsichtigt ist.",
+        "mover": "{{ticker}} {{change}} % in den letzten 7 Tagen.",
+        "leverage": "Verbindlichkeiten betragen {{pct}} % des Gesamtvermögens ({{amount}})."
+      },
+      "pfCash": {
+        "title": "Depot-Bargeld",
+        "deposit": "+ Einzahlen",
+        "withdraw": "Auszahlen",
+        "negative": "Negativ. Zahle Bargeld ein, um deine Käufe zu decken.",
+        "depositHead": "Einzahlung vom Konto → Depot",
+        "withdrawHead": "Auszahlung vom Depot → Konto",
+        "amount": "Betrag ({{currency}})",
+        "noAccount": "Kein liquides Konto",
+        "depositBtn": "Einzahlen"
+      },
+      "port": {
+        "clsBonds": "Anleihen",
+        "clsOther": "Sonstiges"
+      },
+      "pfDiv": {
+        "title": "Dividenden",
+        "badge": "Jährliche Prognose",
+        "income": "Prognostiziertes Einkommen · letzte 12 Monate",
+        "realizedYtd": "Realisiert dieses Jahr:",
+        "nextExDiv": "Nächster Ex-Tag: {{ticker}} am {{date}}",
+        "perShare": "{{amount}} {{currency}}/Aktie · letzte 12 Monate",
+        "exDiv": "Ex-Tag {{date}}"
+      },
+      "pfEarn": {
+        "title": "Quartalszahlen-Kalender",
+        "next": "Nächste {{count}}",
+        "bmo": "Vor Börsenöffnung",
+        "amc": "Nach Börsenschluss",
+        "dmh": "Während der Handelszeit"
+      },
+      "pfReal": {
+        "title": "Realisierter G/V",
+        "sales": "Verkäufe: {{count}}",
+        "partial": "Unvollständig: Einige Verkäufe sind in Währungen ohne aktuellen Wechselkurs.",
+        "history": "Verkaufshistorie",
+        "closed": "Geschlossene Positionen",
+        "closedCount": "Positionen: {{count}}",
+        "investedProceeds": "Investiert {{invested}} → Erlös {{proceeds}}"
+      },
+      "pfDetail": {
+        "price7d": "Kurs 7 Tage",
+        "fundamentals": "Kennzahlen",
+        "noFundamentals": "Für dieses Kürzel sind keine Kennzahlen verfügbar.",
+        "pe": "KGV (norm.)",
+        "pb": "KBV",
+        "beta": "Beta",
+        "eps": "EPS (jährlich)",
+        "roe": "EKR",
+        "divYield": "Div.-Rendite",
+        "marketCap": "Marktkapitalisierung",
+        "range52w": "52-Wochen-Spanne",
+        "consensus": "Analystenkonsens",
+        "analysts": "Analysten: {{count}} · {{period}}",
+        "strongBuy": "Starker Kauf",
+        "buy": "Kaufen",
+        "hold": "Halten",
+        "sell": "Verkaufen",
+        "strongSell": "Starker Verkauf",
+        "news": "Aktuelle Nachrichten",
+        "noNews": "Keine aktuellen Nachrichten.",
+        "cryptoNote": "CoinGecko liefert nicht die Kennzahlen, die Finnhub hat, daher zeigt diese Ansicht Details nur für Aktien und ETFs."
+      },
+      "insSheet": {
+        "empty": "Noch keine Bewertung berechnet. Zum Aktualisieren auf dem Tab „Einblicke“ nach unten ziehen.",
+        "partial": "Teilweise Abdeckung: Für ein oder mehrere Signale fehlten Daten.",
+        "partialShort": "(teilweise Abdeckung)",
+        "noData": "keine Daten",
+        "pillTitle": "{{tab}} · Gesamtwert {{score}} · {{tier}}",
+        "rsi": "RSI (14)",
+        "sma": "SMA-Kreuzung",
+        "momentum": "Momentum",
+        "volume": "Volumen",
+        "sentiment": "Stimmung",
+        "peVsSector": "KGV vs. Branche",
+        "pbRatio": "KBV",
+        "psVsSector": "KUV vs. Branche",
+        "pegRatio": "PEG",
+        "debtToEquity": "Verschuldungsgrad",
+        "revenueGrowth": "Umsatzwachstum ggü. Vorjahr",
+        "earningsSurprise": "Gewinnüberraschungen",
+        "analystConsensus": "Analystenkonsens",
+        "techNote": "Technische Signale sind Faustregeln, keine Anlageberatung. Der Gesamtwert gewichtet die verfügbaren Signale 25/25/20/15/15 (SMA/Momentum/RSI/Volumen/Stimmung).",
+        "fundNote": "Fundamentale Signale nutzen Finnhub-Kennzahlen und Branchenmediane (KGV vs. Branche, KBV, KUV, PEG, Verschuldungsgrad, Umsatzwachstum, Gewinnüberraschungen, Analystenkonsens). Gewichtung: Analysten 20 %, Gewinne 15 %, Wachstum 15 % und je 10 % für KGV, KBV, KUV, PEG und Verschuldung."
+      },
+      "insShort": {
+        "momentum": "Mom",
+        "volume": "Vol",
+        "sentiment": "News",
+        "revenueGrowth": "Ums",
+        "analystConsensus": "Anal"
+      }
+    }
+  },
+  "es": {
+    "fin": {
+      "pfChart": {
+        "title": "Valor de la cartera",
+        "r30d": "30 D",
+        "r90d": "90 D",
+        "r365d": "365 D",
+        "rAll": "Todo",
+        "noHistory": "Aún no hay historial. Actualiza una vez al día para empezar a construir un gráfico.",
+        "fewSnapshots": "Instantáneas hasta ahora: {{count}}. Vuelve mañana."
+      },
+      "pfInsights": {
+        "title": "Observaciones",
+        "count": "Observaciones: {{count}}",
+        "concentration": "{{ticker}} es el {{pct}} % de tu cartera.",
+        "crypto": "Las criptomonedas son el {{pct}} % de tu cartera ({{amount}}).",
+        "cashDrag": "El {{pct}} % de tu patrimonio neto está en efectivo/ahorros ({{amount}}). Considera invertirlo si no es intencionado.",
+        "mover": "{{ticker}} {{change}} % en los últimos 7 días.",
+        "leverage": "Los pasivos son el {{pct}} % de los activos totales ({{amount}})."
+      },
+      "pfCash": {
+        "title": "Efectivo de la cartera",
+        "deposit": "+ Depositar",
+        "withdraw": "Retirar",
+        "negative": "Negativo. Deposita efectivo para cubrir tus compras.",
+        "depositHead": "Depósito de cuenta → cartera",
+        "withdrawHead": "Retiro de cartera → cuenta",
+        "amount": "Importe ({{currency}})",
+        "noAccount": "Sin cuenta líquida",
+        "depositBtn": "Depositar"
+      },
+      "port": {
+        "clsBonds": "Bonos",
+        "clsOther": "Otros"
+      },
+      "pfDiv": {
+        "title": "Dividendos",
+        "badge": "Previsión anual",
+        "income": "Ingresos previstos · últimos 12 meses",
+        "realizedYtd": "Realizado este año:",
+        "nextExDiv": "Próxima fecha ex-dividendo: {{ticker}} el {{date}}",
+        "perShare": "{{amount}} {{currency}}/acción · últimos 12 meses",
+        "exDiv": "Ex-div. {{date}}"
+      },
+      "pfEarn": {
+        "title": "Calendario de resultados",
+        "next": "Próximos {{count}}",
+        "bmo": "Antes de la apertura",
+        "amc": "Tras el cierre",
+        "dmh": "Durante la sesión"
+      },
+      "pfReal": {
+        "title": "P/G realizado",
+        "sales": "Ventas: {{count}}",
+        "partial": "Parcial: algunas ventas están en divisas sin tipo de cambio actual.",
+        "history": "Historial de ventas",
+        "closed": "Posiciones cerradas",
+        "closedCount": "Posiciones: {{count}}",
+        "investedProceeds": "Invertido {{invested}} → ingresos {{proceeds}}"
+      },
+      "pfDetail": {
+        "price7d": "Precio 7 días",
+        "fundamentals": "Fundamentales",
+        "noFundamentals": "No hay datos fundamentales para este ticker.",
+        "pe": "PER (norm.)",
+        "pb": "P/VC",
+        "beta": "Beta",
+        "eps": "BPA (anual)",
+        "roe": "ROE",
+        "divYield": "Rent. por div.",
+        "marketCap": "Capitalización",
+        "range52w": "Rango de 52 semanas",
+        "consensus": "Consenso de analistas",
+        "analysts": "Analistas: {{count}} · {{period}}",
+        "strongBuy": "Compra fuerte",
+        "buy": "Comprar",
+        "hold": "Mantener",
+        "sell": "Vender",
+        "strongSell": "Venta fuerte",
+        "news": "Noticias recientes",
+        "noNews": "No hay noticias recientes.",
+        "cryptoNote": "CoinGecko no ofrece los fundamentales que tiene Finnhub, así que esta ficha solo entra en detalle para acciones y ETF."
+      },
+      "insSheet": {
+        "empty": "Aún no hay calificación. Desliza para actualizar en la pestaña Análisis.",
+        "partial": "Cobertura parcial: faltaron datos para una o más señales.",
+        "partialShort": "(cobertura parcial)",
+        "noData": "sin datos",
+        "pillTitle": "{{tab}} · compuesto {{score}} · {{tier}}",
+        "rsi": "RSI (14)",
+        "sma": "Cruce de SMA",
+        "momentum": "Impulso",
+        "volume": "Volumen",
+        "sentiment": "Sentimiento",
+        "peVsSector": "PER vs. sector",
+        "pbRatio": "P/VC",
+        "psVsSector": "P/V vs. sector",
+        "pegRatio": "PEG",
+        "debtToEquity": "Deuda/patrimonio",
+        "revenueGrowth": "Crecimiento de ingresos interanual",
+        "earningsSurprise": "Sorpresas en resultados",
+        "analystConsensus": "Consenso de analistas",
+        "techNote": "Las señales técnicas son heurísticas, no asesoramiento de inversión. El compuesto pondera las señales disponibles 25/25/20/15/15 (SMA/impulso/RSI/volumen/sentimiento).",
+        "fundNote": "Las señales fundamentales usan métricas de Finnhub y medianas del sector (PER vs. sector, P/VC, P/V, PEG, deuda/patrimonio, crecimiento de ingresos, historial de sorpresas, consenso de analistas). Ponderación: analistas 20 %, resultados 15 %, crecimiento 15 % y 10 % cada uno para PER, P/VC, P/V, PEG y D/P."
+      },
+      "insShort": {
+        "momentum": "Imp",
+        "volume": "Vol",
+        "sentiment": "Not",
+        "revenueGrowth": "Ing",
+        "analystConsensus": "Anal"
+      }
+    }
+  },
+  "fr": {
+    "fin": {
+      "pfChart": {
+        "title": "Valeur du portefeuille",
+        "r30d": "30 J",
+        "r90d": "90 J",
+        "r365d": "365 J",
+        "rAll": "Tout",
+        "noHistory": "Pas encore d’historique. Actualisez une fois par jour pour construire un graphique.",
+        "fewSnapshots": "Instantanés jusqu’ici : {{count}}. Revenez demain."
+      },
+      "pfInsights": {
+        "title": "Observations",
+        "count": "Observations : {{count}}",
+        "concentration": "{{ticker}} représente {{pct}} % de votre portefeuille.",
+        "crypto": "Les cryptos représentent {{pct}} % de votre portefeuille ({{amount}}).",
+        "cashDrag": "{{pct}} % de votre patrimoine net est en liquidités/épargne ({{amount}}). Envisagez de l’investir si ce n’est pas voulu.",
+        "mover": "{{ticker}} {{change}} % sur les 7 derniers jours.",
+        "leverage": "Les dettes représentent {{pct}} % du total des actifs ({{amount}})."
+      },
+      "pfCash": {
+        "title": "Liquidités du portefeuille",
+        "deposit": "+ Déposer",
+        "withdraw": "Retirer",
+        "negative": "Négatif. Déposez des liquidités pour couvrir vos achats.",
+        "depositHead": "Dépôt du compte → portefeuille",
+        "withdrawHead": "Retrait du portefeuille → compte",
+        "amount": "Montant ({{currency}})",
+        "noAccount": "Aucun compte liquide",
+        "depositBtn": "Déposer"
+      },
+      "port": {
+        "clsBonds": "Obligations",
+        "clsOther": "Autres"
+      },
+      "pfDiv": {
+        "title": "Dividendes",
+        "badge": "Prévision annuelle",
+        "income": "Revenus prévus · 12 derniers mois",
+        "realizedYtd": "Réalisé cette année :",
+        "nextExDiv": "Prochain détachement : {{ticker}} le {{date}}",
+        "perShare": "{{amount}} {{currency}}/action · 12 derniers mois",
+        "exDiv": "Détach. {{date}}"
+      },
+      "pfEarn": {
+        "title": "Calendrier des résultats",
+        "next": "{{count}} prochains",
+        "bmo": "Avant l'ouverture",
+        "amc": "Après la clôture",
+        "dmh": "Pendant la séance"
+      },
+      "pfReal": {
+        "title": "P/P réalisés",
+        "sales": "Ventes : {{count}}",
+        "partial": "Partiel : certaines ventes sont dans des devises sans taux de change actuel.",
+        "history": "Historique des ventes",
+        "closed": "Positions clôturées",
+        "closedCount": "Positions : {{count}}",
+        "investedProceeds": "Investi {{invested}} → produit {{proceeds}}"
+      },
+      "pfDetail": {
+        "price7d": "Cours sur 7 jours",
+        "fundamentals": "Fondamentaux",
+        "noFundamentals": "Aucun fondamental disponible pour ce symbole.",
+        "pe": "PER (norm.)",
+        "pb": "P/B",
+        "beta": "Bêta",
+        "eps": "BPA (annuel)",
+        "roe": "ROE",
+        "divYield": "Rendement div.",
+        "marketCap": "Capitalisation",
+        "range52w": "Fourchette 52 semaines",
+        "consensus": "Consensus des analystes",
+        "analysts": "Analystes : {{count}} · {{period}}",
+        "strongBuy": "Achat fort",
+        "buy": "Acheter",
+        "hold": "Conserver",
+        "sell": "Vendre",
+        "strongSell": "Vente forte",
+        "news": "Actualités récentes",
+        "noNews": "Aucune actualité récente.",
+        "cryptoNote": "CoinGecko ne fournit pas les fondamentaux de Finnhub ; cette fiche n'est détaillée que pour les actions et les ETF."
+      },
+      "insSheet": {
+        "empty": "Aucune note calculée pour l'instant. Tirez pour actualiser dans l'onglet Analyses.",
+        "partial": "Couverture partielle : des données manquaient pour un ou plusieurs signaux.",
+        "partialShort": "(couverture partielle)",
+        "noData": "aucune donnée",
+        "pillTitle": "{{tab}} · composite {{score}} · {{tier}}",
+        "rsi": "RSI (14)",
+        "sma": "Croisement de MM",
+        "momentum": "Momentum",
+        "volume": "Volume",
+        "sentiment": "Sentiment",
+        "peVsSector": "PER vs secteur",
+        "pbRatio": "P/B",
+        "psVsSector": "P/S vs secteur",
+        "pegRatio": "PEG",
+        "debtToEquity": "Dette/fonds propres",
+        "revenueGrowth": "Croissance du CA sur un an",
+        "earningsSurprise": "Surprises sur résultats",
+        "analystConsensus": "Consensus des analystes",
+        "techNote": "Les signaux techniques sont des heuristiques, pas un conseil en investissement. Le composite pondère les signaux disponibles 25/25/20/15/15 (MM/momentum/RSI/volume/sentiment).",
+        "fundNote": "Les signaux fondamentaux utilisent les données Finnhub et les médianes sectorielles (PER vs secteur, P/B, P/S, PEG, dette/fonds propres, croissance du CA, historique des surprises, consensus des analystes). Pondération : analystes 20 %, résultats 15 %, croissance 15 % et 10 % chacun pour PER, P/B, P/S, PEG et D/FP."
+      },
+      "insShort": {
+        "momentum": "Mom",
+        "volume": "Vol",
+        "sentiment": "Actu",
+        "revenueGrowth": "CA",
+        "analystConsensus": "Anal"
+      }
+    }
+  },
+  "pt": {
+    "fin": {
+      "pfChart": {
+        "title": "Valor da carteira",
+        "r30d": "30 D",
+        "r90d": "90 D",
+        "r365d": "365 D",
+        "rAll": "Tudo",
+        "noHistory": "Ainda não há histórico. Atualize uma vez por dia para começar a montar um gráfico.",
+        "fewSnapshots": "Registros até agora: {{count}}. Volte amanhã."
+      },
+      "pfInsights": {
+        "title": "Observações",
+        "count": "Observações: {{count}}",
+        "concentration": "{{ticker}} é {{pct}}% da sua carteira.",
+        "crypto": "Cripto é {{pct}}% da sua carteira ({{amount}}).",
+        "cashDrag": "{{pct}}% do patrimônio líquido está em dinheiro/poupança ({{amount}}). Considere investir se isso não for intencional.",
+        "mover": "{{ticker}} {{change}}% nos últimos 7 dias.",
+        "leverage": "Os passivos são {{pct}}% dos ativos totais ({{amount}})."
+      },
+      "pfCash": {
+        "title": "Caixa da carteira",
+        "deposit": "+ Depositar",
+        "withdraw": "Sacar",
+        "negative": "Negativo. Deposite dinheiro para cobrir suas compras.",
+        "depositHead": "Depósito da conta → carteira",
+        "withdrawHead": "Saque da carteira → conta",
+        "amount": "Valor ({{currency}})",
+        "noAccount": "Nenhuma conta líquida",
+        "depositBtn": "Depositar"
+      },
+      "port": {
+        "clsBonds": "Obrigações",
+        "clsOther": "Outros"
+      },
+      "pfDiv": {
+        "title": "Dividendos",
+        "badge": "Previsão anual",
+        "income": "Rendimento previsto · últimos 12 meses",
+        "realizedYtd": "Realizado este ano:",
+        "nextExDiv": "Próxima data ex-dividendo: {{ticker}} em {{date}}",
+        "perShare": "{{amount}} {{currency}}/ação · últimos 12 meses",
+        "exDiv": "Ex-div. {{date}}"
+      },
+      "pfEarn": {
+        "title": "Calendário de resultados",
+        "next": "Próximos {{count}}",
+        "bmo": "Antes da abertura",
+        "amc": "Após o fecho",
+        "dmh": "Durante a sessão"
+      },
+      "pfReal": {
+        "title": "Lucro/prejuízo realizado",
+        "sales": "Vendas: {{count}}",
+        "partial": "Parcial: algumas vendas estão em moedas sem taxa de câmbio atual.",
+        "history": "Histórico de vendas",
+        "closed": "Posições fechadas",
+        "closedCount": "Posições: {{count}}",
+        "investedProceeds": "Investido {{invested}} → receita {{proceeds}}"
+      },
+      "pfDetail": {
+        "price7d": "Preço 7 dias",
+        "fundamentals": "Fundamentos",
+        "noFundamentals": "Não há fundamentos disponíveis para este ticker.",
+        "pe": "P/L (norm.)",
+        "pb": "P/VPA",
+        "beta": "Beta",
+        "eps": "LPA (anual)",
+        "roe": "ROE",
+        "divYield": "Div. yield",
+        "marketCap": "Valor de mercado",
+        "range52w": "Intervalo de 52 semanas",
+        "consensus": "Consenso dos analistas",
+        "analysts": "Analistas: {{count}} · {{period}}",
+        "strongBuy": "Compra forte",
+        "buy": "Comprar",
+        "hold": "Manter",
+        "sell": "Vender",
+        "strongSell": "Venda forte",
+        "news": "Notícias recentes",
+        "noNews": "Sem notícias recentes.",
+        "cryptoNote": "A CoinGecko não fornece os fundamentos que a Finnhub tem, por isso esta ficha só detalha ações e ETFs."
+      },
+      "insSheet": {
+        "empty": "Ainda não há classificação. Puxe para atualizar no separador Análises.",
+        "partial": "Cobertura parcial: faltaram dados para um ou mais sinais.",
+        "partialShort": "(cobertura parcial)",
+        "noData": "sem dados",
+        "pillTitle": "{{tab}} · composto {{score}} · {{tier}}",
+        "rsi": "RSI (14)",
+        "sma": "Cruzamento de MM",
+        "momentum": "Momento",
+        "volume": "Volume",
+        "sentiment": "Sentimento",
+        "peVsSector": "P/L vs. setor",
+        "pbRatio": "P/VPA",
+        "psVsSector": "P/V vs. setor",
+        "pegRatio": "PEG",
+        "debtToEquity": "Dívida/capital próprio",
+        "revenueGrowth": "Crescimento da receita anual",
+        "earningsSurprise": "Surpresas nos resultados",
+        "analystConsensus": "Consenso dos analistas",
+        "techNote": "Os sinais técnicos são heurísticas, não aconselhamento de investimento. O composto pondera os sinais disponíveis 25/25/20/15/15 (MM/momento/RSI/volume/sentimento).",
+        "fundNote": "Os sinais fundamentais usam métricas da Finnhub e medianas do setor (P/L vs. setor, P/VPA, P/V, PEG, dívida/capital próprio, crescimento da receita, histórico de surpresas, consenso dos analistas). Ponderação: analistas 20%, resultados 15%, crescimento 15% e 10% cada para P/L, P/VPA, P/V, PEG e D/CP."
+      },
+      "insShort": {
+        "momentum": "Mom",
+        "volume": "Vol",
+        "sentiment": "Not",
+        "revenueGrowth": "Rec",
+        "analystConsensus": "Anal"
+      }
+    }
+  },
+  "id": {
+    "fin": {
+      "pfChart": {
+        "title": "Nilai portofolio",
+        "r30d": "30 H",
+        "r90d": "90 H",
+        "r365d": "365 H",
+        "rAll": "Semua",
+        "noHistory": "Belum ada riwayat. Segarkan sekali sehari untuk mulai membangun grafik.",
+        "fewSnapshots": "Jumlah cuplikan sejauh ini: {{count}}. Kembali lagi besok."
+      },
+      "pfInsights": {
+        "title": "Wawasan",
+        "count": "Pengamatan: {{count}}",
+        "concentration": "{{ticker}} adalah {{pct}}% dari portofoliomu.",
+        "crypto": "Kripto adalah {{pct}}% dari portofoliomu ({{amount}}).",
+        "cashDrag": "{{pct}}% kekayaan bersih ada di kas/tabungan ({{amount}}). Pertimbangkan untuk menginvestasikannya jika ini tidak disengaja.",
+        "mover": "{{ticker}} {{change}}% dalam 7 hari terakhir.",
+        "leverage": "Liabilitas adalah {{pct}}% dari total aset ({{amount}})."
+      },
+      "pfCash": {
+        "title": "Kas portofolio",
+        "deposit": "+ Setor",
+        "withdraw": "Tarik",
+        "negative": "Negatif. Setor kas untuk menutup pembelianmu.",
+        "depositHead": "Setor dari akun → portofolio",
+        "withdrawHead": "Tarik dari portofolio → akun",
+        "amount": "Jumlah ({{currency}})",
+        "noAccount": "Tidak ada akun likuid",
+        "depositBtn": "Setor"
+      },
+      "port": {
+        "clsBonds": "Obligasi",
+        "clsOther": "Lainnya"
+      },
+      "pfDiv": {
+        "title": "Dividen",
+        "badge": "Proyeksi tahunan",
+        "income": "Proyeksi pendapatan · 12 bulan terakhir",
+        "realizedYtd": "Terealisasi tahun ini:",
+        "nextExDiv": "Tanggal ex-dividen berikutnya: {{ticker}} pada {{date}}",
+        "perShare": "{{amount}} {{currency}}/saham · 12 bulan terakhir",
+        "exDiv": "Ex-div. {{date}}"
+      },
+      "pfEarn": {
+        "title": "Kalender laba",
+        "next": "{{count}} berikutnya",
+        "bmo": "Sebelum pembukaan",
+        "amc": "Setelah penutupan",
+        "dmh": "Selama jam bursa"
+      },
+      "pfReal": {
+        "title": "Untung/rugi terealisasi",
+        "sales": "Penjualan: {{count}}",
+        "partial": "Sebagian: beberapa penjualan dalam mata uang tanpa kurs terkini.",
+        "history": "Riwayat penjualan",
+        "closed": "Posisi tertutup",
+        "closedCount": "Posisi: {{count}}",
+        "investedProceeds": "Diinvestasikan {{invested}} → hasil {{proceeds}}"
+      },
+      "pfDetail": {
+        "price7d": "Harga 7 hari",
+        "fundamentals": "Fundamental",
+        "noFundamentals": "Data fundamental tidak tersedia untuk ticker ini.",
+        "pe": "P/E (norm.)",
+        "pb": "P/B",
+        "beta": "Beta",
+        "eps": "EPS (tahunan)",
+        "roe": "ROE",
+        "divYield": "Imbal hasil div.",
+        "marketCap": "Kapitalisasi pasar",
+        "range52w": "Rentang 52 minggu",
+        "consensus": "Konsensus analis",
+        "analysts": "Analis: {{count}} · {{period}}",
+        "strongBuy": "Beli kuat",
+        "buy": "Beli",
+        "hold": "Tahan",
+        "sell": "Jual",
+        "strongSell": "Jual kuat",
+        "news": "Berita terbaru",
+        "noNews": "Tidak ada berita terbaru.",
+        "cryptoNote": "CoinGecko tidak menyediakan data fundamental seperti Finnhub, jadi detail lembar ini hanya untuk saham dan ETF."
+      },
+      "insSheet": {
+        "empty": "Belum ada peringkat. Tarik untuk menyegarkan di tab Wawasan.",
+        "partial": "Cakupan sebagian: satu atau lebih sinyal kekurangan data.",
+        "partialShort": "(cakupan sebagian)",
+        "noData": "tidak ada data",
+        "pillTitle": "{{tab}} · komposit {{score}} · {{tier}}",
+        "rsi": "RSI (14)",
+        "sma": "Persilangan SMA",
+        "momentum": "Momentum",
+        "volume": "Volume",
+        "sentiment": "Sentimen",
+        "peVsSector": "P/E vs. sektor",
+        "pbRatio": "P/B",
+        "psVsSector": "P/S vs. sektor",
+        "pegRatio": "PEG",
+        "debtToEquity": "Utang/ekuitas",
+        "revenueGrowth": "Pertumbuhan pendapatan YoY",
+        "earningsSurprise": "Kejutan laba",
+        "analystConsensus": "Konsensus analis",
+        "techNote": "Sinyal teknis adalah heuristik, bukan saran investasi. Komposit membobot sinyal yang tersedia 25/25/20/15/15 (SMA/momentum/RSI/volume/sentimen).",
+        "fundNote": "Sinyal fundamental memakai metrik Finnhub dan median sektor (P/E vs. sektor, P/B, P/S, PEG, utang/ekuitas, pertumbuhan pendapatan YoY, riwayat kejutan laba, konsensus analis). Bobot komposit: analis 20%, laba 15%, pertumbuhan 15%, dan masing-masing 10% untuk P/E, P/B, P/S, PEG, dan D/E."
+      },
+      "insShort": {
+        "momentum": "Mom",
+        "volume": "Vol",
+        "sentiment": "Brt",
+        "revenueGrowth": "Pend",
+        "analystConsensus": "Anls"
+      }
+    }
+  },
+  "hi": {
+    "fin": {
+      "pfChart": {
+        "title": "पोर्टफ़ोलियो मूल्य",
+        "r30d": "30 दि",
+        "r90d": "90 दि",
+        "r365d": "365 दि",
+        "rAll": "सभी",
+        "noHistory": "अभी कोई इतिहास नहीं। चार्ट बनाना शुरू करने के लिए दिन में एक बार रीफ़्रेश करें।",
+        "fewSnapshots": "अब तक के स्नैपशॉट: {{count}}। कल फिर आएँ।"
+      },
+      "pfInsights": {
+        "title": "अंतर्दृष्टि",
+        "count": "अवलोकन: {{count}}",
+        "concentration": "{{ticker}} आपके पोर्टफ़ोलियो का {{pct}}% है।",
+        "crypto": "क्रिप्टो आपके पोर्टफ़ोलियो का {{pct}}% है ({{amount}})।",
+        "cashDrag": "कुल संपत्ति का {{pct}}% नकद/बचत में है ({{amount}})। अगर यह जानबूझकर नहीं है तो इसे निवेश करने पर विचार करें।",
+        "mover": "{{ticker}} पिछले 7 दिनों में {{change}}%।",
+        "leverage": "देनदारियाँ कुल परिसंपत्तियों का {{pct}}% हैं ({{amount}})।"
+      },
+      "pfCash": {
+        "title": "पोर्टफ़ोलियो नकद",
+        "deposit": "+ जमा करें",
+        "withdraw": "निकालें",
+        "negative": "ऋणात्मक। अपनी खरीद पूरी करने के लिए नकद जमा करें।",
+        "depositHead": "खाते से जमा → पोर्टफ़ोलियो",
+        "withdrawHead": "पोर्टफ़ोलियो से निकासी → खाता",
+        "amount": "राशि ({{currency}})",
+        "noAccount": "कोई तरल खाता नहीं",
+        "depositBtn": "जमा करें"
+      },
+      "port": {
+        "clsBonds": "बॉन्ड",
+        "clsOther": "अन्य"
+      },
+      "pfDiv": {
+        "title": "लाभांश",
+        "badge": "अनुमानित वार्षिक",
+        "income": "अनुमानित आय · पिछले 12 महीने",
+        "realizedYtd": "इस वर्ष प्राप्त:",
+        "nextExDiv": "अगली एक्स-डिविडेंड तिथि: {{ticker}}, {{date}}",
+        "perShare": "{{amount}} {{currency}}/शेयर · पिछले 12 महीने",
+        "exDiv": "एक्स-डिव {{date}}"
+      },
+      "pfEarn": {
+        "title": "आय कैलेंडर",
+        "next": "अगले {{count}}",
+        "bmo": "बाज़ार खुलने से पहले",
+        "amc": "बाज़ार बंद होने के बाद",
+        "dmh": "कारोबार के दौरान"
+      },
+      "pfReal": {
+        "title": "प्राप्त लाभ/हानि",
+        "sales": "बिक्री: {{count}}",
+        "partial": "आंशिक: कुछ बिक्री ऐसी मुद्राओं में है जिनकी ताज़ा विनिमय दर नहीं है।",
+        "history": "बिक्री इतिहास",
+        "closed": "बंद पोज़िशन",
+        "closedCount": "पोज़िशन: {{count}}",
+        "investedProceeds": "निवेश {{invested}} → प्राप्ति {{proceeds}}"
+      },
+      "pfDetail": {
+        "price7d": "7 दिन का भाव",
+        "fundamentals": "मूलभूत आँकड़े",
+        "noFundamentals": "इस टिकर के लिए मूलभूत आँकड़े उपलब्ध नहीं हैं।",
+        "pe": "P/E (सामान्य)",
+        "pb": "P/B",
+        "beta": "बीटा",
+        "eps": "EPS (वार्षिक)",
+        "roe": "ROE",
+        "divYield": "लाभांश प्रतिफल",
+        "marketCap": "बाज़ार पूंजीकरण",
+        "range52w": "52 सप्ताह की सीमा",
+        "consensus": "विश्लेषकों की सहमति",
+        "analysts": "विश्लेषक: {{count}} · {{period}}",
+        "strongBuy": "मज़बूत खरीद",
+        "buy": "खरीदें",
+        "hold": "रखें",
+        "sell": "बेचें",
+        "strongSell": "मज़बूत बिक्री",
+        "news": "ताज़ा समाचार",
+        "noNews": "कोई ताज़ा समाचार नहीं।",
+        "cryptoNote": "CoinGecko वे मूलभूत आँकड़े नहीं देता जो Finnhub देता है, इसलिए यह शीट केवल शेयरों और ETF का विवरण दिखाती है।"
+      },
+      "insSheet": {
+        "empty": "अभी कोई रेटिंग नहीं बनी। अंतर्दृष्टि टैब पर रीफ़्रेश के लिए नीचे खींचें।",
+        "partial": "आंशिक कवरेज: एक या अधिक संकेतों का डेटा नहीं मिला।",
+        "partialShort": "(आंशिक कवरेज)",
+        "noData": "डेटा नहीं",
+        "pillTitle": "{{tab}} · संयुक्त {{score}} · {{tier}}",
+        "rsi": "RSI (14)",
+        "sma": "SMA क्रॉस",
+        "momentum": "गति",
+        "volume": "वॉल्यूम",
+        "sentiment": "भावना",
+        "peVsSector": "P/E बनाम सेक्टर",
+        "pbRatio": "P/B",
+        "psVsSector": "P/S बनाम सेक्टर",
+        "pegRatio": "PEG",
+        "debtToEquity": "कर्ज़/इक्विटी",
+        "revenueGrowth": "सालाना राजस्व वृद्धि",
+        "earningsSurprise": "आय में चौंकाने वाले नतीजे",
+        "analystConsensus": "विश्लेषकों की सहमति",
+        "techNote": "तकनीकी संकेत अनुमान हैं, निवेश सलाह नहीं। संयुक्त स्कोर उपलब्ध संकेतों को 25/25/20/15/15 (SMA/गति/RSI/वॉल्यूम/भावना) भार देता है।",
+        "fundNote": "मूलभूत संकेत Finnhub के आँकड़ों और सेक्टर माध्यिका पर आधारित हैं (P/E बनाम सेक्टर, P/B, P/S, PEG, कर्ज़/इक्विटी, सालाना राजस्व वृद्धि, आय के नतीजों का इतिहास, विश्लेषकों की सहमति)। भार: विश्लेषक 20%, आय 15%, वृद्धि 15%, और P/E, P/B, P/S, PEG व D/E प्रत्येक 10%।"
+      },
+      "insShort": {
+        "momentum": "गति",
+        "volume": "वॉल्यू",
+        "sentiment": "समाचार",
+        "revenueGrowth": "राजस्व",
+        "analystConsensus": "विश्ले"
+      }
+    }
+  },
+  "zh": {
+    "fin": {
+      "pfChart": {
+        "title": "投资组合价值",
+        "r30d": "30天",
+        "r90d": "90天",
+        "r365d": "365天",
+        "rAll": "全部",
+        "noHistory": "暂无历史记录。每天刷新一次即可开始生成图表。",
+        "fewSnapshots": "目前的快照数：{{count}}。明天再来看看。"
+      },
+      "pfInsights": {
+        "title": "洞察",
+        "count": "观察：{{count}}",
+        "concentration": "{{ticker}} 占你投资组合的 {{pct}}%。",
+        "crypto": "加密货币占你投资组合的 {{pct}}%（{{amount}}）。",
+        "cashDrag": "净资产的 {{pct}}% 是现金/储蓄（{{amount}}）。如果这不是有意为之，可以考虑投资。",
+        "mover": "{{ticker}} 过去 7 天 {{change}}%。",
+        "leverage": "负债占总资产的 {{pct}}%（{{amount}}）。"
+      },
+      "pfCash": {
+        "title": "投资组合现金",
+        "deposit": "+ 存入",
+        "withdraw": "取出",
+        "negative": "为负数。请存入现金以支付你的买入。",
+        "depositHead": "从账户存入 → 投资组合",
+        "withdrawHead": "从投资组合取出 → 账户",
+        "amount": "金额（{{currency}}）",
+        "noAccount": "没有流动账户",
+        "depositBtn": "存入"
+      },
+      "port": {
+        "clsBonds": "债券",
+        "clsOther": "其他"
+      },
+      "pfDiv": {
+        "title": "股息",
+        "badge": "年度预测",
+        "income": "预计收入 · 过去 12 个月",
+        "realizedYtd": "今年已实现：",
+        "nextExDiv": "下一个除息日：{{ticker}} {{date}}",
+        "perShare": "{{amount}} {{currency}}/股 · 过去 12 个月",
+        "exDiv": "除息 {{date}}"
+      },
+      "pfEarn": {
+        "title": "财报日历",
+        "next": "接下来 {{count}} 个",
+        "bmo": "开盘前",
+        "amc": "收盘后",
+        "dmh": "交易时段内"
+      },
+      "pfReal": {
+        "title": "已实现盈亏",
+        "sales": "卖出次数：{{count}}",
+        "partial": "部分：有些卖出所用货币没有实时汇率。",
+        "history": "卖出记录",
+        "closed": "已平仓持仓",
+        "closedCount": "持仓：{{count}}",
+        "investedProceeds": "投入 {{invested}} → 回收 {{proceeds}}"
+      },
+      "pfDetail": {
+        "price7d": "7 日价格",
+        "fundamentals": "基本面",
+        "noFundamentals": "该代码暂无基本面数据。",
+        "pe": "市盈率（标准化）",
+        "pb": "市净率",
+        "beta": "贝塔",
+        "eps": "每股收益（年度）",
+        "roe": "净资产收益率",
+        "divYield": "股息率",
+        "marketCap": "市值",
+        "range52w": "52 周区间",
+        "consensus": "分析师共识",
+        "analysts": "分析师：{{count}} · {{period}}",
+        "strongBuy": "强力买入",
+        "buy": "买入",
+        "hold": "持有",
+        "sell": "卖出",
+        "strongSell": "强力卖出",
+        "news": "近期新闻",
+        "noNews": "暂无近期新闻。",
+        "cryptoNote": "CoinGecko 不提供 Finnhub 那样的基本面数据，因此此页仅对股票和 ETF 显示详情。"
+      },
+      "insSheet": {
+        "empty": "尚未计算评级。在“洞察”标签页下拉刷新。",
+        "partial": "部分覆盖：一个或多个信号缺少数据。",
+        "partialShort": "（部分覆盖）",
+        "noData": "无数据",
+        "pillTitle": "{{tab}} · 综合 {{score}} · {{tier}}",
+        "rsi": "RSI (14)",
+        "sma": "均线交叉",
+        "momentum": "动量",
+        "volume": "成交量",
+        "sentiment": "情绪",
+        "peVsSector": "市盈率对比行业",
+        "pbRatio": "市净率",
+        "psVsSector": "市销率对比行业",
+        "pegRatio": "PEG",
+        "debtToEquity": "负债权益比",
+        "revenueGrowth": "营收同比增长",
+        "earningsSurprise": "业绩超预期",
+        "analystConsensus": "分析师共识",
+        "techNote": "技术信号只是经验法则，不构成投资建议。综合分按 25/25/20/15/15（均线/动量/RSI/成交量/情绪）加权可用信号。",
+        "fundNote": "基本面信号基于 Finnhub 指标和行业中位数（市盈率对比行业、市净率、市销率、PEG、负债权益比、营收同比增长、业绩超预期记录、分析师共识）。权重：分析师 20%、业绩 15%、增长 15%，市盈率、市净率、市销率、PEG 和负债比各 10%。"
+      },
+      "insShort": {
+        "momentum": "动量",
+        "volume": "量",
+        "sentiment": "新闻",
+        "revenueGrowth": "营收",
+        "analystConsensus": "分析"
+      }
+    }
+  },
+  "ar": {
+    "fin": {
+      "pfChart": {
+        "title": "قيمة المحفظة",
+        "r30d": "30 ي",
+        "r90d": "90 ي",
+        "r365d": "365 ي",
+        "rAll": "الكل",
+        "noHistory": "لا يوجد سجل بعد. حدّث مرة يوميًا لبدء إنشاء الرسم البياني.",
+        "fewSnapshots": "اللقطات حتى الآن: {{count}}. عد غدًا."
+      },
+      "pfInsights": {
+        "title": "رؤى",
+        "count": "الملاحظات: {{count}}",
+        "concentration": "{{ticker}} يمثل {{pct}}% من محفظتك.",
+        "crypto": "العملات المشفرة تمثل {{pct}}% من محفظتك ({{amount}}).",
+        "cashDrag": "{{pct}}% من صافي ثروتك نقد/مدخرات ({{amount}}). فكّر في استثماره إن لم يكن ذلك مقصودًا.",
+        "mover": "{{ticker}} {{change}}% خلال آخر 7 أيام.",
+        "leverage": "الالتزامات تمثل {{pct}}% من إجمالي الأصول ({{amount}})."
+      },
+      "pfCash": {
+        "title": "نقد المحفظة",
+        "deposit": "+ إيداع",
+        "withdraw": "سحب",
+        "negative": "سالب. أودِع نقدًا لتغطية مشترياتك.",
+        "depositHead": "إيداع من الحساب ← المحفظة",
+        "withdrawHead": "سحب من المحفظة ← الحساب",
+        "amount": "المبلغ ({{currency}})",
+        "noAccount": "لا يوجد حساب سائل",
+        "depositBtn": "إيداع"
+      },
+      "port": {
+        "clsBonds": "سندات",
+        "clsOther": "أخرى"
+      },
+      "pfDiv": {
+        "title": "توزيعات الأرباح",
+        "badge": "التقدير السنوي",
+        "income": "الدخل المتوقع · آخر 12 شهرًا",
+        "realizedYtd": "المحقق هذا العام:",
+        "nextExDiv": "تاريخ الاستحقاق التالي: {{ticker}} في {{date}}",
+        "perShare": "{{amount}} {{currency}}/سهم · آخر 12 شهرًا",
+        "exDiv": "الاستحقاق {{date}}"
+      },
+      "pfEarn": {
+        "title": "تقويم الأرباح",
+        "next": "التالية {{count}}",
+        "bmo": "قبل الافتتاح",
+        "amc": "بعد الإغلاق",
+        "dmh": "أثناء التداول"
+      },
+      "pfReal": {
+        "title": "الربح/الخسارة المحققة",
+        "sales": "المبيعات: {{count}}",
+        "partial": "جزئي: بعض المبيعات بعملات ليس لها سعر صرف حالي.",
+        "history": "سجل المبيعات",
+        "closed": "المراكز المغلقة",
+        "closedCount": "المراكز: {{count}}",
+        "investedProceeds": "المستثمر {{invested}} ← العائد {{proceeds}}"
+      },
+      "pfDetail": {
+        "price7d": "السعر خلال 7 أيام",
+        "fundamentals": "الأساسيات",
+        "noFundamentals": "لا تتوفر بيانات أساسية لهذا الرمز.",
+        "pe": "مكرر الربحية (معدل)",
+        "pb": "السعر/القيمة الدفترية",
+        "beta": "بيتا",
+        "eps": "ربحية السهم (سنوي)",
+        "roe": "العائد على حقوق الملكية",
+        "divYield": "عائد التوزيعات",
+        "marketCap": "القيمة السوقية",
+        "range52w": "نطاق 52 أسبوعًا",
+        "consensus": "إجماع المحللين",
+        "analysts": "المحللون: {{count}} · {{period}}",
+        "strongBuy": "شراء قوي",
+        "buy": "شراء",
+        "hold": "احتفاظ",
+        "sell": "بيع",
+        "strongSell": "بيع قوي",
+        "news": "أحدث الأخبار",
+        "noNews": "لا توجد أخبار حديثة.",
+        "cryptoNote": "لا يوفر CoinGecko البيانات الأساسية التي يوفرها Finnhub، لذا تعرض هذه الصفحة التفاصيل للأسهم وصناديق ETF فقط."
+      },
+      "insSheet": {
+        "empty": "لم يُحسب تقييم بعد. اسحب للتحديث في تبويب التحليلات.",
+        "partial": "تغطية جزئية: نقصت البيانات لإشارة أو أكثر.",
+        "partialShort": "(تغطية جزئية)",
+        "noData": "لا بيانات",
+        "pillTitle": "{{tab}} · المركّب {{score}} · {{tier}}",
+        "rsi": "RSI (14)",
+        "sma": "تقاطع المتوسطات",
+        "momentum": "الزخم",
+        "volume": "الحجم",
+        "sentiment": "المعنويات",
+        "peVsSector": "مكرر الربحية مقابل القطاع",
+        "pbRatio": "السعر/القيمة الدفترية",
+        "psVsSector": "السعر/المبيعات مقابل القطاع",
+        "pegRatio": "PEG",
+        "debtToEquity": "الدين/حقوق الملكية",
+        "revenueGrowth": "نمو الإيرادات السنوي",
+        "earningsSurprise": "مفاجآت الأرباح",
+        "analystConsensus": "إجماع المحللين",
+        "techNote": "الإشارات الفنية تقديرات تقريبية وليست نصيحة استثمارية. يرجّح المركّب الإشارات المتاحة بنسب 25/25/20/15/15 (المتوسطات/الزخم/RSI/الحجم/المعنويات).",
+        "fundNote": "تعتمد الإشارات الأساسية على مقاييس Finnhub ووسيط القطاع (مكرر الربحية مقابل القطاع، السعر/القيمة الدفترية، السعر/المبيعات، PEG، الدين/حقوق الملكية، نمو الإيرادات، سجل مفاجآت الأرباح، إجماع المحللين). الأوزان: المحللون 20٪، الأرباح 15٪، النمو 15٪، و10٪ لكل من مكرر الربحية والقيمة الدفترية والمبيعات وPEG والدين."
+      },
+      "insShort": {
+        "momentum": "زخم",
+        "volume": "حجم",
+        "sentiment": "أخبار",
+        "revenueGrowth": "إيراد",
+        "analystConsensus": "محلل"
+      }
+    }
+  }
+}

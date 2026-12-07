@@ -1,6 +1,8 @@
 import { useInsightsStore } from '../store/useInsightsStore';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { TIER_LABEL, type InsightTier } from '../lib/insightTiers';
+import { useTranslation } from 'react-i18next';
+import type { InsightTier } from '../lib/insightTiers';
+import { TIER_KEY } from '../i18n/lazy/portfolio'; // + fin.insSheet.* (NCC#373)
 
 /**
  * v1.2 — small inline pill showing the current Insights tier for a ticker.
@@ -40,6 +42,7 @@ interface RatingPillProps {
 }
 
 export default function RatingPill({ ticker, compact = false, className = '' }: RatingPillProps) {
+  const { t } = useTranslation();
   const upper = ticker.toUpperCase();
   const insightsTab = useSettingsStore((s) => s.insightsTab);
   // Subscribe to both maps so the pill swaps instantly when the user
@@ -60,16 +63,17 @@ export default function RatingPill({ ticker, compact = false, className = '' }: 
     );
   }
   const tone = TIER_TONE[rating.tier];
-  const label = compact ? TIER_LABEL[rating.tier].split(' ')[0] : TIER_LABEL[rating.tier];
+  const tier = t(TIER_KEY[rating.tier]);
+  const label = compact ? tier.split(' ')[0] : tier;
   // Tab prefix on the title so a user hovering on web dev sees which view
   // the pill reflects ("Technical" vs "Fundamental"); native users see it
   // in the breakdown sheet header.
-  const tabPrefix = insightsTab === 'fundamental' ? 'Fundamental' : 'Technical';
+  const tabPrefix = insightsTab === 'fundamental' ? t('fin.ins.fundamental') : t('fin.ins.technical');
   return (
     <span
       className={`inline-flex items-center gap-1 h-5 px-2 rounded-sm border ${tone.text} ${tone.border} text-[0.625rem] uppercase tracking-wide font-medium ${className}`}
       style={{ background: tone.bg }}
-      title={`${tabPrefix} · Composite ${rating.score.toFixed(0)} · ${TIER_LABEL[rating.tier]}${rating.partial ? ' (partial coverage)' : ''}`}
+      title={`${t('fin.insSheet.pillTitle', { tab: tabPrefix, score: rating.score.toFixed(0), tier })}${rating.partial ? ` ${t('fin.insSheet.partialShort')}` : ''}`}
     >
       <span aria-hidden>{TIER_GLYPH[rating.tier]}</span>
       <span>{label}</span>

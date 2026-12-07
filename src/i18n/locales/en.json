@@ -85,7 +85,7 @@
     "day": "day",
     "days": "days",
     "per100": "/ 100",
-    "weekTarget": "This week’s target",
+    "weekTarget": "Workouts this week",
     "weekTargetAdjusted": "Adjusted for this week — your usual is {{baseline}}",
     "weekTargetLess": "One fewer this week",
     "weekTargetMore": "One more this week",
@@ -532,7 +532,9 @@
     "notLogged": "Not logged",
     "markTitleDone": "Mark {{title}} done",
     "addToHabit": "Add {{amt}} to {{title}}",
-    "subtract": "Subtract {{amt}}"
+    "subtract": "Subtract {{amt}}",
+    "ringDone": "Habit completed",
+    "ringProgress": "Habit progress {{pct}}%"
   },
   "tasks": {
     "new": "New",

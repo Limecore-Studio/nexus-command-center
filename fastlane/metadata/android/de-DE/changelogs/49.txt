@@ -1,0 +1,3 @@
+Deine Ziele, deine Zinsen.
+
+Leg dein eigenes wöchentliches Lernziel für den Life Score fest. Märkte zeigt jetzt den Euribor für 3, 6 und 12 Monate und den US-Leitzins, jeweils mit der Veränderung zum Vormonat. Der Portfolio-Bildschirm ist übersetzt. Dein Konto wird jetzt 7 Tage nach der Anfrage gelöscht: Wir schicken dir eine E-Mail, und bis dahin kannst du in der App abbrechen. Neu: eine Linux-Desktop-Version (.deb und AppImage).

@@ -85,7 +85,7 @@
     "day": "päivä",
     "days": "päivää",
     "per100": "/ 100",
-    "weekTarget": "Tämän viikon tavoite",
+    "weekTarget": "Treenit tällä viikolla",
     "weekTargetAdjusted": "Säädetty tälle viikolle — tavallisesti {{baseline}}",
     "weekTargetLess": "Yksi vähemmän tällä viikolla",
     "weekTargetMore": "Yksi lisää tällä viikolla",
@@ -532,7 +532,9 @@
     "notLogged": "Ei kirjattu",
     "markTitleDone": "Merkitse {{title}} tehdyksi",
     "addToHabit": "Lisää {{amt}} tapaan {{title}}",
-    "subtract": "Vähennä {{amt}}"
+    "subtract": "Vähennä {{amt}}",
+    "ringDone": "Tapa tehty",
+    "ringProgress": "Tavan edistyminen {{pct}} %"
   },
   "tasks": {
     "new": "Uusi",
@@ -1387,7 +1389,7 @@
     "statusOver": "Myöhässä",
     "statusToday": "Tänään",
     "peak": "Huippu {{pct}} % · {{month}}",
-    "master": "Master · kokonaisarvo",
+    "master": "Pääväylä · kokonaisarvo",
     "allocation": "Kanavat · jakauma",
     "tickEqual": "Merkki = tasapaino",
     "weightAria": "{{ticker}}: {{pct}} % salkusta",

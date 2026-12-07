@@ -85,7 +85,7 @@
     "day": "jour",
     "days": "jours",
     "per100": "/ 100",
-    "weekTarget": "Objectif de la semaine",
+    "weekTarget": "Séances cette semaine",
     "weekTargetAdjusted": "Ajusté pour cette semaine — d’habitude {{baseline}}",
     "weekTargetLess": "Un de moins cette semaine",
     "weekTargetMore": "Un de plus cette semaine",
@@ -533,7 +533,9 @@
     "notLogged": "Non enregistré",
     "markTitleDone": "Marquer {{title}} fait",
     "addToHabit": "Ajouter {{amt}} à {{title}}",
-    "subtract": "Retirer {{amt}}"
+    "subtract": "Retirer {{amt}}",
+    "ringDone": "Habitude accomplie",
+    "ringProgress": "Progression de l'habitude : {{pct}} %"
   },
   "tasks": {
     "new": "Nouveau",
@@ -1395,7 +1397,7 @@
     "statusOver": "Retard",
     "statusToday": "Aujourd’hui",
     "peak": "Crête {{pct}} % · {{month}}",
-    "master": "Master · valeur totale",
+    "master": "Bus principal · valeur totale",
     "allocation": "Canaux · répartition",
     "tickEqual": "Repère = poids égal",
     "weightAria": "{{ticker}} : {{pct}} % du portefeuille",

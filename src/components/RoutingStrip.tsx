@@ -4,6 +4,7 @@ import { useFitnessStore } from '../store/useFitnessStore';
 import { useStudiesStore } from '../store/useStudiesStore';
 import { useTaskStore } from '../store/useTaskStore';
 import { useSyncStore } from '../store/useSyncStore';
+import { formatLocale } from '../utils/formatters';
 
 /**
  * Rack's routing strip — the input row at the top of the rack.
@@ -76,7 +77,7 @@ export function RoutingStrip({ className = '' }: { className?: string }) {
   }, [workouts, studySessions, grades, tasks, now]);
 
   const clock = lastSyncedAt
-    ? new Date(lastSyncedAt).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })
+    ? new Date(lastSyncedAt).toLocaleTimeString(formatLocale(), { hour: '2-digit', minute: '2-digit' })
     : '—';
 
   return (

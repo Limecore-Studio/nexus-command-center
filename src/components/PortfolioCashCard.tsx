@@ -9,6 +9,7 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import '../i18n/lazy/portfolio'; // fin.pfCash.* (NCC#355, loaded with this card)
 import { formatMoney } from '../lib/currencies';
 import { formatLocale } from '../utils/formatters';
 import { useFinanceStore } from '../store/useFinanceStore';
@@ -81,7 +82,7 @@ export default function PortfolioCashCard() {
       <div className="flex items-center justify-between">
         <div>
           <div className="text-[0.625rem] uppercase tracking-[0.15em] text-text-muted">
-            Portfolio cash
+            {t('fin.pfCash.title')}
           </div>
           <div className={`font-heading font-bold text-xl ${negative ? 'text-danger' : 'text-text'}`}>
             {fmt(cash, baseCurrency)}
@@ -93,14 +94,14 @@ export default function PortfolioCashCard() {
               onClick={() => open('deposit')}
               className="text-xs px-2.5 py-1 rounded-sm border border-primary text-primary active:bg-primary/10"
             >
-              + Deposit
+              {t('fin.pfCash.deposit')}
             </button>
             <button
               onClick={() => open('withdraw')}
               disabled={cash <= 0}
               className="text-xs px-2.5 py-1 rounded-sm border border-border text-text-muted active:text-text active:border-border disabled:opacity-40"
             >
-              Withdraw
+              {t('fin.pfCash.withdraw')}
             </button>
           </div>
         )}
@@ -108,19 +109,19 @@ export default function PortfolioCashCard() {
 
       {negative && mode === null && (
         <div className="text-[0.625rem] text-danger mt-1">
-          Negative — deposit cash to cover your purchases.
+          {t('fin.pfCash.negative')}
         </div>
       )}
 
       {mode !== null && (
         <div className="mt-3 space-y-2">
           <div className="text-[0.6875rem] uppercase tracking-wider text-text-muted">
-            {mode === 'deposit' ? 'Deposit from account → portfolio' : 'Withdraw portfolio → account'}
+            {mode === 'deposit' ? t('fin.pfCash.depositHead') : t('fin.pfCash.withdrawHead')}
           </div>
           <div className="flex gap-2">
             <input
               className="input flex-1"
-              placeholder={`Amount (${baseCurrency})`}
+              placeholder={t('fin.pfCash.amount', { currency: baseCurrency })}
               inputMode="decimal"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
@@ -131,7 +132,7 @@ export default function PortfolioCashCard() {
               value={accountId}
               onChange={(e) => setAccountId(e.target.value)}
             >
-              {liquidAccounts.length === 0 && <option value="">No liquid account</option>}
+              {liquidAccounts.length === 0 && <option value="">{t('fin.pfCash.noAccount')}</option>}
               {liquidAccounts.map((a) => (
                 <option key={a.id} value={a.id}>{a.name}</option>
               ))}
@@ -144,9 +145,9 @@ export default function PortfolioCashCard() {
               onClick={submit}
               disabled={!(numberInput(amount) > 0) || !accountId}
             >
-              {mode === 'deposit' ? 'Deposit' : 'Withdraw'}
+              {mode === 'deposit' ? t('fin.pfCash.depositBtn') : t('fin.pfCash.withdraw')}
             </button>
-            <button className="btn-ghost flex-1" onClick={cancel}>Cancel</button>
+            <button className="btn-ghost flex-1" onClick={cancel}>{t('common.cancel')}</button>
           </div>
           {/* v1.19 (NCC#202): the same move on a schedule. */}
           {mode === 'deposit' && (

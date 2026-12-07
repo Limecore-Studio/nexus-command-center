@@ -12,12 +12,16 @@ import { db } from '../db/database';
 import { generateLifeNarrative, type NarrativeInput } from '../lib/aiNarrative';
 import type { AiError } from '../lib/aiProvider';
 import Glyph from './Glyph';
+import '../i18n/lazy/ui'; // ui.narrative.* (NCC#373)
 
 const DRIFT_THRESHOLD = 5;
 const NARRATIVE_ID = 1;
 
 export default function LifeNarrativeCard({ input }: { input: NarrativeInput }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  // NCC#378: the narrative is written in the app language, and a cached one in
+  // another language is regenerated rather than shown.
+  const lang = (i18n.language || 'en').split('-')[0];
   const [text, setText] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -31,7 +35,7 @@ export default function LifeNarrativeCard({ input }: { input: NarrativeInput }) 
     setLoading(true);
     setFailed(false);
     setAiError(null);
-    const out = await generateLifeNarrative(input);
+    const out = await generateLifeNarrative(input, lang);
     const result = out && 'text' in out ? out.text : null;
     if (out && 'error' in out) setAiError(out.error);
     if (result) {
@@ -42,6 +46,7 @@ export default function LifeNarrativeCard({ input }: { input: NarrativeInput }) 
         text: result,
         generatedAt: new Date().toISOString(),
         lifeScore: input.lifeScore,
+        lang,
       });
     } else {
       setFailed(true);
@@ -53,18 +58,24 @@ export default function LifeNarrativeCard({ input }: { input: NarrativeInput }) 
   }
 
   // On mount / when the life score shifts: hydrate cache, then (re)generate if
-  // there's no cache or the score has drifted past the threshold.
+  // there's no cache, the score has drifted past the threshold, or the cache
+  // is in another language (NCC#378).
   useEffect(() => {
     let cancelled = false;
     (async () => {
       const cached = await db.lifeNarrative.get(NARRATIVE_ID);
       if (cancelled) return;
-      if (cached) {
+      // A row from before NCC#378 has no lang and was always English.
+      const sameLang = !!cached && (cached.lang ?? 'en') === lang;
+      if (cached && sameLang) {
         setText(cached.text);
         lastGeneratedScore.current = cached.lifeScore;
+      } else {
+        // Language switched: drop the other language's text rather than show it.
+        setText(null);
       }
-      const drift = cached ? Math.abs(cached.lifeScore - input.lifeScore) : Infinity;
-      if (!cached || drift >= DRIFT_THRESHOLD) {
+      const drift = cached && sameLang ? Math.abs(cached.lifeScore - input.lifeScore) : Infinity;
+      if (drift >= DRIFT_THRESHOLD) {
         void generate();
       }
     })();
@@ -72,7 +83,7 @@ export default function LifeNarrativeCard({ input }: { input: NarrativeInput }) 
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [input.lifeScore]);
+  }, [input.lifeScore, lang]);
 
   // Nothing to show and nothing happening → render empty (graceful absence),
   // unless a request failed for a reason the user can fix (v1.22).
@@ -80,13 +91,13 @@ export default function LifeNarrativeCard({ input }: { input: NarrativeInput }) 
 
   return (
     <div className="panel p-4 border-s-2 border-primary/40">
-      <div className="flex items-center justify-between mb-2">
-        <span className="text-[0.625rem] uppercase tracking-wider text-text-muted flex items-center gap-1.5">
-          <Glyph name="sparkle" size={11} className="text-primary" /> This week, in a nutshell
+      <div className="flex items-center justify-between gap-2 mb-2">
+        <span className="text-[0.625rem] uppercase tracking-wider text-text-muted flex items-center gap-1.5 min-w-0">
+          <Glyph name="sparkle" size={11} className="text-primary" /> {t('ui.narrative.title')}
         </span>
         <span className="flex items-center gap-1.5">
           <span className="text-[0.5rem] uppercase tracking-[0.15em] text-primary border border-primary/40 rounded-sm px-1 py-0.5">
-            AI
+            {t('ui.narrative.badge')}
           </span>
           {text && (
             <button
@@ -111,7 +122,7 @@ export default function LifeNarrativeCard({ input }: { input: NarrativeInput }) 
       ) : (
         <p className="text-sm leading-relaxed text-text">
           {text}
-          {loading && <span className="text-text-muted"> · refreshing…</span>}
+          {loading && <span className="text-text-muted"> · {t('ui.narrative.refreshing')}</span>}
         </p>
       )}
 
@@ -121,7 +132,7 @@ export default function LifeNarrativeCard({ input }: { input: NarrativeInput }) 
           onClick={() => generate(true)}
           className="text-[0.6875rem] text-text-muted active:text-text mt-1"
         >
-          Couldn't generate a summary — tap to retry
+          {t('ui.narrative.failed')}
         </button>
       )}
 

@@ -49,6 +49,11 @@ import {
   weeklyTargetFor,
   currentWeeklyTarget,
   withWeeklyTargetOverride,
+  studyTargetFor,
+  currentStudyTarget,
+  MIN_WEEKLY_STUDY_TARGET_MINUTES,
+  MAX_WEEKLY_STUDY_TARGET_MINUTES,
+  STUDY_TARGET_STEP_MINUTES,
   MIN_WEEKLY_WORKOUT_TARGET,
   MAX_WEEKLY_WORKOUT_TARGET,
   type DomainKey,
@@ -56,6 +61,9 @@ import {
 import { dateKey } from '../lib/habitStreaks';
 import HabitsDashboardStrip from '../components/HabitsDashboardStrip';
 import { DOMAIN } from '../lib/themeColors';
+import { formatStudyDuration } from '../lib/studyDuration';
+import { withStudyTargetThisWeek } from '../lib/studyTargetEdit';
+import '../i18n/lazy/studyTarget'; // life.dur*, lifeProfile.studyTarget* (NCC#360)
 
 const TONE_BORDER: Record<Insight['tone'], string> = {
   positive: 'border-success/40',
@@ -121,6 +129,17 @@ export default function Life() {
   const thisWeekKey = dateKey(startOfWeek(new Date()));
   const weekTarget = weeklyTargetFor(profile, thisWeekKey);
   const baselineTarget = currentWeeklyTarget(profile);
+  // v1.23 (NCC#360) — the study target this week's sub-score is measured
+  // against, shown under it so the 100% isn't a mystery.
+  const studyTarget = studyTargetFor(profile, thisWeekKey);
+  // v1.23 (NCC#374) — and adjustable here for this week only, like the
+  // workout target; the usual one stays in Settings › Life profile.
+  const studyBaseline = currentStudyTarget(profile);
+  const onStudyWeekTarget = (next: number) => {
+    const nextWeek = startOfWeek(new Date());
+    nextWeek.setDate(nextWeek.getDate() + 7);
+    void setProfile(withStudyTargetThisWeek(profile, next, thisWeekKey, dateKey(nextWeek)));
+  };
   const onWeekTarget = (next: number) => {
     // Setting it back to the baseline clears the override rather than storing a
     // redundant entry, so the map only ever holds genuine exceptions.
@@ -301,7 +320,12 @@ export default function Life() {
                             ? workStats.daysLoggedThisWeek > 0
                               ? t('life.avgRating', { avg: workStats.weeklyRatingAvg.toFixed(1), count: workStats.daysLoggedThisWeek, unit: workStats.daysLoggedThisWeek === 1 ? t('life.day') : t('life.days') })
                               : t('life.noRatingsYet')
-                            : undefined
+                            : k === 'studies'
+                              ? t('life.studyOfTarget', {
+                                  done: formatStudyDuration(report.weeks.study[0]?.totalMinutes ?? 0, t),
+                                  target: formatStudyDuration(studyTarget, t),
+                                })
+                              : undefined
                       }
                     />
                   );
@@ -341,6 +365,46 @@ export default function Life() {
                       aria-label={t('life.weekTargetMore')}
                       disabled={weekTarget >= MAX_WEEKLY_WORKOUT_TARGET}
                       onClick={() => onWeekTarget(weekTarget + 1)}
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* v1.23 (NCC#374): the study target, this week only, in half
+                  hours. Same rule and look as the workout row above. */}
+              {domains.includes('studies') && (
+                <div className="w-full mt-2 flex items-center justify-between gap-3 px-1">
+                  <div className="min-w-0">
+                    <div className="text-[0.6875rem] text-text-muted">
+                      {t('life.studyWeekTarget')}
+                    </div>
+                    {studyTarget !== studyBaseline && (
+                      <div className="text-[0.625rem] text-warning">
+                        {t('life.weekTargetAdjusted', { baseline: formatStudyDuration(studyBaseline, t) })}
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-2 flex-shrink-0">
+                    <button
+                      type="button"
+                      className="btn-ghost w-8 h-8 flex items-center justify-center text-base leading-none"
+                      aria-label={t('life.studyWeekLess')}
+                      disabled={studyTarget <= MIN_WEEKLY_STUDY_TARGET_MINUTES}
+                      onClick={() => onStudyWeekTarget(studyTarget - STUDY_TARGET_STEP_MINUTES)}
+                    >
+                      −
+                    </button>
+                    <span className="text-sm tabular-nums min-w-[3.5rem] text-center whitespace-nowrap" aria-live="polite">
+                      {formatStudyDuration(studyTarget, t)}
+                    </span>
+                    <button
+                      type="button"
+                      className="btn-ghost w-8 h-8 flex items-center justify-center text-base leading-none"
+                      aria-label={t('life.studyWeekMore')}
+                      disabled={studyTarget >= MAX_WEEKLY_STUDY_TARGET_MINUTES}
+                      onClick={() => onStudyWeekTarget(studyTarget + STUDY_TARGET_STEP_MINUTES)}
                     >
                       +
                     </button>

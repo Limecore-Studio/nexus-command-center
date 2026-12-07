@@ -8,10 +8,12 @@
 // Per-holding rows tappable to open the detail sheet.
 
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { PortfolioHolding } from '../types/finance';
 import type { DividendEvent } from '../api/stockDetail';
 import { convertSync } from '../api/fxRates';
-import { localDateKey } from '@/utils/formatters';
+import { formatLocale, formatShortDate, localDateKey } from '@/utils/formatters';
+import '../i18n/lazy/portfolio'; // fin.pfDiv.* (NCC#373, loaded with this card)
 
 interface Props {
   holdings: PortfolioHolding[];
@@ -32,6 +34,9 @@ interface DividendRow {
   projectedAnnualBase: number;
   nextExDiv?: string;
 }
+
+const fmtAmount = (n: number) =>
+  n.toLocaleString(formatLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 function buildRow(
   h: PortfolioHolding,
@@ -74,6 +79,7 @@ export default function DividendTracker({
   realizedYtd,
   onTapTicker,
 }: Props) {
+  const { t } = useTranslation();
   const rows = useMemo(() => {
     const out: DividendRow[] = [];
     for (const h of holdings) {
@@ -98,22 +104,22 @@ export default function DividendTracker({
 
   return (
     <div className="card">
-      <div className="flex items-center justify-between mb-3">
-        <span className="font-heading font-semibold text-sm">Dividends</span>
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-3">
+        <span className="font-heading font-semibold text-sm">{t('fin.pfDiv.title')}</span>
         <span className="text-[0.5625rem] uppercase tracking-wider text-success border border-success/40 bg-success/5 rounded-sm px-1.5 py-0.5">
-          Projected Annual
+          {t('fin.pfDiv.badge')}
         </span>
       </div>
       <div className="mb-3">
         <div className="text-[0.625rem] uppercase tracking-[0.15em] text-text-muted">
-          Projected income · trailing 12m
+          {t('fin.pfDiv.income')}
         </div>
         <div className="font-heading font-bold text-xl tracking-tight">
           {formatCurrency(totalProjected, baseCurrency)}
         </div>
         {realizedYtd != null && realizedYtd > 0 && (
           <div className="text-[0.625rem] text-text-muted mt-1">
-            Realized this year:{' '}
+            {t('fin.pfDiv.realizedYtd')}{' '}
             <span className="text-success font-medium">
               {formatCurrency(realizedYtd, baseCurrency)}
             </span>
@@ -121,7 +127,7 @@ export default function DividendTracker({
         )}
         {soon && soon.nextExDiv && (
           <div className="text-[0.625rem] text-text-muted mt-1">
-            Next ex-div: <span className="text-text font-medium">{soon.ticker}</span> on {soon.nextExDiv}
+            {t('fin.pfDiv.nextExDiv', { ticker: soon.ticker, date: formatShortDate(soon.nextExDiv) })}
           </div>
         )}
       </div>
@@ -130,20 +136,20 @@ export default function DividendTracker({
           <button
             key={r.ticker}
             onClick={() => onTapTicker?.(r.ticker)}
-            className="w-full flex items-center justify-between py-1.5 px-1 rounded-sm active:bg-surface2/50 text-start"
+            className="w-full flex items-center justify-between gap-2 py-1.5 px-1 rounded-sm active:bg-surface2/50 text-start"
           >
             <div className="min-w-0">
               <div className="text-sm font-medium truncate">{r.ticker}</div>
               <div className="text-[0.5625rem] text-text-muted">
-                {r.trailingPerShare.toFixed(2)} {r.trailingCurrency}/share · trailing
+                {t('fin.pfDiv.perShare', { amount: fmtAmount(r.trailingPerShare), currency: r.trailingCurrency })}
               </div>
             </div>
-            <div className="text-end">
+            <div className="text-end flex-shrink-0">
               <div className="text-xs font-medium text-success">
                 {formatCurrency(r.projectedAnnualBase, baseCurrency)}
               </div>
               {r.nextExDiv && (
-                <div className="text-[0.5625rem] text-text-muted">ex-div {r.nextExDiv}</div>
+                <div className="text-[0.5625rem] text-text-muted">{t('fin.pfDiv.exDiv', { date: formatShortDate(r.nextExDiv) })}</div>
               )}
             </div>
           </button>

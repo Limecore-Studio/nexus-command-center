@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 // v1.19 (NCC#213) — the same cases as StudyDesk src/lib/reportGrade.test.js,
 // so both apps show the same average for the same account and grades.
-import { DE15_REPORT, DE15_STEPS, bandOf, normalizeReport, normalizeSteps, overallReport, subjectReport } from './reportGrade';
+import { DE15_REPORT, DE15_STEPS, bandOf, normalizeReport, normalizeSteps, overallReport, reportBasis, subjectReport } from './reportGrade';
 import { parseAccountScale, gpaSuffix, meterValue } from './gradeScale';
 import { calculateScaleGPA } from '../utils/gpa';
 import type { Course, Grade } from '../types/studies';
@@ -102,5 +102,26 @@ describe('calculateScaleGPA: the number NCC shows', () => {
     const off = parseAccountScale({ ...DIA, custom: { ...DIA.custom, report: { ...DE15_REPORT, enabled: false } } })!;
     expect(calculateScaleGPA(courses, idx, off)).toEqual({ gpa: 13, projection: false });
     expect(calculateScaleGPA(courses, idx, { mode: 'ib', report: DE15_REPORT })).toEqual({ gpa: 13, projection: false });
+  });
+});
+
+// StudyDesk#328 (v1.23) — ported with StudyDesk's three reportBasis tests.
+// NCC has no reportText, so "1–2" / "1" is asserted through `between`/`whole`.
+describe('reportBasis — the line under the grade follows the method (StudyDesk#328)', () => {
+  // The owner's case: 1+ (15) and 2+ (12).
+  const both = [g(15), g(12)];
+  it('convert-then-average shows the whole-grade mean that gave "1–2", not 13.5 points', () => {
+    const rep = subjectReport(both, DE15_REPORT);
+    expect(rep).toMatchObject({ whole: null, between: [1, 2] });
+    expect(reportBasis(rep, DE15_REPORT)).toEqual({ kind: 'whole', value: 1.5 });
+  });
+  it('average-then-convert shows the 13.5 points that gave a 1', () => {
+    const rep = subjectReport(both, avgThen);
+    expect(rep).toMatchObject({ whole: 1, between: null });
+    expect(reportBasis(rep, avgThen)).toEqual({ kind: 'points', value: 13.5 });
+  });
+  it('null without a report', () => {
+    expect(reportBasis(null, DE15_REPORT)).toBeNull();
+    expect(reportBasis(subjectReport(both, DE15_REPORT), null)).toBeNull();
   });
 });

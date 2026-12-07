@@ -13,7 +13,7 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 // codebase, rather than LimeLog's older ESLint 8 .eslintrc.cjs setup.
 
 export default tseslint.config(
-  { ignores: ['dist', 'android', 'node_modules'] },
+  { ignores: ['dist', 'android', 'node_modules', 'release', '.electron-cache'] },
   {
     files: ['**/*.{ts,tsx}'],
     extends: [

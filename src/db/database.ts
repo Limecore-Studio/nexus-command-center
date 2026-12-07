@@ -63,6 +63,9 @@ interface LifeNarrativeRow {
   text: string;
   generatedAt: string; // ISO
   lifeScore: number;   // composite at generation time, for drift detection
+  /** App language the text is written in (NCC#378). Absent on rows cached
+   *  before it, which were always English. Not indexed: no schema bump. */
+  lang?: string;
 }
 
 export interface SyncQueueItem {

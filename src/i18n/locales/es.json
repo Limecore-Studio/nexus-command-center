@@ -85,7 +85,7 @@
     "day": "día",
     "days": "días",
     "per100": "/ 100",
-    "weekTarget": "Objetivo de esta semana",
+    "weekTarget": "Entrenamientos esta semana",
     "weekTargetAdjusted": "Ajustado solo esta semana — lo habitual es {{baseline}}",
     "weekTargetLess": "Uno menos esta semana",
     "weekTargetMore": "Uno más esta semana",
@@ -533,7 +533,9 @@
     "notLogged": "No registrado",
     "markTitleDone": "Marcar {{title}} como hecho",
     "addToHabit": "Añadir {{amt}} a {{title}}",
-    "subtract": "Restar {{amt}}"
+    "subtract": "Restar {{amt}}",
+    "ringDone": "Hábito completado",
+    "ringProgress": "Progreso del hábito: {{pct}} %"
   },
   "tasks": {
     "new": "Nueva",

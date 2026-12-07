@@ -32,7 +32,18 @@ export interface NarrativeInput {
   insightHeadlines: string[];
 }
 
-function buildPrompt(input: NarrativeInput): string {
+/** English name of an app language code ("fi" → "Finnish"), for the prompt.
+ *  The model follows an English instruction naming the language more reliably
+ *  than an endonym; falls back to the code where Intl.DisplayNames is missing. */
+export function languageName(lang: string): string {
+  try {
+    return new Intl.DisplayNames(['en'], { type: 'language' }).of(lang) || lang;
+  } catch {
+    return lang;
+  }
+}
+
+export function buildPrompt(input: NarrativeInput, lang = 'en'): string {
   const band = (n: number) =>
     n >= 75 ? 'strong' : n >= 50 ? 'steady' : n >= 25 ? 'slipping' : 'low';
   const patterns = input.insightHeadlines.length
@@ -53,7 +64,7 @@ function buildPrompt(input: NarrativeInput): string {
     ? order.filter((k) => input.profile!.domains[k] > 0).map((k) => LINES[k])
     : [LINES.fitness, LINES.studies, LINES.habits, LINES.finance];
 
-  return `You are a personal life-dashboard assistant. Write 2–3 short sentences summarising this person's current week across life domains. Be specific, plain-language, and honest without being harsh or preachy. Do NOT mention numbers, scores, or percentages — translate them into concrete, human observations. Don't give a numbered list; write flowing prose. Don't invent facts beyond the data.
+  return `You are a personal life-dashboard assistant. Write 2–3 short sentences summarising this person's current week across life domains. Be specific, plain-language, and honest without being harsh or preachy. Do NOT mention numbers, scores, or percentages — translate them into concrete, human observations. Don't give a numbered list; write flowing prose. Don't invent facts beyond the data. Write the summary in ${languageName(lang)}.
 
 Domain standing this week (qualitative band in brackets):
 ${domainLines.join('\n')}
@@ -61,18 +72,22 @@ ${domainLines.join('\n')}
 Patterns already detected:
 ${patterns}
 
-Write the summary now:`;
+Write the summary in ${languageName(lang)} now:`;
 }
 
 /**
- * Generate the Life narrative on the user's own Gemini key. Returns the text,
+ * Generate the Life narrative on the user's own Gemini key, in `lang`. Returns the text,
  * or why it failed. Off (the switch) means no request at all.
  */
-export async function generateLifeNarrative(input: NarrativeInput): Promise<{ text: string } | { error: AiError } | null> {
+export async function generateLifeNarrative(
+  input: NarrativeInput,
+  /** App language (NCC#378): the narrative is written in it. */
+  lang = 'en',
+): Promise<{ text: string } | { error: AiError } | null> {
   // The opt-out gate, checked here rather than only at the call site: this is
   // the single point where anything leaves the device for Gemini, so a future
   // caller cannot bypass the user's choice by forgetting to check the flag.
   if (!useSettingsStore.getState().aiEnabled) return null;
-  const res = await generate({ prompt: buildPrompt(input), maxTokens: 200, temperature: 0.6 });
+  const res = await generate({ prompt: buildPrompt(input, lang), maxTokens: 200, temperature: 0.6 });
   return res.ok ? { text: res.text } : { error: res.error };
 }

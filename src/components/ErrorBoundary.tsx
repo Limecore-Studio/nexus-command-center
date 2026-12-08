@@ -77,7 +77,7 @@ export default class ErrorBoundary extends Component<{ children: ReactNode }, St
     const sent = status === 'sent' || status === 'duplicate';
 
     return (
-      <div className="min-h-full bg-bg text-text flex items-center justify-center p-4 safe-top" role="alert">
+      <div className="min-h-full bg-bg text-text flex items-center justify-center px-4 pb-4 pt-safe-4" role="alert">
         <div className="panel w-full max-w-sm p-5">
           <div className="sec">{tr('crash.eyebrow', 'Error')}</div>
           <h1 className="font-heading font-bold text-lg mt-1.5">{tr('crash.title', 'Something went wrong')}</h1>

@@ -108,7 +108,7 @@ export default function ShareModal({
   // the buttons stay reachable with the keyboard open.
   return createPortal(
     <div className="fixed inset-0 bg-bg/90 z-50 overflow-y-auto">
-      <div className="min-h-full flex items-end sm:items-center justify-center p-4 safe-bottom">
+      <div className="min-h-full flex items-end sm:items-center justify-center px-4 pt-4 pb-safe-4">
       <div className="card-elevated w-full max-w-sm">
         <div className="flex items-start justify-between mb-2">
           <h2 className="font-heading font-bold text-base">{title}</h2>

@@ -1,3 +1,5 @@
+import plugin from 'tailwindcss/plugin';
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
@@ -130,5 +132,24 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // NCC#382 — padding that ADDS the safe-area inset instead of fighting it.
+    // `.safe-top` / `.safe-bottom` (src/index.css, base layer) set padding-top
+    // / padding-bottom, so a `p-4`, `pt-5` or `pb-2` on the same element wins
+    // and the inset is silently lost: content slides under the status bar or
+    // the gesture bar. `pt-safe-5` is `pt-5` plus the inset, in one property,
+    // with the usual spacing scale and variants (`desktop:tall:pt-safe-10`).
+    // `pt-safe-0` is the bare inset. src/test/safeAreaPadding.test.ts keeps
+    // the two from being mixed again.
+    plugin(({ matchUtilities, theme }) => {
+      const edge = (side, prop) => (v) => ({ [prop]: `calc(env(safe-area-inset-${side}) + ${v})` });
+      matchUtilities(
+        {
+          'pt-safe': edge('top', 'paddingTop'),
+          'pb-safe': edge('bottom', 'paddingBottom'),
+        },
+        { values: theme('spacing') },
+      );
+    }),
+  ],
 };

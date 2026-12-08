@@ -1,0 +1,172 @@
+{
+  "en": {
+    "life": {
+      "breaks": "Breaks",
+      "breaksSub": "Days on a break don't count for that domain. A week that is all break leaves it out of your Life score.",
+      "breakAdd": "Add break",
+      "breakAddAria": "Add a break for {{domain}}",
+      "breakFrom": "From",
+      "breakTo": "To",
+      "breakUntil": "On break until {{date}}",
+      "breakPlanned": "Break {{from}} – {{to}}",
+      "breakEnd": "End",
+      "breakEndAria": "End the {{domain}} break",
+      "breakRemove": "Remove",
+      "breakRemoveAria": "Remove the {{domain}} break",
+      "onBreak": "On break"
+    }
+  },
+  "fi": {
+    "life": {
+      "breaks": "Tauot",
+      "breaksSub": "Taukopäiviä ei lasketa kyseiselle alueelle. Kokonaan tauolla oleva viikko jättää alueen pois elämäpisteistä.",
+      "breakAdd": "Lisää tauko",
+      "breakAddAria": "Lisää tauko alueelle {{domain}}",
+      "breakFrom": "Alkaen",
+      "breakTo": "Asti",
+      "breakUntil": "Tauolla {{date}} asti",
+      "breakPlanned": "Tauko {{from}}–{{to}}",
+      "breakEnd": "Lopeta",
+      "breakEndAria": "Lopeta alueen {{domain}} tauko",
+      "breakRemove": "Poista",
+      "breakRemoveAria": "Poista alueen {{domain}} tauko",
+      "onBreak": "Tauolla"
+    }
+  },
+  "de": {
+    "life": {
+      "breaks": "Pausen",
+      "breaksSub": "Pausentage zählen für diesen Bereich nicht. Eine Woche ganz in der Pause lässt ihn aus deinem Lebenswert heraus.",
+      "breakAdd": "Pause hinzufügen",
+      "breakAddAria": "Pause für {{domain}} hinzufügen",
+      "breakFrom": "Von",
+      "breakTo": "Bis",
+      "breakUntil": "Pause bis {{date}}",
+      "breakPlanned": "Pause {{from}} – {{to}}",
+      "breakEnd": "Beenden",
+      "breakEndAria": "Pause für {{domain}} beenden",
+      "breakRemove": "Entfernen",
+      "breakRemoveAria": "Pause für {{domain}} entfernen",
+      "onBreak": "Pause"
+    }
+  },
+  "es": {
+    "life": {
+      "breaks": "Descansos",
+      "breaksSub": "Los días de descanso no cuentan para ese ámbito. Una semana entera de descanso lo deja fuera de tu Puntuación de vida.",
+      "breakAdd": "Añadir descanso",
+      "breakAddAria": "Añadir un descanso en {{domain}}",
+      "breakFrom": "Desde",
+      "breakTo": "Hasta",
+      "breakUntil": "De descanso hasta el {{date}}",
+      "breakPlanned": "Descanso {{from}} – {{to}}",
+      "breakEnd": "Terminar",
+      "breakEndAria": "Terminar el descanso de {{domain}}",
+      "breakRemove": "Quitar",
+      "breakRemoveAria": "Quitar el descanso de {{domain}}",
+      "onBreak": "De descanso"
+    }
+  },
+  "fr": {
+    "life": {
+      "breaks": "Pauses",
+      "breaksSub": "Les jours de pause ne comptent pas pour ce domaine. Une semaine entière en pause le retire de votre Score de vie.",
+      "breakAdd": "Ajouter une pause",
+      "breakAddAria": "Ajouter une pause pour {{domain}}",
+      "breakFrom": "Du",
+      "breakTo": "Au",
+      "breakUntil": "En pause jusqu'au {{date}}",
+      "breakPlanned": "Pause du {{from}} au {{to}}",
+      "breakEnd": "Terminer",
+      "breakEndAria": "Terminer la pause de {{domain}}",
+      "breakRemove": "Supprimer",
+      "breakRemoveAria": "Supprimer la pause de {{domain}}",
+      "onBreak": "En pause"
+    }
+  },
+  "pt": {
+    "life": {
+      "breaks": "Pausas",
+      "breaksSub": "Os dias de pausa não contam para essa área. Uma semana inteira de pausa deixa-a fora da sua Pontuação de Vida.",
+      "breakAdd": "Adicionar pausa",
+      "breakAddAria": "Adicionar uma pausa em {{domain}}",
+      "breakFrom": "De",
+      "breakTo": "Até",
+      "breakUntil": "Em pausa até {{date}}",
+      "breakPlanned": "Pausa {{from}} – {{to}}",
+      "breakEnd": "Terminar",
+      "breakEndAria": "Terminar a pausa de {{domain}}",
+      "breakRemove": "Remover",
+      "breakRemoveAria": "Remover a pausa de {{domain}}",
+      "onBreak": "Em pausa"
+    }
+  },
+  "id": {
+    "life": {
+      "breaks": "Jeda",
+      "breaksSub": "Hari jeda tidak dihitung untuk bidang itu. Minggu yang seluruhnya jeda tidak dimasukkan ke Skor Hidup kamu.",
+      "breakAdd": "Tambah jeda",
+      "breakAddAria": "Tambah jeda untuk {{domain}}",
+      "breakFrom": "Dari",
+      "breakTo": "Sampai",
+      "breakUntil": "Jeda sampai {{date}}",
+      "breakPlanned": "Jeda {{from}} – {{to}}",
+      "breakEnd": "Akhiri",
+      "breakEndAria": "Akhiri jeda {{domain}}",
+      "breakRemove": "Hapus",
+      "breakRemoveAria": "Hapus jeda {{domain}}",
+      "onBreak": "Sedang jeda"
+    }
+  },
+  "hi": {
+    "life": {
+      "breaks": "ब्रेक",
+      "breaksSub": "ब्रेक के दिन उस क्षेत्र में नहीं गिने जाते। पूरा हफ़्ता ब्रेक पर हो तो वह क्षेत्र आपके लाइफ़ स्कोर से बाहर रहता है।",
+      "breakAdd": "ब्रेक जोड़ें",
+      "breakAddAria": "{{domain}} के लिए ब्रेक जोड़ें",
+      "breakFrom": "से",
+      "breakTo": "तक",
+      "breakUntil": "{{date}} तक ब्रेक पर",
+      "breakPlanned": "ब्रेक {{from}} – {{to}}",
+      "breakEnd": "समाप्त करें",
+      "breakEndAria": "{{domain}} का ब्रेक समाप्त करें",
+      "breakRemove": "हटाएँ",
+      "breakRemoveAria": "{{domain}} का ब्रेक हटाएँ",
+      "onBreak": "ब्रेक पर"
+    }
+  },
+  "zh": {
+    "life": {
+      "breaks": "休息期",
+      "breaksSub": "休息期内的日子不计入该领域。整周都在休息期时，该领域不计入你的生活评分。",
+      "breakAdd": "添加休息期",
+      "breakAddAria": "为{{domain}}添加休息期",
+      "breakFrom": "开始",
+      "breakTo": "结束",
+      "breakUntil": "休息至 {{date}}",
+      "breakPlanned": "休息期 {{from}} – {{to}}",
+      "breakEnd": "结束",
+      "breakEndAria": "结束{{domain}}的休息期",
+      "breakRemove": "删除",
+      "breakRemoveAria": "删除{{domain}}的休息期",
+      "onBreak": "休息中"
+    }
+  },
+  "ar": {
+    "life": {
+      "breaks": "الإجازات",
+      "breaksSub": "أيام الإجازة لا تُحتسب لذلك المجال. الأسبوع الذي يكون كله إجازة يُستبعد فيه المجال من مؤشر الحياة.",
+      "breakAdd": "إضافة إجازة",
+      "breakAddAria": "إضافة إجازة لـ {{domain}}",
+      "breakFrom": "من",
+      "breakTo": "إلى",
+      "breakUntil": "في إجازة حتى {{date}}",
+      "breakPlanned": "إجازة {{from}} – {{to}}",
+      "breakEnd": "إنهاء",
+      "breakEndAria": "إنهاء إجازة {{domain}}",
+      "breakRemove": "حذف",
+      "breakRemoveAria": "حذف إجازة {{domain}}",
+      "onBreak": "في إجازة"
+    }
+  }
+}

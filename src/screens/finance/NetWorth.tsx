@@ -14,7 +14,7 @@
 
 import { useMemo, useState } from 'react';
 import { currencyOptions, formatMoney } from '../../lib/currencies';
-import { formatLocale, localDateKey } from '../../utils/formatters';
+import { formatLocale, localDateKey, formatNumber } from '../../utils/formatters';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import AppHeader from '../../components/AppHeader';
@@ -496,7 +496,7 @@ export default function NetWorth() {
           <div className="flex items-baseline justify-between mb-1">
             <span className="font-heading font-bold text-xl tracking-tight">
               {runwayMonths > 0 && isFinite(runwayMonths)
-                ? t('fin.nw.months', { n: runwayMonths.toFixed(1) })
+                ? t('fin.nw.months', { n: formatNumber(runwayMonths, 1) })
                 : '—'}
             </span>
             <span className="text-xs text-text-muted">

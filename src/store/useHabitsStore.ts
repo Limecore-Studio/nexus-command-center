@@ -35,7 +35,10 @@ import { generateId } from '../utils/uuid';
 import { enqueue } from '../db/syncQueue';
 import type { Habit, HabitCompletion } from '../types/habits';
 import { computeStreak, dateKey, type StreakResult } from '../lib/habitStreaks';
-import { scheduleHabitReminder, fireHabitMilestone, reconcileHabitReminders } from '../lib/habitReminders';
+// v1.24 (NCC#375): the reminder scheduler loads on its first use. Every call
+// below is fire-and-forget, and calls still run in the order they were made
+// (each waits on the same import), so only its ~3.7 KB leave the startup chunk.
+const reminders = () => import('../lib/habitReminders');
 import { STREAK_MILESTONES } from '../lib/habitMessages';
 import { useSettingsStore } from './useSettingsStore';
 
@@ -120,7 +123,7 @@ export const useHabitsStore = create<HabitsStore>((set, get) => ({
     // (NCC#178): first, before anything can re-arm (the master-switch
     // subscription does on `loaded`): reconcile assigns the slots, all habits
     // at once, and the re-arms queue behind it.
-    void reconcileHabitReminders(sorted);
+    void reminders().then((r) => r.reconcileHabitReminders(sorted));
     set({ habits: sorted, completions, loaded: true });
 
     // Re-arm reminders on cold start with the current streak so copy + the
@@ -142,12 +145,13 @@ export const useHabitsStore = create<HabitsStore>((set, get) => ({
     if (!habit || !habit.reminderTime || habit.archivedAt) return;
     const rows = get().completions.filter((c) => c.habitId === habitId);
     const st = computeStreak(habit, rows);
-    void scheduleHabitReminder(habit, st.current, st.todayHit);
+    void reminders().then((r) => r.scheduleHabitReminder(habit, st.current, st.todayHit));
   },
 
   _reconcileReminders() {
     if (!get().loaded) return;
-    void reconcileHabitReminders(get().habits);
+    const habits = get().habits;
+    void reminders().then((r) => r.reconcileHabitReminders(habits));
   },
 
   // Fire a one-off celebration if the habit's streak just landed on a
@@ -158,7 +162,7 @@ export const useHabitsStore = create<HabitsStore>((set, get) => ({
     const rows = get().completions.filter((c) => c.habitId === habitId);
     const st = computeStreak(habit, rows);
     if ((STREAK_MILESTONES as readonly number[]).includes(st.current)) {
-      void fireHabitMilestone(habit, st.current);
+      void reminders().then((r) => r.fireHabitMilestone(habit, st.current));
     }
   },
 
@@ -181,7 +185,7 @@ export const useHabitsStore = create<HabitsStore>((set, get) => ({
     await db.habits.add(habit);
     await enqueue('habit', habit.id, 'insert', habit);
     set({ habits: sortHabits([...get().habits, habit]) });
-    if (habit.reminderTime) void scheduleHabitReminder(habit);
+    if (habit.reminderTime) void reminders().then((r) => r.scheduleHabitReminder(habit));
     return habit;
   },
 

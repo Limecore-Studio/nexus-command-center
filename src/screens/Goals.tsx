@@ -32,7 +32,7 @@ import {
 import Glyph from '../components/Glyph';
 // v1.18.1 (NCC#144): typed amounts accept a decimal comma.
 import { numberInput } from '@/lib/numberInput';
-import { localDateKey } from '@/utils/formatters';
+import { localDateKey, formatPercent } from '@/utils/formatters';
 
 export default function Goals() {
   const { t } = useTranslation();
@@ -224,7 +224,7 @@ function GoalRow({
               label={paceText ?? t('goals.noDeadline')}
             />
             <span className="text-[0.625rem] text-text-muted whitespace-nowrap">
-              {Math.round(progress.percent)}%
+              {formatPercent(Math.round(progress.percent), 0)}
             </span>
           </div>
           <div className="flex items-center justify-between text-[0.625rem] text-text-muted mt-1">

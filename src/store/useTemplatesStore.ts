@@ -8,7 +8,6 @@
 // the source data (Dexie) is already persistent.
 
 import { create } from 'zustand';
-import { detectAllTemplates } from '../lib/templates';
 import type {
   QuickTemplates,
   TransactionTemplate,
@@ -36,6 +35,11 @@ export const useTemplatesStore = create<TemplatesStore>((set) => ({
   async refresh() {
     set({ loading: true });
     try {
+      // v1.24 (NCC#393): the detector loads on the first refresh, which runs
+      // after the first frame (AppShell's cold-start effect), so its ~3 KB
+      // stay out of the startup chunk. That paid for the safe-area and
+      // money-tile fixes and leaves room for the v1.24 startup changes.
+      const { detectAllTemplates } = await import('../lib/templates');
       const result = await detectAllTemplates();
       set({
         transactions: result.transactions,

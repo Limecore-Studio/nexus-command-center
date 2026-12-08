@@ -25,7 +25,7 @@ import { useFinanceStore } from '../store/useFinanceStore';
 import { useFitnessStore } from '../store/useFitnessStore';
 import { useBodyMetricsStore } from '../store/useBodyMetricsStore';
 import { bodySummary } from '../lib/bodyScale';
-import { formatShortDate } from '../utils/formatters';
+import { formatShortDate, formatNumber, formatPercent } from '../utils/formatters';
 import { useStudiesStore } from '../store/useStudiesStore';
 import { useHabitsStore } from '../store/useHabitsStore';
 import { useGoalsStore } from '../store/useGoalsStore';
@@ -56,14 +56,19 @@ import {
   STUDY_TARGET_STEP_MINUTES,
   MIN_WEEKLY_WORKOUT_TARGET,
   MAX_WEEKLY_WORKOUT_TARGET,
+  BREAK_DOMAINS,
+  type BreakDomain,
   type DomainKey,
 } from '../lib/lifeProfile';
+import { breakFor } from '../lib/lifeBreaks';
 import { dateKey } from '../lib/habitStreaks';
 import HabitsDashboardStrip from '../components/HabitsDashboardStrip';
+import LifeBreaks from '../components/LifeBreaks';
 import { DOMAIN } from '../lib/themeColors';
 import { formatStudyDuration } from '../lib/studyDuration';
 import { withStudyTargetThisWeek } from '../lib/studyTargetEdit';
 import '../i18n/lazy/studyTarget'; // life.dur*, lifeProfile.studyTarget* (NCC#360)
+import '../i18n/lazy/lifeBreak'; // life.break*, life.onBreak (NCC#379)
 
 const TONE_BORDER: Record<Insight['tone'], string> = {
   positive: 'border-success/40',
@@ -212,7 +217,7 @@ export default function Life() {
     const study = order(w.study);
     const habitsW = order(w.habits);
     const finance = order(w.finance);
-    const pct = (v: number) => `${Math.round(v)}%`;
+    const pct = (v: number) => formatPercent(Math.round(v), 0);
     return {
       weekStarts: lifeScores.map((s) => s.weekStart),
       series: [
@@ -267,7 +272,8 @@ export default function Life() {
   const ringSegments: RingSegment[] = useMemo(
     () =>
       domains
-        .filter((k) => thisWeek?.measured[k])
+        // v1.24 (NCC#379): a domain on break is out of the composite, so out of the ring.
+        .filter((k) => thisWeek?.measured[k] && !thisWeek?.onBreak?.[k])
         .map((k) => ({
           key: k,
           score: thisWeek ? thisWeek[DOMAIN_SUBSCORE[k]] : 0,
@@ -300,25 +306,40 @@ export default function Life() {
             <div className="panel p-4 flex flex-col items-center">
               <LifeScoreRing segments={ringSegments} size={200}>
                 <div className="flex flex-col items-center leading-none">
-                  <span className="font-heading text-5xl font-bold">{thisWeek.score}</span>
+                  {/* v1.24 (NCC#379): every counted domain on break leaves nothing
+                      to score; a 0 would read as a failed week. */}
+                  {ringSegments.length === 0 && thisWeek.onBreak ? (
+                    <span className="font-heading text-5xl font-bold text-text-faint" aria-label={t('life.onBreak')}>‖</span>
+                  ) : (
+                    <span className="font-heading text-5xl font-bold">{thisWeek.score}</span>
+                  )}
                   <span className="text-[0.625rem] uppercase tracking-wider text-text-muted mt-1">{t('domains.lifeScore')}</span>
                 </div>
               </LifeScoreRing>
               <div className="grid grid-cols-2 gap-2 w-full mt-4">
                 {domains.map((k) => {
                   const measured = thisWeek.measured[k];
+                  // v1.24 (NCC#379): out of this week's score on a break.
+                  const breakEnd = thisWeek.onBreak?.[k] && (BREAK_DOMAINS as readonly string[]).includes(k)
+                    ? breakFor(profile, k as BreakDomain, dateKey(new Date()))?.to
+                    : undefined;
                   return (
                     <DomainCard
                       key={k}
                       domain={k}
                       score={thisWeek[DOMAIN_SUBSCORE[k]]}
                       measured={measured}
+                      onBreak={thisWeek.onBreak?.[k] === true}
                       sub={
-                        !measured
+                        thisWeek.onBreak?.[k]
+                          ? breakEnd
+                            ? t('life.breakUntil', { date: formatShortDate(breakEnd) })
+                            : t('life.onBreak')
+                          : !measured
                           ? t('life.notCountedYet')
                           : k === 'work'
                             ? workStats.daysLoggedThisWeek > 0
-                              ? t('life.avgRating', { avg: workStats.weeklyRatingAvg.toFixed(1), count: workStats.daysLoggedThisWeek, unit: workStats.daysLoggedThisWeek === 1 ? t('life.day') : t('life.days') })
+                              ? t('life.avgRating', { avg: formatNumber(workStats.weeklyRatingAvg, 1), count: workStats.daysLoggedThisWeek, unit: workStats.daysLoggedThisWeek === 1 ? t('life.day') : t('life.days') })
                               : t('life.noRatingsYet')
                             : k === 'studies'
                               ? t('life.studyOfTarget', {
@@ -411,6 +432,9 @@ export default function Life() {
                   </div>
                 </div>
               )}
+
+              {/* v1.24 (NCC#379): breaks, next to the targets they suspend. */}
+              <LifeBreaks profile={profile} domains={domains} onChange={(next) => void setProfile(next)} />
             </div>
           )}
         </section>
@@ -551,18 +575,30 @@ export default function Life() {
   );
 }
 
-function DomainCard({ domain, score, sub, measured = true }: { domain: DomainKey; score: number; sub?: string; measured?: boolean }) {
+function DomainCard({ domain, score, sub, measured = true, onBreak = false }: { domain: DomainKey; score: number; sub?: string; measured?: boolean; onBreak?: boolean }) {
   const { t } = useTranslation();
   // The work tile used to get a pink wash on top of its pink domain dot, which
   // said the same thing twice and put a sixth surface colour on the screen.
   // The dot carries domain identity; the tile is just a panel.
   return (
-    <div className={`panel p-3 ${measured ? '' : 'opacity-60'}`}>
+    <div className={`panel p-3 ${measured && !onBreak ? '' : 'opacity-60'}`}>
       <div className="flex items-center gap-1.5">
-        <span aria-hidden className="w-2 h-2 rounded-full" style={{ background: measured ? DOMAIN_COLOR[domain] : 'rgba(169,174,180,0.4)' }} />
+        {/* v1.24 (NCC#379): on break the dot is hollow, its colour kept. */}
+        <span
+          aria-hidden
+          className="w-2 h-2 rounded-full border"
+          style={
+            onBreak
+              ? { borderColor: DOMAIN_COLOR[domain] }
+              : { background: measured ? DOMAIN_COLOR[domain] : 'rgba(169,174,180,0.4)', borderColor: 'transparent' }
+          }
+        />
         <div className="sec">{t(`domains.${domain}`)}</div>
       </div>
-      <div className="readout mt-1 text-xl">{measured ? score : '—'}</div>
+      {/* A paused instrument: the pause mark stands where the reading would. */}
+      <div className="readout mt-1 text-xl" aria-label={onBreak ? t('life.onBreak') : undefined}>
+        {onBreak ? <span className="text-text-faint">‖</span> : measured ? score : '—'}
+      </div>
       {sub && <div className="text-[0.625rem] text-text-muted mt-0.5">{sub}</div>}
     </div>
   );

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 interface StatCardProps {
   value: string | number;
   label: string;
@@ -31,7 +31,13 @@ const toneClass: Record<string, string> = {
 export default function StatCard({ value, label, sub, highlight, tone = 'default', action }: StatCardProps) {
   return (
     <div className="stat-box">
-      <div className={`readout readout-lg ${highlight ? 'readout-live' : ''}`}>{value}</div>
+      {/* NCC#393: sized to fit the box (index.css .readout-fit). */}
+      <div
+        className={`readout readout-lg readout-fit ${highlight ? 'readout-live' : ''}`}
+        style={{ '--chars': String(value).length } as CSSProperties}
+      >
+        {value}
+      </div>
       <div className="sec mt-1.5">{label}</div>
       {sub && <div className={`text-[0.625rem] mt-0.5 ${toneClass[tone]}`}>{sub}</div>}
       {action && <div className="mt-1.5">{action}</div>}

@@ -33,7 +33,7 @@ import { useSettingsStore } from '../store/useSettingsStore';
 import { computeGoalProgress } from '../lib/goals';
 import { useGoalDataSources } from '../lib/useGoalDataSources';
 import { buildWeeklyReview } from '../lib/weeklyReview';
-import { formatCurrency, isOverdue, isToday, localDateKey, parseDateLocal } from '../utils/formatters';
+import { formatCurrency, isOverdue, isToday, localDateKey, parseDateLocal, formatNumber, formatPercent } from '../utils/formatters';
 import { postedToday } from '../lib/postedToday';
 // v1.22 (NCC#294): loaded only on a day something was posted.
 const PostedTodayCard = lazy(() => import('../components/PostedTodayCard'));
@@ -128,7 +128,7 @@ export default function Dashboard() {
   // v1.22 (NCC#262): no grades yet is no GPA, not 0.00.
   const gpa = liveGpa(studies);
   const gpaDelta = studies && gpa != null && previousGpa != null
-    ? `${gpa - previousGpa >= 0 ? '↑' : '↓'} ${Math.abs(gpa - previousGpa).toFixed(2)} ${t('dash.pts')}`
+    ? `${gpa - previousGpa >= 0 ? '↑' : '↓'} ${formatNumber(Math.abs(gpa - previousGpa), 2)} ${t('dash.pts')}`
     : studies ? t('dash.coursesCount', { count: studyCourses.length }) : t('dash.noImports');
 
   // Same inputs and the same computeGoalProgress the Goals screen uses, so a
@@ -153,7 +153,7 @@ export default function Dashboard() {
   );
 
   // v1.19 (NCC#213): ≈ when a subject is between two report grades, as StudyDesk.
-  const gpaDisplay = studies && gpa != null ? (studies.gpaProjection ? '≈' : '') + gpa.toFixed(2) + scaleSuffix(gradeScale) : '—';
+  const gpaDisplay = studies && gpa != null ? (studies.gpaProjection ? '≈' : '') + formatNumber(gpa, 2) + scaleSuffix(gradeScale) : '—';
 
   return (
     <>
@@ -285,7 +285,7 @@ export default function Dashboard() {
                 label={t('dash.budgetUsed')}
                 value={monthExpenses}
                 max={monthBudget || 1}
-                format={(v, m) => `${Math.round((v / m) * 100)}%`}
+                format={(v, m) => formatPercent(Math.round((v / m) * 100), 0)}
               />
             ) : (
               <Empty msg={t('dash.noBudgetsYet')} />
@@ -293,7 +293,7 @@ export default function Dashboard() {
             {stockQuotes[0] ? (
               <ListRow
                 label={`${stockQuotes[0].ticker} ${stockQuotes[0].cached ? t('dash.cached') : ''}`}
-                value={`$${stockQuotes[0].quote.c.toFixed(2)}`}
+                value={formatCurrency(stockQuotes[0].quote.c, 'USD')}
               />
             ) : (
               <Empty msg={t('dash.noHoldings')} />
@@ -350,7 +350,7 @@ export default function Dashboard() {
           >
             {activeGoals.length > 0 ? (
               activeGoals.slice(0, 2).map(({ goal, pct }) => (
-                <ListRow key={goal.id} label={goal.title} value={`${pct}%`} />
+                <ListRow key={goal.id} label={goal.title} value={formatPercent(pct, 0)} />
               ))
             ) : (
               <>

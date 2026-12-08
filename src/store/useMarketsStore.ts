@@ -171,6 +171,12 @@ export const useMarketsStore = create<MarketsState>((set, get) => ({
     }
     set({ isLoading: true, error: null });
 
+    // v1.24 (NCC#411): how many quotes came from the network this refresh. A
+    // quote served from the cache after a failed fetch still fills its row,
+    // but must not make the whole refresh look live: that showed "Updated just
+    // now" over yesterday's prices and then blocked a retry for FRESH_MS.
+    let liveQuotes = 0;
+
     // Helper: one row = quote + sparkline. Returns null on failure so the row
     // is simply omitted rather than crashing the whole refresh.
     const loadQuote = async (ticker: string) => {
@@ -179,6 +185,7 @@ export const useMarketsStore = create<MarketsState>((set, get) => ({
         getYahooSparkline(ticker, { force: opts.force }).catch(() => null),
       ]);
       if (!q) return null;
+      if (!q.stale) liveQuotes++;
       return { quote: q.quote, currency: q.currency, spark: spark ?? [] };
     };
 
@@ -228,6 +235,12 @@ export const useMarketsStore = create<MarketsState>((set, get) => ({
         indices.length || fxRates.length || commodities.length || macroRates.length ||
         sentiment.vix != null || sentiment.fearGreed != null;
 
+      // Live = something came from the network: a quote that was not a cache
+      // fallback, an ECB / New York Fed rate (no cache), or Fear & Greed (no
+      // cache). us10y is left out: it is built from cached Yahoo series.
+      const live =
+        liveQuotes > 0 || macroRates.some((r) => r.key !== 'us10y') || sentiment.fearGreed != null;
+
       set({
         indices,
         fxRates,
@@ -235,8 +248,8 @@ export const useMarketsStore = create<MarketsState>((set, get) => ({
         macroRates,
         sentiment,
         isLoading: false,
-        lastFetched: gotAnything ? Date.now() : get().lastFetched,
-        stale: !gotAnything,
+        lastFetched: live ? Date.now() : get().lastFetched,
+        stale: !live,
         error: gotAnything ? null : 'Could not reach market data sources',
       });
     } catch (e) {

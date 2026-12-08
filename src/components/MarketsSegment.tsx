@@ -4,7 +4,7 @@
 // refresh and a stale indicator when a refresh falls back to cached data.
 
 import { useEffect } from 'react';
-import { formatLocale } from '../utils/formatters';
+import { formatLocale, formatPercent } from '../utils/formatters';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import SparkLine from './SparkLine';
@@ -259,7 +259,7 @@ function RateRow({ rate }: { rate: MacroRate }) {
         {rate.spark.length >= 2 ? <SparkLine data={rate.spark} height={20} trend="flat" /> : <div className="h-5" />}
       </div>
       <div className="w-16 flex-shrink-0 text-end leading-tight">
-        <div className="text-xs font-heading font-semibold tabular-nums">{fmtNum(rate.value)}%</div>
+        <div className="text-xs font-heading font-semibold tabular-nums">{formatPercent(rate.value, 2)}</div>
         <div
           className="text-[0.625rem] font-heading tabular-nums text-text-muted whitespace-nowrap"
           aria-label={c == null ? undefined : t('markets.rate.changeAria', { change: fmtSigned(c) })}
@@ -284,7 +284,7 @@ function ChangePill({ change }: { change: number }) {
   return (
     <span className={`text-[0.6875rem] font-heading whitespace-nowrap w-16 text-end ${tone}`}>
       {change > 0 && !flat ? '+' : ''}
-      {change.toFixed(2)}% {arrow}
+      {formatPercent(change, 2)} {arrow}
     </span>
   );
 }

@@ -15,6 +15,7 @@
 import { useTranslation } from 'react-i18next';
 import Meter from './Meter';
 import type { PortfolioSnapshot } from '../types/finance';
+import { formatNumber, formatPercent } from '../utils/formatters';
 
 type Fmt = (amount: number, currency: string) => string;
 
@@ -50,7 +51,7 @@ export function RackMasterBus({ total, dayChange, dayPct, snapshots, baseCurrenc
       <div className="flex items-center justify-between gap-2">
         <span className="sec min-w-0 truncate">{t('rack.master')}</span>
         <span className={`font-mono text-xs tabular-nums flex-shrink-0 ${up ? 'text-success' : 'text-danger'}`}>
-          {up ? '+' : '−'}{Math.abs(dayPct).toFixed(2)}%
+          {up ? '+' : '−'}{formatPercent(Math.abs(dayPct), 2)}
         </span>
       </div>
       <div className="mt-2 p-2" style={{ background: 'var(--meter-face)' }}>
@@ -90,7 +91,7 @@ export function RackMasterBus({ total, dayChange, dayPct, snapshots, baseCurrenc
             <div className="sec text-[0.625rem] truncate">{t('fin.port.totalPL')}</div>
             <div className={`font-mono tabular-nums break-words ${pl >= 0 ? 'text-success' : 'text-danger'}`}>
               {pl >= 0 ? '+' : '−'}{fmt(Math.abs(pl), baseCurrency)}
-              {plPct != null && ` (${pl >= 0 ? '+' : ''}${plPct.toFixed(1)}%)`}
+              {plPct != null && ` (${pl >= 0 ? '+' : ''}${formatPercent(plPct, 1)})`}
             </div>
           </div>
         </div>
@@ -153,12 +154,12 @@ export function RackAllocation({ rows, total, positionsValue, baseCurrency, fmt 
                 peak={equal}
                 peakTone="ok"
                 height={14}
-                label={t('rack.weightAria', { ticker: r.ticker, pct: weight.toFixed(1) })}
+                label={t('rack.weightAria', { ticker: r.ticker, pct: formatNumber(weight, 1) })}
               />
               <span className="w-20 flex-shrink-0 text-end font-mono tabular-nums leading-tight">
                 <span className="block text-[0.6875rem]">{fmt(r.value, baseCurrency)}</span>
                 <span className={`block text-[0.5625rem] ${tone}`}>
-                  {r.dayPct >= 0 ? '+' : '−'}{Math.abs(r.dayPct).toFixed(1)}%
+                  {r.dayPct >= 0 ? '+' : '−'}{formatPercent(Math.abs(r.dayPct), 1)}
                 </span>
               </span>
             </button>

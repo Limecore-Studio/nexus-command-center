@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useConfirm } from '../components/ConfirmDialog';
 import { currencyOptions } from '../lib/currencies';
-import { formatLocale } from '../utils/formatters';
+import { formatLocale, formatPercent } from '../utils/formatters';
 import { createPortal } from 'react-dom';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -738,7 +738,7 @@ export default function Settings() {
               <div className="text-sm">{t(`lifeProfile.${lifeProfile.preset}`)}</div>
               <div className="text-[0.625rem] text-text-muted truncate">
                 {enabledDomains(lifeProfile)
-                  .map((k) => `${t(`domains.${k}`)} ${lifeProfile.domains[k]}%`)
+                  .map((k) => `${t(`domains.${k}`)} ${formatPercent(lifeProfile.domains[k], 0)}`)
                   .join(' · ')}
               </div>
             </div>
@@ -784,7 +784,7 @@ export default function Settings() {
                     Aa
                   </span>
                   <span className="text-[0.625rem] uppercase tracking-wider">
-                    {s === 'auto' ? t('settings.textAuto') : `${Math.round(Number(s) * 100)}%`}
+                    {s === 'auto' ? t('settings.textAuto') : formatPercent(Math.round(Number(s) * 100), 0)}
                   </span>
                 </button>
               );

@@ -8,7 +8,7 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import '../i18n/lazy/portfolio'; // fin.pfInsights.* (NCC#355, loaded with this card)
 import { formatMoney } from '../lib/currencies';
-import { formatLocale } from '../utils/formatters';
+import { formatLocale, formatNumber } from '../utils/formatters';
 import { useFinanceStore } from '../store/useFinanceStore';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { holdingValueBase } from '../lib/positionValue';
@@ -132,7 +132,7 @@ export default function InsightsCard() {
         tone: topMover.pct >= 0 ? 'good' : 'warn',
         text: t('fin.pfInsights.mover', {
           ticker: topMover.ticker.toUpperCase(),
-          change: `${topMover.pct >= 0 ? '+' : ''}${topMover.pct.toFixed(1)}`,
+          change: `${topMover.pct >= 0 ? '+' : ''}${formatNumber(topMover.pct, 1)}`,
         }),
       });
     }

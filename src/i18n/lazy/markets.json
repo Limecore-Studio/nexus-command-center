@@ -17,6 +17,41 @@
         "changeAria": "{{change}} percentage points in a month",
         "source": "1-month change. Sources: ECB (Euribor as monthly averages), New York Fed, Yahoo Finance."
       },
+      "sectors": {
+        "title": "Sectors",
+        "us": "US",
+        "eu": "Europe",
+        "d1": "1D",
+        "m1": "1M",
+        "ytd": "YTD",
+        "regionAria": "Region",
+        "periodAria": "Period",
+        "empty": "Sector data isn't available right now.",
+        "tileAria": "{{sector}}: {{change}}",
+        "source_us": "SPDR sector ETFs, daily closes. Source: Yahoo Finance.",
+        "source_eu": "iShares STOXX Europe 600 sector ETFs, daily closes; where STOXX sectors differ the nearest stands in (financials = banks). Source: Yahoo Finance.",
+        "name": {
+          "tech": "Technology",
+          "financials": "Financials",
+          "health": "Health care",
+          "discretionary": "Discretionary",
+          "staples": "Staples",
+          "energy": "Energy",
+          "industrials": "Industrials",
+          "materials": "Materials",
+          "utilities": "Utilities",
+          "realEstate": "Real estate",
+          "communication": "Communication"
+        }
+      },
+      "assets": {
+        "title": "Commodities & assets",
+        "brent": "Brent crude",
+        "gold": "Gold",
+        "silver": "Silver",
+        "euroBonds": "Euro govt bonds",
+        "reit": "Global real estate"
+      },
       "event": {
         "ecb_EU": "ECB rate decision",
         "cpi_EU": "Euro area CPI flash",
@@ -43,6 +78,41 @@
         "pp": "%-yks.",
         "changeAria": "{{change}} prosenttiyksikköä kuukaudessa",
         "source": "Muutos kuukaudessa. Lähteet: EKP (Euribor kuukausikeskiarvoina), New Yorkin Fed, Yahoo Finance."
+      },
+      "sectors": {
+        "title": "Toimialat",
+        "us": "USA",
+        "eu": "Eurooppa",
+        "d1": "1 pv",
+        "m1": "1 kk",
+        "ytd": "V. alusta",
+        "regionAria": "Alue",
+        "periodAria": "Ajanjakso",
+        "empty": "Toimialatietoja ei ole juuri nyt saatavilla.",
+        "tileAria": "{{sector}}: {{change}}",
+        "source_us": "SPDR-toimiala-ETF:t, päivän päätöskurssit. Lähde: Yahoo Finance.",
+        "source_eu": "iShares STOXX Europe 600 -toimiala-ETF:t, päivän päätöskurssit; jos STOXX-toimiala poikkeaa, käytetään lähintä (rahoitus = pankit). Lähde: Yahoo Finance.",
+        "name": {
+          "tech": "Teknologia",
+          "financials": "Rahoitus",
+          "health": "Terveydenhuolto",
+          "discretionary": "Syklinen kulutus",
+          "staples": "Päivittäistavarat",
+          "energy": "Energia",
+          "industrials": "Teollisuus",
+          "materials": "Materiaalit",
+          "utilities": "Yhdyskuntapalvelut",
+          "realEstate": "Kiinteistöt",
+          "communication": "Viestintä"
+        }
+      },
+      "assets": {
+        "title": "Raaka-aineet ja omaisuuslajit",
+        "brent": "Brent-raakaöljy",
+        "gold": "Kulta",
+        "silver": "Hopea",
+        "euroBonds": "Euroalueen valtionlainat",
+        "reit": "Kiinteistöt maailmalla"
       },
       "event": {
         "ecb_EU": "EKP:n korkopäätös",
@@ -71,6 +141,41 @@
         "changeAria": "{{change}} Prozentpunkte in einem Monat",
         "source": "Veränderung über 1 Monat. Quellen: EZB (Euribor als Monatsdurchschnitt), New York Fed, Yahoo Finance."
       },
+      "sectors": {
+        "title": "Sektoren",
+        "us": "USA",
+        "eu": "Europa",
+        "d1": "1 Tag",
+        "m1": "1 Monat",
+        "ytd": "YTD",
+        "regionAria": "Region",
+        "periodAria": "Zeitraum",
+        "empty": "Sektordaten sind gerade nicht verfügbar.",
+        "tileAria": "{{sector}}: {{change}}",
+        "source_us": "SPDR-Sektor-ETFs, Tagesschlusskurse. Quelle: Yahoo Finance.",
+        "source_eu": "iShares-STOXX-Europe-600-Sektor-ETFs, Tagesschlusskurse; wo STOXX-Sektoren abweichen, steht der nächste (Finanzen = Banken). Quelle: Yahoo Finance.",
+        "name": {
+          "tech": "Technologie",
+          "financials": "Finanzen",
+          "health": "Gesundheit",
+          "discretionary": "Zyklischer Konsum",
+          "staples": "Basiskonsum",
+          "energy": "Energie",
+          "industrials": "Industrie",
+          "materials": "Grundstoffe",
+          "utilities": "Versorger",
+          "realEstate": "Immobilien",
+          "communication": "Kommunikation"
+        }
+      },
+      "assets": {
+        "title": "Rohstoffe & Anlageklassen",
+        "brent": "Brent-Rohöl",
+        "gold": "Gold",
+        "silver": "Silber",
+        "euroBonds": "Euro-Staatsanleihen",
+        "reit": "Immobilien weltweit"
+      },
       "event": {
         "ecb_EU": "EZB-Zinsentscheid",
         "cpi_EU": "Euroraum-VPI (Schnellschätzung)",
@@ -97,6 +202,41 @@
         "pp": "pp",
         "changeAria": "{{change}} puntos porcentuales en un mes",
         "source": "Cambio en 1 mes. Fuentes: BCE (Euríbor como media mensual), Fed de Nueva York, Yahoo Finance."
+      },
+      "sectors": {
+        "title": "Sectores",
+        "us": "EE. UU.",
+        "eu": "Europa",
+        "d1": "1 día",
+        "m1": "1 mes",
+        "ytd": "YTD",
+        "regionAria": "Región",
+        "periodAria": "Periodo",
+        "empty": "Los datos de sectores no están disponibles ahora.",
+        "tileAria": "{{sector}}: {{change}}",
+        "source_us": "ETF sectoriales SPDR, cierres diarios. Fuente: Yahoo Finance.",
+        "source_eu": "ETF sectoriales iShares STOXX Europe 600, cierres diarios; donde los sectores STOXX difieren se usa el más cercano (finanzas = bancos). Fuente: Yahoo Finance.",
+        "name": {
+          "tech": "Tecnología",
+          "financials": "Finanzas",
+          "health": "Salud",
+          "discretionary": "Consumo cíclico",
+          "staples": "Consumo básico",
+          "energy": "Energía",
+          "industrials": "Industria",
+          "materials": "Materiales",
+          "utilities": "Servicios públicos",
+          "realEstate": "Inmobiliario",
+          "communication": "Comunicación"
+        }
+      },
+      "assets": {
+        "title": "Materias primas y activos",
+        "brent": "Petróleo Brent",
+        "gold": "Oro",
+        "silver": "Plata",
+        "euroBonds": "Bonos del Estado (euro)",
+        "reit": "Inmobiliario global"
       },
       "event": {
         "ecb_EU": "Decisión de tipos del BCE",
@@ -125,6 +265,41 @@
         "changeAria": "{{change}} points de pourcentage en un mois",
         "source": "Variation sur 1 mois. Sources : BCE (Euribor en moyennes mensuelles), Fed de New York, Yahoo Finance."
       },
+      "sectors": {
+        "title": "Secteurs",
+        "us": "États-Unis",
+        "eu": "Europe",
+        "d1": "1 j",
+        "m1": "1 mois",
+        "ytd": "YTD",
+        "regionAria": "Région",
+        "periodAria": "Période",
+        "empty": "Les données sectorielles sont indisponibles pour le moment.",
+        "tileAria": "{{sector}} : {{change}}",
+        "source_us": "ETF sectoriels SPDR, clôtures quotidiennes. Source : Yahoo Finance.",
+        "source_eu": "ETF sectoriels iShares STOXX Europe 600, clôtures quotidiennes ; quand les secteurs STOXX diffèrent, le plus proche est utilisé (finance = banques). Source : Yahoo Finance.",
+        "name": {
+          "tech": "Technologie",
+          "financials": "Finance",
+          "health": "Santé",
+          "discretionary": "Conso. cyclique",
+          "staples": "Conso. de base",
+          "energy": "Énergie",
+          "industrials": "Industrie",
+          "materials": "Matériaux",
+          "utilities": "Services publics",
+          "realEstate": "Immobilier",
+          "communication": "Communication"
+        }
+      },
+      "assets": {
+        "title": "Matières premières et actifs",
+        "brent": "Pétrole Brent",
+        "gold": "Or",
+        "silver": "Argent",
+        "euroBonds": "Obligations d'État (euro)",
+        "reit": "Immobilier mondial"
+      },
       "event": {
         "ecb_EU": "Décision de taux de la BCE",
         "cpi_EU": "IPC flash de la zone euro",
@@ -151,6 +326,41 @@
         "pp": "p.p.",
         "changeAria": "{{change}} pontos percentuais em um mês",
         "source": "Variação em 1 mês. Fontes: BCE (Euribor em médias mensais), Fed de Nova York, Yahoo Finance."
+      },
+      "sectors": {
+        "title": "Setores",
+        "us": "EUA",
+        "eu": "Europa",
+        "d1": "1 dia",
+        "m1": "1 mês",
+        "ytd": "YTD",
+        "regionAria": "Região",
+        "periodAria": "Período",
+        "empty": "Os dados dos setores não estão disponíveis agora.",
+        "tileAria": "{{sector}}: {{change}}",
+        "source_us": "ETFs setoriais SPDR, fechos diários. Fonte: Yahoo Finance.",
+        "source_eu": "ETFs setoriais iShares STOXX Europe 600, fechos diários; onde os setores STOXX diferem usa-se o mais próximo (financeiro = bancos). Fonte: Yahoo Finance.",
+        "name": {
+          "tech": "Tecnologia",
+          "financials": "Financeiro",
+          "health": "Saúde",
+          "discretionary": "Consumo cíclico",
+          "staples": "Consumo básico",
+          "energy": "Energia",
+          "industrials": "Industrial",
+          "materials": "Materiais",
+          "utilities": "Serviços públicos",
+          "realEstate": "Imobiliário",
+          "communication": "Comunicação"
+        }
+      },
+      "assets": {
+        "title": "Matérias-primas e ativos",
+        "brent": "Petróleo Brent",
+        "gold": "Ouro",
+        "silver": "Prata",
+        "euroBonds": "Obrigações do Tesouro (euro)",
+        "reit": "Imobiliário global"
       },
       "event": {
         "ecb_EU": "Decisão de juros do BCE",
@@ -179,6 +389,41 @@
         "changeAria": "{{change}} poin persentase dalam sebulan",
         "source": "Perubahan 1 bulan. Sumber: ECB (Euribor sebagai rata-rata bulanan), Fed New York, Yahoo Finance."
       },
+      "sectors": {
+        "title": "Sektor",
+        "us": "AS",
+        "eu": "Eropa",
+        "d1": "1 hari",
+        "m1": "1 bulan",
+        "ytd": "YTD",
+        "regionAria": "Wilayah",
+        "periodAria": "Periode",
+        "empty": "Data sektor sedang tidak tersedia.",
+        "tileAria": "{{sector}}: {{change}}",
+        "source_us": "ETF sektor SPDR, harga penutupan harian. Sumber: Yahoo Finance.",
+        "source_eu": "ETF sektor iShares STOXX Europe 600, harga penutupan harian; jika sektor STOXX berbeda, dipakai yang terdekat (keuangan = bank). Sumber: Yahoo Finance.",
+        "name": {
+          "tech": "Teknologi",
+          "financials": "Keuangan",
+          "health": "Kesehatan",
+          "discretionary": "Konsumsi siklikal",
+          "staples": "Konsumsi primer",
+          "energy": "Energi",
+          "industrials": "Industri",
+          "materials": "Bahan baku",
+          "utilities": "Utilitas",
+          "realEstate": "Properti",
+          "communication": "Komunikasi"
+        }
+      },
+      "assets": {
+        "title": "Komoditas & aset",
+        "brent": "Minyak Brent",
+        "gold": "Emas",
+        "silver": "Perak",
+        "euroBonds": "Obligasi pemerintah euro",
+        "reit": "Properti global"
+      },
       "event": {
         "ecb_EU": "Keputusan suku bunga ECB",
         "cpi_EU": "Estimasi cepat IHK zona euro",
@@ -205,6 +450,41 @@
         "pp": "pp",
         "changeAria": "एक महीने में {{change}} प्रतिशत अंक",
         "source": "1 महीने का बदलाव। स्रोत: ईसीबी (यूरिबोर मासिक औसत के रूप में), न्यूयॉर्क फ़ेड, Yahoo Finance।"
+      },
+      "sectors": {
+        "title": "सेक्टर",
+        "us": "अमेरिका",
+        "eu": "यूरोप",
+        "d1": "1 दिन",
+        "m1": "1 माह",
+        "ytd": "इस वर्ष",
+        "regionAria": "क्षेत्र",
+        "periodAria": "अवधि",
+        "empty": "सेक्टर डेटा अभी उपलब्ध नहीं है।",
+        "tileAria": "{{sector}}: {{change}}",
+        "source_us": "SPDR सेक्टर ETF, दैनिक क्लोज़। स्रोत: Yahoo Finance।",
+        "source_eu": "iShares STOXX Europe 600 सेक्टर ETF, दैनिक क्लोज़; जहाँ STOXX सेक्टर अलग है वहाँ सबसे नज़दीकी लिया गया है (वित्त = बैंक)। स्रोत: Yahoo Finance।",
+        "name": {
+          "tech": "प्रौद्योगिकी",
+          "financials": "वित्त",
+          "health": "स्वास्थ्य सेवा",
+          "discretionary": "विवेकाधीन उपभोग",
+          "staples": "आवश्यक उपभोग",
+          "energy": "ऊर्जा",
+          "industrials": "उद्योग",
+          "materials": "सामग्री",
+          "utilities": "उपयोगिताएँ",
+          "realEstate": "रियल एस्टेट",
+          "communication": "संचार"
+        }
+      },
+      "assets": {
+        "title": "कमोडिटी और एसेट",
+        "brent": "ब्रेंट कच्चा तेल",
+        "gold": "सोना",
+        "silver": "चाँदी",
+        "euroBonds": "यूरो सरकारी बॉन्ड",
+        "reit": "वैश्विक रियल एस्टेट"
       },
       "event": {
         "ecb_EU": "ECB ब्याज दर निर्णय",
@@ -233,6 +513,41 @@
         "changeAria": "一个月内变动 {{change}} 个百分点",
         "source": "1 个月变动。来源：欧央行（Euribor 为月均值）、纽约联储、Yahoo Finance。"
       },
+      "sectors": {
+        "title": "行业板块",
+        "us": "美国",
+        "eu": "欧洲",
+        "d1": "1日",
+        "m1": "1月",
+        "ytd": "年初至今",
+        "regionAria": "地区",
+        "periodAria": "周期",
+        "empty": "暂时无法获取行业数据。",
+        "tileAria": "{{sector}}：{{change}}",
+        "source_us": "SPDR 行业 ETF，每日收盘价。来源：Yahoo Finance。",
+        "source_eu": "iShares STOXX Europe 600 行业 ETF，每日收盘价；STOXX 行业不同时取最接近者（金融 = 银行）。来源：Yahoo Finance。",
+        "name": {
+          "tech": "科技",
+          "financials": "金融",
+          "health": "医疗保健",
+          "discretionary": "可选消费",
+          "staples": "必需消费",
+          "energy": "能源",
+          "industrials": "工业",
+          "materials": "原材料",
+          "utilities": "公用事业",
+          "realEstate": "房地产",
+          "communication": "通信服务"
+        }
+      },
+      "assets": {
+        "title": "大宗商品与资产",
+        "brent": "布伦特原油",
+        "gold": "黄金",
+        "silver": "白银",
+        "euroBonds": "欧元区国债",
+        "reit": "全球房地产"
+      },
       "event": {
         "ecb_EU": "欧洲央行利率决议",
         "cpi_EU": "欧元区 CPI 初值",
@@ -259,6 +574,41 @@
         "pp": "نقطة",
         "changeAria": "{{change}} نقطة مئوية خلال شهر",
         "source": "التغير خلال شهر. المصادر: البنك المركزي الأوروبي (يوريبور كمتوسطات شهرية)، الاحتياطي الفيدرالي في نيويورك، Yahoo Finance."
+      },
+      "sectors": {
+        "title": "القطاعات",
+        "us": "أمريكا",
+        "eu": "أوروبا",
+        "d1": "يوم",
+        "m1": "شهر",
+        "ytd": "منذ بداية العام",
+        "regionAria": "المنطقة",
+        "periodAria": "الفترة",
+        "empty": "بيانات القطاعات غير متاحة الآن.",
+        "tileAria": "{{sector}}: {{change}}",
+        "source_us": "صناديق SPDR القطاعية، أسعار الإغلاق اليومية. المصدر: Yahoo Finance.",
+        "source_eu": "صناديق iShares STOXX Europe 600 القطاعية، أسعار الإغلاق اليومية؛ حيث يختلف قطاع STOXX يُستخدم الأقرب (المالية = البنوك). المصدر: Yahoo Finance.",
+        "name": {
+          "tech": "التكنولوجيا",
+          "financials": "المالية",
+          "health": "الرعاية الصحية",
+          "discretionary": "السلع الكمالية",
+          "staples": "السلع الأساسية",
+          "energy": "الطاقة",
+          "industrials": "الصناعة",
+          "materials": "المواد",
+          "utilities": "المرافق",
+          "realEstate": "العقارات",
+          "communication": "الاتصالات"
+        }
+      },
+      "assets": {
+        "title": "السلع والأصول",
+        "brent": "نفط برنت",
+        "gold": "الذهب",
+        "silver": "الفضة",
+        "euroBonds": "سندات حكومية باليورو",
+        "reit": "العقارات العالمية"
       },
       "event": {
         "ecb_EU": "قرار الفائدة من البنك المركزي الأوروبي",

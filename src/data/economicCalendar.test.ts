@@ -42,7 +42,7 @@ describe('economic calendar', () => {
     for (const e of ECONOMIC_CALENDAR) {
       const [, group, leaf] = eventLabelKey(e).split('.');
       for (const lang of langs) {
-        const name = (MARKETS_STRINGS[lang].markets as Record<string, Record<string, string>>)[group]?.[leaf];
+        const name = (MARKETS_STRINGS[lang].markets as unknown as Record<string, Record<string, string>>)[group]?.[leaf];
         expect(name, `${lang} ${eventLabelKey(e)}`).toBeTruthy();
       }
     }

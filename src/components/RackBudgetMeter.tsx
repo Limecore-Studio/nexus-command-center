@@ -48,8 +48,9 @@ export default function RackBudgetMeter({ spent, limit, lastMonthSpent }: Props)
           height={11}
           label={t('rack.budgetMeterAria', { pct })}
         />
-        <div className="flex items-baseline justify-between gap-2 mt-1.5">
-          <div className="meter-readout text-xl">
+        {/* NCC#393: same wrap rule as the portfolio meter. */}
+        <div className="flex flex-wrap items-baseline justify-between gap-x-2 mt-1.5">
+          <div className="meter-readout text-xl min-w-0 [overflow-wrap:anywhere]">
             {formatCurrency(Math.max(0, limit - spent), baseCurrency)}
             <span className="meter-readout__unit">{t('rack.left')}</span>
           </div>

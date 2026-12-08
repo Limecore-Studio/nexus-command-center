@@ -54,8 +54,10 @@ export function RackMasterBus({ total, dayChange, dayPct, snapshots, baseCurrenc
         </span>
       </div>
       <div className="mt-2 p-2" style={{ background: 'var(--meter-face)' }}>
-        <div className="flex items-baseline justify-between gap-2">
-          <div className="meter-readout text-[1.4375rem]">
+        {/* NCC#393: wraps the day change under the total when both do not
+            fit (5 digits in SEK at 360 px), instead of running off the face. */}
+        <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+          <div className="meter-readout text-[1.4375rem] min-w-0 [overflow-wrap:anywhere]">
             {fmt(total, baseCurrency)}
           </div>
           <span className="meter-readout text-xs" style={{ color: up ? 'var(--meter-pos)' : 'rgb(var(--c-danger))' }}>

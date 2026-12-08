@@ -13,7 +13,7 @@ import SparkLine from './SparkLine';
 import { useSectorsStore, defaultSectorRegion } from '../store/useSectorsStore';
 import { useSettingsStore } from '../store/useSettingsStore';
 import type { SectorKey, SectorPeriod, SectorRegion, SectorRow } from '../lib/sectorPerf';
-import { formatLocale } from '../utils/formatters';
+import { formatPercent } from '../utils/formatters';
 
 const PERIODS: SectorPeriod[] = ['d1', 'm1', 'ytd'];
 const REGIONS: SectorRegion[] = ['eu', 'us'];
@@ -28,11 +28,7 @@ function tint(change: number | null, period: SectorPeriod): React.CSSProperties 
 }
 
 /** "+1.2%" / "−0.4 %" in the user's number format. */
-const signed = (n: number) =>
-  (n > 0 ? '+' : n < 0 ? '−' : '') +
-  new Intl.NumberFormat(formatLocale(), { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(
-    Math.abs(n) / 100,
-  );
+const signed = (n: number) => (n > 0 ? '+' : n < 0 ? '−' : '') + formatPercent(Math.abs(n));
 
 export default function SectorsCard() {
   const { t } = useTranslation();

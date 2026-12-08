@@ -13,6 +13,7 @@
     "check:secrets": "node scripts/check-secrets.mjs --all",
     "check:desktop-paths": "node scripts/check-desktop-paths.mjs",
     "check:assets": "node scripts/check-assets.mjs",
+    "check:export-tables": "node scripts/check-export-tables.mjs --export src/lib/dataRights.ts --tables supabase/user-tables.json",
     "build": "tsc -b && vite build",
     "test": "vitest run",
     "test:watch": "vitest",

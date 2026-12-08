@@ -16,6 +16,13 @@
         "pp": "pp",
         "changeAria": "{{change}} percentage points in a month",
         "source": "1-month change. Sources: ECB (Euribor as monthly averages), New York Fed, Yahoo Finance."
+      },
+      "event": {
+        "ecb_EU": "ECB rate decision",
+        "cpi_EU": "Euro area CPI flash",
+        "fomc_US": "Fed rate decision",
+        "cpi_US": "US CPI release",
+        "nfp_US": "US jobs report"
       }
     }
   },
@@ -36,6 +43,13 @@
         "pp": "%-yks.",
         "changeAria": "{{change}} prosenttiyksikköä kuukaudessa",
         "source": "Muutos kuukaudessa. Lähteet: EKP (Euribor kuukausikeskiarvoina), New Yorkin Fed, Yahoo Finance."
+      },
+      "event": {
+        "ecb_EU": "EKP:n korkopäätös",
+        "cpi_EU": "Euroalueen inflaation pikaennakko",
+        "fomc_US": "Fedin korkopäätös",
+        "cpi_US": "USA:n inflaatioluku",
+        "nfp_US": "USA:n työllisyysraportti"
       }
     }
   },
@@ -56,6 +70,13 @@
         "pp": "Pp.",
         "changeAria": "{{change}} Prozentpunkte in einem Monat",
         "source": "Veränderung über 1 Monat. Quellen: EZB (Euribor als Monatsdurchschnitt), New York Fed, Yahoo Finance."
+      },
+      "event": {
+        "ecb_EU": "EZB-Zinsentscheid",
+        "cpi_EU": "Euroraum-VPI (Schnellschätzung)",
+        "fomc_US": "Fed-Zinsentscheid",
+        "cpi_US": "US-Verbraucherpreise",
+        "nfp_US": "US-Arbeitsmarktbericht"
       }
     }
   },
@@ -76,6 +97,13 @@
         "pp": "pp",
         "changeAria": "{{change}} puntos porcentuales en un mes",
         "source": "Cambio en 1 mes. Fuentes: BCE (Euríbor como media mensual), Fed de Nueva York, Yahoo Finance."
+      },
+      "event": {
+        "ecb_EU": "Decisión de tipos del BCE",
+        "cpi_EU": "IPC adelantado de la eurozona",
+        "fomc_US": "Decisión de tipos de la Fed",
+        "cpi_US": "IPC de EE. UU.",
+        "nfp_US": "Informe de empleo de EE. UU."
       }
     }
   },
@@ -96,6 +124,13 @@
         "pp": "pt",
         "changeAria": "{{change}} points de pourcentage en un mois",
         "source": "Variation sur 1 mois. Sources : BCE (Euribor en moyennes mensuelles), Fed de New York, Yahoo Finance."
+      },
+      "event": {
+        "ecb_EU": "Décision de taux de la BCE",
+        "cpi_EU": "IPC flash de la zone euro",
+        "fomc_US": "Décision de taux de la Fed",
+        "cpi_US": "IPC américain",
+        "nfp_US": "Rapport sur l'emploi américain"
       }
     }
   },
@@ -116,6 +151,13 @@
         "pp": "p.p.",
         "changeAria": "{{change}} pontos percentuais em um mês",
         "source": "Variação em 1 mês. Fontes: BCE (Euribor em médias mensais), Fed de Nova York, Yahoo Finance."
+      },
+      "event": {
+        "ecb_EU": "Decisão de juros do BCE",
+        "cpi_EU": "IPC rápido da zona euro",
+        "fomc_US": "Decisão de juros da Fed",
+        "cpi_US": "IPC dos EUA",
+        "nfp_US": "Relatório de emprego dos EUA"
       }
     }
   },
@@ -136,6 +178,13 @@
         "pp": "poin",
         "changeAria": "{{change}} poin persentase dalam sebulan",
         "source": "Perubahan 1 bulan. Sumber: ECB (Euribor sebagai rata-rata bulanan), Fed New York, Yahoo Finance."
+      },
+      "event": {
+        "ecb_EU": "Keputusan suku bunga ECB",
+        "cpi_EU": "Estimasi cepat IHK zona euro",
+        "fomc_US": "Keputusan suku bunga Fed",
+        "cpi_US": "Rilis IHK AS",
+        "nfp_US": "Laporan tenaga kerja AS"
       }
     }
   },
@@ -156,6 +205,13 @@
         "pp": "pp",
         "changeAria": "एक महीने में {{change}} प्रतिशत अंक",
         "source": "1 महीने का बदलाव। स्रोत: ईसीबी (यूरिबोर मासिक औसत के रूप में), न्यूयॉर्क फ़ेड, Yahoo Finance।"
+      },
+      "event": {
+        "ecb_EU": "ECB ब्याज दर निर्णय",
+        "cpi_EU": "यूरो क्षेत्र CPI फ़्लैश अनुमान",
+        "fomc_US": "फ़ेड ब्याज दर निर्णय",
+        "cpi_US": "अमेरिकी CPI आँकड़े",
+        "nfp_US": "अमेरिकी रोज़गार रिपोर्ट"
       }
     }
   },
@@ -176,6 +232,13 @@
         "pp": "个百分点",
         "changeAria": "一个月内变动 {{change}} 个百分点",
         "source": "1 个月变动。来源：欧央行（Euribor 为月均值）、纽约联储、Yahoo Finance。"
+      },
+      "event": {
+        "ecb_EU": "欧洲央行利率决议",
+        "cpi_EU": "欧元区 CPI 初值",
+        "fomc_US": "美联储利率决议",
+        "cpi_US": "美国 CPI 数据",
+        "nfp_US": "美国非农就业报告"
       }
     }
   },
@@ -196,6 +259,13 @@
         "pp": "نقطة",
         "changeAria": "{{change}} نقطة مئوية خلال شهر",
         "source": "التغير خلال شهر. المصادر: البنك المركزي الأوروبي (يوريبور كمتوسطات شهرية)، الاحتياطي الفيدرالي في نيويورك، Yahoo Finance."
+      },
+      "event": {
+        "ecb_EU": "قرار الفائدة من البنك المركزي الأوروبي",
+        "cpi_EU": "التقدير الأولي لمؤشر أسعار المستهلك في منطقة اليورو",
+        "fomc_US": "قرار الفائدة من الاحتياطي الفيدرالي",
+        "cpi_US": "مؤشر أسعار المستهلك الأمريكي",
+        "nfp_US": "تقرير الوظائف الأمريكي"
       }
     }
   }

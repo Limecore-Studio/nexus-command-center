@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { ECONOMIC_CALENDAR, upcomingEvents } from './economicCalendar';
+import { ECONOMIC_CALENDAR, eventLabelKey, upcomingEvents } from './economicCalendar';
+import MARKETS_STRINGS from '../i18n/lazy/markets.json';
 
 // NCC#366: the hand-kept calendar ran out on 2026-12-17 and Markets showed
 // "No upcoming events" until someone noticed. This fails ~2 months before it
@@ -26,12 +27,24 @@ describe('economic calendar', () => {
       expect(new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10)).toBe(d);
     }
     expect([...dates].sort()).toEqual(dates);
-    const keys = ECONOMIC_CALENDAR.map((e) => `${e.date} ${e.label}`);
+    const keys = ECONOMIC_CALENDAR.map((e) => `${e.date} ${e.type} ${e.region}`);
     expect(new Set(keys).size).toBe(keys.length);
   });
 
   it('covers the turn of the year (NCC#366)', () => {
     const next = upcomingEvents(3, new Date(2026, 11, 18, 12).getTime());
     expect(next.map((e) => e.date)).toEqual(['2027-01-06', '2027-01-08', '2027-01-13']);
+  });
+
+  it('every event has a name in all 10 languages (NCC#395)', () => {
+    const langs = Object.keys(MARKETS_STRINGS) as (keyof typeof MARKETS_STRINGS)[];
+    expect(langs).toHaveLength(10);
+    for (const e of ECONOMIC_CALENDAR) {
+      const [, group, leaf] = eventLabelKey(e).split('.');
+      for (const lang of langs) {
+        const name = (MARKETS_STRINGS[lang].markets as Record<string, Record<string, string>>)[group]?.[leaf];
+        expect(name, `${lang} ${eventLabelKey(e)}`).toBeTruthy();
+      }
+    }
   });
 });

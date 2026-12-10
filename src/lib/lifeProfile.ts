@@ -332,8 +332,41 @@ export function sanitiseLifeProfile(raw: unknown): LifeProfile {
       .map((r) => ({ domain: r.domain, from: r.from, to: r.to })),
   );
 
-  const candidate: LifeProfile = { preset, domains, weeklyTargets, weeklyTargetOverrides, weeklyStudyTargets, breaks };
+  // v1.24 (NCC#412) — fields a later version adds are carried through as they
+  // are. Rebuilding from named fields only is why a v1.23 device's write
+  // erased the breaks; this way the next new field survives this version.
+  const later: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(obj)) {
+    if (!KNOWN_PROFILE_KEYS.has(k) && k !== '__proto__' && k !== 'constructor') later[k] = v;
+  }
+
+  const candidate: LifeProfile = {
+    ...later,
+    preset,
+    domains,
+    weeklyTargets,
+    weeklyTargetOverrides,
+    weeklyStudyTargets,
+    breaks,
+  };
   return validateLifeProfile(candidate).valid ? candidate : clone(STUDENT_PROFILE);
+}
+
+/** The fields this version rebuilds; anything else in the JSONB is kept as is. */
+const KNOWN_PROFILE_KEYS = new Set([
+  'preset',
+  'domains',
+  'weeklyTargets',
+  'weeklyTargetOverrides',
+  'weeklyStudyTargets',
+  'breaks',
+]);
+
+/** NCC#412 — true when a stored profile was written by a build that predates
+ *  breaks (v1.23 and older). Every v1.24+ write carries a `breaks` array,
+ *  even an empty one, so a missing key means an older writer dropped it. */
+export function writtenBeforeBreaks(raw: unknown): boolean {
+  return !!raw && typeof raw === 'object' && !Array.isArray((raw as { breaks?: unknown }).breaks);
 }
 
 /** Week-start keys are `YYYY-MM-DD`; anything else is not ours and is dropped. */

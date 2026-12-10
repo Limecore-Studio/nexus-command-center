@@ -54,7 +54,7 @@ describe('server export (limecore#88)', () => {
   it('covers the other apps and the account tables, not just feedback and error reports', () => {
     const names = SERVER_TABLES.map((t) => t.table);
     for (const t of ['notebook_entries', 'timetable_entries', 'planned_sessions', 'body_metrics', 'workout_sets',
-      'app_opens', 'audit_log', 'pending_deletions', 'profiles', 'user_preferences', 'supporter_entitlements', 'kofi_alt_emails', 'feedback', 'client_errors']) {
+      'app_opens', 'audit_log', 'pending_deletions', 'study_breaks', 'gpa_official', 'profiles', 'user_preferences', 'supporter_entitlements', 'kofi_alt_emails', 'feedback', 'client_errors']) {
       expect(names).toContain(t);
     }
     expect(names).not.toContain('ai_rate_limits');

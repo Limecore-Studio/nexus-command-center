@@ -188,6 +188,11 @@ export const SERVER_TABLES: readonly ServerTable[] = [
   { table: 'progress_counter_days' },
   { table: 'commitments' },
   { table: 'focus_timers', orderBy: ['user_id'] },
+  // v1.24, applied 2026-12-09 (StudyDesk#365 / #352): breaks and the official
+  // report-card GPA. Not yet in the vendored supabase/user-tables.json; the
+  // coverage check notes them until StudyDesk regenerates it.
+  { table: 'study_breaks' },
+  { table: 'gpa_official' },
   // LimeLog
   { table: 'workout_sessions' },
   { table: 'workout_sets' },

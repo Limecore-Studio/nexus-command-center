@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import SparkLine from './SparkLine';
 import { useMarketsStore, type MacroRate, type SentimentGauge } from '../store/useMarketsStore';
-import { upcomingEvents, EVENT_ICONS } from '../data/economicCalendar';
+import { upcomingEvents, eventLabelKey, EVENT_ICONS } from '../data/economicCalendar';
 import Glyph from './Glyph';
 import SectorsCard from './SectorsCard';
 import { useSectorsStore } from '../store/useSectorsStore';
@@ -116,11 +116,11 @@ export default function MarketsSegment() {
           <div className="text-[0.6875rem] text-text-muted text-center py-2">{t('markets.noEvents')}</div>
         )}
         {events.map((e) => (
-          <div key={`${e.date}-${e.label}`} className="flex items-center gap-2 py-1.5 border-b border-border/30 last:border-0">
+          <div key={`${e.date}-${e.type}-${e.region}`} className="flex items-center gap-2 py-1.5 border-b border-border/30 last:border-0">
             <CountdownBadge daysUntil={e.daysUntil} isToday={e.isToday} />
             <Glyph name={EVENT_ICONS[e.type]} size={14} className="text-text-muted" />
             <div className="flex-1 min-w-0">
-              <div className="text-xs truncate">{e.label}</div>
+              <div className="text-xs truncate">{t(eventLabelKey(e))}</div>
               <div className="text-[0.625rem] text-text-muted">{fmtEventDate(e.date)}</div>
             </div>
             <span className="text-[0.5625rem] uppercase tracking-wider text-text-muted">{e.region}</span>

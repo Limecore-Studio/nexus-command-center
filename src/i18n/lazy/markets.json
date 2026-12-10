@@ -51,6 +51,13 @@
         "silver": "Silver",
         "euroBonds": "Euro govt bonds",
         "reit": "Global real estate"
+      },
+      "event": {
+        "ecb_EU": "ECB rate decision",
+        "cpi_EU": "Euro area CPI flash",
+        "fomc_US": "Fed rate decision",
+        "cpi_US": "US CPI release",
+        "nfp_US": "US jobs report"
       }
     }
   },
@@ -106,6 +113,13 @@
         "silver": "Hopea",
         "euroBonds": "Euroalueen valtionlainat",
         "reit": "Kiinteistöt maailmalla"
+      },
+      "event": {
+        "ecb_EU": "EKP:n korkopäätös",
+        "cpi_EU": "Euroalueen inflaation pikaennakko",
+        "fomc_US": "Fedin korkopäätös",
+        "cpi_US": "USA:n inflaatioluku",
+        "nfp_US": "USA:n työllisyysraportti"
       }
     }
   },
@@ -161,6 +175,13 @@
         "silver": "Silber",
         "euroBonds": "Euro-Staatsanleihen",
         "reit": "Immobilien weltweit"
+      },
+      "event": {
+        "ecb_EU": "EZB-Zinsentscheid",
+        "cpi_EU": "Euroraum-VPI (Schnellschätzung)",
+        "fomc_US": "Fed-Zinsentscheid",
+        "cpi_US": "US-Verbraucherpreise",
+        "nfp_US": "US-Arbeitsmarktbericht"
       }
     }
   },
@@ -216,6 +237,13 @@
         "silver": "Plata",
         "euroBonds": "Bonos del Estado (euro)",
         "reit": "Inmobiliario global"
+      },
+      "event": {
+        "ecb_EU": "Decisión de tipos del BCE",
+        "cpi_EU": "IPC adelantado de la eurozona",
+        "fomc_US": "Decisión de tipos de la Fed",
+        "cpi_US": "IPC de EE. UU.",
+        "nfp_US": "Informe de empleo de EE. UU."
       }
     }
   },
@@ -271,6 +299,13 @@
         "silver": "Argent",
         "euroBonds": "Obligations d'État (euro)",
         "reit": "Immobilier mondial"
+      },
+      "event": {
+        "ecb_EU": "Décision de taux de la BCE",
+        "cpi_EU": "IPC flash de la zone euro",
+        "fomc_US": "Décision de taux de la Fed",
+        "cpi_US": "IPC américain",
+        "nfp_US": "Rapport sur l'emploi américain"
       }
     }
   },
@@ -326,6 +361,13 @@
         "silver": "Prata",
         "euroBonds": "Obrigações do Tesouro (euro)",
         "reit": "Imobiliário global"
+      },
+      "event": {
+        "ecb_EU": "Decisão de juros do BCE",
+        "cpi_EU": "IPC rápido da zona euro",
+        "fomc_US": "Decisão de juros da Fed",
+        "cpi_US": "IPC dos EUA",
+        "nfp_US": "Relatório de emprego dos EUA"
       }
     }
   },
@@ -381,6 +423,13 @@
         "silver": "Perak",
         "euroBonds": "Obligasi pemerintah euro",
         "reit": "Properti global"
+      },
+      "event": {
+        "ecb_EU": "Keputusan suku bunga ECB",
+        "cpi_EU": "Estimasi cepat IHK zona euro",
+        "fomc_US": "Keputusan suku bunga Fed",
+        "cpi_US": "Rilis IHK AS",
+        "nfp_US": "Laporan tenaga kerja AS"
       }
     }
   },
@@ -436,6 +485,13 @@
         "silver": "चाँदी",
         "euroBonds": "यूरो सरकारी बॉन्ड",
         "reit": "वैश्विक रियल एस्टेट"
+      },
+      "event": {
+        "ecb_EU": "ECB ब्याज दर निर्णय",
+        "cpi_EU": "यूरो क्षेत्र CPI फ़्लैश अनुमान",
+        "fomc_US": "फ़ेड ब्याज दर निर्णय",
+        "cpi_US": "अमेरिकी CPI आँकड़े",
+        "nfp_US": "अमेरिकी रोज़गार रिपोर्ट"
       }
     }
   },
@@ -491,6 +547,13 @@
         "silver": "白银",
         "euroBonds": "欧元区国债",
         "reit": "全球房地产"
+      },
+      "event": {
+        "ecb_EU": "欧洲央行利率决议",
+        "cpi_EU": "欧元区 CPI 初值",
+        "fomc_US": "美联储利率决议",
+        "cpi_US": "美国 CPI 数据",
+        "nfp_US": "美国非农就业报告"
       }
     }
   },
@@ -546,6 +609,13 @@
         "silver": "الفضة",
         "euroBonds": "سندات حكومية باليورو",
         "reit": "العقارات العالمية"
+      },
+      "event": {
+        "ecb_EU": "قرار الفائدة من البنك المركزي الأوروبي",
+        "cpi_EU": "التقدير الأولي لمؤشر أسعار المستهلك في منطقة اليورو",
+        "fomc_US": "قرار الفائدة من الاحتياطي الفيدرالي",
+        "cpi_US": "مؤشر أسعار المستهلك الأمريكي",
+        "nfp_US": "تقرير الوظائف الأمريكي"
       }
     }
   }

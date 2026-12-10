@@ -39,7 +39,7 @@ import { computeStreak, dateKey, type StreakResult } from '../lib/habitStreaks';
 // below is fire-and-forget, and calls still run in the order they were made
 // (each waits on the same import), so only its ~3.7 KB leave the startup chunk.
 const reminders = () => import('../lib/habitReminders');
-import { STREAK_MILESTONES } from '../lib/habitMessages';
+import { STREAK_MILESTONES } from '../lib/streakMilestones';
 import { useSettingsStore } from './useSettingsStore';
 
 interface HabitsStore {

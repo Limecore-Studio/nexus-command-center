@@ -36,7 +36,6 @@ const FdroidUpdateNote = lazy(() => import('./FdroidUpdateNote'));
 // bundle.
 const recurringStore = () => import('../store/useRecurringStore').then((m) => m.useRecurringStore.getState());
 import { checkBudgetThresholds } from '../lib/budgetAlerts';
-import { reconcileTaskReminders } from '../lib/taskReminders';
 
 // v1.18.1 (NCC#173) — the two quick-entry sheets open only on a tap or a
 // shortcut, so they are lazy chunks like the screens, kept out of the startup
@@ -226,7 +225,8 @@ export default function AppShell() {
       // App-start task reminder reconcile. Cancels orphan alarms for tasks
       // that were deleted while the app was closed, then re-arms every
       // currently-incomplete task with a future due date. Idempotent.
-      void reconcileTaskReminders(useTaskStore.getState().tasks);
+      // (#392) Loaded on demand: the reconcile runs after mount, not at startup.
+      void import('../lib/taskReminders').then((r) => r.reconcileTaskReminders(useTaskStore.getState().tasks));
       // Portfolio EoD tick — schedules (or cancels) today's 4:05pm + 4:35pm
       // ET alarms based on trading-day check + current holdings + Settings
       // toggle. Re-runs on every portfolio refresh too so the backup body

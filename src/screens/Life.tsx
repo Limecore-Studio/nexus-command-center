@@ -64,6 +64,8 @@ import { breakFor } from '../lib/lifeBreaks';
 import { dateKey } from '../lib/habitStreaks';
 import HabitsDashboardStrip from '../components/HabitsDashboardStrip';
 import LifeBreaks from '../components/LifeBreaks';
+import { useStudyBreaksStore } from '../store/useStudyBreaksStore';
+import { withStudyDeskBreaks, type StudyDeskBreak } from '../lib/studyBreaks';
 import { DOMAIN } from '../lib/themeColors';
 import { formatStudyDuration } from '../lib/studyDuration';
 import { withStudyTargetThisWeek } from '../lib/studyTargetEdit';
@@ -108,6 +110,9 @@ const DOMAIN_SUBSCORE: Record<DomainKey, keyof Pick<LifeScore, 'workouts' | 'stu
   habits: 'habits',
 };
 
+/** Stable empty list, so the selector doesn't re-render on every store change. */
+const NO_BREAKS: StudyDeskBreak[] = [];
+
 export default function Life() {
   const { t } = useTranslation();
   const txns = useFinanceStore((s) => s.transactions);
@@ -127,6 +132,12 @@ export default function Life() {
   const aiEnabled = useSettingsStore((s) => s.aiEnabled);
   const loadProfile = useLifeProfileStore((s) => s.load);
   const setProfile = useLifeProfileStore((s) => s.setProfile);
+  // v1.24 (NCC#379, StudyDesk#365): StudyDesk's breaks, read-only and in
+  // memory. They join the manual Studies breaks for the score only; the stored
+  // profile never holds them. Empty offline, on an older server, or on error.
+  const loadStudyBreaks = useStudyBreaksStore((s) => s.load);
+  const studyDeskBreaks = useStudyBreaksStore((s) => (s.userId != null && s.userId === userId ? s.breaks : NO_BREAKS));
+  const scoreProfile = useMemo(() => withStudyDeskBreaks(profile, studyDeskBreaks), [profile, studyDeskBreaks]);
 
   // v1.9 (Item 3) — this week's workout target, adjustable for this week only.
   // The baseline lives in Life Profile settings; this is the "sick week, don't
@@ -159,6 +170,10 @@ export default function Life() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  useEffect(() => {
+    void loadStudyBreaks(userId ?? null);
+  }, [loadStudyBreaks, userId]);
+
   const goalData = useGoalDataSources();
   // ─── Work score (only meaningful when the profile enables Work) ─────────
   const workScore = useMemo(() => {
@@ -188,12 +203,12 @@ export default function Life() {
   const report = useMemo(
     () =>
       buildCrossDomainReport(workouts, studies, txns, budgets, habits, completions, 8, new Date(), {
-        profile,
+        profile: scoreProfile,
         currentWorkScore: workScore,
         workHasData: workLogs.length > 0,
         userId, // v1.22 (NCC#253): a budget shared to this user is not theirs
       }),
-    [workouts, studies, txns, budgets, habits, completions, profile, workScore, workLogs.length, userId],
+    [workouts, studies, txns, budgets, habits, completions, scoreProfile, workScore, workLogs.length, userId],
   );
 
   const historyScrollRef = useRef<HTMLDivElement | null>(null);
@@ -321,7 +336,7 @@ export default function Life() {
                   const measured = thisWeek.measured[k];
                   // v1.24 (NCC#379): out of this week's score on a break.
                   const breakEnd = thisWeek.onBreak?.[k] && (BREAK_DOMAINS as readonly string[]).includes(k)
-                    ? breakFor(profile, k as BreakDomain, dateKey(new Date()))?.to
+                    ? breakFor(scoreProfile, k as BreakDomain, dateKey(new Date()))?.to
                     : undefined;
                   return (
                     <DomainCard
@@ -434,7 +449,12 @@ export default function Life() {
               )}
 
               {/* v1.24 (NCC#379): breaks, next to the targets they suspend. */}
-              <LifeBreaks profile={profile} domains={domains} onChange={(next) => void setProfile(next)} />
+              <LifeBreaks
+                profile={profile}
+                studyDesk={studyDeskBreaks}
+                domains={domains}
+                onChange={(next) => void setProfile(next)}
+              />
             </div>
           )}
         </section>

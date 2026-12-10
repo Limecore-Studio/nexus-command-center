@@ -13,7 +13,8 @@
       "breakEndAria": "End the {{domain}} break",
       "breakRemove": "Remove",
       "breakRemoveAria": "Remove the {{domain}} break",
-      "onBreak": "On break"
+      "onBreak": "On break",
+      "fromStudyDesk": "From StudyDesk"
     }
   },
   "fi": {
@@ -30,7 +31,8 @@
       "breakEndAria": "Lopeta alueen {{domain}} tauko",
       "breakRemove": "Poista",
       "breakRemoveAria": "Poista alueen {{domain}} tauko",
-      "onBreak": "Tauolla"
+      "onBreak": "Tauolla",
+      "fromStudyDesk": "StudyDeskistä"
     }
   },
   "de": {
@@ -47,7 +49,8 @@
       "breakEndAria": "Pause für {{domain}} beenden",
       "breakRemove": "Entfernen",
       "breakRemoveAria": "Pause für {{domain}} entfernen",
-      "onBreak": "Pause"
+      "onBreak": "Pause",
+      "fromStudyDesk": "Aus StudyDesk"
     }
   },
   "es": {
@@ -64,7 +67,8 @@
       "breakEndAria": "Terminar el descanso de {{domain}}",
       "breakRemove": "Quitar",
       "breakRemoveAria": "Quitar el descanso de {{domain}}",
-      "onBreak": "De descanso"
+      "onBreak": "De descanso",
+      "fromStudyDesk": "Desde StudyDesk"
     }
   },
   "fr": {
@@ -81,7 +85,8 @@
       "breakEndAria": "Terminer la pause de {{domain}}",
       "breakRemove": "Supprimer",
       "breakRemoveAria": "Supprimer la pause de {{domain}}",
-      "onBreak": "En pause"
+      "onBreak": "En pause",
+      "fromStudyDesk": "Depuis StudyDesk"
     }
   },
   "pt": {
@@ -98,7 +103,8 @@
       "breakEndAria": "Terminar a pausa de {{domain}}",
       "breakRemove": "Remover",
       "breakRemoveAria": "Remover a pausa de {{domain}}",
-      "onBreak": "Em pausa"
+      "onBreak": "Em pausa",
+      "fromStudyDesk": "Do StudyDesk"
     }
   },
   "id": {
@@ -115,7 +121,8 @@
       "breakEndAria": "Akhiri jeda {{domain}}",
       "breakRemove": "Hapus",
       "breakRemoveAria": "Hapus jeda {{domain}}",
-      "onBreak": "Sedang jeda"
+      "onBreak": "Sedang jeda",
+      "fromStudyDesk": "Dari StudyDesk"
     }
   },
   "hi": {
@@ -132,7 +139,8 @@
       "breakEndAria": "{{domain}} का ब्रेक समाप्त करें",
       "breakRemove": "हटाएँ",
       "breakRemoveAria": "{{domain}} का ब्रेक हटाएँ",
-      "onBreak": "ब्रेक पर"
+      "onBreak": "ब्रेक पर",
+      "fromStudyDesk": "StudyDesk से"
     }
   },
   "zh": {
@@ -149,7 +157,8 @@
       "breakEndAria": "结束{{domain}}的休息期",
       "breakRemove": "删除",
       "breakRemoveAria": "删除{{domain}}的休息期",
-      "onBreak": "休息中"
+      "onBreak": "休息中",
+      "fromStudyDesk": "来自 StudyDesk"
     }
   },
   "ar": {
@@ -166,7 +175,8 @@
       "breakEndAria": "إنهاء إجازة {{domain}}",
       "breakRemove": "حذف",
       "breakRemoveAria": "حذف إجازة {{domain}}",
-      "onBreak": "في إجازة"
+      "onBreak": "في إجازة",
+      "fromStudyDesk": "من StudyDesk"
     }
   }
 }

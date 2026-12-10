@@ -17,7 +17,7 @@ import '../i18n/lazy/markets'; // markets.rate.* (NCC#361, loaded with this segm
 
 export default function MarketsSegment() {
   const { t } = useTranslation();
-  const { indices, fxRates, macroRates, commodities, sentiment, isLoading, stale, error, lastFetched, fetchMarkets } =
+  const { indices, fxRates, macroRates, commodities, sentiment, isLoading, stale, lastFetched, fetchMarkets } =
     useMarketsStore();
 
   useEffect(() => {
@@ -63,7 +63,8 @@ export default function MarketsSegment() {
 
       {empty && !isLoading && (
         <div className="card text-center text-xs text-text-muted py-6">
-          {error ?? t('markets.noData')}
+          {/* NCC#411: the store's error is a diagnostic in English; the user gets the translated line. */}
+          {t('markets.noData')}
           <div className="text-[0.625rem] mt-1">{t('markets.retryHint')}</div>
         </div>
       )}

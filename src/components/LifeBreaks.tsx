@@ -8,6 +8,10 @@
 //
 // Breaks are stored in the Life Profile (user_preferences.life_profile JSONB),
 // so they sync like the targets with no schema change. See lib/lifeProfile.ts.
+//
+// The Studies row also shows the current or next break set in StudyDesk
+// (lib/studyBreaks.ts), read-only and labelled as coming from there: it is
+// edited in StudyDesk, so it gets no End / Remove control here.
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import '../i18n/lazy/lifeBreak'; // life.break* (NCC#379)
@@ -19,6 +23,7 @@ import {
   type LifeProfile,
 } from '../lib/lifeProfile';
 import { breakFor, withBreak, withBreakEnded } from '../lib/lifeBreaks';
+import { studyDeskBreakFor, type StudyDeskBreak } from '../lib/studyBreaks';
 import { dateKey } from '../lib/habitStreaks';
 import { DOMAIN } from '../lib/themeColors';
 import { formatShortDate } from '../utils/formatters';
@@ -31,12 +36,14 @@ const DOT: Record<BreakDomain, string> = {
 
 interface Props {
   profile: LifeProfile;
+  /** StudyDesk's breaks (Studies only), read-only. */
+  studyDesk?: readonly StudyDeskBreak[];
   /** The profile's enabled domains; a break on a domain it doesn't count is noise. */
   domains: DomainKey[];
   onChange: (next: LifeProfile) => void;
 }
 
-export default function LifeBreaks({ profile, domains, onChange }: Props) {
+export default function LifeBreaks({ profile, studyDesk = [], domains, onChange }: Props) {
   const { t } = useTranslation();
   const today = dateKey(new Date());
   const [adding, setAdding] = useState<BreakDomain | null>(null);
@@ -66,6 +73,8 @@ export default function LifeBreaks({ profile, domains, onChange }: Props) {
           const name = t(`domains.${d}`);
           const brk = breakFor(profile, d, today);
           const active = brk != null && brk.from <= today;
+          const sd = d === 'studies' ? studyDeskBreakFor(studyDesk, today) : null;
+          const sdActive = sd != null && sd.from <= today;
           return (
             <li key={d} className="py-2">
               <div className="flex items-center justify-between gap-3">
@@ -74,7 +83,7 @@ export default function LifeBreaks({ profile, domains, onChange }: Props) {
                     aria-hidden
                     className="w-2 h-2 rounded-full flex-shrink-0 border"
                     // A domain on break is a hollow dot: still its colour, not lit.
-                    style={active ? { borderColor: DOT[d] } : { background: DOT[d], borderColor: DOT[d] }}
+                    style={active || sdActive ? { borderColor: DOT[d] } : { background: DOT[d], borderColor: DOT[d] }}
                   />
                   <span className="text-[0.6875rem] text-text-muted truncate">{name}</span>
                 </div>
@@ -114,6 +123,24 @@ export default function LifeBreaks({ profile, domains, onChange }: Props) {
                   )}
                 </div>
               </div>
+
+              {sd != null && (
+                // Read-only: set and edited in StudyDesk.
+                <div className="mt-1 flex items-baseline justify-between gap-3 ps-3.5">
+                  <span className="min-w-0 text-[0.625rem] text-text-faint truncate">
+                    {sd.name ? `${sd.name} · ${t('life.fromStudyDesk')}` : t('life.fromStudyDesk')}
+                  </span>
+                  <span
+                    className={`flex-shrink-0 font-mono text-[0.6875rem] tabular-nums text-end ${
+                      sdActive ? 'text-primary' : 'text-text-faint'
+                    }`}
+                  >
+                    {sdActive
+                      ? t('life.breakUntil', { date: formatShortDate(sd.to) })
+                      : t('life.breakPlanned', { from: formatShortDate(sd.from), to: formatShortDate(sd.to) })}
+                  </span>
+                </div>
+              )}
 
               {adding === d && (
                 <div className="mt-2 space-y-2" role="group" aria-label={t('life.breakAddAria', { domain: name })}>

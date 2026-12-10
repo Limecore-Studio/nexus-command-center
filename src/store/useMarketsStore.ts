@@ -39,8 +39,11 @@ export interface MacroRate extends RateSummary {
   key: MacroRateKey;
 }
 
+/** v1.24 (NCC#362): rows are keyed and the UI translates the name. */
+export type AssetKey = 'brent' | 'gold' | 'silver' | 'euroBonds' | 'reit';
+
 export interface Commodity {
-  label: string; // 'Brent'
+  key: AssetKey;
   price: number;
   currency: string;
   changePercent: number;
@@ -85,9 +88,16 @@ const FX_DEFS: Array<{ ticker: string; pair: string }> = [
   { ticker: 'EURGBP=X', pair: 'EUR/GBP' },
 ];
 
-const COMMODITY_DEFS: Array<{ ticker: string; label: string }> = [
-  { ticker: 'BZ=F', label: 'Brent Crude' },
-  { ticker: 'GC=F', label: 'Gold' },
+// v1.24 (NCC#362): "Commodities & assets". Silver next to gold, plus two ETFs
+// as the asset classes a young investor meets first: euro government bonds
+// (the safe end, and the bond side of the Rates card) and global real estate.
+// All Yahoo tickers, verified 2026-12-08; the ETFs are Xetra listings in EUR.
+const COMMODITY_DEFS: Array<{ ticker: string; key: AssetKey }> = [
+  { ticker: 'BZ=F', key: 'brent' },
+  { ticker: 'GC=F', key: 'gold' },
+  { ticker: 'SI=F', key: 'silver' },
+  { ticker: 'EUNH.DE', key: 'euroBonds' }, // iShares Core € Govt Bond UCITS ETF
+  { ticker: 'IQQ6.DE', key: 'reit' }, // iShares Developed Markets Property Yield UCITS ETF
 ];
 
 // ── CNN Fear & Greed Index ─────────────────────────────────────────────────
@@ -194,7 +204,7 @@ export const useMarketsStore = create<MarketsState>((set, get) => ({
         })),
         Promise.all(COMMODITY_DEFS.map(async (d) => {
           const r = await loadQuote(d.ticker);
-          return r ? { label: d.label, price: r.quote.c, currency: r.currency || 'USD', changePercent: r.quote.dp, spark: r.spark } : null;
+          return r ? { key: d.key, price: r.quote.c, currency: r.currency || 'USD', changePercent: r.quote.dp, spark: r.spark } : null;
         })),
         // v1.23 (NCC#361) — best-effort per row, like everything else here.
         Promise.all(

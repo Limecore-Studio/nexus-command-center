@@ -20,9 +20,14 @@ import {
   presetKeepingTargets,
   sanitiseLifeProfile,
   validateLifeProfile,
+  writtenBeforeBreaks,
 } from '../lib/lifeProfile';
 
 const LOCAL_KEY = 'ncc.lifeProfile';
+/** NCC#412 — whose profile the local cache holds (a user id; absent for a
+ *  guest). "Sign out, keep data" leaves the cache on the device, so the next
+ *  account must not inherit its breaks. Cleared with it on a wipe. */
+export const LOCAL_OWNER_KEY = 'ncc.lifeProfile.owner';
 
 function readLocal(): LifeProfile {
   try {
@@ -34,11 +39,21 @@ function readLocal(): LifeProfile {
   }
 }
 
-function writeLocal(profile: LifeProfile): void {
+function writeLocal(profile: LifeProfile, owner: string | null): void {
   try {
     localStorage.setItem(LOCAL_KEY, JSON.stringify(profile));
+    if (owner) localStorage.setItem(LOCAL_OWNER_KEY, owner);
+    else localStorage.removeItem(LOCAL_OWNER_KEY);
   } catch {
     /* localStorage unavailable — in-memory copy still drives the UI */
+  }
+}
+
+function localOwner(): string | null {
+  try {
+    return localStorage.getItem(LOCAL_OWNER_KEY);
+  } catch {
+    return null;
   }
 }
 
@@ -79,8 +94,16 @@ export const useLifeProfileStore = create<LifeProfileStore>((set, get) => ({
           .maybeSingle();
         if (!error && data?.life_profile) {
           const cloud = sanitiseLifeProfile(data.life_profile);
-          writeLocal(cloud);
-          set({ profile: cloud });
+          // NCC#412 — a v1.23 device rewrites the whole profile without the
+          // breaks it doesn't know. When that happened and this device still
+          // holds this user's breaks, keep them and put them back in the cloud.
+          const localBreaks = local.breaks ?? [];
+          if (writtenBeforeBreaks(data.life_profile) && localBreaks.length > 0 && localOwner() === userId) {
+            await get().setProfile({ ...cloud, breaks: localBreaks });
+          } else {
+            writeLocal(cloud, userId);
+            set({ profile: cloud });
+          }
         } else if (!error && !data?.life_profile) {
           // v1.6 — back-fill. A signed-in user with NO cloud life_profile but
           // a non-default local one almost certainly set their profile while
@@ -101,10 +124,10 @@ export const useLifeProfileStore = create<LifeProfileStore>((set, get) => ({
 
   async setProfile(profile) {
     if (!validateLifeProfile(profile).valid) return false;
-    writeLocal(profile);
+    const userId = currentUserId();
+    writeLocal(profile, userId);
     set({ profile });
 
-    const userId = currentUserId();
     if (userId) {
       try {
         const { error } = await supabase.from('user_preferences').upsert(

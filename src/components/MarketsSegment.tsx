@@ -4,18 +4,20 @@
 // refresh and a stale indicator when a refresh falls back to cached data.
 
 import { useEffect } from 'react';
-import { formatLocale, formatPercent } from '../utils/formatters';
+import { formatCurrency, formatLocale, formatPercent } from '../utils/formatters';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import SparkLine from './SparkLine';
 import { useMarketsStore, type MacroRate, type SentimentGauge } from '../store/useMarketsStore';
-import { upcomingEvents, EVENT_ICONS } from '../data/economicCalendar';
+import { upcomingEvents, eventLabelKey, EVENT_ICONS } from '../data/economicCalendar';
 import Glyph from './Glyph';
+import SectorsCard from './SectorsCard';
+import { useSectorsStore } from '../store/useSectorsStore';
 import '../i18n/lazy/markets'; // markets.rate.* (NCC#361, loaded with this segment)
 
 export default function MarketsSegment() {
   const { t } = useTranslation();
-  const { indices, fxRates, macroRates, commodities, sentiment, isLoading, stale, error, lastFetched, fetchMarkets } =
+  const { indices, fxRates, macroRates, commodities, sentiment, isLoading, stale, lastFetched, fetchMarkets } =
     useMarketsStore();
 
   useEffect(() => {
@@ -42,7 +44,14 @@ export default function MarketsSegment() {
         </span>
         <button
           type="button"
-          onClick={() => fetchMarkets({ force: true })}
+          onClick={() => {
+            void fetchMarkets({ force: true });
+            // v1.24 (NCC#362): and any sector region already loaded, past its 6 h cache.
+            const sectors = useSectorsStore.getState();
+            for (const region of ['us', 'eu'] as const) {
+              if (sectors.rows[region]) void sectors.load(region, { force: true });
+            }
+          }}
           disabled={isLoading}
           className="chip-micro press-spring disabled:opacity-40"
         >
@@ -54,7 +63,8 @@ export default function MarketsSegment() {
 
       {empty && !isLoading && (
         <div className="card text-center text-xs text-text-muted py-6">
-          {error ?? t('markets.noData')}
+          {/* NCC#411: the store's error is a diagnostic in English; the user gets the translated line. */}
+          {t('markets.noData')}
           <div className="text-[0.625rem] mt-1">{t('markets.retryHint')}</div>
         </div>
       )}
@@ -66,6 +76,9 @@ export default function MarketsSegment() {
           ))}
         </Section>
       )}
+
+      {/* v1.24 (NCC#362): between Indices and Sentiment, as the spike proposed. */}
+      {!empty && <SectorsCard />}
 
       <SentimentSection sentiment={sentiment} />
 
@@ -87,9 +100,14 @@ export default function MarketsSegment() {
       )}
 
       {commodities.length > 0 && (
-        <Section title={t('markets.commodities')}>
+        <Section title={t('markets.assets.title')}>
           {commodities.map((c) => (
-            <CommodityRow key={c.label} label={c.label} value={`$${fmtNum(c.price)}`} change={c.changePercent} />
+            <CommodityRow
+              key={c.key}
+              label={t(`markets.assets.${c.key}`)}
+              value={formatCurrency(c.price, c.currency)}
+              change={c.changePercent}
+            />
           ))}
         </Section>
       )}
@@ -99,11 +117,11 @@ export default function MarketsSegment() {
           <div className="text-[0.6875rem] text-text-muted text-center py-2">{t('markets.noEvents')}</div>
         )}
         {events.map((e) => (
-          <div key={`${e.date}-${e.label}`} className="flex items-center gap-2 py-1.5 border-b border-border/30 last:border-0">
+          <div key={`${e.date}-${e.type}-${e.region}`} className="flex items-center gap-2 py-1.5 border-b border-border/30 last:border-0">
             <CountdownBadge daysUntil={e.daysUntil} isToday={e.isToday} />
             <Glyph name={EVENT_ICONS[e.type]} size={14} className="text-text-muted" />
             <div className="flex-1 min-w-0">
-              <div className="text-xs truncate">{e.label}</div>
+              <div className="text-xs truncate">{t(eventLabelKey(e))}</div>
               <div className="text-[0.625rem] text-text-muted">{fmtEventDate(e.date)}</div>
             </div>
             <span className="text-[0.5625rem] uppercase tracking-wider text-text-muted">{e.region}</span>

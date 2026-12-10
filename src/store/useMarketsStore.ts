@@ -39,8 +39,11 @@ export interface MacroRate extends RateSummary {
   key: MacroRateKey;
 }
 
+/** v1.24 (NCC#362): rows are keyed and the UI translates the name. */
+export type AssetKey = 'brent' | 'gold' | 'silver' | 'euroBonds' | 'reit';
+
 export interface Commodity {
-  label: string; // 'Brent'
+  key: AssetKey;
   price: number;
   currency: string;
   changePercent: number;
@@ -85,9 +88,16 @@ const FX_DEFS: Array<{ ticker: string; pair: string }> = [
   { ticker: 'EURGBP=X', pair: 'EUR/GBP' },
 ];
 
-const COMMODITY_DEFS: Array<{ ticker: string; label: string }> = [
-  { ticker: 'BZ=F', label: 'Brent Crude' },
-  { ticker: 'GC=F', label: 'Gold' },
+// v1.24 (NCC#362): "Commodities & assets". Silver next to gold, plus two ETFs
+// as the asset classes a young investor meets first: euro government bonds
+// (the safe end, and the bond side of the Rates card) and global real estate.
+// All Yahoo tickers, verified 2026-12-08; the ETFs are Xetra listings in EUR.
+const COMMODITY_DEFS: Array<{ ticker: string; key: AssetKey }> = [
+  { ticker: 'BZ=F', key: 'brent' },
+  { ticker: 'GC=F', key: 'gold' },
+  { ticker: 'SI=F', key: 'silver' },
+  { ticker: 'EUNH.DE', key: 'euroBonds' }, // iShares Core € Govt Bond UCITS ETF
+  { ticker: 'IQQ6.DE', key: 'reit' }, // iShares Developed Markets Property Yield UCITS ETF
 ];
 
 // ── CNN Fear & Greed Index ─────────────────────────────────────────────────
@@ -171,6 +181,12 @@ export const useMarketsStore = create<MarketsState>((set, get) => ({
     }
     set({ isLoading: true, error: null });
 
+    // v1.24 (NCC#411): how many quotes came from the network this refresh. A
+    // quote served from the cache after a failed fetch still fills its row,
+    // but must not make the whole refresh look live: that showed "Updated just
+    // now" over yesterday's prices and then blocked a retry for FRESH_MS.
+    let liveQuotes = 0;
+
     // Helper: one row = quote + sparkline. Returns null on failure so the row
     // is simply omitted rather than crashing the whole refresh.
     const loadQuote = async (ticker: string) => {
@@ -179,6 +195,7 @@ export const useMarketsStore = create<MarketsState>((set, get) => ({
         getYahooSparkline(ticker, { force: opts.force }).catch(() => null),
       ]);
       if (!q) return null;
+      if (!q.stale) liveQuotes++;
       return { quote: q.quote, currency: q.currency, spark: spark ?? [] };
     };
 
@@ -194,7 +211,7 @@ export const useMarketsStore = create<MarketsState>((set, get) => ({
         })),
         Promise.all(COMMODITY_DEFS.map(async (d) => {
           const r = await loadQuote(d.ticker);
-          return r ? { label: d.label, price: r.quote.c, currency: r.currency || 'USD', changePercent: r.quote.dp, spark: r.spark } : null;
+          return r ? { key: d.key, price: r.quote.c, currency: r.currency || 'USD', changePercent: r.quote.dp, spark: r.spark } : null;
         })),
         // v1.23 (NCC#361) — best-effort per row, like everything else here.
         Promise.all(
@@ -228,6 +245,12 @@ export const useMarketsStore = create<MarketsState>((set, get) => ({
         indices.length || fxRates.length || commodities.length || macroRates.length ||
         sentiment.vix != null || sentiment.fearGreed != null;
 
+      // Live = something came from the network: a quote that was not a cache
+      // fallback, an ECB / New York Fed rate (no cache), or Fear & Greed (no
+      // cache). us10y is left out: it is built from cached Yahoo series.
+      const live =
+        liveQuotes > 0 || macroRates.some((r) => r.key !== 'us10y') || sentiment.fearGreed != null;
+
       set({
         indices,
         fxRates,
@@ -235,8 +258,8 @@ export const useMarketsStore = create<MarketsState>((set, get) => ({
         macroRates,
         sentiment,
         isLoading: false,
-        lastFetched: gotAnything ? Date.now() : get().lastFetched,
-        stale: !gotAnything,
+        lastFetched: live ? Date.now() : get().lastFetched,
+        stale: !live,
         error: gotAnything ? null : 'Could not reach market data sources',
       });
     } catch (e) {

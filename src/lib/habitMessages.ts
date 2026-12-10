@@ -94,8 +94,8 @@ function milestoneMessage(habit: string, streak: number): Msg {
   };
 }
 
-/** The streak lengths that trigger a one-off celebration notification. */
-export const STREAK_MILESTONES = [7, 30, 100, 365] as const;
+/** Moved to streakMilestones.ts (#392); re-exported for existing callers. */
+export { STREAK_MILESTONES } from './streakMilestones';
 
 function dayOfYear(d: Date = new Date()): number {
   const start = new Date(d.getFullYear(), 0, 0);

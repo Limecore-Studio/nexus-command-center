@@ -49,6 +49,15 @@ vi.mock('./useTaskStore', () => ({ useTaskStore: { getState: () => ({ load: asyn
 
 vi.stubGlobal('navigator', { onLine: true });
 const { useSyncStore } = await import('./useSyncStore');
+
+// #392: the reconcile loads taskReminders on demand, so it runs just after
+// syncNow resolves. Every test settles that import before asserting, so the
+// "does not reconcile" cases can't pass merely because the call hadn't
+// happened yet.
+const settle = async () => {
+  await import('../lib/taskReminders');
+  await new Promise((r) => setTimeout(r, 0));
+};
 const { setAdoptionStatus } = await import('../lib/adoptionGate');
 
 beforeEach(() => {
@@ -63,6 +72,7 @@ beforeEach(() => {
 describe('task reminders after a pull (NCC#186)', () => {
   it('reconciles with the reloaded tasks, guarded on the same user', async () => {
     await useSyncStore.getState().syncNow();
+    await settle();
     expect(h.reconciles).toHaveLength(1);
     expect(h.reconciles[0].tasks).toBe(TASKS);
     expect(h.reconciles[0].stillCurrent()).toBe(true);
@@ -75,12 +85,14 @@ describe('task reminders after a pull (NCC#186)', () => {
       h.user = null;
     };
     await useSyncStore.getState().syncNow();
+    await settle();
     expect(h.reconciles).toHaveLength(0);
   });
 
   it('does not reconcile after a failed pull', async () => {
     h.pullErrors = ['tasks: boom'];
     await useSyncStore.getState().syncNow();
+    await settle();
     expect(h.reconciles).toHaveLength(0);
   });
 });
@@ -92,15 +104,19 @@ describe('before the adoption choice', () => {
   it('does not sync, load or reconcile while the answer is pending or being worked out', async () => {
     setAdoptionStatus('u-1', 'ask');
     await useSyncStore.getState().syncNow();
+    await settle();
     setAdoptionStatus('u-1', 'checking');
     await useSyncStore.getState().syncNow();
+    await settle();
     // A gate opened for another account does not count for this one.
     setAdoptionStatus('u-other', 'clear');
     await useSyncStore.getState().syncNow();
+    await settle();
     expect(h.pulls).toBe(0);
     expect(h.reconciles).toHaveLength(0);
     setAdoptionStatus('u-1', 'clear');
     await useSyncStore.getState().syncNow();
+    await settle();
     expect(h.pulls).toBe(1);
     expect(h.reconciles).toHaveLength(1);
   });

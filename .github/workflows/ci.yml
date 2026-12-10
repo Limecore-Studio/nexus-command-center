@@ -35,6 +35,13 @@ jobs:
       - name: Asset gate
         run: node scripts/check-assets.mjs
 
+      # limecore#133: Export my data (src/lib/dataRights.ts SERVER_TABLES) must
+      # cover every table that holds a user's rows. supabase/user-tables.json is
+      # vendored from StudyDesk, which generates it from the migrations
+      # (StudyDesk#363); a new user table goes there first, then is copied here.
+      - name: Export table coverage
+        run: npm run check:export-tables
+
       # The working agreement calls this gate mandatory. Two releases shipped
       # broken because it was skipped by hand; this makes it structural.
       # v1.12 Item 1. StudyDesk shipped `android.captureInput: true` for months,

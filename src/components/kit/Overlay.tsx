@@ -57,7 +57,9 @@ export function Sheet({ open = true, title, onClose, actions, children, variant 
     const back = document.activeElement as HTMLElement | null;
     markOverlay(1);
     const el = ref.current;
+    // [data-autofocus] wins: a confirmation opens on its safe button.
     const first =
+      el?.querySelector<HTMLElement>('[data-autofocus]') ??
       el?.querySelector<HTMLElement>('.kit-sheet-body ' + FOCUSABLE.split(',').join(',.kit-sheet-body ')) ??
       el?.querySelector<HTMLElement>('[aria-pressed=true]') ??
       el;

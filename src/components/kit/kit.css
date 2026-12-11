@@ -267,3 +267,10 @@
   background: rgb(var(--c-surface)); border: 1px solid rgb(var(--c-field-border)); border-radius: 2px;
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
 }
+
+/* Caps, tracking and the mono face are dropped for Arabic, Hindi and Chinese
+   labels (pass 2, Settings Components §5): the mono fallback draws Arabic
+   unjoined. */
+html:is([lang='ar'], [lang='hi'], [lang='zh']) :is(.kit-label, .kit-sec-label, .kit-cal-dow) {
+  text-transform: none; letter-spacing: 0; font-family: inherit;
+}

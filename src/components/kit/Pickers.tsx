@@ -23,7 +23,7 @@ import { fieldDate, filterOptions, monthGrid, needsSearch, quickDates, weekStart
 import '../../i18n/lazy/kit';
 import './kit.css';
 
-const dot = (c?: string): ReactNode => (c ? <span className="kit-dot" style={{ background: c }} aria-hidden="true" /> : null);
+const dot = (c?: string): ReactNode => (c ? <span className="kit-dot rounded-full" style={{ background: c }} aria-hidden="true" /> : null);
 
 interface PickerFieldProps<V extends string> {
   label: string;

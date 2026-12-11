@@ -113,7 +113,7 @@ export function Switch({ label, helper, checked, onChange }: SwitchProps) {
         {helper && <span className="kit-helper kit-block">{helper}</span>}
       </span>
       <input id={id} type="checkbox" role="switch" checked={!!checked} onChange={(e) => onChange(e.target.checked)} />
-      <span className="kit-switch-track" aria-hidden="true" />
+      <span className="kit-switch-track rounded-full" aria-hidden="true" />
     </label>
   );
 }

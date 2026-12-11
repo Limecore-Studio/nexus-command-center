@@ -797,7 +797,8 @@
       "insightsSub": "Technische + fundamentale Signale",
       "deleteTx": "Buchung löschen",
       "noTxYet": "Noch keine Buchungen. Erfasse eine mit + oder importiere eine Bank-CSV.",
-      "logExpense": "Ausgabe erfassen"
+      "logExpense": "Ausgabe erfassen",
+      "showAllTx": "Alle {{count}} anzeigen"
     },
     "acctType": {
       "checking": "Girokonto",

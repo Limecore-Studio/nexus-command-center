@@ -932,7 +932,8 @@
       "insightsSub": "Sinyal teknikal + fundamental",
       "deleteTx": "Hapus transaksi",
       "noTxYet": "Belum ada transaksi. Catat dengan + atau impor CSV bank.",
-      "logExpense": "Catat pengeluaran"
+      "logExpense": "Catat pengeluaran",
+      "showAllTx": "Tampilkan semua {{count}}"
     },
     "acctType": {
       "checking": "Rekening giro",

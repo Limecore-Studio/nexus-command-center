@@ -1,4 +1,4 @@
-import { useMemo, useState, useEffect } from 'react';
+import { lazy, Suspense, useMemo, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import AppHeader from '../../components/AppHeader';
@@ -8,6 +8,9 @@ import { ListRow } from '../../components/kit/Menu';
 import { EmptyState } from '../../components/kit/Layout';
 import { useConfirm } from '../../components/ConfirmDialog';
 import { openQuickLog } from '../../lib/quickLogTab';
+
+// v1.24 (NCC#425): the transaction form, a sheet over this page.
+const TransactionFormSheet = lazy(() => import('./TransactionFormSheet'));
 import NewsCard from '../../components/NewsCard';
 import HeatmapCalendar from '../../components/HeatmapCalendar';
 import CashFlowForecastCard from '../../components/CashFlowForecastCard';
@@ -70,7 +73,20 @@ function monthRange(key: string): { from: string; to: string } {
 export default function FinanceOverview() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  // ?tx=new or ?tx=<id> opens the transaction form; /finance/add redirects here.
+  const txForm = searchParams.get('tx');
+  const setTxForm = (v: string | null) =>
+    setSearchParams(
+      (p) => {
+        const next = new URLSearchParams(p);
+        if (v) next.set('tx', v);
+        else next.delete('tx');
+        return next;
+      },
+      { replace: !v },
+    );
+  const [showAllTx, setShowAllTx] = useState(false);
   const transactions = useFinanceStore((s) => s.transactions);
   const budgetCategories = useFinanceStore((s) => s.budgetCategories);
   const deleteTransaction = useFinanceStore((s) => s.deleteTransaction);
@@ -273,7 +289,7 @@ export default function FinanceOverview() {
           // v1.3 BUG-18 — the former News / Insights / Savings / Portfolio
           // chips moved into the segmented views as labelled entry cards,
           // leaving "+ Add" as the single primary action in the header.
-          <IconChip emoji="+" label={t('fin.ov.addTransaction')} accent onClick={() => navigate('/finance/add')} />
+          <IconChip emoji="+" label={t('fin.ov.addTransaction')} accent onClick={() => setTxForm('new')} />
         }
       />
       {/* v1.9 Item 14 — desktop arrangement. The tab bodies below are flat
@@ -547,11 +563,11 @@ export default function FinanceOverview() {
                   meaning, the colour repeats it. A transaction moved to the
                   portfolio asks first; any other one deletes with Undo. */}
               <div className="-mx-3">
-                {visibleTx.slice(0, 12).map((tx) => (
+                {(showAllTx ? visibleTx : visibleTx.slice(0, 12)).map((tx) => (
                   <ListRow
                     key={tx.id}
                     label={tx.description}
-                    onEdit={() => navigate(`/finance/add?id=${tx.id}`)}
+                    onEdit={() => setTxForm(tx.id)}
                     deleteLabel={t('fin.ov.deleteTx')}
                     onDelete={async () => {
                       if (movedIds.has(tx.id)) {
@@ -572,6 +588,11 @@ export default function FinanceOverview() {
                     </span>
                   </ListRow>
                 ))}
+                {!showAllTx && visibleTx.length > 12 && (
+                  <button type="button" className="kit-btn kit-btn--text mt-1" onClick={() => setShowAllTx(true)}>
+                    {t('fin.ov.showAllTx', { count: visibleTx.length })}
+                  </button>
+                )}
                 {transactions.length === 0 && (
                   <EmptyState text={t('fin.ov.noTxYet')} actionLabel={t('fin.ov.logExpense')} onAction={() => openQuickLog()} />
                 )}
@@ -614,6 +635,11 @@ export default function FinanceOverview() {
 
         {tab === 'markets' && <MarketsSegment />}
       </div>
+      {txForm && (
+        <Suspense fallback={null}>
+          <TransactionFormSheet key={txForm} editId={txForm === 'new' ? null : txForm} onClose={() => setTxForm(null)} />
+        </Suspense>
+      )}
     </>
   );
 }

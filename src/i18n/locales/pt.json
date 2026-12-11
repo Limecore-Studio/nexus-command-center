@@ -936,7 +936,8 @@
       "insightsSub": "Sinais técnicos e fundamentalistas",
       "deleteTx": "Excluir transação",
       "noTxYet": "Ainda não há transações. Registre uma com + ou importe um CSV do banco.",
-      "logExpense": "Registrar despesa"
+      "logExpense": "Registrar despesa",
+      "showAllTx": "Mostrar todas ({{count}})"
     },
     "acctType": {
       "checking": "Conta corrente",

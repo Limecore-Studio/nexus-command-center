@@ -797,7 +797,8 @@
       "insightsSub": "Tekniset + fundamentaaliset signaalit",
       "deleteTx": "Poista tapahtuma",
       "noTxYet": "Ei vielä tapahtumia. Kirjaa yksi +-painikkeella tai tuo pankin CSV.",
-      "logExpense": "Kirjaa kulu"
+      "logExpense": "Kirjaa kulu",
+      "showAllTx": "Näytä kaikki {{count}}"
     },
     "acctType": {
       "checking": "Käyttötili",

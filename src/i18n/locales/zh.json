@@ -796,7 +796,8 @@
       "insightsSub": "技术 + 基本面信号",
       "deleteTx": "删除交易",
       "noTxYet": "还没有交易。用 + 记录一笔，或导入银行 CSV。",
-      "logExpense": "记一笔支出"
+      "logExpense": "记一笔支出",
+      "showAllTx": "显示全部 {{count}} 条"
     },
     "acctType": {
       "checking": "活期账户",

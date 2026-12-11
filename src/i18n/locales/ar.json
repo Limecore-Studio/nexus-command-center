@@ -950,7 +950,8 @@
       "insightsSub": "إشارات فنية وأساسية",
       "deleteTx": "حذف المعاملة",
       "noTxYet": "لا معاملات بعد. سجّل واحدة بزر + أو استورد ملف CSV من البنك.",
-      "logExpense": "تسجيل مصروف"
+      "logExpense": "تسجيل مصروف",
+      "showAllTx": "عرض الكل ({{count}})"
     },
     "acctType": {
       "checking": "حساب جارٍ",

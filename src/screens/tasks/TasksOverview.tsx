@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import AppHeader from '../../components/AppHeader';
 import StatCard from '../../components/StatCard';
 import RowActions from '../../components/RowActions';
@@ -17,6 +17,9 @@ import Glyph from '../../components/Glyph';
 import { Check, ListChecks } from 'lucide-react';
 import { EmptyState } from '../../components/kit/Layout';
 
+// v1.24 (NCC#425): the task form, a sheet over this list.
+const TaskFormSheet = lazy(() => import('./TaskFormSheet'));
+
 const filterKeys: { key: TaskFilter; labelKey: string }[] = [
   { key: 'all', labelKey: 'tasks.filterAll' },
   { key: 'today', labelKey: 'tasks.filterToday' },
@@ -26,7 +29,6 @@ const filterKeys: { key: TaskFilter; labelKey: string }[] = [
 
 export default function TasksOverview() {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const tasks = useTaskStore((s) => s.tasks);
   const filter = useTaskStore((s) => s.filter);
   const setFilter = useTaskStore((s) => s.setFilter);
@@ -88,7 +90,12 @@ export default function TasksOverview() {
     return map;
   }, [tasks]);
 
-  const onEdit = (id: string) => navigate(`/tasks/add?id=${id}`);
+  // ?task=new or ?task=<id> opens the form over the list; /tasks/add redirects here.
+  const [params, setParams] = useSearchParams();
+  const formFor = params.get('task');
+  const openForm = (id: string | null) => setParams({ task: id ?? 'new' });
+  const closeForm = () => setParams({}, { replace: true });
+  const onEdit = (id: string) => openForm(id);
   const onShare = (task: Task) => setSharing(task);
 
   const itemProps = (t: Task) => ({
@@ -106,7 +113,7 @@ export default function TasksOverview() {
         title={t('nav.tasks')}
         action={
           <button
-            onClick={() => navigate('/tasks/add')}
+            onClick={() => openForm(null)}
             className="chip press-spring"
           >
             + {t('tasks.new')}
@@ -208,11 +215,16 @@ export default function TasksOverview() {
               icon={<ListChecks size={28} aria-hidden="true" />}
               text={filter === 'all' ? t('tasks.emptyAll') : t('tasks.emptyFilter')}
               actionLabel={t('tasks.newTask')}
-              onAction={() => navigate('/tasks/add')}
+              onAction={() => openForm(null)}
             />
           </div>
         )}
       </div>
+      {formFor && (
+        <Suspense fallback={null}>
+          <TaskFormSheet key={formFor} editId={formFor === 'new' ? null : formFor} onClose={closeForm} />
+        </Suspense>
+      )}
       {sharing && (
         <ShareModal
           title={t('tasks.shareTitle', { title: sharing.title })}

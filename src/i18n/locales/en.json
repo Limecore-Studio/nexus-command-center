@@ -797,7 +797,8 @@
       "insightsSub": "Technical + fundamental signals",
       "deleteTx": "Delete transaction",
       "noTxYet": "No transactions yet. Log one with + or import a bank CSV.",
-      "logExpense": "Log expense"
+      "logExpense": "Log expense",
+      "showAllTx": "Show all {{count}}"
     },
     "acctType": {
       "checking": "Checking",

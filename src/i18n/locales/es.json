@@ -799,7 +799,8 @@
       "holdingsPositions_many": "{{count}} posiciones · toca para gestionar",
       "deleteTx": "Eliminar movimiento",
       "noTxYet": "Aún no hay movimientos. Registra uno con + o importa un CSV del banco.",
-      "logExpense": "Registrar gasto"
+      "logExpense": "Registrar gasto",
+      "showAllTx": "Ver los {{count}}"
     },
     "acctType": {
       "checking": "Cuenta corriente",

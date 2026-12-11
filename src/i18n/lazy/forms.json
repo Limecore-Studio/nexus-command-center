@@ -11,7 +11,11 @@
       "dueTime": "Time",
       "noCategory": "No category",
       "priority": "Priority",
-      "taskTabs": "What to log"
+      "taskTabs": "What to log",
+      "fromAccount": "From account",
+      "toAccount": "To account",
+      "date": "Date",
+      "notes": "Notes"
     }
   },
   "fi": {
@@ -26,7 +30,11 @@
       "dueTime": "Aika",
       "noCategory": "Ei kategoriaa",
       "priority": "Prioriteetti",
-      "taskTabs": "Mitä kirjataan"
+      "taskTabs": "Mitä kirjataan",
+      "fromAccount": "Tililtä",
+      "toAccount": "Tilille",
+      "date": "Päivä",
+      "notes": "Muistiinpanot"
     }
   },
   "de": {
@@ -41,7 +49,11 @@
       "dueTime": "Uhrzeit",
       "noCategory": "Keine Kategorie",
       "priority": "Priorität",
-      "taskTabs": "Was erfassen"
+      "taskTabs": "Was erfassen",
+      "fromAccount": "Von Konto",
+      "toAccount": "Auf Konto",
+      "date": "Datum",
+      "notes": "Notizen"
     }
   },
   "es": {
@@ -56,7 +68,11 @@
       "dueTime": "Hora",
       "noCategory": "Sin categoría",
       "priority": "Prioridad",
-      "taskTabs": "Qué registrar"
+      "taskTabs": "Qué registrar",
+      "fromAccount": "Cuenta de origen",
+      "toAccount": "Cuenta de destino",
+      "date": "Fecha",
+      "notes": "Notas"
     }
   },
   "fr": {
@@ -71,7 +87,11 @@
       "dueTime": "Heure",
       "noCategory": "Sans catégorie",
       "priority": "Priorité",
-      "taskTabs": "Que saisir"
+      "taskTabs": "Que saisir",
+      "fromAccount": "Compte source",
+      "toAccount": "Compte de destination",
+      "date": "Date",
+      "notes": "Notes"
     }
   },
   "pt": {
@@ -86,7 +106,11 @@
       "dueTime": "Hora",
       "noCategory": "Sem categoria",
       "priority": "Prioridade",
-      "taskTabs": "O que registrar"
+      "taskTabs": "O que registrar",
+      "fromAccount": "Conta de origem",
+      "toAccount": "Conta de destino",
+      "date": "Data",
+      "notes": "Notas"
     }
   },
   "id": {
@@ -101,7 +125,11 @@
       "dueTime": "Waktu",
       "noCategory": "Tanpa kategori",
       "priority": "Prioritas",
-      "taskTabs": "Yang dicatat"
+      "taskTabs": "Yang dicatat",
+      "fromAccount": "Dari akun",
+      "toAccount": "Ke akun",
+      "date": "Tanggal",
+      "notes": "Catatan"
     }
   },
   "hi": {
@@ -116,7 +144,11 @@
       "dueTime": "समय",
       "noCategory": "कोई श्रेणी नहीं",
       "priority": "प्राथमिकता",
-      "taskTabs": "क्या दर्ज करें"
+      "taskTabs": "क्या दर्ज करें",
+      "fromAccount": "किस खाते से",
+      "toAccount": "किस खाते में",
+      "date": "तारीख",
+      "notes": "नोट"
     }
   },
   "zh": {
@@ -131,7 +163,11 @@
       "dueTime": "时间",
       "noCategory": "无类别",
       "priority": "优先级",
-      "taskTabs": "记录内容"
+      "taskTabs": "记录内容",
+      "fromAccount": "转出账户",
+      "toAccount": "转入账户",
+      "date": "日期",
+      "notes": "备注"
     }
   },
   "ar": {
@@ -146,7 +182,11 @@
       "dueTime": "الوقت",
       "noCategory": "بلا فئة",
       "priority": "الأولوية",
-      "taskTabs": "ما الذي تسجّله"
+      "taskTabs": "ما الذي تسجّله",
+      "fromAccount": "من حساب",
+      "toAccount": "إلى حساب",
+      "date": "التاريخ",
+      "notes": "ملاحظات"
     }
   }
 }

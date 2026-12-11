@@ -799,7 +799,8 @@
       "holdingsPositions_many": "{{count}} positions · appuyez pour gérer",
       "deleteTx": "Supprimer la transaction",
       "noTxYet": "Aucune transaction pour l’instant. Ajoutez-en une avec + ou importez un CSV bancaire.",
-      "logExpense": "Saisir une dépense"
+      "logExpense": "Saisir une dépense",
+      "showAllTx": "Tout afficher ({{count}})"
     },
     "acctType": {
       "checking": "Compte courant",

@@ -46,6 +46,10 @@
 @layer base {
   :root {
     color-scheme: dark;
+    /* v1.24 (NCC#420) — the status-bar inset. Capacitor's SystemBars also
+       publishes it as --safe-area-inset-top, which covers WebViews whose
+       env() reads 0; whichever is larger wins. */
+    --inset-top: max(env(safe-area-inset-top), var(--safe-area-inset-top, 0px));
     /* v1.8 RTL — sign multiplier for transforms that have no logical form.
        `translateX` is always physical, so a sliding indicator anchored with a
        logical property (start-*) would travel away from its target once the
@@ -247,9 +251,13 @@
    * strip took the inset plus 0.5rem and <main> dropped its own.
    *
    * NCC#420: the inset is now one opaque block, `.status-inset`, first in the
-   * column and outside the scroller (as padding inside <main> it scrolled
-   * away with the content). Strips sit below it and need only their 0.5rem. */
-  .status-inset { flex: none; height: env(safe-area-inset-top); }
+   * column. The DOCUMENT scrolls (the shell is min-h-full), so the block is
+   * sticky: padding or an in-flow block at the top scrolled away with the
+   * content, and text slid under the status bar. z-30 keeps it over the
+   * page's own sticky parts (z-10) and under sheets (z-40/50). In-page sticky
+   * elements stick below it with `top: var(--inset-top)`. Strips sit below
+   * it and need only their 0.5rem. */
+  .status-inset { flex: none; position: sticky; top: 0; z-index: 30; height: var(--inset-top); }
   .top-strip { padding-top: 0.5rem; }
 
   /* ─── v1.9 Item 14 — the desktop card grid ────────────────────────────

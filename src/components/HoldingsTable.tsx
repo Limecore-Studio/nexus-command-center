@@ -177,7 +177,7 @@ export default function HoldingsTable({ rows, totalBase, baseCurrency, onSelect 
           caret; that is the whole sort affordance. */}
       <div
         role="row"
-        className={`grid ${GRID} gap-x-3 px-4 py-2.5 sticky top-0 z-10 panel border-b border-border`}
+        className={`grid ${GRID} gap-x-3 px-4 py-2.5 sticky top-[var(--inset-top)] z-10 panel border-b border-border`}
       >
         {columns.map((c) => {
           const active = sort.key === c.key;

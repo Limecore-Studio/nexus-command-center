@@ -357,7 +357,7 @@ export default function Watchlist() {
         {isDesktop && (
           // `sticky` so the detail stays put while a long watchlist scrolls
           // past it — the pane is a reading surface, not a second list.
-          <div className="card sticky top-3">
+          <div className="card sticky top-[calc(var(--inset-top)+0.75rem)]">
             {selectedHolding ? (
               <HoldingDetailSheet holding={selectedHolding} onClose={() => {}} inline />
             ) : (

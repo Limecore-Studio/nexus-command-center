@@ -556,7 +556,10 @@
     "shareTitle": "Share \"{{title}}\"",
     "deleteConfirm": "Delete \"{{title}}\"?",
     "markIncomplete": "Mark incomplete",
-    "completeTask": "Complete task"
+    "completeTask": "Complete task",
+    "emptyAll": "No open tasks. Anything you add, here or from Quick Log, shows up in this list.",
+    "emptyFilter": "Nothing in this view.",
+    "newTask": "New task"
   },
   "addtask": {
     "editTitle": "Edit Task",
@@ -775,12 +778,12 @@
       "savingsSub": "Track your cash-cushion goal",
       "runScenario": "Run a scenario",
       "runScenarioSub": "Model a purchase, raise, or savings change",
-      "budgetBreakdown": "Budget Breakdown",
+      "budgetBreakdown": "Budget breakdown",
       "budgetEmpty": "No categories — tap Manage to add some",
-      "spendPattern": "Spend Pattern",
+      "spendPattern": "Spend pattern",
       "spendDays": "365 days · {{cur}}",
       "spendEmpty": "Log an expense to start filling this in.",
-      "recentTx": "Recent Transactions",
+      "recentTx": "Recent transactions",
       "txTotal": "{{count}} total",
       "noTx": "No transactions yet — tap + Add",
       "deleteConfirm": "Delete “{{name}}”?",
@@ -791,7 +794,10 @@
       "watchlist": "Watchlist",
       "watchlistSub": "Tickers you're tracking but don't own",
       "insights": "Insights",
-      "insightsSub": "Technical + fundamental signals"
+      "insightsSub": "Technical + fundamental signals",
+      "deleteTx": "Delete transaction",
+      "noTxYet": "No transactions yet. Log one with + or import a bank CSV.",
+      "logExpense": "Log expense"
     },
     "acctType": {
       "checking": "Checking",

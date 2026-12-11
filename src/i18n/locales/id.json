@@ -510,7 +510,10 @@
     "shareTitle": "Bagikan \"{{title}}\"",
     "deleteConfirm": "Hapus \"{{title}}\"?",
     "markIncomplete": "Tandai belum selesai",
-    "completeTask": "Selesaikan tugas"
+    "completeTask": "Selesaikan tugas",
+    "emptyAll": "Tidak ada tugas terbuka. Apa pun yang Anda tambahkan, di sini atau dari Catat cepat, muncul di daftar ini.",
+    "emptyFilter": "Tidak ada apa pun di tampilan ini.",
+    "newTask": "Tugas baru"
   },
   "addtask": {
     "editTitle": "Ubah tugas",
@@ -926,7 +929,10 @@
       "watchlist": "Daftar pantauan",
       "watchlistSub": "Saham yang kamu pantau tapi belum dimiliki",
       "insights": "Wawasan",
-      "insightsSub": "Sinyal teknikal + fundamental"
+      "insightsSub": "Sinyal teknikal + fundamental",
+      "deleteTx": "Hapus transaksi",
+      "noTxYet": "Belum ada transaksi. Catat dengan + atau impor CSV bank.",
+      "logExpense": "Catat pengeluaran"
     },
     "acctType": {
       "checking": "Rekening giro",

@@ -557,7 +557,10 @@
     "shareTitle": "Compartir \"{{title}}\"",
     "deleteConfirm": "¿Eliminar \"{{title}}\"?",
     "markIncomplete": "Marcar incompleta",
-    "completeTask": "Completar tarea"
+    "completeTask": "Completar tarea",
+    "emptyAll": "No hay tareas abiertas. Todo lo que añadas, aquí o desde Registro rápido, aparece en esta lista.",
+    "emptyFilter": "No hay nada en esta vista.",
+    "newTask": "Nueva tarea"
   },
   "addtask": {
     "editTitle": "Editar tarea",
@@ -793,7 +796,10 @@
       "watchlistSub": "Valores que sigues pero no posees",
       "insights": "Análisis",
       "insightsSub": "Señales técnicas + fundamentales",
-      "holdingsPositions_many": "{{count}} posiciones · toca para gestionar"
+      "holdingsPositions_many": "{{count}} posiciones · toca para gestionar",
+      "deleteTx": "Eliminar movimiento",
+      "noTxYet": "Aún no hay movimientos. Registra uno con + o importa un CSV del banco.",
+      "logExpense": "Registrar gasto"
     },
     "acctType": {
       "checking": "Cuenta corriente",

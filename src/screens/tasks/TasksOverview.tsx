@@ -14,6 +14,8 @@ import { isOverdue, isToday, formatShortDate, localDateKey, formatLocale } from 
 import { Task } from '../../types/tasks';
 import { SHARING_ENABLED, listTaskShares, shareTaskByEmail, revokeTaskShare } from '../../lib/sharing';
 import Glyph from '../../components/Glyph';
+import { Check, ListChecks } from 'lucide-react';
+import { EmptyState } from '../../components/kit/Layout';
 
 const filterKeys: { key: TaskFilter; labelKey: string }[] = [
   { key: 'all', labelKey: 'tasks.filterAll' },
@@ -139,12 +141,16 @@ export default function TasksOverview() {
         )}
 
         <div className="flex gap-2 overflow-x-auto no-scrollbar desk-span">
+          {/* v1.24 (NCC#425): the selected filter carries a check as well as
+              the accent underline, so it doesn't rest on colour alone. */}
           {filterKeys.map((f) => (
             <button
               key={f.key}
               onClick={() => setFilter(f.key)}
-              className={`chip flex-shrink-0 ${filter === f.key ? 'chip-on' : ''}`}
+              aria-pressed={filter === f.key}
+              className={`chip flex-shrink-0 inline-flex items-center gap-1 ${filter === f.key ? 'chip-on' : ''}`}
             >
+              {filter === f.key && <Check size={14} aria-hidden="true" />}
               {t(f.labelKey)}
             </button>
           ))}
@@ -194,9 +200,16 @@ export default function TasksOverview() {
           </div>
         )}
 
+        {/* v1.24 (NCC#425): B6 empty state, right under the filters. Its
+            button opens the same New task form as "+ New". */}
         {filtered.length === 0 && (
-          <div className="card text-center text-xs text-text-muted py-6">
-            {t('tasks.noTasks')}
+          <div className="card desk-span">
+            <EmptyState
+              icon={<ListChecks size={28} aria-hidden="true" />}
+              text={filter === 'all' ? t('tasks.emptyAll') : t('tasks.emptyFilter')}
+              actionLabel={t('tasks.newTask')}
+              onAction={() => navigate('/tasks/add')}
+            />
           </div>
         )}
       </div>

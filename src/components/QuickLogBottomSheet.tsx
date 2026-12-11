@@ -3,7 +3,12 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { useShallow } from 'zustand/react/shallow';
 import { haptic } from '../lib/haptic';
-import BottomSheet from './BottomSheet';
+import { Sheet } from './kit/Overlay';
+import { TextField, ChipGroup } from './kit/Fields';
+import { PickerField, DateField, TimeField } from './kit/Pickers';
+import { joinDue } from '../lib/taskDue';
+import { priorityOptions } from '../lib/priority';
+import '../i18n/lazy/forms'; // frm.* (loaded with this sheet)
 import TemplateChips from './TemplateChips';
 import { useFinanceStore } from '../store/useFinanceStore';
 import { useTaskStore } from '../store/useTaskStore';
@@ -58,22 +63,27 @@ export default function QuickLogBottomSheet({ open, onClose, initialTab = 'expen
   }, [open, refreshTemplates]);
 
   return (
-    <BottomSheet open={open} onClose={onClose} title={tr('ql.title')}>
-      <div className="flex gap-2 mb-4 overflow-x-auto no-scrollbar">
+    // v1.24 (NCC#425): the kit sheet (B2). It hides the tab bar while open,
+    // traps focus and gives it back; tabs are icon + word chips.
+    <Sheet open={open} onClose={onClose} title={tr('ql.title')}>
+      <div className="kit-chips" role="tablist" aria-label={tr('frm.taskTabs')}>
         {tabs.map((t) => (
           <button
             key={t.key}
+            type="button"
+            role="tab"
+            aria-selected={tab === t.key}
             onClick={() => setTab(t.key)}
-            className={`chip flex-shrink-0 ${tab === t.key ? 'chip-on' : ''}`}
+            className="kit-chip inline-flex items-center gap-1.5"
           >
-            <Glyph name={t.icon} size={12} />{tr(t.label)}
+            <Glyph name={t.icon} size={14} />{tr(t.label)}
           </button>
         ))}
       </div>
       {tab === 'expense' && <QuickExpense onDone={onClose} />}
       {tab === 'work' && <QuickWork onDone={onClose} />}
       {tab === 'task' && <QuickTask onDone={onClose} />}
-    </BottomSheet>
+    </Sheet>
   );
 }
 
@@ -121,12 +131,20 @@ function QuickExpense({ onDone }: { onDone: () => void }) {
     if (cat?.linkedManualAssetId) setAccountId(cat.linkedManualAssetId);
   }, [categoryId, categories, accountId]);
 
+  // v1.24 (NCC#425): Save is never dimmed; a missing field says so.
+  const [tried, setTried] = useState(false);
+  const n = numberInput(amount);
+  // Reject negative amounts too: a negative expense inverts the account
+  // balance and budget math downstream (renders as a red expense that ADDS
+  // to the balance). Quick Log has no visible amount-sign control.
+  const errors = {
+    amount: !n || n < 0 ? t('frm.enterAmount') : undefined,
+    desc: !desc.trim() ? t('frm.enterDescription') : undefined,
+    account: accounts.length > 0 && !accountId ? t('frm.chooseAccount') : undefined,
+  };
   const submit = async () => {
-    const n = numberInput(amount);
-    // Reject negative amounts too: a negative expense inverts the account
-    // balance and budget math downstream (renders as a red expense that ADDS
-    // to the balance). Quick Log has no visible amount-sign control.
-    if (!n || n < 0 || !desc.trim() || !accountId) return;
+    setTried(true);
+    if (!n || errors.amount || errors.desc || !accountId) return;
     haptic.light(); // v1.22 (limecore#130)
     await addTransaction({
       amount: n,
@@ -143,7 +161,7 @@ function QuickExpense({ onDone }: { onDone: () => void }) {
   };
 
   return (
-    <div className="space-y-3">
+    <div className="flex flex-col gap-4">
       {templates.length > 0 && (
         <TemplateChips
           templates={templates}
@@ -165,33 +183,22 @@ function QuickExpense({ onDone }: { onDone: () => void }) {
           )}
         />
       )}
-      <div className="flex gap-2">
-        <input
-          className="input max-w-[110px]"
+      <div className="grid grid-cols-[minmax(7rem,2fr)_3fr] gap-3">
+        <TextField
+          label={`${t('fin.tx.amount')} (${baseCurrency})`}
           inputMode="decimal"
-          placeholder={t('fin.tx.amount')}
           value={amount}
-          onChange={(e) => setAmount(e.target.value)}
+          onChange={setAmount}
+          error={tried ? errors.amount : undefined}
         />
-        <input
-          className="input"
-          placeholder={t('fin.tx.description')}
-          value={desc}
-          onChange={(e) => setDesc(e.target.value)}
-        />
+        <TextField label={t('fin.tx.description')} value={desc} onChange={setDesc} error={tried ? errors.desc : undefined} />
       </div>
-      <select
-        className="input"
+      <PickerField
+        label={t('frm.category')}
         value={categoryId}
-        onChange={(e) => setCategoryId(e.target.value)}
-      >
-        <option value="">{t('fin.tx.categoryPh')}</option>
-        {categories.map((c) => (
-          <option key={c.id} value={c.id}>
-            {c.icon ? `${c.icon} ` : ''}{c.name}
-          </option>
-        ))}
-      </select>
+        onChange={setCategoryId}
+        options={[{ value: '', label: t('frm.noCategory') }, ...categories.map((c) => ({ value: c.id, label: `${c.icon ? `${c.icon} ` : ''}${c.name}` }))]}
+      />
       {/* v1.22 (NCC#289): with no account, Save could never enable and nothing
           said why. The same hint and link as Add Transaction. */}
       {accounts.length === 0 ? (
@@ -210,24 +217,15 @@ function QuickExpense({ onDone }: { onDone: () => void }) {
           {t('fin.tx.noAccounts2')}
         </div>
       ) : (
-        <select
-          className="input"
-          value={accountId}
-          onChange={(e) => setAccountId(e.target.value)}
-        >
-          <option value="">{t('fin.tx.account')}</option>
-          {accounts.map((a) => (
-            <option key={a.id} value={a.id}>
-              {a.name}
-            </option>
-          ))}
-        </select>
+        <PickerField
+          label={t('frm.account')}
+          value={accountId || null}
+          onChange={setAccountId}
+          error={tried ? errors.account : undefined}
+          options={accounts.map((a) => ({ value: a.id, label: a.name }))}
+        />
       )}
-      <button
-        className="btn w-full"
-        onClick={submit}
-        disabled={!amount || !desc.trim() || !accountId}
-      >
+      <button type="button" className="kit-btn kit-btn--primary w-full" onClick={() => void submit()}>
         {t('ql.saveExpense')}
       </button>
     </div>
@@ -261,7 +259,7 @@ function QuickWork({ onDone }: { onDone: () => void }) {
   };
 
   return (
-    <div className="space-y-3">
+    <div className="flex flex-col gap-4">
       <div>
         <div className="sec mb-2">{t('ql.workQuestion')}</div>
         <div className="flex gap-2.5">
@@ -291,7 +289,7 @@ function QuickWork({ onDone }: { onDone: () => void }) {
         value={note}
         onChange={(e) => setNote(e.target.value)}
       />
-      <button className="btn w-full" onClick={submit} disabled={rating < 1}>
+      <button type="button" className="kit-btn kit-btn--primary w-full" onClick={() => void submit()} disabled={rating < 1}>
         {today ? t('ql.updateRating') : t('ql.saveRating')}
       </button>
     </div>
@@ -301,7 +299,9 @@ function QuickWork({ onDone }: { onDone: () => void }) {
 function QuickTask({ onDone }: { onDone: () => void }) {
   const { t } = useTranslation();
   const [title, setTitle] = useState('');
-  const [due, setDue] = useState('');
+  const [dueDate, setDueDate] = useState('');
+  const [dueTime, setDueTime] = useState('');
+  const [tried, setTried] = useState(false);
   // Default priority+category from the picked template; falls back to
   // medium/personal (the previous hard-coded behavior) for blank submissions.
   const [priority, setPriority] = useState<'high' | 'medium' | 'low'>('medium');
@@ -310,11 +310,12 @@ function QuickTask({ onDone }: { onDone: () => void }) {
   const templates = useTemplatesStore((s) => s.tasks);
 
   const submit = async () => {
+    setTried(true);
     if (!title.trim()) return;
     haptic.light(); // v1.22 (limecore#130)
     await addTask({
       title: title.trim(),
-      dueDate: due ? new Date(due).toISOString() : undefined,
+      dueDate: joinDue(dueDate, dueTime),
       priority,
       category,
     });
@@ -322,7 +323,7 @@ function QuickTask({ onDone }: { onDone: () => void }) {
   };
 
   return (
-    <div className="space-y-3">
+    <div className="flex flex-col gap-4">
       {templates.length > 0 && (
         <TemplateChips
           templates={templates}
@@ -334,19 +335,26 @@ function QuickTask({ onDone }: { onDone: () => void }) {
           label={(t) => <span className="truncate max-w-[160px]">{t.title}</span>}
         />
       )}
-      <input
-        className="input"
+      <TextField
+        label={t('addtask.taskName')}
         placeholder={t('addtask.taskNamePlaceholder')}
         value={title}
-        onChange={(e) => setTitle(e.target.value)}
+        onChange={setTitle}
+        error={tried && !title.trim() ? t('frm.enterTitle') : undefined}
       />
-      <input
-        className="input"
-        type="datetime-local"
-        value={due}
-        onChange={(e) => setDue(e.target.value)}
-      />
-      <button className="btn w-full" onClick={submit}>
+      <div className="grid grid-cols-[3fr_2fr] gap-3">
+        <DateField
+          label={t('frm.dueDate')}
+          value={dueDate}
+          onChange={(d) => {
+            setDueDate(d);
+            if (!dueTime) setDueTime('09:00');
+          }}
+        />
+        <TimeField label={t('frm.dueTime')} value={dueTime} onChange={setDueTime} />
+      </div>
+      <ChipGroup label={t('frm.priority')} value={priority} onChange={setPriority} options={priorityOptions(t)} />
+      <button type="button" className="kit-btn kit-btn--primary w-full" onClick={() => void submit()}>
         {t('addtask.saveTask')}
       </button>
     </div>

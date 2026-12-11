@@ -37,7 +37,7 @@ const FdroidUpdateNote = lazy(() => import('./FdroidUpdateNote'));
 const recurringStore = () => import('../store/useRecurringStore').then((m) => m.useRecurringStore.getState());
 import { checkBudgetThresholds } from '../lib/budgetAlerts';
 import { useTextEntryFocus } from '../lib/textEntryFocus';
-import { quickLogTabFor } from '../lib/quickLogTab';
+import { QUICK_LOG_EVENT, quickLogTabFor } from '../lib/quickLogTab';
 import { useOverlayOpen } from './kit/overlayStore';
 
 // v1.18.1 (NCC#173) — the two quick-entry sheets open only on a tap or a
@@ -484,6 +484,9 @@ export default function AppShell() {
           onClick={() => (setQuickLogTab(quickLogTabFor(location.pathname)), setQuickLogMounted(true), setQuickLogOpen(true))}
         />
       )}
+      <QuickLogListener
+        onOpen={(tab) => (setQuickLogTab(tab ?? quickLogTabFor(location.pathname)), setQuickLogMounted(true), setQuickLogOpen(true))}
+      />
       {isPhone && !typing && <BottomTabBar />}
       {/* One boundary each: a sheet still loading must not hide the other. */}
       {quickLogMounted && (
@@ -514,4 +517,18 @@ export default function AppShell() {
       )}
     </div>
   );
+}
+
+/** v1.24 (NCC#425): openQuickLog() from a page or the desktop "+ Log". */
+function QuickLogListener({ onOpen }: { onOpen: (tab?: 'expense' | 'task') => void }) {
+  const ref = useRef(onOpen);
+  useEffect(() => {
+    ref.current = onOpen;
+  });
+  useEffect(() => {
+    const h = (e: Event) => ref.current((e as CustomEvent<'expense' | 'task' | undefined>).detail);
+    window.addEventListener(QUICK_LOG_EVENT, h);
+    return () => window.removeEventListener(QUICK_LOG_EVENT, h);
+  }, []);
+  return null;
 }

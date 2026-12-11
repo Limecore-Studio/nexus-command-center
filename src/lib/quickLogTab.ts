@@ -3,3 +3,10 @@
 export function quickLogTabFor(pathname: string): 'expense' | 'task' {
   return pathname === '/tasks' || pathname.startsWith('/tasks/') ? 'task' : 'expense';
 }
+
+/** v1.24 (NCC#425): pages and the desktop header's "+ Log" open Quick Log
+ *  through the shell, which owns the sheet. No tab means the page's own. */
+export const QUICK_LOG_EVENT = 'nexus:quick-log';
+export function openQuickLog(tab?: 'expense' | 'task'): void {
+  window.dispatchEvent(new CustomEvent(QUICK_LOG_EVENT, { detail: tab }));
+}

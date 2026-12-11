@@ -71,6 +71,7 @@ import { formatStudyDuration } from '../lib/studyDuration';
 import { withStudyTargetThisWeek } from '../lib/studyTargetEdit';
 import '../i18n/lazy/studyTarget'; // life.dur*, lifeProfile.studyTarget* (NCC#360)
 import '../i18n/lazy/lifeBreak'; // life.break*, life.onBreak (NCC#379)
+import { insightText } from '../lib/insightText';
 
 const TONE_BORDER: Record<Insight['tone'], string> = {
   positive: 'border-success/40',
@@ -522,7 +523,7 @@ export default function Life() {
               budget: thisWeek.budget,
               work: thisWeek.work,
               profile,
-              insightHeadlines: report.insights.map((i) => i.headline),
+              insightHeadlines: report.insights.map((i) => insightText(t, i.copy).headline),
             }}
           />
         )}
@@ -539,18 +540,21 @@ export default function Life() {
               </div>
             ) : (
               <div className="space-y-2 stagger-children">
-                {report.insights.map((ins) => (
+                {report.insights.map((ins) => {
+                  const text = insightText(t, ins.copy);
+                  return (
                   <article key={ins.id} className={`panel p-4 border-s-2 ${TONE_BORDER[ins.tone]}`}>
                     <div className="text-[0.625rem] uppercase tracking-wider text-text-muted mb-1">
                       {t(DOMAIN_LABEL_KEY[ins.domain])}
                     </div>
                     <div className={`font-heading text-base font-bold leading-tight ${TONE_TEXT[ins.tone]} mb-1`}>
                       <span aria-hidden className="me-1">{TONE_GLYPH[ins.tone]}</span>
-                      {ins.headline}
+                      {text.headline}
                     </div>
-                    <div className="text-xs text-text-muted">{ins.detail}</div>
+                    <div className="text-xs text-text-muted">{text.detail}</div>
                   </article>
-                ))}
+                  );
+                })}
               </div>
             )}
           </section>

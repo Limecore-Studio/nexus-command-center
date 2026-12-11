@@ -10,6 +10,7 @@ import LanguageGrid from '../components/LanguageGrid';
 import AppHeader from '../components/AppHeader';
 import ListRow from '../components/ListRow';
 import ChangeEmail from '../components/ChangeEmail';
+import { usesPasswordSignIn } from '../lib/authProviders';
 import { useLifeProfileStore } from '../store/useLifeProfileStore';
 import { enabledDomains } from '../lib/lifeProfile';
 import pkg from '../../package.json';
@@ -379,13 +380,16 @@ export default function Settings() {
             <>
               <ListRow label={t('settings.name')} value={userDisplayName(user) || '—'} />
               <ListRow label={t('settings.email')} value={user?.email ?? '—'} />
-              <button
-                className="btn-ghost w-full mt-2"
-                onClick={onChangePassword}
-                disabled={!user?.email}
-              >
-                {t('settings.sendPwReset')}
-              </button>
+              {/* NCC#421: a Google account has no password here to reset. */}
+              {usesPasswordSignIn(user) && (
+                <button
+                  className="btn-ghost w-full mt-2"
+                  onClick={onChangePassword}
+                  disabled={!user?.email}
+                >
+                  {t('settings.sendPwReset')}
+                </button>
+              )}
               {/* v1.17 (limecore#10): email/password accounts only. */}
               <ChangeEmail user={user} />
               <button

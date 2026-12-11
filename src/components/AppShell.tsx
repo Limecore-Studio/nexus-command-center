@@ -36,6 +36,8 @@ const FdroidUpdateNote = lazy(() => import('./FdroidUpdateNote'));
 // bundle.
 const recurringStore = () => import('../store/useRecurringStore').then((m) => m.useRecurringStore.getState());
 import { checkBudgetThresholds } from '../lib/budgetAlerts';
+import { useTextEntryFocus } from '../lib/textEntryFocus';
+import { quickLogTabFor } from '../lib/quickLogTab';
 
 // v1.18.1 (NCC#173) — the two quick-entry sheets open only on a tap or a
 // shortcut, so they are lazy chunks like the screens, kept out of the startup
@@ -82,6 +84,7 @@ export default function AppShell() {
   const [quickLogOpen, setQuickLogOpen] = useState(false);
   const [quickAddOpen, setQuickAddOpen] = useState(false);
   const [quickLogMounted, setQuickLogMounted] = useState(false);
+  const [quickLogTab, setQuickLogTab] = useState<'expense' | 'task'>('expense');
   const [quickAddMounted, setQuickAddMounted] = useState(false);
   const [QuickLogBottomSheet, setQuickLogSheet] = useState(() => lazy(loadQuickLog));
   const undoPending = useUndoStore((s) => s.pending !== null);
@@ -384,8 +387,11 @@ export default function AppShell() {
     return () => window.removeEventListener('keydown', onKey);
   }, [tier]);
 
-  const showFAB = location.pathname === '/' || location.pathname === '/tasks' ||
-    location.pathname === '/finance';
+  // NCC#424: while a field has the keyboard up, the tab bar and the FAB step
+  // aside, so the form and its Save stay reachable above the keyboard.
+  const typing = useTextEntryFocus(isPhone);
+  const showFAB = !typing && (location.pathname === '/' || location.pathname === '/tasks' ||
+    location.pathname === '/finance');
 
   return (
     // Phone keeps the original column exactly; tablet/desktop become a row
@@ -395,6 +401,11 @@ export default function AppShell() {
       {/* Wrapper so the banner + main stay a column inside the row. On phone
           it is a transparent passthrough — flex-1 column inside a column. */}
       <div className="flex flex-1 min-w-0 flex-col">
+        {/* NCC#420: the status-bar inset is an opaque block first in the
+            column, outside the scroller. As padding inside <main> it scrolled
+            away with the content, so text and the sticky header slid under
+            the status bar. The strips below it need only their own 0.5rem. */}
+        <div aria-hidden="true" className="status-inset bg-bg" />
         {/* v1.23 (limecore#136): a scheduled account deletion, with Cancel.
             First in the column, in flow (NCC#381): it pushes the header down
             rather than covering it. Strips here use `top-strip` (index.css). */}
@@ -419,7 +430,10 @@ export default function AppShell() {
         {/* v1.9 — that clearance only exists to clear the bottom bar, so above
             the phone tier (where the bar is gone) it is dead space; pb-10 just
             keeps the last card off the viewport edge. */}
-        <main className={`flex-1 overflow-y-auto safe-top ${isPhone ? 'pb-44' : 'pb-10'}`}>
+        {/* NCC#424: the phone pad clears the FAB (its top edge is 10.5rem plus
+            the gesture-bar inset) with 1.5rem to spare, so the last card's
+            end is never under it. */}
+        <main className={`flex-1 overflow-y-auto ${isPhone ? 'pb-safe-48' : 'pb-10'}`}>
           {/* v1.9 Item 14 — the column was `max-w-md` (448px) at every width,
               which is why a desktop window showed a phone-width strip.
               Revised TWICE after owner review, and the cap was the problem
@@ -458,8 +472,12 @@ export default function AppShell() {
           </div>
         </main>
       </div>
-      {showFAB && <QuickLogFAB onClick={() => (setQuickLogMounted(true), setQuickLogOpen(true))} />}
-      {isPhone && <BottomTabBar />}
+      {showFAB && (
+        <QuickLogFAB
+          onClick={() => (setQuickLogTab(quickLogTabFor(location.pathname)), setQuickLogMounted(true), setQuickLogOpen(true))}
+        />
+      )}
+      {isPhone && !typing && <BottomTabBar />}
       {/* One boundary each: a sheet still loading must not hide the other. */}
       {quickLogMounted && (
         <SheetBoundary
@@ -470,7 +488,7 @@ export default function AppShell() {
           }}
         >
           <Suspense fallback={null}>
-            <QuickLogBottomSheet open={quickLogOpen} onClose={() => setQuickLogOpen(false)} />
+            <QuickLogBottomSheet open={quickLogOpen} initialTab={quickLogTab} onClose={() => setQuickLogOpen(false)} />
           </Suspense>
         </SheetBoundary>
       )}

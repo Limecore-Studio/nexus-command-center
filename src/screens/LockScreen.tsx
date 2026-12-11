@@ -65,7 +65,7 @@ export default function LockScreen() {
   useEffect(() => {
     if (mode !== 'enter' || !biometricEnabled || !bioAvailable || !hasPin) return;
     let cancelled = false;
-    (async () => {
+    const prompt = async () => {
       const result = await authenticateBiometric();
       if (cancelled) return;
       if (result.ok) {
@@ -73,9 +73,24 @@ export default function LockScreen() {
       } else if (result.reason) {
         setError(result.reason);
       }
-    })();
+    };
+    // NCC#422: a prompt raised while the app is behind another one is
+    // cancelled by the system straight away. Wait until the app is in front.
+    if (document.visibilityState === 'visible') {
+      void prompt();
+      return () => {
+        cancelled = true;
+      };
+    }
+    const onVisible = () => {
+      if (document.visibilityState !== 'visible') return;
+      document.removeEventListener('visibilitychange', onVisible);
+      void prompt();
+    };
+    document.addEventListener('visibilitychange', onVisible);
     return () => {
       cancelled = true;
+      document.removeEventListener('visibilitychange', onVisible);
     };
   }, [mode, biometricEnabled, bioAvailable, hasPin, unlock]);
 

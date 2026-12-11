@@ -22,6 +22,7 @@ import { useStudiesStore } from '../store/useStudiesStore';
 import { useHabitsStore } from '../store/useHabitsStore';
 import { useSessionStore } from '../store/useSessionStore';
 import { buildCrossDomainReport, type Insight } from '../lib/crossDomainSignals';
+import { insightText } from '../lib/insightText';
 
 const ROTATE_MS = 6000;
 
@@ -116,6 +117,7 @@ export default function CrossDomainCard() {
   }
 
   const insight = report.insights[safeIdx] ?? report.insights[0];
+  const text = insightText(t, insight.copy);
   return (
     <button
       type="button"
@@ -148,9 +150,9 @@ export default function CrossDomainCard() {
       >
         <div className={`text-2xl ${TONE_TINT[insight.tone]} font-heading font-bold leading-tight mb-1`}>
           <span aria-hidden className="me-1">{TONE_GLYPH[insight.tone]}</span>
-          {insight.headline}
+          {text.headline}
         </div>
-        <div className="text-[0.6875rem] text-text-muted">{insight.detail}</div>
+        <div className="text-[0.6875rem] text-text-muted">{text.detail}</div>
       </div>
     </button>
   );

@@ -10,7 +10,6 @@ import { useActiveTheme } from '../lib/theme';
 import ModuleSummaryCard from '../components/ModuleSummaryCard';
 import HabitsDashboardStrip from '../components/HabitsDashboardStrip';
 import WorkRatingCard from '../components/WorkRatingCard';
-import CrossDomainCard from '../components/CrossDomainCard';
 import { computerNoteDue } from '../lib/computerApps';
 import { reviewCardDue } from '../lib/reviewCard';
 // v1.22 (NCC#278): loaded only on Sunday evening, once per week.
@@ -35,6 +34,9 @@ import { useGoalDataSources } from '../lib/useGoalDataSources';
 import { buildWeeklyReview } from '../lib/weeklyReview';
 import { formatCurrency, isOverdue, isToday, localDateKey, parseDateLocal, formatNumber, formatPercent } from '../utils/formatters';
 import { postedToday } from '../lib/postedToday';
+import { formatQuotePrice } from '../lib/quoteDisplay';
+
+const CrossDomainCard = lazy(() => import('../components/CrossDomainCard'));
 // v1.22 (NCC#294): loaded only on a day something was posted.
 const PostedTodayCard = lazy(() => import('../components/PostedTodayCard'));
 
@@ -213,7 +215,12 @@ export default function Dashboard() {
 
           {/* v1.2 — Cross-domain life-patterns rotator. Surfaces beneath the
               habits strip; handles its own baseline/quiet/insight states. */}
-          <CrossDomainCard />
+          {/* v1.24 (NCC#427): loaded on demand with its strings and the
+              pattern maths, off the startup bundle. The placeholder holds the
+              card's height so nothing below it jumps. */}
+          <Suspense fallback={<div aria-hidden="true" className="panel p-4 min-h-[4.75rem]" />}>
+            <CrossDomainCard />
+          </Suspense>
         </div>
 
         <div className="desk-stack">
@@ -293,7 +300,7 @@ export default function Dashboard() {
             {stockQuotes[0] ? (
               <ListRow
                 label={`${stockQuotes[0].ticker} ${stockQuotes[0].cached ? t('dash.cached') : ''}`}
-                value={formatCurrency(stockQuotes[0].quote.c, 'USD')}
+                value={formatQuotePrice(stockQuotes[0])}
               />
             ) : (
               <Empty msg={t('dash.noHoldings')} />

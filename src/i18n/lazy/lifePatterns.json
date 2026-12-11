@@ -1,0 +1,247 @@
+{
+  "en": {
+    "life": {
+      "pat": {
+        "studyMore": "You study {{pct}} more on workout days",
+        "studyLess": "You study {{pct}} less on workout days",
+        "studyDetail_one": "Over the last week · {{workout}} vs {{rest}}",
+        "studyDetail_other": "Over the last {{n}} weeks · {{workout}} vs {{rest}}",
+        "spendMore": "You spend {{pct}} more in high-training weeks",
+        "spendLess": "You spend {{pct}} less in high-training weeks",
+        "highWeeks_one": "{{n}} high-training week",
+        "highWeeks_other": "{{n}} high-training weeks",
+        "lowWeeks_one": "{{n}} low-training week",
+        "lowWeeks_other": "{{n}} low-training weeks",
+        "versus": "{{a}} vs {{b}}",
+        "habitsStudy": "Hit your habits, study more",
+        "habitsTrain": "Hit your habits, train more often",
+        "studyTimeMore": "{{pct}} more study time in your best habit weeks",
+        "studyTimeLess": "{{pct}} less study time in your best habit weeks",
+        "sessionsMore": "{{pct}} more sessions in your best habit weeks",
+        "sessionsLess": "{{pct}} fewer sessions in your best habit weeks"
+      }
+    }
+  },
+  "fi": {
+    "life": {
+      "pat": {
+        "studyMore": "Opiskelet treenipäivinä {{pct}} enemmän",
+        "studyLess": "Opiskelet treenipäivinä {{pct}} vähemmän",
+        "studyDetail_one": "Viimeisen viikon aikana · {{workout}} vs. {{rest}}",
+        "studyDetail_other": "Viimeisen {{n}} viikon aikana · {{workout}} vs. {{rest}}",
+        "spendMore": "Kulutat kovan treenin viikkoina {{pct}} enemmän",
+        "spendLess": "Kulutat kovan treenin viikkoina {{pct}} vähemmän",
+        "highWeeks_one": "{{n}} kovan treenin viikko",
+        "highWeeks_other": "{{n}} kovan treenin viikkoa",
+        "lowWeeks_one": "{{n}} kevyen treenin viikko",
+        "lowWeeks_other": "{{n}} kevyen treenin viikkoa",
+        "versus": "{{a}} vs. {{b}}",
+        "habitsStudy": "Kun tavat pitävät, opiskelet enemmän",
+        "habitsTrain": "Kun tavat pitävät, treenaat useammin",
+        "studyTimeMore": "{{pct}} enemmän opiskeluaikaa parhaina tapaviikkoina",
+        "studyTimeLess": "{{pct}} vähemmän opiskeluaikaa parhaina tapaviikkoina",
+        "sessionsMore": "{{pct}} enemmän treenejä parhaina tapaviikkoina",
+        "sessionsLess": "{{pct}} vähemmän treenejä parhaina tapaviikkoina"
+      }
+    }
+  },
+  "de": {
+    "life": {
+      "pat": {
+        "studyMore": "An Trainingstagen lernst du {{pct}} mehr",
+        "studyLess": "An Trainingstagen lernst du {{pct}} weniger",
+        "studyDetail_one": "In der letzten Woche · {{workout}} vs. {{rest}}",
+        "studyDetail_other": "In den letzten {{n}} Wochen · {{workout}} vs. {{rest}}",
+        "spendMore": "In trainingsreichen Wochen gibst du {{pct}} mehr aus",
+        "spendLess": "In trainingsreichen Wochen gibst du {{pct}} weniger aus",
+        "highWeeks_one": "{{n}} trainingsreiche Woche",
+        "highWeeks_other": "{{n}} trainingsreiche Wochen",
+        "lowWeeks_one": "{{n}} trainingsarme Woche",
+        "lowWeeks_other": "{{n}} trainingsarme Wochen",
+        "versus": "{{a}} vs. {{b}}",
+        "habitsStudy": "Gewohnheiten halten, mehr lernen",
+        "habitsTrain": "Gewohnheiten halten, öfter trainieren",
+        "studyTimeMore": "{{pct}} mehr Lernzeit in deinen besten Gewohnheitswochen",
+        "studyTimeLess": "{{pct}} weniger Lernzeit in deinen besten Gewohnheitswochen",
+        "sessionsMore": "{{pct}} mehr Einheiten in deinen besten Gewohnheitswochen",
+        "sessionsLess": "{{pct}} weniger Einheiten in deinen besten Gewohnheitswochen"
+      }
+    }
+  },
+  "es": {
+    "life": {
+      "pat": {
+        "studyMore": "Estudias un {{pct}} más los días que entrenas",
+        "studyLess": "Estudias un {{pct}} menos los días que entrenas",
+        "studyDetail_one": "En la última semana · {{workout}} frente a {{rest}}",
+        "studyDetail_other": "En las últimas {{n}} semanas · {{workout}} frente a {{rest}}",
+        "spendMore": "Gastas un {{pct}} más en las semanas de mucho entrenamiento",
+        "spendLess": "Gastas un {{pct}} menos en las semanas de mucho entrenamiento",
+        "highWeeks_one": "{{n}} semana de mucho entrenamiento",
+        "highWeeks_other": "{{n}} semanas de mucho entrenamiento",
+        "lowWeeks_one": "{{n}} semana de poco entrenamiento",
+        "lowWeeks_other": "{{n}} semanas de poco entrenamiento",
+        "versus": "{{a}} frente a {{b}}",
+        "habitsStudy": "Cumple tus hábitos, estudia más",
+        "habitsTrain": "Cumple tus hábitos, entrena más a menudo",
+        "studyTimeMore": "Un {{pct}} más de tiempo de estudio en tus mejores semanas de hábitos",
+        "studyTimeLess": "Un {{pct}} menos de tiempo de estudio en tus mejores semanas de hábitos",
+        "sessionsMore": "Un {{pct}} más de sesiones en tus mejores semanas de hábitos",
+        "sessionsLess": "Un {{pct}} menos de sesiones en tus mejores semanas de hábitos",
+        "studyDetail_many": "En las últimas {{n}} semanas · {{workout}} frente a {{rest}}",
+        "highWeeks_many": "{{n}} semanas de mucho entrenamiento",
+        "lowWeeks_many": "{{n}} semanas de poco entrenamiento"
+      }
+    }
+  },
+  "fr": {
+    "life": {
+      "pat": {
+        "studyMore": "Vous étudiez {{pct}} de plus les jours d’entraînement",
+        "studyLess": "Vous étudiez {{pct}} de moins les jours d’entraînement",
+        "studyDetail_one": "Sur la dernière semaine · {{workout}} contre {{rest}}",
+        "studyDetail_other": "Sur les {{n}} dernières semaines · {{workout}} contre {{rest}}",
+        "spendMore": "Vous dépensez {{pct}} de plus les semaines d’entraînement intense",
+        "spendLess": "Vous dépensez {{pct}} de moins les semaines d’entraînement intense",
+        "highWeeks_one": "{{n}} semaine d’entraînement intense",
+        "highWeeks_other": "{{n}} semaines d’entraînement intense",
+        "lowWeeks_one": "{{n}} semaine d’entraînement léger",
+        "lowWeeks_other": "{{n}} semaines d’entraînement léger",
+        "versus": "{{a}} contre {{b}}",
+        "habitsStudy": "Tenez vos habitudes, étudiez plus",
+        "habitsTrain": "Tenez vos habitudes, entraînez-vous plus souvent",
+        "studyTimeMore": "{{pct}} de temps d’étude en plus lors de vos meilleures semaines d’habitudes",
+        "studyTimeLess": "{{pct}} de temps d’étude en moins lors de vos meilleures semaines d’habitudes",
+        "sessionsMore": "{{pct}} de séances en plus lors de vos meilleures semaines d’habitudes",
+        "sessionsLess": "{{pct}} de séances en moins lors de vos meilleures semaines d’habitudes",
+        "studyDetail_many": "Sur les {{n}} dernières semaines · {{workout}} contre {{rest}}",
+        "highWeeks_many": "{{n}} semaines d’entraînement intense",
+        "lowWeeks_many": "{{n}} semaines d’entraînement léger"
+      }
+    }
+  },
+  "pt": {
+    "life": {
+      "pat": {
+        "studyMore": "Você estuda {{pct}} a mais nos dias de treino",
+        "studyLess": "Você estuda {{pct}} a menos nos dias de treino",
+        "studyDetail_one": "Na última semana · {{workout}} vs. {{rest}}",
+        "studyDetail_other": "Nas últimas {{n}} semanas · {{workout}} vs. {{rest}}",
+        "spendMore": "Você gasta {{pct}} a mais nas semanas de muito treino",
+        "spendLess": "Você gasta {{pct}} a menos nas semanas de muito treino",
+        "highWeeks_one": "{{n}} semana de muito treino",
+        "highWeeks_other": "{{n}} semanas de muito treino",
+        "lowWeeks_one": "{{n}} semana de pouco treino",
+        "lowWeeks_other": "{{n}} semanas de pouco treino",
+        "versus": "{{a}} vs. {{b}}",
+        "habitsStudy": "Cumpra seus hábitos, estude mais",
+        "habitsTrain": "Cumpra seus hábitos, treine com mais frequência",
+        "studyTimeMore": "{{pct}} a mais de tempo de estudo nas suas melhores semanas de hábitos",
+        "studyTimeLess": "{{pct}} a menos de tempo de estudo nas suas melhores semanas de hábitos",
+        "sessionsMore": "{{pct}} a mais de sessões nas suas melhores semanas de hábitos",
+        "sessionsLess": "{{pct}} a menos de sessões nas suas melhores semanas de hábitos",
+        "studyDetail_many": "Nas últimas {{n}} semanas · {{workout}} vs. {{rest}}",
+        "highWeeks_many": "{{n}} semanas de muito treino",
+        "lowWeeks_many": "{{n}} semanas de pouco treino"
+      }
+    }
+  },
+  "id": {
+    "life": {
+      "pat": {
+        "studyMore": "Kamu belajar {{pct}} lebih banyak di hari latihan",
+        "studyLess": "Kamu belajar {{pct}} lebih sedikit di hari latihan",
+        "studyDetail_other": "Selama {{n}} minggu terakhir · {{workout}} vs {{rest}}",
+        "spendMore": "Kamu belanja {{pct}} lebih banyak di minggu latihan padat",
+        "spendLess": "Kamu belanja {{pct}} lebih sedikit di minggu latihan padat",
+        "highWeeks_other": "{{n}} minggu latihan padat",
+        "lowWeeks_other": "{{n}} minggu latihan ringan",
+        "versus": "{{a}} vs {{b}}",
+        "habitsStudy": "Jaga kebiasaan, belajar lebih banyak",
+        "habitsTrain": "Jaga kebiasaan, latihan lebih sering",
+        "studyTimeMore": "Waktu belajar {{pct}} lebih banyak di minggu kebiasaan terbaikmu",
+        "studyTimeLess": "Waktu belajar {{pct}} lebih sedikit di minggu kebiasaan terbaikmu",
+        "sessionsMore": "Sesi {{pct}} lebih banyak di minggu kebiasaan terbaikmu",
+        "sessionsLess": "Sesi {{pct}} lebih sedikit di minggu kebiasaan terbaikmu"
+      }
+    }
+  },
+  "hi": {
+    "life": {
+      "pat": {
+        "studyMore": "कसरत वाले दिनों में आप {{pct}} ज़्यादा पढ़ते हैं",
+        "studyLess": "कसरत वाले दिनों में आप {{pct}} कम पढ़ते हैं",
+        "studyDetail_one": "पिछले {{n}} सप्ताह में · {{workout}} बनाम {{rest}}",
+        "studyDetail_other": "पिछले {{n}} सप्ताहों में · {{workout}} बनाम {{rest}}",
+        "spendMore": "ज़्यादा ट्रेनिंग वाले सप्ताहों में आप {{pct}} ज़्यादा खर्च करते हैं",
+        "spendLess": "ज़्यादा ट्रेनिंग वाले सप्ताहों में आप {{pct}} कम खर्च करते हैं",
+        "highWeeks_one": "{{n}} ज़्यादा ट्रेनिंग वाला सप्ताह",
+        "highWeeks_other": "{{n}} ज़्यादा ट्रेनिंग वाले सप्ताह",
+        "lowWeeks_one": "{{n}} कम ट्रेनिंग वाला सप्ताह",
+        "lowWeeks_other": "{{n}} कम ट्रेनिंग वाले सप्ताह",
+        "versus": "{{a}} बनाम {{b}}",
+        "habitsStudy": "आदतें निभाएँ, ज़्यादा पढ़ें",
+        "habitsTrain": "आदतें निभाएँ, ज़्यादा बार ट्रेनिंग करें",
+        "studyTimeMore": "आदतों के सबसे अच्छे सप्ताहों में {{pct}} ज़्यादा पढ़ाई का समय",
+        "studyTimeLess": "आदतों के सबसे अच्छे सप्ताहों में {{pct}} कम पढ़ाई का समय",
+        "sessionsMore": "आदतों के सबसे अच्छे सप्ताहों में {{pct}} ज़्यादा सत्र",
+        "sessionsLess": "आदतों के सबसे अच्छे सप्ताहों में {{pct}} कम सत्र"
+      }
+    }
+  },
+  "zh": {
+    "life": {
+      "pat": {
+        "studyMore": "训练日你的学习时间多 {{pct}}",
+        "studyLess": "训练日你的学习时间少 {{pct}}",
+        "studyDetail_other": "过去 {{n}} 周 · {{workout}} 对比 {{rest}}",
+        "spendMore": "高强度训练周你的支出多 {{pct}}",
+        "spendLess": "高强度训练周你的支出少 {{pct}}",
+        "highWeeks_other": "{{n}} 个高强度训练周",
+        "lowWeeks_other": "{{n}} 个低强度训练周",
+        "versus": "{{a}} 对比 {{b}}",
+        "habitsStudy": "坚持习惯，学得更多",
+        "habitsTrain": "坚持习惯，练得更勤",
+        "studyTimeMore": "习惯最好的几周，学习时间多 {{pct}}",
+        "studyTimeLess": "习惯最好的几周，学习时间少 {{pct}}",
+        "sessionsMore": "习惯最好的几周，训练次数多 {{pct}}",
+        "sessionsLess": "习惯最好的几周，训练次数少 {{pct}}"
+      }
+    }
+  },
+  "ar": {
+    "life": {
+      "pat": {
+        "studyMore": "تدرس أكثر بنسبة {{pct}} في أيام التمرين",
+        "studyLess": "تدرس أقل بنسبة {{pct}} في أيام التمرين",
+        "studyDetail_zero": "خلال آخر {{n}} أسبوع · {{workout}} مقابل {{rest}}",
+        "studyDetail_one": "خلال الأسبوع الأخير · {{workout}} مقابل {{rest}}",
+        "studyDetail_two": "خلال الأسبوعين الأخيرين · {{workout}} مقابل {{rest}}",
+        "studyDetail_few": "خلال آخر {{n}} أسابيع · {{workout}} مقابل {{rest}}",
+        "studyDetail_many": "خلال آخر {{n}} أسبوعًا · {{workout}} مقابل {{rest}}",
+        "studyDetail_other": "خلال آخر {{n}} أسبوع · {{workout}} مقابل {{rest}}",
+        "spendMore": "تنفق أكثر بنسبة {{pct}} في أسابيع التدريب الكثيف",
+        "spendLess": "تنفق أقل بنسبة {{pct}} في أسابيع التدريب الكثيف",
+        "highWeeks_zero": "لا أسابيع تدريب كثيف",
+        "highWeeks_one": "أسبوع واحد من التدريب الكثيف",
+        "highWeeks_two": "أسبوعان من التدريب الكثيف",
+        "highWeeks_few": "{{n}} أسابيع من التدريب الكثيف",
+        "highWeeks_many": "{{n}} أسبوعًا من التدريب الكثيف",
+        "highWeeks_other": "{{n}} أسبوع من التدريب الكثيف",
+        "lowWeeks_zero": "لا أسابيع تدريب خفيف",
+        "lowWeeks_one": "أسبوع واحد من التدريب الخفيف",
+        "lowWeeks_two": "أسبوعان من التدريب الخفيف",
+        "lowWeeks_few": "{{n}} أسابيع من التدريب الخفيف",
+        "lowWeeks_many": "{{n}} أسبوعًا من التدريب الخفيف",
+        "lowWeeks_other": "{{n}} أسبوع من التدريب الخفيف",
+        "versus": "{{a}} مقابل {{b}}",
+        "habitsStudy": "التزم بعاداتك، وادرس أكثر",
+        "habitsTrain": "التزم بعاداتك، وتدرّب أكثر",
+        "studyTimeMore": "وقت دراسة أكثر بنسبة {{pct}} في أفضل أسابيع عاداتك",
+        "studyTimeLess": "وقت دراسة أقل بنسبة {{pct}} في أفضل أسابيع عاداتك",
+        "sessionsMore": "جلسات أكثر بنسبة {{pct}} في أفضل أسابيع عاداتك",
+        "sessionsLess": "جلسات أقل بنسبة {{pct}} في أفضل أسابيع عاداتك"
+      }
+    }
+  }
+}

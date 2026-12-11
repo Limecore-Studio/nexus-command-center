@@ -12,7 +12,8 @@ import { rearmTaskReminders } from '../../lib/taskReminders';
 import { runPortfolioEodTick } from '../../lib/portfolioEod';
 import { runNewsAlertsTick } from '../../lib/newsAlerts';
 import { runWatchlistAlertsTick } from '../../lib/watchlistAlerts';
-import { Section, Toggle } from './parts';
+import { Toggle } from './parts';
+import { Group, PickerRow } from './rows';
 import { useHabitsStore } from '../../store/useHabitsStore';
 
 // Settings > Notifications: the master switch and the per-category toggles.
@@ -45,7 +46,7 @@ export default function NotificationsSection() {
   }, []);
 
   return (
-    <Section title={t('settings.notifications')}>
+    <>
       {/* Informational warning when the plugin reports unavailable. Toggles
           below are NOT locked anymore — the previous behavior gated them
           behind `notifAvailable`, but on devices where the Capacitor
@@ -55,9 +56,7 @@ export default function NotificationsSection() {
           permission state before scheduling, so a misleading "off" state
           never produces unwanted alerts. */}
       {!notifAvailable && (
-        <div className="text-[0.625rem] text-warning px-1 py-1">
-          {t('settings.notifPluginUnavail')}
-        </div>
+        <p className="set-msg set-msg--warn">{t('settings.notifPluginUnavail')}</p>
       )}
       {/* Master kill-switch. Off = nothing fires regardless of sub-toggle
           state. Flipping ON triggers the OS permission prompt (same flow
@@ -67,13 +66,12 @@ export default function NotificationsSection() {
           individual state so the user can toggle the master back on
           without losing prior preferences. Habit reminders are re-armed
           when it goes back on (rearmHabitsWhenNotificationsOn, v1.18.1). */}
+      {/* v1.24 (NCC#423): the master switch sits in its own raised panel.
+          Off renders every row below disabled, each keeping its value. */}
+      <Group raised>
       <Toggle
         label={t('settings.notifMaster')}
-        sub={
-          notifMasterEnabled
-            ? t('settings.notifMasterOnSub')
-            : t('settings.notifMasterOffSub')
-        }
+        sub={t('setx.notifMasterSub')}
         value={notifMasterEnabled}
         onChange={async (on) => {
           setNotifMsg(null);
@@ -139,6 +137,8 @@ export default function NotificationsSection() {
           }
         }}
       />
+      </Group>
+      <Group label={t('setx.grpPlanning')}>
       <Toggle
         label={t('settings.weeklyReviewLabel')}
         sub={t('settings.weeklyReviewSub')}
@@ -193,24 +193,21 @@ export default function NotificationsSection() {
           onAfterEnable: rearmTaskReminders,
         })}
       />
-      {/* v1.19 (NCC#170): when a task with a due time reminds. */}
-      {notifMasterEnabled && notifTasksEnabled && (
-        <label className="flex items-center justify-between gap-3 ps-1 py-1.5">
-          <span className="text-xs text-text-muted">{t('notif.task.leadLabel')}</span>
-          <select
-            className="input max-w-[170px] text-xs"
-            value={taskLead}
-            onChange={async (e) => {
-              await setTaskLead(Number(e.target.value) as TaskLeadMin);
-              await rearmTaskReminders();
-            }}
-          >
-            {TASK_LEAD_OPTIONS.map((m) => (
-              <option key={m} value={m}>{t(`notif.task.lead_${m}`)}</option>
-            ))}
-          </select>
-        </label>
-      )}
+      {/* v1.19 (NCC#170): when a task with a due time reminds. Indented
+          under Task reminders, and disabled with it (v1.24, NCC#423). */}
+      <PickerRow
+        indent
+        title={t('notif.task.leadLabel')}
+        disabled={!notifMasterEnabled || !notifTasksEnabled}
+        value={String(taskLead)}
+        options={TASK_LEAD_OPTIONS.map((m) => ({ value: String(m), label: t(`notif.task.lead_${m}`) }))}
+        onChange={async (v) => {
+          await setTaskLead(Number(v) as TaskLeadMin);
+          await rearmTaskReminders();
+        }}
+      />
+      </Group>
+      <Group label={t('setx.grpMoney')}>
       <Toggle
         label={t('settings.budgetAlerts')}
         sub={t('settings.budgetAlertsSub')}
@@ -244,6 +241,8 @@ export default function NotificationsSection() {
           onAfterEnable: runPortfolioEodTick,
         })}
       />
+      </Group>
+      <Group label={t('setx.grpMarkets')}>
       <Toggle
         label={t('settings.marketNews')}
         sub={t('settings.marketNewsSub')}
@@ -291,10 +290,9 @@ export default function NotificationsSection() {
           onAfterEnable: runWatchlistAlertsTick,
         })}
       />
-      {notifMsg && (
-        <div className="text-[0.625rem] text-warning mt-1">{notifMsg}</div>
-      )}
-    </Section>
+      </Group>
+      {notifMsg && <p className="set-msg set-msg--warn" role="status">{notifMsg}</p>}
+    </>
   );
 }
 

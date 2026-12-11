@@ -487,7 +487,10 @@
     "setPinFirst": "Defina um PIN primeiro — a biometria só funciona APÓS a configuração inicial",
     "bio": "Bio",
     "forgotPin": "Esqueceu o PIN?",
-    "pinUnreadable": "Este telefone não consegue ler o PIN salvo agora. Tente reiniciar o app. O desbloqueio por impressão digital funciona se estiver ativado. Caso contrário, toque em Esqueceu o PIN? abaixo."
+    "pinUnreadable": "Este telefone não consegue ler o PIN salvo agora. Tente reiniciar o app. O desbloqueio por impressão digital funciona se estiver ativado. Caso contrário, toque em Esqueceu o PIN? abaixo.",
+    "bioCancelled": "Digital cancelada. Digite seu PIN ou toque em Bio para tentar de novo.",
+    "bioFailed": "Digital não reconhecida. Tente de novo ou digite seu PIN.",
+    "bioLockout": "Muitas tentativas de digital. Digite seu PIN."
   },
   "tasks": {
     "new": "Nova",

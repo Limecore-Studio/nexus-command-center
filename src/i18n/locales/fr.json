@@ -676,7 +676,10 @@
     "setPinFirst": "Définissez d'abord un PIN — la biométrie déverrouille APRÈS la configuration initiale",
     "bio": "Bio",
     "forgotPin": "Code PIN oublié ?",
-    "pinUnreadable": "Ce téléphone ne peut pas lire votre code PIN enregistré pour le moment. Essayez de redémarrer l’app. Le déverrouillage par empreinte fonctionne s’il est activé. Sinon, touchez Code PIN oublié ? ci-dessous."
+    "pinUnreadable": "Ce téléphone ne peut pas lire votre code PIN enregistré pour le moment. Essayez de redémarrer l’app. Le déverrouillage par empreinte fonctionne s’il est activé. Sinon, touchez Code PIN oublié ? ci-dessous.",
+    "bioCancelled": "Empreinte annulée. Saisissez votre PIN ou touchez Bio pour réessayer.",
+    "bioFailed": "Empreinte non reconnue. Réessayez ou saisissez votre PIN.",
+    "bioLockout": "Trop de tentatives d’empreinte. Saisissez votre PIN."
   },
   "fin": {
     "flow": {

@@ -676,7 +676,10 @@
     "setPinFirst": "Define primero un PIN — la biometría desbloquea DESPUÉS de la configuración inicial",
     "bio": "Bio",
     "forgotPin": "¿Olvidaste el PIN?",
-    "pinUnreadable": "Este teléfono no puede leer tu PIN guardado ahora mismo. Prueba a reiniciar la app. El desbloqueo con huella funciona si está activado. Si no, toca ¿Olvidaste el PIN? abajo."
+    "pinUnreadable": "Este teléfono no puede leer tu PIN guardado ahora mismo. Prueba a reiniciar la app. El desbloqueo con huella funciona si está activado. Si no, toca ¿Olvidaste el PIN? abajo.",
+    "bioCancelled": "Huella cancelada. Introduce tu PIN o toca Bio para volver a intentarlo.",
+    "bioFailed": "No se ha reconocido la huella. Inténtalo de nuevo o introduce tu PIN.",
+    "bioLockout": "Demasiados intentos con la huella. Introduce tu PIN."
   },
   "fin": {
     "flow": {

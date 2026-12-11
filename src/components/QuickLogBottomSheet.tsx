@@ -24,6 +24,8 @@ type QuickTab = 'expense' | 'work' | 'task';
 interface QuickLogBottomSheetProps {
   open: boolean;
   onClose: () => void;
+  /** NCC#424: the tab to show each time the sheet opens (Task from Tasks). */
+  initialTab?: QuickTab;
 }
 
 // `icon` is a Glyph name; it used to be an emoji baked into the label string,
@@ -35,9 +37,17 @@ const tabs: { key: QuickTab; label: string; icon: string }[] = [
   { key: 'task', label: 'ql.task', icon: 'tasks' },
 ];
 
-export default function QuickLogBottomSheet({ open, onClose }: QuickLogBottomSheetProps) {
+export default function QuickLogBottomSheet({ open, onClose, initialTab = 'expense' }: QuickLogBottomSheetProps) {
   const { t: tr } = useTranslation();
-  const [tab, setTab] = useState<QuickTab>('expense');
+  const [tab, setTab] = useState<QuickTab>(initialTab);
+  // The sheet stays mounted between opens, so each open picks the tab again
+  // (set during render on the closed → open edge, React's pattern for state
+  // that follows a prop).
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) setTab(initialTab);
+  }
   const refreshTemplates = useTemplatesStore((s) => s.refresh);
 
   // Refresh on each open so chips reflect anything logged since the last

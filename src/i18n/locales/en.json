@@ -675,7 +675,10 @@
     "setPinFirst": "Set a PIN first — biometric unlocks AFTER initial setup",
     "bio": "Bio",
     "forgotPin": "Forgot PIN?",
-    "pinUnreadable": "This phone can't read your saved PIN right now. Try restarting the app. Fingerprint unlock still works if it is on. Otherwise tap Forgot PIN? below."
+    "pinUnreadable": "This phone can't read your saved PIN right now. Try restarting the app. Fingerprint unlock still works if it is on. Otherwise tap Forgot PIN? below.",
+    "bioCancelled": "Fingerprint cancelled. Enter your PIN, or tap Bio to try again.",
+    "bioFailed": "Fingerprint not recognised. Try again, or enter your PIN.",
+    "bioLockout": "Too many fingerprint attempts. Enter your PIN."
   },
   "fin": {
     "flow": {

@@ -56,3 +56,25 @@ describe('safe-area padding (NCC#382)', () => {
     expect(offenders).toEqual([]);
   });
 });
+
+// NCC#420 — the document scrolls, so the status-bar inset must be a sticky,
+// opaque block: as padding or an in-flow block it scrolled away with the page.
+describe('status-bar inset (NCC#420)', () => {
+  const css = readFileSync(join(SRC, 'index.css'), 'utf8');
+  const shell = readFileSync(join(SRC, 'components/AppShell.tsx'), 'utf8');
+  it('is a sticky block at the top, sized from the inset', () => {
+    const rule = css.match(/\.status-inset\s*\{([^}]*)\}/)?.[1] ?? '';
+    expect(rule).toMatch(/position:\s*sticky/);
+    expect(rule).toMatch(/top:\s*0/);
+    expect(rule).toMatch(/height:\s*var\(--inset-top\)/);
+    expect(css).toMatch(/--inset-top:\s*max\(env\(safe-area-inset-top\),\s*var\(--safe-area-inset-top/);
+  });
+  it('is opaque, first in the shell column, and <main> no longer pads the top', () => {
+    expect(shell).toMatch(/className="status-inset bg-bg"/);
+    expect(shell).not.toMatch(/<main[^>]*safe-top/);
+  });
+  it('no in-page sticky element sticks at a bare top-0 behind it', () => {
+    const offenders = sourceFiles(SRC).filter((f) => /\bsticky\b[^"`]*\btop-0\b|\btop-0\b[^"`]*\bsticky\b/.test(readFileSync(f, 'utf8')));
+    expect(offenders.map((f) => relative(SRC, f))).toEqual([]);
+  });
+});

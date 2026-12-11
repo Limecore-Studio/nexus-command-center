@@ -675,7 +675,10 @@
     "setPinFirst": "Lege zuerst eine PIN fest — Biometrie entsperrt erst NACH der Ersteinrichtung",
     "bio": "Bio",
     "forgotPin": "PIN vergessen?",
-    "pinUnreadable": "Dieses Telefon kann deine gespeicherte PIN gerade nicht lesen. Starte die App neu. Die Entsperrung per Fingerabdruck funktioniert, wenn sie aktiviert ist. Sonst tippe unten auf PIN vergessen?"
+    "pinUnreadable": "Dieses Telefon kann deine gespeicherte PIN gerade nicht lesen. Starte die App neu. Die Entsperrung per Fingerabdruck funktioniert, wenn sie aktiviert ist. Sonst tippe unten auf PIN vergessen?",
+    "bioCancelled": "Fingerabdruck abgebrochen. Gib deine PIN ein oder tippe auf Bio, um es erneut zu versuchen.",
+    "bioFailed": "Fingerabdruck nicht erkannt. Versuche es erneut oder gib deine PIN ein.",
+    "bioLockout": "Zu viele Fingerabdruckversuche. Gib deine PIN ein."
   },
   "fin": {
     "flow": {

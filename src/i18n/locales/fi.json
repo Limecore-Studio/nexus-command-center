@@ -675,7 +675,10 @@
     "setPinFirst": "Aseta ensin PIN — biometria avaa vasta alkuasetuksen jälkeen",
     "bio": "Bio",
     "forgotPin": "Unohtuiko PIN?",
-    "pinUnreadable": "Puhelin ei juuri nyt pysty lukemaan tallennettua PIN-koodiasi. Kokeile käynnistää sovellus uudelleen. Sormenjälkiavaus toimii, jos se on käytössä. Muuten napauta alla Unohtuiko PIN?"
+    "pinUnreadable": "Puhelin ei juuri nyt pysty lukemaan tallennettua PIN-koodiasi. Kokeile käynnistää sovellus uudelleen. Sormenjälkiavaus toimii, jos se on käytössä. Muuten napauta alla Unohtuiko PIN?",
+    "bioCancelled": "Sormenjälkitunnistus peruttiin. Anna PIN-koodi tai yritä uudelleen napauttamalla Bio.",
+    "bioFailed": "Sormenjälkeä ei tunnistettu. Yritä uudelleen tai anna PIN-koodi.",
+    "bioLockout": "Liian monta sormenjälkiyritystä. Anna PIN-koodi."
   },
   "fin": {
     "flow": {

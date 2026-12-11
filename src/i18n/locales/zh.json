@@ -674,7 +674,10 @@
     "setPinFirst": "请先设置 PIN — 生物识别仅在初次设置后可用",
     "bio": "生物",
     "forgotPin": "忘记 PIN 码？",
-    "pinUnreadable": "此手机目前无法读取你保存的 PIN 码。请尝试重启应用。如果已开启指纹解锁，仍可使用。否则请点按下方的“忘记 PIN 码？”。"
+    "pinUnreadable": "此手机目前无法读取你保存的 PIN 码。请尝试重启应用。如果已开启指纹解锁，仍可使用。否则请点按下方的“忘记 PIN 码？”。",
+    "bioCancelled": "已取消指纹验证。请输入 PIN，或轻点“生物”重试。",
+    "bioFailed": "未能识别指纹。请重试，或输入 PIN。",
+    "bioLockout": "指纹尝试次数过多。请输入 PIN。"
   },
   "fin": {
     "flow": {

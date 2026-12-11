@@ -485,7 +485,10 @@
     "setPinFirst": "Atur PIN dulu — biometrik baru berfungsi SETELAH penyiapan awal",
     "bio": "Bio",
     "forgotPin": "Lupa PIN?",
-    "pinUnreadable": "Ponsel ini tidak dapat membaca PIN yang tersimpan saat ini. Coba mulai ulang aplikasi. Buka kunci dengan sidik jari tetap berfungsi jika aktif. Jika tidak, ketuk Lupa PIN? di bawah."
+    "pinUnreadable": "Ponsel ini tidak dapat membaca PIN yang tersimpan saat ini. Coba mulai ulang aplikasi. Buka kunci dengan sidik jari tetap berfungsi jika aktif. Jika tidak, ketuk Lupa PIN? di bawah.",
+    "bioCancelled": "Sidik jari dibatalkan. Masukkan PIN, atau ketuk Bio untuk mencoba lagi.",
+    "bioFailed": "Sidik jari tidak dikenali. Coba lagi, atau masukkan PIN.",
+    "bioLockout": "Terlalu banyak percobaan sidik jari. Masukkan PIN."
   },
   "tasks": {
     "new": "Baru",

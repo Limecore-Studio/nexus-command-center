@@ -562,9 +562,9 @@
     "newTask": "New task"
   },
   "addtask": {
-    "editTitle": "Edit Task",
-    "newTitle": "New Task",
-    "taskName": "Task Name",
+    "editTitle": "Edit task",
+    "newTitle": "New task",
+    "taskName": "Task name",
     "taskNamePlaceholder": "What needs to be done?",
     "dueDateTime": "Due Date & Time",
     "priority": "Priority",
@@ -579,9 +579,9 @@
     "notes": "Notes",
     "notesPlaceholder": "Optional notes…",
     "saving": "Saving…",
-    "saveChanges": "Save Changes",
-    "saveTask": "Save Task",
-    "deleteTask": "Delete Task",
+    "saveChanges": "Save changes",
+    "saveTask": "Save task",
+    "deleteTask": "Delete task",
     "deleteConfirm": "Delete this task?",
     "queued": "Queued locally · syncs when online"
   },
@@ -719,8 +719,8 @@
       "expense": "Expense",
       "income": "Income",
       "transfer": "Transfer",
-      "editTitle": "Edit Transaction",
-      "addTitle": "Add Transaction",
+      "editTitle": "Edit transaction",
+      "addTitle": "Add transaction",
       "pickDest": "Pick a destination account for the transfer.",
       "srcDestDiffer": "Transfer source and destination must differ.",
       "deleteConfirm": "Delete this transaction?",
@@ -737,9 +737,9 @@
       "toAccount": "To account…",
       "notes": "Notes…",
       "saving": "Saving…",
-      "saveChanges": "Save Changes",
-      "saveTx": "Save Transaction",
-      "deleteTx": "Delete Transaction",
+      "saveChanges": "Save changes",
+      "saveTx": "Save transaction",
+      "deleteTx": "Delete transaction",
       "queued": "Queued locally · syncs when online"
     },
     "budg": {
@@ -1587,7 +1587,8 @@
     "notePh": "Add a note… (optional)",
     "addNote": "+ Add a note",
     "saveRating": "Save work rating",
-    "updateRating": "Update work rating"
+    "updateRating": "Update work rating",
+    "log": "Log"
   },
   "notifIntro": {
     "title": "Stay in the loop",

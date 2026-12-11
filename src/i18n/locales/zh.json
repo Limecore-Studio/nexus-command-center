@@ -1573,7 +1573,8 @@
     "notePh": "添加备注…（可选）",
     "addNote": "+ 添加备注",
     "saveRating": "保存评分",
-    "updateRating": "更新评分"
+    "updateRating": "更新评分",
+    "log": "记录"
   },
   "notifIntro": {
     "title": "随时掌握动态",

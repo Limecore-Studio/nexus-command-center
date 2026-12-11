@@ -144,7 +144,10 @@ function QuickExpense({ onDone }: { onDone: () => void }) {
   };
   const submit = async () => {
     setTried(true);
-    if (!n || errors.amount || errors.desc || !accountId) return;
+    if (!n || errors.amount || errors.desc || !accountId) {
+      requestAnimationFrame(() => document.querySelector<HTMLElement>('[role=dialog] [aria-invalid="true"]')?.focus());
+      return;
+    }
     haptic.light(); // v1.22 (limecore#130)
     await addTransaction({
       amount: n,
@@ -311,7 +314,10 @@ function QuickTask({ onDone }: { onDone: () => void }) {
 
   const submit = async () => {
     setTried(true);
-    if (!title.trim()) return;
+    if (!title.trim()) {
+      requestAnimationFrame(() => document.querySelector<HTMLElement>('[role=dialog] [aria-invalid="true"]')?.focus());
+      return;
+    }
     haptic.light(); // v1.22 (limecore#130)
     await addTask({
       title: title.trim(),

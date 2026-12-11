@@ -1675,7 +1675,8 @@
     "notePh": "أضف ملاحظة… (اختياري)",
     "addNote": "+ أضف ملاحظة",
     "saveRating": "حفظ التقييم",
-    "updateRating": "تحديث التقييم"
+    "updateRating": "تحديث التقييم",
+    "log": "تسجيل"
   },
   "notifIntro": {
     "title": "ابقَ على اطلاع",

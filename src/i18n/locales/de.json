@@ -1587,7 +1587,8 @@
     "notePh": "Notiz hinzufügen… (optional)",
     "addNote": "+ Notiz hinzufügen",
     "saveRating": "Bewertung speichern",
-    "updateRating": "Bewertung aktualisieren"
+    "updateRating": "Bewertung aktualisieren",
+    "log": "Erfassen"
   },
   "notifIntro": {
     "title": "Auf dem Laufenden bleiben",

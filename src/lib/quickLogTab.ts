@@ -10,3 +10,8 @@ export const QUICK_LOG_EVENT = 'nexus:quick-log';
 export function openQuickLog(tab?: 'expense' | 'task'): void {
   window.dispatchEvent(new CustomEvent(QUICK_LOG_EVENT, { detail: tab }));
 }
+
+/** The pages that offer Quick Log: the FAB on the phone, "+ Log" wider up. */
+export function hasQuickLog(pathname: string): boolean {
+  return pathname === '/' || pathname === '/tasks' || pathname === '/finance';
+}

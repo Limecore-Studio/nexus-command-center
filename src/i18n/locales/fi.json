@@ -1587,7 +1587,8 @@
     "notePh": "Lisää muistiinpano… (valinnainen)",
     "addNote": "+ Lisää muistiinpano",
     "saveRating": "Tallenna arvio",
-    "updateRating": "Päivitä arvio"
+    "updateRating": "Päivitä arvio",
+    "log": "Kirjaa"
   },
   "notifIntro": {
     "title": "Pysy ajan tasalla",

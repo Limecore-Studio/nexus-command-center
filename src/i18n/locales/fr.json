@@ -1607,7 +1607,8 @@
     "notePh": "Ajouter une note… (facultatif)",
     "addNote": "+ Ajouter une note",
     "saveRating": "Enregistrer la note",
-    "updateRating": "Mettre à jour la note"
+    "updateRating": "Mettre à jour la note",
+    "log": "Saisir"
   },
   "notifIntro": {
     "title": "Restez informé",

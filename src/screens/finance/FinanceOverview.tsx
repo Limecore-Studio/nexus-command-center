@@ -88,6 +88,7 @@ export default function FinanceOverview() {
     );
   const [showAllTx, setShowAllTx] = useState(false);
   const transactions = useFinanceStore((s) => s.transactions);
+  const financeLoading = useFinanceStore((s) => s.loading);
   const budgetCategories = useFinanceStore((s) => s.budgetCategories);
   const deleteTransaction = useFinanceStore((s) => s.deleteTransaction);
   const holdings = useFinanceStore((s) => s.holdings);
@@ -282,7 +283,10 @@ export default function FinanceOverview() {
   }, [transactions]);
 
   return (
-    <>
+    // v1.24 (NCC#425): the dashboard is capped at 1,200 px (owner-approved
+    // design pass 2), and Balance is three columns with Recent transactions
+    // across two of them.
+    <div className="desktop:max-w-[75rem] desktop:mx-auto">
       <AppHeader
         title={t('fin.finance')}
         action={
@@ -296,7 +300,7 @@ export default function FinanceOverview() {
           fragments of sibling cards, so they tile straight into this grid at
           `desktop:` with no change to any card. Below 1201px it stays the
           single `space-y-3` stack it has always been. */}
-      <div className="space-y-3 desktop:space-y-0 desk-grid">
+      <div className={`space-y-3 desktop:space-y-0 desk-grid ${tab === 'balance' ? 'fin-dash' : ''}`}>
         {/* Segmented control — the sliding fill plus its 2px index mark
             mirrors the BottomTabBar's language so the two feel like one
             system.
@@ -540,7 +544,7 @@ export default function FinanceOverview() {
               </div>
             )}
 
-            <div className="card">
+            <div className="card fin-recent">
               <div className="flex items-center justify-between mb-3">
                 <span className="font-heading font-semibold text-sm">{t('fin.ov.recentTx')}</span>
                 <span className="text-[0.5625rem] uppercase tracking-wider text-text-muted">
@@ -594,7 +598,7 @@ export default function FinanceOverview() {
                   </button>
                 )}
                 {transactions.length === 0 && (
-                  <EmptyState text={t('fin.ov.noTxYet')} actionLabel={t('fin.ov.logExpense')} onAction={() => openQuickLog()} />
+                  <EmptyState loading={financeLoading} text={t('fin.ov.noTxYet')} actionLabel={t('fin.ov.logExpense')} onAction={() => openQuickLog('expense')} />
                 )}
               </div>
             </div>
@@ -640,7 +644,7 @@ export default function FinanceOverview() {
           <TransactionFormSheet key={txForm} editId={txForm === 'new' ? null : txForm} onClose={() => setTxForm(null)} />
         </Suspense>
       )}
-    </>
+    </div>
   );
 }
 

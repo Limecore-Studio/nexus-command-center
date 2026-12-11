@@ -1567,7 +1567,8 @@
     "notePh": "Tambahkan catatan… (opsional)",
     "addNote": "+ Tambahkan catatan",
     "saveRating": "Simpan penilaian",
-    "updateRating": "Perbarui penilaian"
+    "updateRating": "Perbarui penilaian",
+    "log": "Catat"
   },
   "notifIntro": {
     "title": "Tetap terhubung",

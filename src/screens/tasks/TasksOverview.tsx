@@ -108,7 +108,8 @@ export default function TasksOverview() {
   });
 
   return (
-    <>
+    // v1.24 (NCC#425): capped at 1,200 px like the other dashboards.
+    <div className="desktop:max-w-[75rem] desktop:mx-auto">
       <AppHeader
         title={t('nav.tasks')}
         action={
@@ -235,7 +236,7 @@ export default function TasksOverview() {
           revoke={revokeTaskShare}
         />
       )}
-    </>
+    </div>
   );
 }
 

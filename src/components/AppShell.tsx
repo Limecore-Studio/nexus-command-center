@@ -37,7 +37,7 @@ const FdroidUpdateNote = lazy(() => import('./FdroidUpdateNote'));
 const recurringStore = () => import('../store/useRecurringStore').then((m) => m.useRecurringStore.getState());
 import { checkBudgetThresholds } from '../lib/budgetAlerts';
 import { useTextEntryFocus } from '../lib/textEntryFocus';
-import { QUICK_LOG_EVENT, quickLogTabFor } from '../lib/quickLogTab';
+import { QUICK_LOG_EVENT, hasQuickLog, quickLogTabFor } from '../lib/quickLogTab';
 import { useOverlayOpen } from './kit/overlayStore';
 
 // v1.18.1 (NCC#173) — the two quick-entry sheets open only on a tap or a
@@ -397,8 +397,9 @@ export default function AppShell() {
   // keyboard; a kit sheet or dialog hides them too (Build Order step 5).
   const overlay = useOverlayOpen();
   const typing = useTextEntryFocus(isPhone) || overlay;
-  const showFAB = !typing && (location.pathname === '/' || location.pathname === '/tasks' ||
-    location.pathname === '/finance');
+  // v1.24 (NCC#425): phone only. On tablet and desktop the page header's
+  // "+ Log" opens the same sheet (AppHeader).
+  const showFAB = isPhone && !typing && hasQuickLog(location.pathname);
 
   return (
     // Phone keeps the original column exactly; tablet/desktop become a row

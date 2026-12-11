@@ -60,7 +60,12 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
   const messageId = useId();
 
   const confirm = useCallback<Confirm>((opts) => {
-    opener.current = document.activeElement as HTMLElement | null;
+    // A tap or click that didn't focus its button (Safari, synthetic clicks)
+    // leaves the body focused; fall back to the open sheet, if there is one,
+    // so focus never drops out of it.
+    const active = document.activeElement as HTMLElement | null;
+    const sheets = document.querySelectorAll<HTMLElement>('[role=dialog]');
+    opener.current = active && active !== document.body ? active : (sheets[sheets.length - 1] ?? null);
     setPending(opts);
     return new Promise<boolean>((resolve) => {
       resolver.current = resolve;

@@ -38,6 +38,7 @@ const recurringStore = () => import('../store/useRecurringStore').then((m) => m.
 import { checkBudgetThresholds } from '../lib/budgetAlerts';
 import { useTextEntryFocus } from '../lib/textEntryFocus';
 import { quickLogTabFor } from '../lib/quickLogTab';
+import { useOverlayOpen } from './kit/overlayStore';
 
 // v1.18.1 (NCC#173) — the two quick-entry sheets open only on a tap or a
 // shortcut, so they are lazy chunks like the screens, kept out of the startup
@@ -389,7 +390,10 @@ export default function AppShell() {
 
   // NCC#424: while a field has the keyboard up, the tab bar and the FAB step
   // aside, so the form and its Save stay reachable above the keyboard.
-  const typing = useTextEntryFocus(isPhone);
+  // v1.24 (#424): typing hides the bar and the FAB so they never ride on the
+  // keyboard; a kit sheet or dialog hides them too (Build Order step 5).
+  const overlay = useOverlayOpen();
+  const typing = useTextEntryFocus(isPhone) || overlay;
   const showFAB = !typing && (location.pathname === '/' || location.pathname === '/tasks' ||
     location.pathname === '/finance');
 

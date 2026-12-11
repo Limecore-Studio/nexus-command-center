@@ -67,6 +67,11 @@ export default {
         // Advisory amber: same family as the signal, visibly dimmer. Kept
         // distinct so a caution state cannot be mistaken for a live reading.
         warning: 'rgb(var(--c-warning) / <alpha-value>)',
+        // v1.24 polish kit tokens (src/index.css, src/themes/rack.css).
+        focus: 'rgb(var(--c-focus) / <alpha-value>)',
+        'danger-ink': 'rgb(var(--c-danger-ink) / <alpha-value>)',
+        'danger-fill': 'rgb(var(--c-danger-fill) / <alpha-value>)',
+        'field-border': 'rgb(var(--c-field-border) / <alpha-value>)',
       },
       fontFamily: {
         // IBM Plex — engineering lineage, true tabular figures, SIL OFL so it

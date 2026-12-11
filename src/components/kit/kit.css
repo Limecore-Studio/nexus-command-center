@@ -1,0 +1,269 @@
+/* v1.24 polish kit — design pass 2, Shared Patterns B1–B7, in NCC's tokens.
+   Same class names and states as StudyDesk and LimeLog; the look is NCC's:
+   near-square corners (an instrument face has edges), Plex Mono micro-labels,
+   every colour a theme token so Instrument and Rack both work. Sizes are rem,
+   so they grow with the text-size setting; hit areas stay 48 px at 100 %.
+   Logical properties throughout, so RTL mirrors without overrides.
+   States: hover --press; focus a 2 px --c-focus ring or border (never the
+   danger colour); error a 2 px --c-danger-ink border plus icon and message;
+   disabled 38 %. Loaded with the kit, not at startup. */
+
+.kit-grow { flex: 1; min-width: 0; }
+.kit-block { display: block; }
+[dir='rtl'] .kit-flip { transform: scaleX(-1); }
+
+.kit-ic-btn {
+  width: 3rem; height: 3rem; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: none; background: none; padding: 0; border-radius: 2px;
+  color: rgb(var(--c-text)); cursor: pointer;
+}
+.kit-ic-btn:hover { background: var(--press); }
+.kit-ic-btn:disabled { opacity: 0.38; cursor: default; background: none; }
+
+/* Buttons inside the kit: sized to their label (brief: no full-width CTAs
+   on the wider tiers). */
+.kit-btn {
+  min-height: 3rem; padding: 0 1.125rem;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  border-radius: 2px; border: 1px solid rgb(var(--c-field-border));
+  background: transparent; color: rgb(var(--c-text));
+  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase; text-align: center; cursor: pointer;
+}
+.kit-btn:hover { background: var(--press); }
+.kit-btn:disabled { opacity: 0.38; cursor: default; }
+.kit-btn--primary { background: rgb(var(--c-primary)); border-color: rgb(var(--c-primary)); color: rgb(var(--c-bg)); font-weight: 600; }
+.kit-btn--primary:hover { background: rgb(var(--c-primary) / 0.88); }
+.kit-btn--danger { background: rgb(var(--c-danger-fill)); border-color: rgb(var(--c-danger-fill)); color: #fff; font-weight: 600; }
+.kit-btn--text { border-color: transparent; }
+.kit-btn--quiet-danger { border-color: transparent; color: rgb(var(--c-danger-ink)); padding: 0 0.25rem; }
+
+/* B1 page header. The status-bar inset is AppShell's sticky .status-inset. */
+.kit-hdr {
+  /* Wraps rather than squeezing: at 150 % text on a phone the title keeps a
+     readable measure (8em) and the actions drop to a second line, end-aligned. */
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem;
+  min-height: 4rem; padding-inline: 0.5rem;
+  border-bottom: 1px solid rgb(var(--c-border));
+}
+.kit-hdr-title {
+  flex: 1 1 8em; min-width: 0; margin: 0; padding: 0 0.25rem;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 1.375rem; font-weight: 600;
+  line-height: 1.2; color: rgb(var(--c-text)); overflow-wrap: anywhere;
+}
+.kit-hdr-date { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.8125rem; color: rgb(var(--c-text-muted)); white-space: nowrap; }
+.kit-hdr-primary { margin-inline-start: auto; }
+@media (min-width: 769px) { .kit-hdr { min-height: 4.5rem; padding-inline: 2rem; } }
+@media (max-width: 420px) { .kit-hdr--crowded .kit-hdr-date { display: none; } }
+
+/* B3 list-detail */
+.kit-ld { display: grid; grid-template-columns: var(--kit-list-w, 340px) minmax(0, 1fr); min-height: 0; height: 100%; }
+.kit-ld-list { border-inline-end: 1px solid rgb(var(--c-border)); padding-inline-end: 1rem; overflow: auto; min-width: 0; }
+.kit-ld-detail { overflow: auto; min-width: 0; }
+.kit-ld-detail-in { max-width: 720px; padding: 1.5rem 2rem; margin-inline: auto; }
+.kit-ld--phone { display: block; }
+
+/* B7 section header */
+.kit-sec { display: flex; align-items: center; gap: 0.75rem; min-height: 3rem; }
+.kit-sec-label {
+  margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase; color: rgb(var(--c-text-muted));
+}
+.kit-sec-rule { flex: 1; height: 1px; background: rgb(var(--c-border)); }
+.kit-sec-add {
+  min-height: 3rem; padding: 0 0.25rem; display: inline-flex; align-items: center; gap: 0.375rem;
+  border: none; background: none; color: rgb(var(--c-text)); cursor: pointer;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+}
+.kit-sec-add:hover { text-decoration: underline; }
+.kit-sec-toggle svg { transition: transform 0.15s; }
+.kit-sec-toggle--shut svg { transform: rotate(-90deg); }
+[dir='rtl'] .kit-sec-toggle--shut svg { transform: rotate(90deg); }
+
+/* B6 empty state */
+.kit-empty {
+  display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+  padding: 1.5rem 1rem; max-width: 30rem; margin-inline: auto; text-align: center;
+  border: 1px dashed rgb(var(--c-field-border)); border-radius: 2px; color: rgb(var(--c-text-muted));
+}
+.kit-empty-text { margin: 0; max-width: 18rem; font-size: 0.9375rem; line-height: 1.5; color: rgb(var(--c-text)); }
+.kit-skel { display: flex; flex-direction: column; gap: 0.5rem; }
+.kit-skel span { display: block; height: 3.25rem; border-radius: 2px; background: rgb(var(--c-surface2)); }
+
+/* B5 rows: the ⋯ sits in a reserved 40 px column, so nothing shifts. */
+.kit-row-in { display: flex; align-items: center; gap: 0.25rem; }
+.kit-row-main {
+  flex: 1; min-width: 0; min-height: 3.25rem; display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.5rem 0.75rem; border: none; background: none; border-radius: 2px;
+  color: rgb(var(--c-text)); font: inherit; text-align: start; cursor: pointer;
+}
+.kit-row-main:hover { background: var(--press); }
+.kit-row-more { width: 2.5rem; }
+@media (hover: hover) and (min-width: 769px) {
+  .kit-row .kit-row-more { opacity: 0; }
+  .kit-row:hover .kit-row-more, .kit-row:focus-within .kit-row-more, .kit-row-more[aria-expanded='true'] { opacity: 1; }
+}
+.kit-swipe { position: relative; overflow: hidden; touch-action: pan-y; }
+.kit-swipe-panel {
+  position: absolute; inset-block: 0; inset-inline-end: 0; width: 96px;
+  display: flex; align-items: center; justify-content: center; border: none; cursor: pointer;
+  background: rgb(var(--c-danger-fill)); color: #fff;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+}
+.kit-swipe-body { position: relative; background: rgb(var(--c-surface)); transition: transform 0.2s ease; }
+
+/* Menu: above a sheet (pickers live in sheets), below the confirm (z-60). */
+.kit-menu {
+  position: fixed; z-index: 55; min-width: 200px; max-height: 360px; overflow: auto; padding: 0.375rem 0;
+  background: rgb(var(--c-surface)); border: 1px solid rgb(var(--c-field-border)); border-radius: 2px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.45); outline: none;
+}
+.kit-menu-item {
+  display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 3rem; padding: 0 1rem;
+  border: none; background: none; color: rgb(var(--c-text)); font: inherit; font-size: 0.9375rem; text-align: start; cursor: pointer;
+}
+.kit-menu-item[data-active='true'], .kit-menu-item:hover { background: var(--press); }
+.kit-menu-item[aria-selected='true'] { background: var(--sel-bg); }
+.kit-menu-item--danger { color: rgb(var(--c-danger-ink)); }
+.kit-menu-item:disabled { opacity: 0.38; cursor: default; }
+.kit-menu-search {
+  display: flex; align-items: center; gap: 0.5rem; margin: 0.25rem 0.5rem 0.375rem; padding: 0 0.75rem; min-height: 2.75rem;
+  border: 1px solid rgb(var(--c-field-border)); border-radius: 2px; color: rgb(var(--c-text-muted));
+}
+.kit-menu-search:focus-within { border-color: rgb(var(--c-focus)); }
+.kit-menu-search--flush { margin: 0; }
+.kit-menu-search input { flex: 1; min-width: 0; min-height: 2.625rem; border: none; background: none; padding: 0; font-size: 0.9375rem; color: rgb(var(--c-text)); outline: none; }
+.kit-menu-none { padding: 0.75rem 1rem; color: rgb(var(--c-text-muted)); font-size: 0.875rem; }
+.kit-dot { width: 10px; height: 10px; border-radius: 9999px; flex: none; }
+.kit-optlist { margin: 0 -1.25rem; }
+.kit-opt { min-height: 3.25rem; padding: 0 1.5rem; }
+
+/* B2 containers: sheet, dialog, full, side. Same layer as BottomSheet. */
+.kit-scrim { position: fixed; inset: 0; z-index: 50; background: rgb(0 0 0 / 0.65); display: flex; align-items: flex-end; justify-content: center; }
+.kit-scrim--clear { background: transparent; }
+.kit-scrim--center { align-items: center; padding: 1.25rem; }
+.kit-scrim--side { justify-content: flex-end; align-items: stretch; }
+.kit-sheet {
+  display: flex; flex-direction: column; width: 100%; max-height: 90vh; outline: none;
+  background: rgb(var(--c-surface)); color: rgb(var(--c-text));
+  border: 1px solid rgb(var(--c-border)); border-bottom: none; border-radius: 2px 2px 0 0;
+}
+.kit-sheet--full { max-height: none; height: 100%; border: none; border-radius: 0; padding-top: var(--inset-top); }
+.kit-sheet--dialog { max-width: 560px; max-height: 85vh; border-bottom: 1px solid rgb(var(--c-border)); border-radius: 2px; }
+.kit-sheet--side { max-width: min(560px, 60vw); max-height: none; height: 100%; border-radius: 0; border-block: none; border-inline-end: none; }
+.kit-sheet-handle { width: 36px; height: 4px; border-radius: 2px; background: rgb(var(--c-field-border)); margin: 0.5rem auto 0; flex: none; }
+.kit-sheet-head { display: flex; align-items: center; gap: 0.25rem; padding: 0.5rem 0.5rem 0; padding-inline-start: 1.25rem; min-height: 3.5rem; flex: none; }
+.kit-sheet-title { flex: 1; min-width: 0; margin: 0; font-size: 1.125rem; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.kit-sheet-body { flex: 1; min-height: 0; overflow: auto; padding: 0.5rem 1.25rem 1.25rem; display: flex; flex-direction: column; gap: 1.25rem; }
+.kit-sheet-bar {
+  flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem; min-height: 4.5rem;
+  padding: 0.75rem 1.25rem calc(0.75rem + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+  border-top: 1px solid rgb(var(--c-border)); background: rgb(var(--c-surface));
+}
+.kit-sheet-bar .kit-btn--primary { flex: 1; }
+@media (min-width: 769px) {
+  .kit-sheet-bar { justify-content: flex-end; }
+  .kit-sheet-bar .kit-btn--primary { flex: none; }
+}
+.kit-form-delete { align-self: flex-start; }
+
+/* B2 fields */
+.kit-field { display: flex; flex-direction: column; gap: 0.375rem; min-width: 0; max-width: 560px; }
+.kit-label {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.6875rem; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase; color: rgb(var(--c-text-muted));
+}
+.kit-helper { margin: 0; font-size: 0.8125rem; line-height: 1.4; color: rgb(var(--c-text-muted)); }
+.kit-error { margin: 0; display: flex; align-items: flex-start; gap: 0.375rem; font-size: 0.8125rem; line-height: 1.4; color: rgb(var(--c-danger-ink)); }
+.kit-error svg { flex: none; margin-top: 1px; }
+.kit-box, .kit-input {
+  width: 100%; min-height: 3.25rem; padding: 0 1rem;
+  background: rgb(var(--c-surface2)); color: rgb(var(--c-text));
+  border: 1px solid rgb(var(--c-field-border)); border-radius: 2px;
+  font: inherit; font-size: 1rem; line-height: 1.35; text-align: start;
+}
+.kit-input { padding-block: 0.8125rem; }
+.kit-input--multi { resize: vertical; }
+.kit-input::placeholder { color: rgb(var(--c-text-faint)); }
+.kit-box { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+.kit-box:hover, .kit-input:hover { border-color: rgb(var(--c-text-muted)); }
+.kit-box:focus-visible, .kit-box[aria-expanded='true'], .kit-input:focus {
+  outline: none; border-color: rgb(var(--c-focus)); box-shadow: 0 0 0 1px rgb(var(--c-focus));
+}
+.kit-box[aria-invalid='true'], .kit-input[aria-invalid='true'] {
+  border-color: rgb(var(--c-danger-ink)); box-shadow: 0 0 0 1px rgb(var(--c-danger-ink));
+}
+.kit-box:disabled, .kit-input:disabled { opacity: 0.38; cursor: default; }
+.kit-box-value { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.kit-box-value--empty { color: rgb(var(--c-text-faint)); }
+.kit-box svg { flex: none; color: rgb(var(--c-text-muted)); }
+.kit-field input[type='number'] { direction: ltr; }
+[dir='rtl'] .kit-field input[type='number'] { text-align: end; }
+
+/* Chips, segmented, stepper, switch */
+.kit-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.kit-chip {
+  min-height: 2.5rem; margin-block: 0.25rem; padding: 0 0.875rem;
+  display: inline-flex; align-items: center; gap: 0.375rem;
+  border: 1px solid rgb(var(--c-field-border)); border-radius: 2px; background: transparent;
+  color: rgb(var(--c-text)); font: inherit; font-size: 0.875rem; cursor: pointer;
+}
+.kit-chip:hover { background: var(--press); }
+.kit-chip:disabled { opacity: 0.38; cursor: default; }
+.kit-chip[aria-checked='true'] { background: rgb(var(--c-primary)); border-color: rgb(var(--c-primary)); color: rgb(var(--c-bg)); font-weight: 600; }
+.kit-chips--multi .kit-chip[aria-checked='true'] { background: var(--sel-bg); border-color: rgb(var(--c-text)); color: rgb(var(--c-text)); }
+.kit-chips[aria-invalid='true'] .kit-chip { border-color: rgb(var(--c-danger-ink)); }
+.kit-seg { display: flex; border: 1px solid rgb(var(--c-field-border)); border-radius: 2px; overflow: hidden; }
+.kit-seg button {
+  flex: 1 1 auto; min-width: 0; min-height: 2.75rem; padding: 0.25rem 0.375rem; border: none; background: transparent; cursor: pointer;
+  color: rgb(var(--c-text)); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.75rem;
+  /* Wraps between words; a word breaks only when it cannot fit at all. */
+  letter-spacing: 0.04em; text-transform: uppercase; overflow-wrap: break-word;
+}
+.kit-seg button:hover { background: var(--press); }
+.kit-seg button + button { border-inline-start: 1px solid rgb(var(--c-field-border)); }
+.kit-seg button[aria-checked='true'] { background: rgb(var(--c-primary)); color: rgb(var(--c-bg)); font-weight: 600; }
+.kit-seg button:focus-visible { outline-offset: -3px; }
+.kit-step { display: flex; align-items: center; gap: 0.5rem; }
+.kit-step-val { min-width: 3ch; text-align: center; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 1.375rem; font-variant-numeric: tabular-nums; }
+.kit-step .kit-ic-btn { border: 1px solid rgb(var(--c-field-border)); }
+.kit-switch { position: relative; display: flex; align-items: center; gap: 0.75rem; min-height: 3rem; cursor: pointer; }
+.kit-switch-text { flex: 1; min-width: 0; }
+.kit-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.kit-switch-track {
+  position: relative; width: 44px; height: 24px; flex: none; border-radius: 2px;
+  background: rgb(var(--c-surface2)); border: 1px solid rgb(var(--c-field-border)); transition: background 0.15s;
+}
+.kit-switch-track::after {
+  content: ''; position: absolute; top: 3px; inset-inline-start: 3px; width: 16px; height: 16px; border-radius: 1px;
+  background: rgb(var(--c-text-muted)); transition: inset-inline-start 0.15s;
+}
+.kit-switch input:checked + .kit-switch-track { background: rgb(var(--c-primary)); border-color: rgb(var(--c-primary)); }
+.kit-switch input:checked + .kit-switch-track::after { inset-inline-start: 23px; background: rgb(var(--c-bg)); }
+.kit-switch input:focus-visible + .kit-switch-track { outline: 2px solid rgb(var(--c-focus)); outline-offset: 2px; }
+
+/* Date sheet and popover */
+.kit-cal { display: flex; flex-direction: column; gap: 0.75rem; }
+.kit-cal-quick { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.kit-cal-head { display: flex; align-items: center; justify-content: space-between; }
+.kit-cal-month { font-weight: 600; font-size: 1rem; }
+.kit-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.kit-cal-dow {
+  height: 2rem; display: grid; place-items: center; text-decoration: none;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.6875rem; color: rgb(var(--c-text-muted));
+}
+.kit-cal-day {
+  height: 2.75rem; display: grid; place-items: center; border: none; border-radius: 2px; background: none;
+  color: rgb(var(--c-text)); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.875rem; cursor: pointer;
+}
+.kit-cal-day:hover { background: var(--press); }
+.kit-cal-day--out { color: rgb(var(--c-text-faint)); }
+.kit-cal-day--today { box-shadow: inset 0 0 0 1px rgb(var(--c-text)); }
+.kit-cal-day[aria-pressed='true'] { background: rgb(var(--c-primary)); color: rgb(var(--c-bg)); font-weight: 600; }
+.kit-cal-day:disabled { opacity: 0.3; cursor: default; }
+.kit-pop {
+  position: fixed; z-index: 55; width: 20rem; max-width: calc(100vw - 16px); padding: 1rem;
+  background: rgb(var(--c-surface)); border: 1px solid rgb(var(--c-field-border)); border-radius: 2px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+}

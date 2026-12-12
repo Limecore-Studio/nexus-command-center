@@ -103,7 +103,10 @@
       "bone": "Bone mass",
       "muscle": "Muscle mass",
       "bodyAge": "Body age"
-    }
+    },
+    "targetThisWeek": "Target this week",
+    "tgtWorkouts": "Workouts",
+    "tgtStudy": "Study time"
   },
   "auth": {
     "bio": {

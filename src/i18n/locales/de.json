@@ -103,7 +103,10 @@
       "bone": "Knochenmasse",
       "muscle": "Muskelmasse",
       "bodyAge": "Körperalter"
-    }
+    },
+    "targetThisWeek": "Ziel diese Woche",
+    "tgtWorkouts": "Trainings",
+    "tgtStudy": "Lernzeit"
   },
   "auth": {
     "bio": {

@@ -103,7 +103,10 @@
       "bone": "Masse osseuse",
       "muscle": "Masse musculaire",
       "bodyAge": "Âge corporel"
-    }
+    },
+    "targetThisWeek": "Objectif de la semaine",
+    "tgtWorkouts": "Séances",
+    "tgtStudy": "Temps d’étude"
   },
   "auth": {
     "bio": {

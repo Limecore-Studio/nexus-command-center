@@ -18,7 +18,11 @@
         "studyTimeMore": "{{pct}} more study time in your best habit weeks",
         "studyTimeLess": "{{pct}} less study time in your best habit weeks",
         "sessionsMore": "{{pct}} more sessions in your best habit weeks",
-        "sessionsLess": "{{pct}} fewer sessions in your best habit weeks"
+        "sessionsLess": "{{pct}} fewer sessions in your best habit weeks",
+        "toneWatch": "Watch",
+        "toneGood": "Good",
+        "toneNeutral": "Neutral",
+        "notCause": "A pattern in your data, not a cause."
       }
     }
   },
@@ -41,7 +45,11 @@
         "studyTimeMore": "{{pct}} enemmän opiskeluaikaa parhaina tapaviikkoina",
         "studyTimeLess": "{{pct}} vähemmän opiskeluaikaa parhaina tapaviikkoina",
         "sessionsMore": "{{pct}} enemmän treenejä parhaina tapaviikkoina",
-        "sessionsLess": "{{pct}} vähemmän treenejä parhaina tapaviikkoina"
+        "sessionsLess": "{{pct}} vähemmän treenejä parhaina tapaviikkoina",
+        "toneWatch": "Seuraa",
+        "toneGood": "Hyvä",
+        "toneNeutral": "Neutraali",
+        "notCause": "Kuvio datassasi, ei syy."
       }
     }
   },
@@ -64,7 +72,11 @@
         "studyTimeMore": "{{pct}} mehr Lernzeit in deinen besten Gewohnheitswochen",
         "studyTimeLess": "{{pct}} weniger Lernzeit in deinen besten Gewohnheitswochen",
         "sessionsMore": "{{pct}} mehr Einheiten in deinen besten Gewohnheitswochen",
-        "sessionsLess": "{{pct}} weniger Einheiten in deinen besten Gewohnheitswochen"
+        "sessionsLess": "{{pct}} weniger Einheiten in deinen besten Gewohnheitswochen",
+        "toneWatch": "Beobachten",
+        "toneGood": "Gut",
+        "toneNeutral": "Neutral",
+        "notCause": "Ein Muster in deinen Daten, keine Ursache."
       }
     }
   },
@@ -90,7 +102,11 @@
         "sessionsLess": "Un {{pct}} menos de sesiones en tus mejores semanas de hábitos",
         "studyDetail_many": "En las últimas {{n}} semanas · {{workout}} frente a {{rest}}",
         "highWeeks_many": "{{n}} semanas de mucho entrenamiento",
-        "lowWeeks_many": "{{n}} semanas de poco entrenamiento"
+        "lowWeeks_many": "{{n}} semanas de poco entrenamiento",
+        "toneWatch": "Atención",
+        "toneGood": "Bien",
+        "toneNeutral": "Neutral",
+        "notCause": "Un patrón en tus datos, no una causa."
       }
     }
   },
@@ -116,7 +132,11 @@
         "sessionsLess": "{{pct}} de séances en moins lors de vos meilleures semaines d’habitudes",
         "studyDetail_many": "Sur les {{n}} dernières semaines · {{workout}} contre {{rest}}",
         "highWeeks_many": "{{n}} semaines d’entraînement intense",
-        "lowWeeks_many": "{{n}} semaines d’entraînement léger"
+        "lowWeeks_many": "{{n}} semaines d’entraînement léger",
+        "toneWatch": "À surveiller",
+        "toneGood": "Bien",
+        "toneNeutral": "Neutre",
+        "notCause": "Une tendance dans vos données, pas une cause."
       }
     }
   },
@@ -142,7 +162,11 @@
         "sessionsLess": "{{pct}} a menos de sessões nas suas melhores semanas de hábitos",
         "studyDetail_many": "Nas últimas {{n}} semanas · {{workout}} vs. {{rest}}",
         "highWeeks_many": "{{n}} semanas de muito treino",
-        "lowWeeks_many": "{{n}} semanas de pouco treino"
+        "lowWeeks_many": "{{n}} semanas de pouco treino",
+        "toneWatch": "Atenção",
+        "toneGood": "Bom",
+        "toneNeutral": "Neutro",
+        "notCause": "Um padrão nos seus dados, não uma causa."
       }
     }
   },
@@ -162,7 +186,11 @@
         "studyTimeMore": "Waktu belajar {{pct}} lebih banyak di minggu kebiasaan terbaikmu",
         "studyTimeLess": "Waktu belajar {{pct}} lebih sedikit di minggu kebiasaan terbaikmu",
         "sessionsMore": "Sesi {{pct}} lebih banyak di minggu kebiasaan terbaikmu",
-        "sessionsLess": "Sesi {{pct}} lebih sedikit di minggu kebiasaan terbaikmu"
+        "sessionsLess": "Sesi {{pct}} lebih sedikit di minggu kebiasaan terbaikmu",
+        "toneWatch": "Perhatikan",
+        "toneGood": "Baik",
+        "toneNeutral": "Netral",
+        "notCause": "Pola dalam data Anda, bukan penyebab."
       }
     }
   },
@@ -185,7 +213,11 @@
         "studyTimeMore": "आदतों के सबसे अच्छे सप्ताहों में {{pct}} ज़्यादा पढ़ाई का समय",
         "studyTimeLess": "आदतों के सबसे अच्छे सप्ताहों में {{pct}} कम पढ़ाई का समय",
         "sessionsMore": "आदतों के सबसे अच्छे सप्ताहों में {{pct}} ज़्यादा सत्र",
-        "sessionsLess": "आदतों के सबसे अच्छे सप्ताहों में {{pct}} कम सत्र"
+        "sessionsLess": "आदतों के सबसे अच्छे सप्ताहों में {{pct}} कम सत्र",
+        "toneWatch": "ध्यान दें",
+        "toneGood": "अच्छा",
+        "toneNeutral": "तटस्थ",
+        "notCause": "यह आपके डेटा में एक पैटर्न है, कारण नहीं।"
       }
     }
   },
@@ -205,7 +237,11 @@
         "studyTimeMore": "习惯最好的几周，学习时间多 {{pct}}",
         "studyTimeLess": "习惯最好的几周，学习时间少 {{pct}}",
         "sessionsMore": "习惯最好的几周，训练次数多 {{pct}}",
-        "sessionsLess": "习惯最好的几周，训练次数少 {{pct}}"
+        "sessionsLess": "习惯最好的几周，训练次数少 {{pct}}",
+        "toneWatch": "留意",
+        "toneGood": "良好",
+        "toneNeutral": "中性",
+        "notCause": "这是你数据中的规律，不是原因。"
       }
     }
   },
@@ -240,7 +276,11 @@
         "studyTimeMore": "وقت دراسة أكثر بنسبة {{pct}} في أفضل أسابيع عاداتك",
         "studyTimeLess": "وقت دراسة أقل بنسبة {{pct}} في أفضل أسابيع عاداتك",
         "sessionsMore": "جلسات أكثر بنسبة {{pct}} في أفضل أسابيع عاداتك",
-        "sessionsLess": "جلسات أقل بنسبة {{pct}} في أفضل أسابيع عاداتك"
+        "sessionsLess": "جلسات أقل بنسبة {{pct}} في أفضل أسابيع عاداتك",
+        "toneWatch": "انتبه",
+        "toneGood": "جيد",
+        "toneNeutral": "محايد",
+        "notCause": "نمط في بياناتك، لا سبب."
       }
     }
   }

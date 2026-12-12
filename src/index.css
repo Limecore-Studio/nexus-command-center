@@ -346,6 +346,8 @@
        Recent transactions takes two of them. */
     .fin-dash { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .fin-dash > .fin-recent { grid-column: span 2; }
+    /* v1.24 (E7): Home's three groups, three columns inside the cap. */
+    .home-dash { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
     /* Opt-in, for a grid child that WRAPS a card rather than being one
      * (Life's sections are a heading plus a card). Stretching the wrapper
@@ -658,3 +660,21 @@
 .onb-seg.cur > i { width: 100%; }
 .onb-body { animation: onbBody 0.3s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @keyframes onbBody { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* v1.24 (E8): Life. One column on the phone; two from 769 px (score and
+   targets / breaks, body, habits, patterns, history). */
+.life-cols, .life-col { display: flex; flex-direction: column; gap: 1.5rem; }
+@media (min-width: 769px) {
+  .life-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
+/* LifeBreaks was drawn inside the score panel; in its own card it drops the rule above it. */
+.life-breaks > div:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+/* History fades out at the trailing edge, so more weeks read as "scroll". */
+.life-history {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent);
+}
+[dir='rtl'] .life-history {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 64px), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - 64px), transparent);
+}

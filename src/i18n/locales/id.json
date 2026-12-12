@@ -178,7 +178,10 @@
       "bone": "Massa tulang",
       "muscle": "Massa otot",
       "bodyAge": "Usia tubuh"
-    }
+    },
+    "targetThisWeek": "Target minggu ini",
+    "tgtWorkouts": "Latihan",
+    "tgtStudy": "Waktu belajar"
   },
   "onboarding": {
     "welcomeTitle": "Ayo siapkan sistem operasi hidupmu",

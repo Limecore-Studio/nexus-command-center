@@ -17,6 +17,7 @@ import { Check, EllipsisVertical, Search } from 'lucide-react';
 import { filterOptions, moveIndex } from './logic';
 import { rowKeyHandler, useSwipeDelete } from './hooks';
 import { isComposing } from '../../lib/imeSubmit';
+import { pushBack } from './overlayStore';
 import '../../i18n/lazy/kit';
 import './kit.css';
 
@@ -75,6 +76,13 @@ export function Menu({ anchorRef, items, onClose, width, search, searchLabel, ro
     },
     [onClose, anchorRef],
   );
+
+  // Android Back closes the menu, as Esc does (NCC#437).
+  const closeRef = useRef(close);
+  useLayoutEffect(() => {
+    closeRef.current = close;
+  }, [close]);
+  useEffect(() => pushBack(() => closeRef.current()), []);
 
   useLayoutEffect(() => {
     const a = anchorRef.current;

@@ -38,7 +38,7 @@ const recurringStore = () => import('../store/useRecurringStore').then((m) => m.
 import { checkBudgetThresholds } from '../lib/budgetAlerts';
 import { useTextEntryFocus } from '../lib/textEntryFocus';
 import { quickLogTabFor } from '../lib/quickLogTab';
-import { useOverlayOpen } from './kit/overlayStore';
+import { handleBack, useOverlayOpen } from './kit/overlayStore';
 
 // v1.18.1 (NCC#173) — the two quick-entry sheets open only on a tap or a
 // shortcut, so they are lazy chunks like the screens, kept out of the startup
@@ -89,6 +89,29 @@ export default function AppShell() {
   const [quickAddMounted, setQuickAddMounted] = useState(false);
   const [QuickLogBottomSheet, setQuickLogSheet] = useState(() => lazy(loadQuickLog));
   const undoPending = useUndoStore((s) => s.pending !== null);
+  // v1.24 (NCC#437): Android Back. Any listener replaces Capacitor's default,
+  // so this one does it all: close the topmost kit overlay (the confirm dialog
+  // first, a dirty form asks before it goes), else history back, else exit.
+  // While the lock screen covers the shell, Back does what it always did and
+  // leaves the overlays under it alone. (AdoptionPrompt and a cold-start lock
+  // render instead of the shell, so this listener isn't there for them.)
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    const sub = CapacitorApp.addListener('backButton', ({ canGoBack }) => {
+      const locked = APP_LOCK_APPLIES && !useAuthStore.getState().unlocked;
+      const nav = { canGoBack, back: () => window.history.back(), exit: () => void CapacitorApp.exitApp() };
+      if (locked) {
+        if (canGoBack) nav.back();
+        else nav.exit();
+        return;
+      }
+      handleBack(nav);
+    });
+    return () => {
+      void sub.then((h) => h.remove());
+    };
+  }, []);
+
   // v1.22 (limecore#127): a launcher shortcut's link (lib/deepLinks), waiting
   // from before the shell mounted (cold start, sign-in) or arriving now.
   const navigateTo = useNavigate();

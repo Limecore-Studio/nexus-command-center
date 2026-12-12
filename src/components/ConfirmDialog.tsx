@@ -20,6 +20,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { haptic } from '../lib/haptic';
 import { whenLocked } from '../store/useAuthStore';
+import { pushBack } from './kit/overlayStore';
 
 interface ConfirmOptions {
   message: string;
@@ -102,6 +103,8 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
   // app locks would stay usable over the lock screen. Locking answers it
   // "cancel": it closes, and the action waiting on it does not run.
   useEffect(() => whenLocked(() => settle(false)), [settle]);
+  // Android Back cancels, as Esc does; it is on top of any sheet (NCC#437).
+  useEffect(() => (pending ? pushBack(() => settle(false)) : undefined), [pending, settle]);
 
   const value = useMemo(() => confirm, [confirm]);
 

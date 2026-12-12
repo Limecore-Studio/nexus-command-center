@@ -103,7 +103,10 @@
       "bone": "Luumassa",
       "muscle": "Lihasmassa",
       "bodyAge": "Kehon ikä"
-    }
+    },
+    "targetThisWeek": "Tavoite tällä viikolla",
+    "tgtWorkouts": "Treenit",
+    "tgtStudy": "Opiskeluaika"
   },
   "auth": {
     "bio": {

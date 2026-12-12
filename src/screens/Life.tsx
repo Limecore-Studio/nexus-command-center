@@ -14,7 +14,7 @@
 // (20%), and work-life habit completion (10%). Only profiles that enable Work
 // surface its card.
 
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import AppHeader from '../components/AppHeader';
 import LifeScoreRing, { type RingSegment } from '../components/LifeScoreRing';
@@ -25,7 +25,9 @@ import { useFinanceStore } from '../store/useFinanceStore';
 import { useFitnessStore } from '../store/useFitnessStore';
 import { useBodyMetricsStore } from '../store/useBodyMetricsStore';
 import { bodySummary } from '../lib/bodyScale';
-import { formatShortDate, formatNumber, formatPercent } from '../utils/formatters';
+import { formatShortDate, formatNumber, formatPercent, formatRowDate } from '../utils/formatters';
+import { Stepper } from '../components/kit/Fields';
+import { PatternFinding, ToneMark } from '../components/PatternFinding';
 import { useStudiesStore } from '../store/useStudiesStore';
 import { useHabitsStore } from '../store/useHabitsStore';
 import { useGoalsStore } from '../store/useGoalsStore';
@@ -73,21 +75,6 @@ import '../i18n/lazy/studyTarget'; // life.dur*, lifeProfile.studyTarget* (NCC#3
 import '../i18n/lazy/lifeBreak'; // life.break*, life.onBreak (NCC#379)
 import { insightText } from '../lib/insightText';
 
-const TONE_BORDER: Record<Insight['tone'], string> = {
-  positive: 'border-success/40',
-  negative: 'border-warning/40',
-  neutral: 'border-primary/40',
-};
-const TONE_TEXT: Record<Insight['tone'], string> = {
-  positive: 'text-success',
-  negative: 'text-warning',
-  neutral: 'text-primary',
-};
-const TONE_GLYPH: Record<Insight['tone'], string> = {
-  positive: '↑',
-  negative: '↓',
-  neutral: '◌',
-};
 const DOMAIN_LABEL_KEY: Record<Insight['domain'], string> = {
   'fitness-study': 'life.xFitnessStudy',
   'fitness-finance': 'life.xFitnessFinance',
@@ -212,12 +199,6 @@ export default function Life() {
     [workouts, studies, txns, budgets, habits, completions, scoreProfile, workScore, workLogs.length, userId],
   );
 
-  const historyScrollRef = useRef<HTMLDivElement | null>(null);
-  useEffect(() => {
-    const el = historyScrollRef.current;
-    if (el) el.scrollLeft = el.scrollWidth;
-  }, [report.weeks.lifeScores.length]);
-
   const thisWeek = report.weeks.lifeScores[0];
 
   // v1.9 Item 14b #8 — the same report, re-read as five aligned series.
@@ -303,9 +284,14 @@ export default function Life() {
   const workStats = useMemo(() => weeklyRatingStats(workLogs), [workLogs]);
 
   return (
-    <>
-      <AppHeader title={t('life.title')} back="/" backLabel={t('nav.home')} showAvatar={false} />
-      <div className="space-y-6">
+    // v1.24 (E8): a top-level tab, so no back chip and the title is "Life".
+    // From 769 px it is two columns inside the 1,200 px cap: the score and
+    // this week's targets on the left; breaks, body, habits, patterns and
+    // history on the right, all built from the phone's components.
+    <div className="desktop:max-w-[75rem] desktop:mx-auto">
+      <AppHeader title={t('nav.life')} />
+      <div className="life-cols">
+        <div className="life-col">
         {/* ─── THIS WEEK ─────────────────────────────────────────────── */}
         <section className="space-y-3">
           <h2 className="font-heading font-semibold text-xs uppercase tracking-wider text-text-muted px-1">
@@ -369,96 +355,62 @@ export default function Life() {
                 })}
               </div>
 
-              {/* Per-week workout target. Only where Fitness actually counts —
-                  a profile with fitness at 0 has no use for it. */}
-              {domains.includes('fitness') && (
-                <div className="w-full mt-3 flex items-center justify-between gap-3 px-1">
-                  <div className="min-w-0">
-                    <div className="text-[0.6875rem] text-text-muted">
-                      {t('life.weekTarget')}
-                    </div>
-                    {weekTarget !== baselineTarget && (
-                      <div className="text-[0.625rem] text-warning">
-                        {t('life.weekTargetAdjusted', { baseline: baselineTarget })}
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex items-center gap-2 flex-shrink-0">
-                    <button
-                      type="button"
-                      className="btn-ghost w-8 h-8 flex items-center justify-center text-base leading-none"
-                      aria-label={t('life.weekTargetLess')}
-                      disabled={weekTarget <= MIN_WEEKLY_WORKOUT_TARGET}
-                      onClick={() => onWeekTarget(weekTarget - 1)}
-                    >
-                      −
-                    </button>
-                    <span className="text-sm tabular-nums w-5 text-center" aria-live="polite">
-                      {weekTarget}
-                    </span>
-                    <button
-                      type="button"
-                      className="btn-ghost w-8 h-8 flex items-center justify-center text-base leading-none"
-                      aria-label={t('life.weekTargetMore')}
-                      disabled={weekTarget >= MAX_WEEKLY_WORKOUT_TARGET}
-                      onClick={() => onWeekTarget(weekTarget + 1)}
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {/* v1.23 (NCC#374): the study target, this week only, in half
-                  hours. Same rule and look as the workout row above. */}
-              {domains.includes('studies') && (
-                <div className="w-full mt-2 flex items-center justify-between gap-3 px-1">
-                  <div className="min-w-0">
-                    <div className="text-[0.6875rem] text-text-muted">
-                      {t('life.studyWeekTarget')}
-                    </div>
-                    {studyTarget !== studyBaseline && (
-                      <div className="text-[0.625rem] text-warning">
-                        {t('life.weekTargetAdjusted', { baseline: formatStudyDuration(studyBaseline, t) })}
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex items-center gap-2 flex-shrink-0">
-                    <button
-                      type="button"
-                      className="btn-ghost w-8 h-8 flex items-center justify-center text-base leading-none"
-                      aria-label={t('life.studyWeekLess')}
-                      disabled={studyTarget <= MIN_WEEKLY_STUDY_TARGET_MINUTES}
-                      onClick={() => onStudyWeekTarget(studyTarget - STUDY_TARGET_STEP_MINUTES)}
-                    >
-                      −
-                    </button>
-                    <span className="text-sm tabular-nums min-w-[3.5rem] text-center whitespace-nowrap" aria-live="polite">
-                      {formatStudyDuration(studyTarget, t)}
-                    </span>
-                    <button
-                      type="button"
-                      className="btn-ghost w-8 h-8 flex items-center justify-center text-base leading-none"
-                      aria-label={t('life.studyWeekMore')}
-                      disabled={studyTarget >= MAX_WEEKLY_STUDY_TARGET_MINUTES}
-                      onClick={() => onStudyWeekTarget(studyTarget + STUDY_TARGET_STEP_MINUTES)}
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {/* v1.24 (NCC#379): breaks, next to the targets they suspend. */}
-              <LifeBreaks
-                profile={profile}
-                studyDesk={studyDeskBreaks}
-                domains={domains}
-                onChange={(next) => void setProfile(next)}
-              />
             </div>
           )}
         </section>
+
+        {/* ─── TARGET THIS WEEK (v1.24, E8) ────────────────────────────
+             The phone's steppers, under their own heading. The hint that a
+             week was adjusted is ink-2: a note, not a warning. */}
+        {report.ready && (domains.includes('fitness') || domains.includes('studies')) && (
+          <section className="space-y-3">
+            <h2 className="font-heading font-semibold text-xs uppercase tracking-wider text-text-muted px-1">
+              {t('life.targetThisWeek')}
+            </h2>
+            <div className="card flex flex-col gap-4">
+              {domains.includes('fitness') && (
+                <Stepper
+                  label={t('life.tgtWorkouts')}
+                  value={weekTarget}
+                  onChange={onWeekTarget}
+                  min={MIN_WEEKLY_WORKOUT_TARGET}
+                  max={MAX_WEEKLY_WORKOUT_TARGET}
+                  helper={weekTarget !== baselineTarget ? t('life.weekTargetAdjusted', { baseline: baselineTarget }) : undefined}
+                />
+              )}
+              {domains.includes('studies') && (
+                <Stepper
+                  label={t('life.tgtStudy')}
+                  value={studyTarget}
+                  onChange={onStudyWeekTarget}
+                  min={MIN_WEEKLY_STUDY_TARGET_MINUTES}
+                  max={MAX_WEEKLY_STUDY_TARGET_MINUTES}
+                  step={STUDY_TARGET_STEP_MINUTES}
+                  format={(m) => formatStudyDuration(m, t)}
+                  helper={
+                    studyTarget !== studyBaseline
+                      ? t('life.weekTargetAdjusted', { baseline: formatStudyDuration(studyBaseline, t) })
+                      : undefined
+                  }
+                />
+              )}
+            </div>
+          </section>
+        )}
+        </div>
+
+        <div className="life-col">
+        {/* ─── BREAKS (v1.24, NCC#379) ─────────────────────────────── */}
+        {report.ready && (
+          <section className="card life-breaks">
+            <LifeBreaks
+              profile={profile}
+              studyDesk={studyDeskBreaks}
+              domains={domains}
+              onChange={(next) => void setProfile(next)}
+            />
+          </section>
+        )}
 
         {/* ─── BODY (v1.19, NCC#214) ────────────────────────────────────
              LimeLog's body data, read-only: latest weight, height, BMI (by
@@ -509,7 +461,6 @@ export default function Life() {
             supporting sections below tile two-up at `desktop:` instead of
             running down a very long single column. Below 1201px this wrapper
             is a plain `space-y-6` stack, identical to before. */}
-        <div className="space-y-6 desktop:space-y-0 desk-grid">
         {/* ─── AI NARRATIVE ─────────────────────────────────────────── */}
         {/* Gated on the Settings opt-in. Off by default — this card used to
             generate itself on arrival, which is not what "opt-in" means. */}
@@ -541,17 +492,14 @@ export default function Life() {
             ) : (
               <div className="space-y-2 stagger-children">
                 {report.insights.map((ins) => {
-                  const text = insightText(t, ins.copy);
                   return (
-                  <article key={ins.id} className={`panel p-4 border-s-2 ${TONE_BORDER[ins.tone]}`}>
-                    <div className="text-[0.625rem] uppercase tracking-wider text-text-muted mb-1">
-                      {t(DOMAIN_LABEL_KEY[ins.domain])}
+                  // v1.24 (E8): the Home rule, ink finding + tone marker.
+                  <article key={ins.id} className="panel p-4">
+                    <div className="flex items-center justify-between gap-3 mb-2">
+                      <span className="text-xs text-text-muted">{t(DOMAIN_LABEL_KEY[ins.domain])}</span>
+                      <ToneMark tone={ins.tone} />
                     </div>
-                    <div className={`font-heading text-base font-bold leading-tight ${TONE_TEXT[ins.tone]} mb-1`}>
-                      <span aria-hidden className="me-1">{TONE_GLYPH[ins.tone]}</span>
-                      {text.headline}
-                    </div>
-                    <div className="text-xs text-text-muted">{text.detail}</div>
+                    <PatternFinding insight={ins} />
                   </article>
                   );
                 })}
@@ -578,10 +526,12 @@ export default function Life() {
             <h2 className="font-heading font-semibold text-xs uppercase tracking-wider text-text-muted px-1">
               {t('life.history')}
             </h2>
-            <div ref={historyScrollRef} className="flex gap-2 overflow-x-auto no-scrollbar px-1 stagger-children">
-              {[...report.weeks.lifeScores].reverse().map((w) => (
-                <div key={w.weekStart} className="panel-2 p-3 flex-shrink-0 w-20 flex flex-col items-center">
-                  <div className="text-[0.5625rem] uppercase tracking-wider text-text-muted">{w.weekStart.slice(5)}</div>
+            {/* v1.24 (E8): newest first on the start side, with the week's
+                localised date ("7 Dec") and a fade at the trailing edge. */}
+            <div className="life-history flex gap-2 overflow-x-auto no-scrollbar px-1 stagger-children">
+              {report.weeks.lifeScores.map((w, i) => (
+                <div key={w.weekStart} className={`panel-2 p-3 flex-shrink-0 w-24 flex flex-col items-center ${i === 0 ? 'border-primary' : ''}`}>
+                  <div className="font-mono text-xs text-text-muted whitespace-nowrap">{formatRowDate(w.weekStart)}</div>
                   <div className="font-heading text-xl font-bold mt-1">{w.score}</div>
                   <div className="text-[0.5625rem] text-text-muted mt-0.5">{t('life.per100')}</div>
                 </div>
@@ -590,12 +540,12 @@ export default function Life() {
           </section>
         )}
         </div>
-
-        <div className="text-[0.625rem] text-text-muted text-center">
-          {t('life.footer')}
-        </div>
       </div>
-    </>
+
+      <div className="text-[0.625rem] text-text-muted text-center mt-6">
+        {t('life.footer')}
+      </div>
+    </div>
   );
 }
 

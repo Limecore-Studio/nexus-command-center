@@ -150,10 +150,8 @@ html[data-theme='rack'] .meter { border-radius: 1px; }
   opacity: 1;
 }
 
-/* Screws in the header — the 1U unit at the top of every screen. Drawn as a
-   pseudo-element pair rather than markup so the free theme's AppHeader is not
-   carrying Rack furniture it never renders. The header becomes the faceplate
-   the rest of the rack hangs off, which is why it also takes the chamfer. */
+/* The header is the faceplate the rest of the rack hangs off, which is why
+   it takes the chamfer. */
 [data-theme='rack'] header {
   position: relative;
   padding-inline: 14px;
@@ -161,21 +159,7 @@ html[data-theme='rack'] .meter { border-radius: 1px; }
   border-bottom: none;
   box-shadow: inset 0 1px 0 var(--chamfer-lit), inset 0 -1px 0 var(--chamfer-shadow);
 }
-[data-theme='rack'] header::before,
-[data-theme='rack'] header::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  width: 5px;
-  height: 5px;
-  margin-top: -2.5px;
-  border-radius: 50%;
-  background: var(--milling);
-  box-shadow: inset 0 1px 0 var(--chamfer-shadow);
-  pointer-events: none;
-}
-[data-theme='rack'] header::before { inset-inline-start: 4px; }
-[data-theme='rack'] header::after { inset-inline-end: 4px; }
+/* v1.24 (E7): no screws at the header's ends; the bar runs full width. */
 
 /* The tab rail is its own unit: darker ground, lit chamfer on top. */
 [data-theme='rack'] nav {

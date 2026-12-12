@@ -178,7 +178,10 @@
       "bone": "Massa óssea",
       "muscle": "Massa muscular",
       "bodyAge": "Idade corporal"
-    }
+    },
+    "targetThisWeek": "Meta desta semana",
+    "tgtWorkouts": "Treinos",
+    "tgtStudy": "Tempo de estudo"
   },
   "onboarding": {
     "welcomeTitle": "Vamos configurar o sistema da sua vida",

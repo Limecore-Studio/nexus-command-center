@@ -1,10 +1,16 @@
-import { useMemo, useState, useEffect } from 'react';
+import { lazy, Suspense, useMemo, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import AppHeader from '../../components/AppHeader';
 import StatCard from '../../components/StatCard';
 import ProgressBar from '../../components/ProgressBar';
-import RowActions from '../../components/RowActions';
+import { ListRow } from '../../components/kit/Menu';
+import { EmptyState } from '../../components/kit/Layout';
+import { useConfirm } from '../../components/ConfirmDialog';
+import { openQuickLog } from '../../lib/quickLogTab';
+
+// v1.24 (NCC#425): the transaction form, a sheet over this page.
+const TransactionFormSheet = lazy(() => import('./TransactionFormSheet'));
 import NewsCard from '../../components/NewsCard';
 import HeatmapCalendar from '../../components/HeatmapCalendar';
 import CashFlowForecastCard from '../../components/CashFlowForecastCard';
@@ -13,7 +19,7 @@ import { deleteWithUndo, useUndoStore } from '../../store/useUndoStore';
 import { useFinanceStore } from '../../store/useFinanceStore';
 import { useSettingsStore } from '../../store/useSettingsStore';
 import { convertSync, normalizeCurrency } from '../../api/fxRates';
-import { formatCurrency, formatShortDate, localDateKey, formatLocale, parseDateLocal } from '../../utils/formatters';
+import { formatCurrency, formatRowDate, localDateKey, formatLocale, parseDateLocal } from '../../utils/formatters';
 import { computeAccountBalance } from '../../lib/accountBalance';
 import CashFlowDiagram from '../../components/CashFlowDiagram';
 import BudgetTrendTable from '../../components/BudgetTrendTable';
@@ -67,8 +73,22 @@ function monthRange(key: string): { from: string; to: string } {
 export default function FinanceOverview() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  // ?tx=new or ?tx=<id> opens the transaction form; /finance/add redirects here.
+  const txForm = searchParams.get('tx');
+  const setTxForm = (v: string | null) =>
+    setSearchParams(
+      (p) => {
+        const next = new URLSearchParams(p);
+        if (v) next.set('tx', v);
+        else next.delete('tx');
+        return next;
+      },
+      { replace: !v },
+    );
+  const [showAllTx, setShowAllTx] = useState(false);
   const transactions = useFinanceStore((s) => s.transactions);
+  const financeLoading = useFinanceStore((s) => s.loading);
   const budgetCategories = useFinanceStore((s) => s.budgetCategories);
   const deleteTransaction = useFinanceStore((s) => s.deleteTransaction);
   const holdings = useFinanceStore((s) => s.holdings);
@@ -147,7 +167,11 @@ export default function FinanceOverview() {
   // v1.9 Item 14b #2 — cash-flow diagram, desktop tier only. The month bounds
   // are ISO strings rather than Date objects: no timezone in play, so a
   // transaction stays in the month the user filed it under.
-  const isDesktop = useShellTier() === 'desktop';
+  const tier = useShellTier();
+  const isDesktop = tier === 'desktop';
+  const wide = tier !== 'phone';
+  const confirm = useConfirm();
+  const catName = useMemo(() => new Map(budgetCategories.map((c) => [c.id, c.name])), [budgetCategories]);
   const [txFilter, setTxFilter] = useState<TxFilter | null>(null);
   const [budgetMonths, setBudgetMonths] = useState(6);
 
@@ -259,21 +283,24 @@ export default function FinanceOverview() {
   }, [transactions]);
 
   return (
-    <>
+    // v1.24 (NCC#425): the dashboard is capped at 1,200 px (owner-approved
+    // design pass 2), and Balance is three columns with Recent transactions
+    // across two of them.
+    <div className="desktop:max-w-[75rem] desktop:mx-auto">
       <AppHeader
         title={t('fin.finance')}
         action={
           // v1.3 BUG-18 — the former News / Insights / Savings / Portfolio
           // chips moved into the segmented views as labelled entry cards,
           // leaving "+ Add" as the single primary action in the header.
-          <IconChip emoji="+" label={t('fin.ov.addTransaction')} accent onClick={() => navigate('/finance/add')} />
+          <IconChip emoji="+" label={t('fin.ov.addTransaction')} accent onClick={() => setTxForm('new')} />
         }
       />
       {/* v1.9 Item 14 — desktop arrangement. The tab bodies below are flat
           fragments of sibling cards, so they tile straight into this grid at
           `desktop:` with no change to any card. Below 1201px it stays the
           single `space-y-3` stack it has always been. */}
-      <div className="space-y-3 desktop:space-y-0 desk-grid">
+      <div className={`space-y-3 desktop:space-y-0 desk-grid ${tab === 'balance' ? 'fin-dash' : ''}`}>
         {/* Segmented control — the sliding fill plus its 2px index mark
             mirrors the BottomTabBar's language so the two feel like one
             system.
@@ -517,7 +544,7 @@ export default function FinanceOverview() {
               </div>
             )}
 
-            <div className="card">
+            <div className="card fin-recent">
               <div className="flex items-center justify-between mb-3">
                 <span className="font-heading font-semibold text-sm">{t('fin.ov.recentTx')}</span>
                 <span className="text-[0.5625rem] uppercase tracking-wider text-text-muted">
@@ -535,36 +562,43 @@ export default function FinanceOverview() {
                   <span aria-hidden>&times;</span>
                 </button>
               )}
-              <div className="space-y-1">
-                {visibleTx.slice(0, 12).map((tx) => (
-                  <div key={tx.id} className="flex items-center gap-2 py-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-text-faint flex-shrink-0" />
-                    <div className="flex-1 min-w-0">
-                      <div className="text-sm truncate">{tx.description}</div>
-                      <div className="text-[0.625rem] text-text-muted">{formatShortDate(tx.date)}</div>
-                    </div>
-                    <span
-                      className={`text-sm whitespace-nowrap ${
-                        tx.type === 'income' ? 'text-success' : 'text-text-muted'
-                      }`}
-                    >
-                      {tx.type === 'income' ? '+' : '–'}
+              {/* v1.24 (NCC#425): one-line rows. Tap edits; the ⋯ holds Edit and
+                  Delete (no pencil and × on every row). The sign carries the
+                  meaning, the colour repeats it. A transaction moved to the
+                  portfolio asks first; any other one deletes with Undo. */}
+              <div className="-mx-3">
+                {(showAllTx ? visibleTx : visibleTx.slice(0, 12)).map((tx) => (
+                  <ListRow
+                    key={tx.id}
+                    label={tx.description}
+                    onEdit={() => setTxForm(tx.id)}
+                    deleteLabel={t('fin.ov.deleteTx')}
+                    onDelete={async () => {
+                      if (movedIds.has(tx.id)) {
+                        if (await confirm({ message: t('fin.ov.deleteConfirm', { name: tx.description }) })) void deleteTransaction(tx.id);
+                      } else deleteWithUndo(tx.id, tx.description, () => deleteTransaction(tx.id));
+                    }}
+                  >
+                    <span className="flex-1 min-w-0 flex flex-col">
+                      <span className="text-base leading-snug truncate">{tx.description}</span>
+                      <span className="font-mono text-xs text-text-muted">
+                        {formatRowDate(tx.date)}
+                        {wide && tx.categoryId && catName.get(tx.categoryId) ? ` · ${catName.get(tx.categoryId)}` : ''}
+                      </span>
+                    </span>
+                    <span className={`font-mono text-[0.9375rem] whitespace-nowrap ${tx.type === 'income' ? 'text-success' : 'text-text'}`}>
+                      {tx.type === 'income' ? '+' : '−'}
                       {formatCurrency(tx.amount, baseCurrency)}
                     </span>
-                    <RowActions
-                      onEdit={() => navigate(`/finance/add?id=${tx.id}`)}
-                      onDelete={() =>
-                        movedIds.has(tx.id)
-                          ? void deleteTransaction(tx.id)
-                          : deleteWithUndo(tx.id, tx.description, () => deleteTransaction(tx.id))
-                      }
-                      noConfirm={!movedIds.has(tx.id)}
-                      confirmMsg={t('fin.ov.deleteConfirm', { name: tx.description })}
-                    />
-                  </div>
+                  </ListRow>
                 ))}
+                {!showAllTx && visibleTx.length > 12 && (
+                  <button type="button" className="kit-btn kit-btn--text mt-1" onClick={() => setShowAllTx(true)}>
+                    {t('fin.ov.showAllTx', { count: visibleTx.length })}
+                  </button>
+                )}
                 {transactions.length === 0 && (
-                  <div className="text-xs text-text-muted text-center py-4">{t('fin.ov.noTx')}</div>
+                  <EmptyState loading={financeLoading} text={t('fin.ov.noTxYet')} actionLabel={t('fin.ov.logExpense')} onAction={() => openQuickLog('expense')} />
                 )}
               </div>
             </div>
@@ -605,7 +639,12 @@ export default function FinanceOverview() {
 
         {tab === 'markets' && <MarketsSegment />}
       </div>
-    </>
+      {txForm && (
+        <Suspense fallback={null}>
+          <TransactionFormSheet key={txForm} editId={txForm === 'new' ? null : txForm} onClose={() => setTxForm(null)} />
+        </Suspense>
+      )}
+    </div>
   );
 }
 

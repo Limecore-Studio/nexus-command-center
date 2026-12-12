@@ -56,3 +56,16 @@ export function dueFromServer(row: { due_at?: string | null; due_date?: string |
   }
   return row.due_date ?? undefined;
 }
+
+/** v1.24 (NCC#425): the kit's date and time fields hold a due instant as two
+ *  local parts ('YYYY-MM-DD', 'HH:MM'). */
+export function splitDue(iso: string | undefined): { date: string; time: string } {
+  const at = iso ? dueInstant(iso) : null;
+  if (!at) return { date: '', time: '' };
+  const p = (n: number) => String(n).padStart(2, '0');
+  return { date: `${at.getFullYear()}-${p(at.getMonth() + 1)}-${p(at.getDate())}`, time: `${p(at.getHours())}:${p(at.getMinutes())}` };
+}
+export function joinDue(date: string, time: string): string | undefined {
+  if (!date) return undefined;
+  return new Date(`${date}T${time || '09:00'}`).toISOString();
+}

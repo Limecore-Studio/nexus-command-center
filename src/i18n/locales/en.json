@@ -556,12 +556,15 @@
     "shareTitle": "Share \"{{title}}\"",
     "deleteConfirm": "Delete \"{{title}}\"?",
     "markIncomplete": "Mark incomplete",
-    "completeTask": "Complete task"
+    "completeTask": "Complete task",
+    "emptyAll": "No open tasks. Anything you add, here or from Quick Log, shows up in this list.",
+    "emptyFilter": "Nothing in this view.",
+    "newTask": "New task"
   },
   "addtask": {
-    "editTitle": "Edit Task",
-    "newTitle": "New Task",
-    "taskName": "Task Name",
+    "editTitle": "Edit task",
+    "newTitle": "New task",
+    "taskName": "Task name",
     "taskNamePlaceholder": "What needs to be done?",
     "dueDateTime": "Due Date & Time",
     "priority": "Priority",
@@ -576,9 +579,9 @@
     "notes": "Notes",
     "notesPlaceholder": "Optional notes…",
     "saving": "Saving…",
-    "saveChanges": "Save Changes",
-    "saveTask": "Save Task",
-    "deleteTask": "Delete Task",
+    "saveChanges": "Save changes",
+    "saveTask": "Save task",
+    "deleteTask": "Delete task",
     "deleteConfirm": "Delete this task?",
     "queued": "Queued locally · syncs when online"
   },
@@ -716,8 +719,8 @@
       "expense": "Expense",
       "income": "Income",
       "transfer": "Transfer",
-      "editTitle": "Edit Transaction",
-      "addTitle": "Add Transaction",
+      "editTitle": "Edit transaction",
+      "addTitle": "Add transaction",
       "pickDest": "Pick a destination account for the transfer.",
       "srcDestDiffer": "Transfer source and destination must differ.",
       "deleteConfirm": "Delete this transaction?",
@@ -734,9 +737,9 @@
       "toAccount": "To account…",
       "notes": "Notes…",
       "saving": "Saving…",
-      "saveChanges": "Save Changes",
-      "saveTx": "Save Transaction",
-      "deleteTx": "Delete Transaction",
+      "saveChanges": "Save changes",
+      "saveTx": "Save transaction",
+      "deleteTx": "Delete transaction",
       "queued": "Queued locally · syncs when online"
     },
     "budg": {
@@ -775,12 +778,12 @@
       "savingsSub": "Track your cash-cushion goal",
       "runScenario": "Run a scenario",
       "runScenarioSub": "Model a purchase, raise, or savings change",
-      "budgetBreakdown": "Budget Breakdown",
+      "budgetBreakdown": "Budget breakdown",
       "budgetEmpty": "No categories — tap Manage to add some",
-      "spendPattern": "Spend Pattern",
+      "spendPattern": "Spend pattern",
       "spendDays": "365 days · {{cur}}",
       "spendEmpty": "Log an expense to start filling this in.",
-      "recentTx": "Recent Transactions",
+      "recentTx": "Recent transactions",
       "txTotal": "{{count}} total",
       "noTx": "No transactions yet — tap + Add",
       "deleteConfirm": "Delete “{{name}}”?",
@@ -791,7 +794,11 @@
       "watchlist": "Watchlist",
       "watchlistSub": "Tickers you're tracking but don't own",
       "insights": "Insights",
-      "insightsSub": "Technical + fundamental signals"
+      "insightsSub": "Technical + fundamental signals",
+      "deleteTx": "Delete transaction",
+      "noTxYet": "No transactions yet. Log one with + or import a bank CSV.",
+      "logExpense": "Log expense",
+      "showAllTx": "Show all {{count}}"
     },
     "acctType": {
       "checking": "Checking",
@@ -1580,7 +1587,8 @@
     "notePh": "Add a note… (optional)",
     "addNote": "+ Add a note",
     "saveRating": "Save work rating",
-    "updateRating": "Update work rating"
+    "updateRating": "Update work rating",
+    "log": "Log"
   },
   "notifIntro": {
     "title": "Stay in the loop",

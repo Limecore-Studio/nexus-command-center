@@ -130,6 +130,16 @@ export function formatShortDate(iso: string): string {
     .format(parseDateLocal(iso));
 }
 
+/** v1.24 (NCC#425): row dates, "7 Dec"; the year only when it isn't this year. */
+export function formatRowDate(iso: string, now = new Date()): string {
+  const d = parseDateLocal(iso);
+  return new Intl.DateTimeFormat(formatLocale(), {
+    day: 'numeric',
+    month: 'short',
+    ...(d.getFullYear() !== now.getFullYear() ? { year: 'numeric' } : {}),
+  }).format(d);
+}
+
 export function isToday(iso: string): boolean {
   const d = parseDateLocal(iso);
   const t = new Date();

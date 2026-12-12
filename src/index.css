@@ -342,6 +342,11 @@
        row and a tiled row sit on the same rhythm. */
     .desk-span { grid-column: 1 / -1; }
 
+    /* v1.24 (NCC#425): Finance Balance, three columns inside the 1,200 cap;
+       Recent transactions takes two of them. */
+    .fin-dash { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .fin-dash > .fin-recent { grid-column: span 2; }
+
     /* Opt-in, for a grid child that WRAPS a card rather than being one
      * (Life's sections are a heading plus a card). Stretching the wrapper
      * alone would only move the void inside it, so the wrapper becomes a

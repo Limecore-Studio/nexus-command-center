@@ -515,7 +515,10 @@
     "shareTitle": "مشاركة «{{title}}»",
     "deleteConfirm": "حذف «{{title}}»؟",
     "markIncomplete": "وضع علامة غير منجزة",
-    "completeTask": "إنجاز المهمة"
+    "completeTask": "إنجاز المهمة",
+    "emptyAll": "لا مهام مفتوحة. كل ما تضيفه، هنا أو من التسجيل السريع، يظهر في هذه القائمة.",
+    "emptyFilter": "لا شيء في هذا العرض.",
+    "newTask": "مهمة جديدة"
   },
   "addtask": {
     "editTitle": "تعديل المهمة",
@@ -944,7 +947,11 @@
       "watchlist": "قائمة المتابعة",
       "watchlistSub": "أسهم تتابعها ولا تملكها",
       "insights": "التحليلات",
-      "insightsSub": "إشارات فنية وأساسية"
+      "insightsSub": "إشارات فنية وأساسية",
+      "deleteTx": "حذف المعاملة",
+      "noTxYet": "لا معاملات بعد. سجّل واحدة بزر + أو استورد ملف CSV من البنك.",
+      "logExpense": "تسجيل مصروف",
+      "showAllTx": "عرض الكل ({{count}})"
     },
     "acctType": {
       "checking": "حساب جارٍ",
@@ -1668,7 +1675,8 @@
     "notePh": "أضف ملاحظة… (اختياري)",
     "addNote": "+ أضف ملاحظة",
     "saveRating": "حفظ التقييم",
-    "updateRating": "تحديث التقييم"
+    "updateRating": "تحديث التقييم",
+    "log": "تسجيل"
   },
   "notifIntro": {
     "title": "ابقَ على اطلاع",

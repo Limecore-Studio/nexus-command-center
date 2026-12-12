@@ -15,11 +15,12 @@
 // and nothing else about the surrounding logic moves.
 
 import {
-  createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode,
+  createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode,
 } from 'react';
 import { useTranslation } from 'react-i18next';
 import { haptic } from '../lib/haptic';
 import { whenLocked } from '../store/useAuthStore';
+import { pushBack } from './kit/overlayStore';
 
 interface ConfirmOptions {
   message: string;
@@ -51,8 +52,17 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const [pending, setPending] = useState<ConfirmOptions | null>(null);
   const resolver = useRef<((v: boolean) => void) | null>(null);
+  // v1.24 polish (B4): focus goes back to what had it when the dialog
+  // opened, so "Keep editing" lands back inside the form sheet (and its Esc
+  // and Tab trap keep working).
+  const opener = useRef<HTMLElement | null>(null);
+  const restore = useRef<HTMLElement | null>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+  const messageId = useId();
 
   const confirm = useCallback<Confirm>((opts) => {
+    opener.current = document.activeElement as HTMLElement | null;
     setPending(opts);
     return new Promise<boolean>((resolve) => {
       resolver.current = resolve;
@@ -63,12 +73,48 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
     resolver.current?.(value);
     resolver.current = null;
     setPending(null);
+    restore.current = opener.current;
+    opener.current = null;
   }, []);
+  // Focus goes back once the dialog is really gone. Android Back (NCC#437)
+  // cancels from outside a React event, where the close commits later than
+  // a requestAnimationFrame: focus restored before that was pulled back into
+  // the closing dialog and then dropped to the page.
+  useEffect(() => {
+    if (pending) return;
+    const back = restore.current;
+    restore.current = null;
+    if (back?.isConnected) back.focus({ preventScroll: true });
+  }, [pending]);
+
+  // Esc cancels; Tab stays inside the dialog.
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopPropagation();
+      settle(false);
+      return;
+    }
+    if (e.key !== 'Tab' || !panel.current) return;
+    const f = [...panel.current.querySelectorAll<HTMLElement>('button:not([disabled])')];
+    if (!f.length) return;
+    const first = f[0];
+    const last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
 
   // v1.22: the provider sits outside the app lock, so a dialog open when the
   // app locks would stay usable over the lock screen. Locking answers it
   // "cancel": it closes, and the action waiting on it does not run.
   useEffect(() => whenLocked(() => settle(false)), [settle]);
+  // Android Back cancels, as Esc does; it is on top of any sheet (NCC#437).
+  useEffect(() => (pending ? pushBack(() => settle(false)) : undefined), [pending, settle]);
 
   const value = useMemo(() => confirm, [confirm]);
 
@@ -80,22 +126,30 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
           className="fixed inset-0 bg-bg/90 z-[60] flex items-end sm:items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
+          aria-labelledby={pending.title ? titleId : undefined}
+          aria-label={pending.title ? undefined : pending.message}
+          aria-describedby={pending.title ? messageId : undefined}
+          onKeyDown={onKeyDown}
           // Dismissing by backdrop is a cancel, matching the native dialog.
           onClick={() => settle(false)}
         >
           <div
+            ref={panel}
             className="card-elevated w-full max-w-sm"
             onClick={(e) => e.stopPropagation()}
           >
             {pending.title && (
-              <h2 className="font-heading font-bold text-base mb-2">{pending.title}</h2>
+              <h2 id={titleId} className="font-heading font-bold text-base mb-2">{pending.title}</h2>
             )}
-            <p className="text-sm text-text mb-4 whitespace-pre-line">{pending.message}</p>
+            <p id={messageId} className="text-sm text-text mb-4 whitespace-pre-line">{pending.message}</p>
             <div className="flex gap-2 justify-end">
               {!pending.alert && (
                 <button
                   className="btn-ghost px-4 py-2 text-sm"
                   onClick={() => settle(false)}
+                  // v1.24 polish (B4): focus starts on the safe answer, so a
+                  // stray Enter never confirms a delete or a discard.
+                  autoFocus
                 >
                   {pending.cancelLabel ?? t('common.cancel')}
                 </button>
@@ -104,14 +158,15 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
                 className={`px-4 py-2 text-sm rounded-md font-medium ${
                   pending.destructive === false
                     ? 'bg-primary text-bg'
-                    : 'bg-danger text-white'
+                    : 'bg-danger-fill text-white'
                 }`}
                 onClick={() => {
                   // v1.22 (limecore#130): confirming a destructive action.
                   if (!pending.alert && pending.destructive !== false) haptic.warning();
                   settle(true);
                 }}
-                autoFocus
+                // A notice has no Cancel: its one button takes focus.
+                autoFocus={!!pending.alert}
               >
                 {pending.confirmLabel ?? t('common.confirm')}
               </button>

@@ -44,7 +44,7 @@ export default function SyncSheet({ tone, onClose }: { tone: SyncTone; onClose: 
           className="btn-ghost w-full"
           onClick={() => {
             onClose();
-            navigate('/settings');
+            navigate('/settings/sync');
           }}
         >
           {t('settings.dataSync')}

@@ -135,6 +135,9 @@ export default function AppShell() {
   }, [navigateTo]);
   const [QuickAddOverlay, setQuickAddSheet] = useState(() => lazy(loadQuickAdd));
   const location = useLocation();
+  // v1.24 (NCC#423): list-detail needs list 340 + detail ≥ 480 on a tablet,
+  // more than the 768 px column the other tablet screens use.
+  const wideTablet = location.pathname.startsWith('/settings') && !location.pathname.startsWith('/settings/life-profile');
   // v1.9 Item 14, Phase 1 — desktop shell. Above 769px the bottom tab bar is
   // replaced by a persistent SideNav and the content column widens.
   const tier = useShellTier();
@@ -477,7 +480,7 @@ export default function AppShell() {
             // grid gap; the side gutter (px-8) is deliberately twice that.
             // A 12px top against a 32px side read as an accident.
             className={`mx-auto w-full ${
-              isPhone ? 'pt-3 max-w-md px-4' : tier === 'tablet' ? 'pt-3 max-w-3xl px-5' : 'pt-4 px-8'
+              isPhone ? 'pt-3 max-w-md px-4' : tier === 'tablet' ? `pt-3 px-5 ${wideTablet ? 'max-w-5xl' : 'max-w-3xl'}` : 'pt-4 px-8'
             }`}
           >
             {/* v1.2 — PageTransition keyed on route's first segment cross-fades

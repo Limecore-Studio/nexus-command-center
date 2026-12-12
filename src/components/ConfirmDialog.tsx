@@ -56,6 +56,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
   // opened, so "Keep editing" lands back inside the form sheet (and its Esc
   // and Tab trap keep working).
   const opener = useRef<HTMLElement | null>(null);
+  const restore = useRef<HTMLElement | null>(null);
   const panel = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const messageId = useId();
@@ -72,10 +73,19 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
     resolver.current?.(value);
     resolver.current = null;
     setPending(null);
-    const back = opener.current;
+    restore.current = opener.current;
     opener.current = null;
-    if (back?.isConnected) requestAnimationFrame(() => back.focus({ preventScroll: true }));
   }, []);
+  // Focus goes back once the dialog is really gone. Android Back (NCC#437)
+  // cancels from outside a React event, where the close commits later than
+  // a requestAnimationFrame: focus restored before that was pulled back into
+  // the closing dialog and then dropped to the page.
+  useEffect(() => {
+    if (pending) return;
+    const back = restore.current;
+    restore.current = null;
+    if (back?.isConnected) back.focus({ preventScroll: true });
+  }, [pending]);
 
   // Esc cancels; Tab stays inside the dialog.
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {

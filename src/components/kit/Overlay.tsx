@@ -20,7 +20,7 @@ import { Trash2, X } from 'lucide-react';
 import { useShellTier } from '../../lib/useShell';
 import { useConfirm } from '../ConfirmDialog';
 import { resolveVariant, type SheetVariant } from './logic';
-import { markOverlay } from './overlayStore';
+import { markOverlay, pushBack } from './overlayStore';
 import '../../i18n/lazy/kit';
 import './kit.css';
 
@@ -56,6 +56,8 @@ export function Sheet({ open = true, title, onClose, actions, children, variant 
     if (!open) return undefined;
     const back = document.activeElement as HTMLElement | null;
     markOverlay(1);
+    // Android Back closes it the way Esc does (a dirty FormSheet asks first).
+    const unBack = pushBack(() => closeRef.current?.());
     const el = ref.current;
     // [data-autofocus] wins: a confirmation opens on its safe button.
     const first =
@@ -65,6 +67,7 @@ export function Sheet({ open = true, title, onClose, actions, children, variant 
       el;
     first?.focus({ preventScroll: true });
     return () => {
+      unBack();
       markOverlay(-1);
       if (back?.isConnected) back.focus?.({ preventScroll: true });
     };

@@ -101,3 +101,19 @@ describe('load() after a v1.23 device wrote the profile (NCC#412)', () => {
     expect(h.upserts).toHaveLength(0);
   });
 });
+
+describe('a field from a later version survives this one (NCC#412)', () => {
+  it('round trip: cloud → load → setProfile → cloud keeps the unknown field', async () => {
+    seedLocal('u1');
+    h.cloud = { ...sanitiseLifeProfile(STUDENT_PROFILE), breaks: [SUMMER], focusDays: [1, 3] };
+    await useLifeProfileStore.getState().load();
+    const loaded = useLifeProfileStore.getState().profile;
+    // An edit on this version (a weight change) writes the whole profile back.
+    await useLifeProfileStore.getState().setProfile({ ...loaded, domains: { ...loaded.domains } });
+    expect(h.upserts).toHaveLength(1);
+    const written = h.upserts[0] as Record<string, unknown>;
+    expect(written.focusDays).toEqual([1, 3]);
+    expect(written.breaks).toEqual([SUMMER]);
+    expect(JSON.parse(localStorage.getItem('ncc.lifeProfile')!).focusDays).toEqual([1, 3]);
+  });
+});

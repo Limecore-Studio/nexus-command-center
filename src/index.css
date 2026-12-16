@@ -678,3 +678,21 @@
   -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 64px), transparent);
   mask-image: linear-gradient(to left, #000 calc(100% - 64px), transparent);
 }
+
+/* v1.24 (NCC#433): scripts that join their letters. Letter-spacing splits
+   Arabic into isolated letters and breaks Devanagari's headline bar, so any
+   tracking (Tailwind tracking-*, .sec, theme labels, kit labels) is off in
+   Arabic and Hindi. !important on purpose: this corrects the script, and it
+   must win over every themed or component rule that sets tracking. */
+html:is(:lang(ar), :lang(hi)) *,
+html:is(:lang(ar), :lang(hi)) *::before,
+html:is(:lang(ar), :lang(hi)) *::after {
+  letter-spacing: 0 !important;
+}
+/* Caps labels: no caps (none of these scripts has them) and the text face
+   instead of Plex Mono, whose fallback draws these scripts poorly. Numeric
+   readouts keep mono for aligned digits. (Pass 2, Settings Components §5.) */
+html:is(:lang(ar), :lang(hi), :lang(zh)) :is(.sec, .chip-micro, .font-mono.uppercase, .kit-btn, .set-mono) {
+  text-transform: none;
+  font-family: inherit;
+}

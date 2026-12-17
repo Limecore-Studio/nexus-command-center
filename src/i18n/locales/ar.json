@@ -178,7 +178,10 @@
       "bone": "كتلة العظام",
       "muscle": "كتلة العضلات",
       "bodyAge": "عمر الجسم"
-    }
+    },
+    "targetThisWeek": "هدف هذا الأسبوع",
+    "tgtWorkouts": "التمارين",
+    "tgtStudy": "وقت الدراسة"
   },
   "onboarding": {
     "welcomeTitle": "لنُعِدّ نظام تشغيل حياتك",

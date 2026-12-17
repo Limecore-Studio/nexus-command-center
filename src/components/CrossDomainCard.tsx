@@ -21,22 +21,11 @@ import { useFitnessStore } from '../store/useFitnessStore';
 import { useStudiesStore } from '../store/useStudiesStore';
 import { useHabitsStore } from '../store/useHabitsStore';
 import { useSessionStore } from '../store/useSessionStore';
-import { buildCrossDomainReport, type Insight } from '../lib/crossDomainSignals';
-import { insightText } from '../lib/insightText';
+import { buildCrossDomainReport } from '../lib/crossDomainSignals';
+import { PatternFinding, ToneMark } from './PatternFinding';
 
 const ROTATE_MS = 6000;
 
-const TONE_TINT: Record<Insight['tone'], string> = {
-  positive: 'text-success',
-  negative: 'text-warning',
-  neutral: 'text-primary',
-};
-
-const TONE_GLYPH: Record<Insight['tone'], string> = {
-  positive: '↑',
-  negative: '↓',
-  neutral: '◌',
-};
 
 export default function CrossDomainCard() {
   const navigate = useNavigate();
@@ -84,7 +73,7 @@ export default function CrossDomainCard() {
       >
         <div className="flex items-center justify-between mb-1">
           <h2 className="font-heading font-semibold text-sm">{t('dash.lifePatterns')}</h2>
-          <span className="text-[0.625rem] text-text-muted uppercase tracking-wider">
+          <span className="text-xs text-text-muted">
             {t('dash.buildingBaseline')}
           </span>
         </div>
@@ -105,7 +94,7 @@ export default function CrossDomainCard() {
       >
         <div className="flex items-center justify-between mb-1">
           <h2 className="font-heading font-semibold text-sm">{t('dash.lifePatterns')}</h2>
-          <span className="text-[0.625rem] text-text-muted uppercase tracking-wider">
+          <span className="text-xs text-text-muted">
             {t('dash.quietWeek')}
           </span>
         </div>
@@ -117,7 +106,6 @@ export default function CrossDomainCard() {
   }
 
   const insight = report.insights[safeIdx] ?? report.insights[0];
-  const text = insightText(t, insight.copy);
   return (
     <button
       type="button"
@@ -127,32 +115,15 @@ export default function CrossDomainCard() {
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
       className="panel p-4 text-start w-full press-spring"
-      aria-label={t('dash.openLifePatterns')}
     >
       <div className="flex items-center justify-between mb-2">
         <h2 className="font-heading font-semibold text-sm">{t('dash.lifePatterns')}</h2>
-        {report.insights.length > 1 && (
-          <div className="flex gap-1" aria-hidden>
-            {report.insights.map((_, i) => (
-              <span
-                key={i}
-                className={`block w-1.5 h-1.5 rounded-full transition-colors ${
-                  i === safeIdx ? 'bg-primary' : 'bg-text-muted/30'
-                }`}
-              />
-            ))}
-          </div>
-        )}
+        <ToneMark tone={insight.tone} />
       </div>
-      <div
-        key={insight.id}
-        className="animate-fade-in-up"
-      >
-        <div className={`text-2xl ${TONE_TINT[insight.tone]} font-heading font-bold leading-tight mb-1`}>
-          <span aria-hidden className="me-1">{TONE_GLYPH[insight.tone]}</span>
-          {text.headline}
-        </div>
-        <div className="text-[0.6875rem] text-text-muted">{text.detail}</div>
+      {/* v1.24 (E7): the finding in ink at body-large, the tone as a marker,
+          the arrow by direction, and the correlation caveat. */}
+      <div key={insight.id} className="animate-fade-in-up">
+        <PatternFinding insight={insight} />
       </div>
     </button>
   );

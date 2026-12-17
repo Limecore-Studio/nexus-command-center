@@ -178,7 +178,10 @@
       "bone": "हड्डी का द्रव्यमान",
       "muscle": "मांसपेशी द्रव्यमान",
       "bodyAge": "शरीर की उम्र"
-    }
+    },
+    "targetThisWeek": "इस सप्ताह का लक्ष्य",
+    "tgtWorkouts": "वर्कआउट",
+    "tgtStudy": "पढ़ाई का समय"
   },
   "onboarding": {
     "welcomeTitle": "चलिए आपका लाइफ़ OS सेट करें",

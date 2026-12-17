@@ -103,7 +103,10 @@
       "bone": "骨量",
       "muscle": "肌肉量",
       "bodyAge": "身体年龄"
-    }
+    },
+    "targetThisWeek": "本周目标",
+    "tgtWorkouts": "训练",
+    "tgtStudy": "学习时间"
   },
   "auth": {
     "bio": {

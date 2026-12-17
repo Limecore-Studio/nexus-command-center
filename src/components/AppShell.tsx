@@ -137,7 +137,8 @@ export default function AppShell() {
   const location = useLocation();
   // v1.24 (NCC#423): list-detail needs list 340 + detail ≥ 480 on a tablet,
   // more than the 768 px column the other tablet screens use.
-  const wideTablet = location.pathname.startsWith('/settings') && !location.pathname.startsWith('/settings/life-profile');
+  // v1.24 (E8): Life is two columns from 769 px, so it gets the wide column too.
+  const wideTablet = (location.pathname.startsWith('/settings') && !location.pathname.startsWith('/settings/life-profile')) || location.pathname === '/life';
   // v1.9 Item 14, Phase 1 — desktop shell. Above 769px the bottom tab bar is
   // replaced by a persistent SideNav and the content column widens.
   const tier = useShellTier();

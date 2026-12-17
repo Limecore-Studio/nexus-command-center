@@ -1,0 +1,3 @@
+Settings, rebuilt.
+
+Settings is now a list of groups, each with its own page. Forms and Quick Log are tidier, and the Back key closes the top sheet first, asking before it discards changes. Life gets two columns on wide screens and a card for breaks. Steps and calories now come from one source per day, so Samsung Health and the phone's own counter aren't added together. Update every device before using breaks: an older version can remove them.

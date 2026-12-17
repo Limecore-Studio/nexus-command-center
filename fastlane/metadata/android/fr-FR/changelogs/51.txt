@@ -1,0 +1,3 @@
+Réglages, refaits.
+
+Les réglages sont maintenant une liste de groupes, chacun avec sa page. Les formulaires et Quick Log sont plus clairs, et le bouton Retour ferme d'abord la feuille du dessus et demande avant d'abandonner des modifications. Life passe à deux colonnes sur grand écran, avec une carte pour les pauses. Pas et calories viennent d'une seule source par jour : Samsung Health et le compteur du téléphone ne s'additionnent plus. Mettez à jour vos appareils avant d’utiliser les pauses.

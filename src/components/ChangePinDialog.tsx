@@ -89,7 +89,7 @@ export default function ChangePinDialog({ onClose }: { onClose: () => void }) {
       aria-labelledby="cpin-title"
       onClick={busy ? undefined : onClose}
     >
-      <div className="min-h-full flex items-end sm:items-center justify-center p-4 safe-bottom">
+      <div className="min-h-full flex items-end sm:items-center justify-center px-4 pt-4 pb-safe-4">
       <div className="card-elevated w-full max-w-sm" onClick={(e) => e.stopPropagation()}>
         <h2 id="cpin-title" className="font-heading font-bold text-base">{t('settings.changePin')}</h2>
         {done ? (

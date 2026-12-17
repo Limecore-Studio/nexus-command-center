@@ -21,6 +21,7 @@ import { useTranslation } from 'react-i18next';
 import type { User } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
 import { isComposing } from '../lib/imeSubmit';
+import { usesGoogleSignIn, usesPasswordSignIn } from '../lib/authProviders';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // Where the confirmation links land. The flag lets limecore.dev/confirmed say
@@ -38,8 +39,7 @@ export default function ChangeEmail({ user }: { user: User }) {
   // From the server, so a change started on another device shows here too.
   const [pending, setPending] = useState<string | null>(null);
 
-  const providers = (user.app_metadata?.providers as string[] | undefined) ?? [user.app_metadata?.provider];
-  const usesPassword = !user.is_anonymous && providers.includes('email');
+  const usesPassword = usesPasswordSignIn(user);
   const current = user.email ?? '';
 
   // getUser() reads the server without rotating any token, so visiting
@@ -57,7 +57,7 @@ export default function ChangeEmail({ user }: { user: User }) {
   // change here. Say so rather than leave a gap where the control would be:
   // the owner went looking for it on a Google account (2026-10-06).
   if (!usesPassword) {
-    return !user.is_anonymous && providers.includes('google')
+    return usesGoogleSignIn(user)
       ? <div className="text-[0.625rem] text-text-muted mt-2">{t('settings.changeEmailGoogle')}</div>
       : null;
   }

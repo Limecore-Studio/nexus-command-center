@@ -65,7 +65,7 @@ export default function LockScreen() {
   useEffect(() => {
     if (mode !== 'enter' || !biometricEnabled || !bioAvailable || !hasPin) return;
     let cancelled = false;
-    (async () => {
+    const prompt = async () => {
       const result = await authenticateBiometric();
       if (cancelled) return;
       if (result.ok) {
@@ -73,9 +73,24 @@ export default function LockScreen() {
       } else if (result.reason) {
         setError(result.reason);
       }
-    })();
+    };
+    // NCC#422: a prompt raised while the app is behind another one is
+    // cancelled by the system straight away. Wait until the app is in front.
+    if (document.visibilityState === 'visible') {
+      void prompt();
+      return () => {
+        cancelled = true;
+      };
+    }
+    const onVisible = () => {
+      if (document.visibilityState !== 'visible') return;
+      document.removeEventListener('visibilitychange', onVisible);
+      void prompt();
+    };
+    document.addEventListener('visibilitychange', onVisible);
     return () => {
       cancelled = true;
+      document.removeEventListener('visibilitychange', onVisible);
     };
   }, [mode, biometricEnabled, bioAvailable, hasPin, unlock]);
 
@@ -174,7 +189,7 @@ export default function LockScreen() {
     // going full-bleed: a keypad stretched across 2560px would be worse than
     // a small one, not better. What it gains is presence — a 576px column
     // with 80px keys reads as a deliberate desktop lock, not a phone screenshot.
-    <div className="min-h-full flex flex-col items-center justify-center bg-bg p-6 desktop:tall:p-10 safe-top safe-bottom">
+    <div className="min-h-full flex flex-col items-center justify-center bg-bg px-6 pt-safe-6 pb-safe-6 desktop:tall:px-10 desktop:tall:pt-safe-10 desktop:tall:pb-safe-10">
       <div className="w-full max-w-xs tablet:max-w-sm desktop:max-w-xl flex flex-col items-center gap-6 desktop:tall:gap-9">
         <div className="text-center space-y-1 desktop:tall:space-y-2">
           <div className="text-[0.625rem] desktop:tall:text-xs uppercase tracking-[0.2em] text-text-muted">{t('app.name')}</div>

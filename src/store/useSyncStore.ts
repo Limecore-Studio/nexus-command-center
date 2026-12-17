@@ -2,7 +2,6 @@ import { create, type StoreApi } from 'zustand';
 import { listOwnPending, onEnqueued } from '../db/syncQueue';
 import type { PushResult, PullResult } from '../lib/cloudSync';
 import { coalesce } from '../lib/coalesce';
-import { reconcileTaskRemindersIfChanged } from '../lib/taskReminders';
 import { useSessionStore } from './useSessionStore';
 import { adoptionClearFor } from '../lib/adoptionGate';
 import { conversionPending } from '../lib/currencyConversionMarker';
@@ -209,7 +208,9 @@ async function afterPull(userId: string): Promise<void> {
   // not see them re-armed.
   const stillSignedIn = () => useSessionStore.getState().user?.id === userId;
   if (stillSignedIn()) {
-    void reconcileTaskRemindersIfChanged(useTaskStore.getState().tasks, stillSignedIn).catch((e) =>
+    void import('../lib/taskReminders')
+      .then((r) => r.reconcileTaskRemindersIfChanged(useTaskStore.getState().tasks, stillSignedIn))
+      .catch((e) =>
       console.warn('[sync] task reminder reconcile failed:', (e as Error).message),
     );
   }

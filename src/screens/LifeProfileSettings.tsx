@@ -41,6 +41,7 @@ import '../i18n/lazy/studyTarget'; // life.dur*, lifeProfile.studyTarget* (NCC#3
 import { startOfWeek } from '../lib/crossDomainSignals';
 import { dateKey } from '../lib/habitStreaks';
 import Glyph from '../components/Glyph';
+import { formatPercent } from '../utils/formatters';
 
 const PRESETS: { key: LifeProfilePreset; labelKey: string }[] = [
   { key: 'student', labelKey: 'lifeProfile.student' },
@@ -171,7 +172,7 @@ export default function LifeProfileSettings() {
                     <div className="text-[0.625rem] text-text-muted">{t(DOMAIN_NOTE_KEY[key])}</div>
                   </div>
                   <div className={`font-heading text-sm font-semibold tabular-nums ${on ? 'text-primary' : 'text-text-muted'}`}>
-                    {weight}%
+                    {formatPercent(weight, 0)}
                   </div>
                 </div>
                 <input

@@ -103,7 +103,10 @@
       "bone": "Knochenmasse",
       "muscle": "Muskelmasse",
       "bodyAge": "Körperalter"
-    }
+    },
+    "targetThisWeek": "Ziel diese Woche",
+    "tgtWorkouts": "Trainings",
+    "tgtStudy": "Lernzeit"
   },
   "auth": {
     "bio": {
@@ -556,7 +559,10 @@
     "shareTitle": "\"{{title}}\" teilen",
     "deleteConfirm": "\"{{title}}\" löschen?",
     "markIncomplete": "Als unerledigt markieren",
-    "completeTask": "Aufgabe abschließen"
+    "completeTask": "Aufgabe abschließen",
+    "emptyAll": "Keine offenen Aufgaben. Alles, was du hier oder über Schnell erfassen hinzufügst, erscheint in dieser Liste.",
+    "emptyFilter": "In dieser Ansicht ist nichts.",
+    "newTask": "Neue Aufgabe"
   },
   "addtask": {
     "editTitle": "Aufgabe bearbeiten",
@@ -675,7 +681,10 @@
     "setPinFirst": "Lege zuerst eine PIN fest — Biometrie entsperrt erst NACH der Ersteinrichtung",
     "bio": "Bio",
     "forgotPin": "PIN vergessen?",
-    "pinUnreadable": "Dieses Telefon kann deine gespeicherte PIN gerade nicht lesen. Starte die App neu. Die Entsperrung per Fingerabdruck funktioniert, wenn sie aktiviert ist. Sonst tippe unten auf PIN vergessen?"
+    "pinUnreadable": "Dieses Telefon kann deine gespeicherte PIN gerade nicht lesen. Starte die App neu. Die Entsperrung per Fingerabdruck funktioniert, wenn sie aktiviert ist. Sonst tippe unten auf PIN vergessen?",
+    "bioCancelled": "Fingerabdruck abgebrochen. Gib deine PIN ein oder tippe auf Bio, um es erneut zu versuchen.",
+    "bioFailed": "Fingerabdruck nicht erkannt. Versuche es erneut oder gib deine PIN ein.",
+    "bioLockout": "Zu viele Fingerabdruckversuche. Gib deine PIN ein."
   },
   "fin": {
     "flow": {
@@ -788,7 +797,11 @@
       "watchlist": "Beobachtungsliste",
       "watchlistSub": "Titel, die du verfolgst, aber nicht besitzt",
       "insights": "Einblicke",
-      "insightsSub": "Technische + fundamentale Signale"
+      "insightsSub": "Technische + fundamentale Signale",
+      "deleteTx": "Buchung löschen",
+      "noTxYet": "Noch keine Buchungen. Erfasse eine mit + oder importiere eine Bank-CSV.",
+      "logExpense": "Ausgabe erfassen",
+      "showAllTx": "Alle {{count}} anzeigen"
     },
     "acctType": {
       "checking": "Girokonto",
@@ -1577,7 +1590,8 @@
     "notePh": "Notiz hinzufügen… (optional)",
     "addNote": "+ Notiz hinzufügen",
     "saveRating": "Bewertung speichern",
-    "updateRating": "Bewertung aktualisieren"
+    "updateRating": "Bewertung aktualisieren",
+    "log": "Erfassen"
   },
   "notifIntro": {
     "title": "Auf dem Laufenden bleiben",

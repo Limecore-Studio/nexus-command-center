@@ -103,7 +103,10 @@
       "bone": "Luumassa",
       "muscle": "Lihasmassa",
       "bodyAge": "Kehon ikä"
-    }
+    },
+    "targetThisWeek": "Tavoite tällä viikolla",
+    "tgtWorkouts": "Treenit",
+    "tgtStudy": "Opiskeluaika"
   },
   "auth": {
     "bio": {
@@ -556,7 +559,10 @@
     "shareTitle": "Jaa \"{{title}}\"",
     "deleteConfirm": "Poistetaanko \"{{title}}\"?",
     "markIncomplete": "Merkitse keskeneräiseksi",
-    "completeTask": "Merkitse valmiiksi"
+    "completeTask": "Merkitse valmiiksi",
+    "emptyAll": "Ei avoimia tehtäviä. Kaikki mitä lisäät, täällä tai pikakirjauksesta, näkyy tässä listassa.",
+    "emptyFilter": "Tässä näkymässä ei ole mitään.",
+    "newTask": "Uusi tehtävä"
   },
   "addtask": {
     "editTitle": "Muokkaa tehtävää",
@@ -675,7 +681,10 @@
     "setPinFirst": "Aseta ensin PIN — biometria avaa vasta alkuasetuksen jälkeen",
     "bio": "Bio",
     "forgotPin": "Unohtuiko PIN?",
-    "pinUnreadable": "Puhelin ei juuri nyt pysty lukemaan tallennettua PIN-koodiasi. Kokeile käynnistää sovellus uudelleen. Sormenjälkiavaus toimii, jos se on käytössä. Muuten napauta alla Unohtuiko PIN?"
+    "pinUnreadable": "Puhelin ei juuri nyt pysty lukemaan tallennettua PIN-koodiasi. Kokeile käynnistää sovellus uudelleen. Sormenjälkiavaus toimii, jos se on käytössä. Muuten napauta alla Unohtuiko PIN?",
+    "bioCancelled": "Sormenjälkitunnistus peruttiin. Anna PIN-koodi tai yritä uudelleen napauttamalla Bio.",
+    "bioFailed": "Sormenjälkeä ei tunnistettu. Yritä uudelleen tai anna PIN-koodi.",
+    "bioLockout": "Liian monta sormenjälkiyritystä. Anna PIN-koodi."
   },
   "fin": {
     "flow": {
@@ -788,7 +797,11 @@
       "watchlist": "Seurantalista",
       "watchlistSub": "Seuraamasi tikkerit joita et omista",
       "insights": "Analyysit",
-      "insightsSub": "Tekniset + fundamentaaliset signaalit"
+      "insightsSub": "Tekniset + fundamentaaliset signaalit",
+      "deleteTx": "Poista tapahtuma",
+      "noTxYet": "Ei vielä tapahtumia. Kirjaa yksi +-painikkeella tai tuo pankin CSV.",
+      "logExpense": "Kirjaa kulu",
+      "showAllTx": "Näytä kaikki {{count}}"
     },
     "acctType": {
       "checking": "Käyttötili",
@@ -1577,7 +1590,8 @@
     "notePh": "Lisää muistiinpano… (valinnainen)",
     "addNote": "+ Lisää muistiinpano",
     "saveRating": "Tallenna arvio",
-    "updateRating": "Päivitä arvio"
+    "updateRating": "Päivitä arvio",
+    "log": "Kirjaa"
   },
   "notifIntro": {
     "title": "Pysy ajan tasalla",

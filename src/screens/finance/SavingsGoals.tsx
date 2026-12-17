@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useConfirm } from '../../components/ConfirmDialog';
 import { formatMoney } from '../../lib/currencies';
-import { formatLocale, parseDateLocal } from '../../utils/formatters';
+import { formatLocale, parseDateLocal, formatPercent } from '../../utils/formatters';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import AppHeader from '../../components/AppHeader';
@@ -643,7 +643,7 @@ function GoalRow({ goal, onAllocate, onSet, onEdit, onDelete }: GoalRowProps) {
         />
       </div>
       <div className="flex items-center justify-between mt-1">
-        <div className="text-[0.625rem] text-text-muted">{pct.toFixed(0)}%</div>
+        <div className="text-[0.625rem] text-text-muted">{formatPercent(pct, 0)}</div>
         {goal.notes && (
           <div className="text-[0.625rem] text-text-muted/80 italic truncate ms-2">{goal.notes}</div>
         )}

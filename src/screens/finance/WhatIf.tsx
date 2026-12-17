@@ -14,7 +14,7 @@
 //     actual position, not zero.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { formatLocale } from '../../utils/formatters';
+import { formatLocale, formatNumber } from '../../utils/formatters';
 import { useTranslation } from 'react-i18next';
 import AppHeader from '../../components/AppHeader';
 import { useFinanceStore } from '../../store/useFinanceStore';
@@ -256,7 +256,7 @@ export default function WhatIf() {
               <span className="text-[0.625rem] uppercase tracking-wider text-text-muted">
                 {t('fin.wi.inflation')}
               </span>
-              <span className="text-xs">{t('fin.wi.perYr', { pct: inflationPct.toFixed(1) })}</span>
+              <span className="text-xs">{t('fin.wi.perYr', { pct: formatNumber(inflationPct, 1) })}</span>
             </div>
             <input
               type="range"

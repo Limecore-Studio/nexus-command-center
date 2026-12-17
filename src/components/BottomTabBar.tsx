@@ -67,7 +67,10 @@ export default function BottomTabBar() {
   const activeIdx = tabs.findIndex((tab) => tab.match(pathname));
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 safe-bottom z-30 px-3 pb-2 pt-2 pointer-events-none">
+    // NCC#382: `pb-safe-2` is the gesture-bar inset plus 0.5rem. It was
+    // the base-layer inset class next to pb-2, where the utility won and the
+    // inset was dropped.
+    <nav className="fixed bottom-0 left-0 right-0 z-30 px-3 pb-safe-2 pt-2 pointer-events-none">
       {/* v1.2 follow-up — pointer-events-auto used to live on the
           `max-w-md` wrapper, but that's typically wider than a phone, so
           the entire bottom strip swallowed touches. Even with pb-44 on

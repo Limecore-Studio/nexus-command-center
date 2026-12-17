@@ -10,7 +10,7 @@
       "exporting": "Preparing…",
       "exportDone": "Saved {{name}}",
       "exportFailed": "Export failed: {{msg}}",
-      "deleteAccount": "Delete my account",
+      "deleteAccount": "Delete account",
       "deletingAccount": "Deleting…",
       "deleteAccountNote": "Erases your account and all its data, in all three apps. The deletion happens 7 days after you ask, and we email you a notice. To cancel, sign in to any Limecore app within those 7 days and tap Cancel deletion.",
       "deleteAccountConfirm1": "Delete your account and everything in it? After 7 days this cannot be undone.",

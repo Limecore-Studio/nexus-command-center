@@ -5,7 +5,7 @@
 // instantly reflects in the goal's progress bar.
 
 import type { Goal, GoalType } from '../types/goals';
-import { formatLocale, parseDateLocal } from '../utils/formatters';
+import { formatLocale, parseDateLocal, formatHours, formatNumber } from '../utils/formatters';
 import { isCumulativeGoal } from '../types/goals';
 import type { Transaction, PortfolioHolding, PortfolioLot, ManualAsset, PortfolioCashEntry } from '../types/finance';
 import { netWorthParts } from './netWorth';
@@ -174,11 +174,11 @@ export function formatGoalValue(goal: Goal, value: number, baseCurrency: string,
     case 'lift_pr':
       return `${value} kg`;
     case 'study_hours':
-      return `${value.toFixed(1)} h`;
+      return formatHours(value, 1);
     case 'gpa':
       // v1.19 (NCC#197): with the scale's suffix ("/7", "/20"; none for
       // US points or a lower-is-better scale).
-      return value.toFixed(2) + (scale ? gpaSuffix(scale) : '');
+      return formatNumber(value, 2) + (scale ? gpaSuffix(scale) : '');
     default:
       return value.toLocaleString(formatLocale());
   }

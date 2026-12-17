@@ -36,7 +36,9 @@ const FdroidUpdateNote = lazy(() => import('./FdroidUpdateNote'));
 // bundle.
 const recurringStore = () => import('../store/useRecurringStore').then((m) => m.useRecurringStore.getState());
 import { checkBudgetThresholds } from '../lib/budgetAlerts';
-import { reconcileTaskReminders } from '../lib/taskReminders';
+import { useTextEntryFocus } from '../lib/textEntryFocus';
+import { QUICK_LOG_EVENT, hasQuickLog, quickLogTabFor } from '../lib/quickLogTab';
+import { handleBack, useOverlayOpen } from './kit/overlayStore';
 
 // v1.18.1 (NCC#173) — the two quick-entry sheets open only on a tap or a
 // shortcut, so they are lazy chunks like the screens, kept out of the startup
@@ -83,9 +85,33 @@ export default function AppShell() {
   const [quickLogOpen, setQuickLogOpen] = useState(false);
   const [quickAddOpen, setQuickAddOpen] = useState(false);
   const [quickLogMounted, setQuickLogMounted] = useState(false);
+  const [quickLogTab, setQuickLogTab] = useState<'expense' | 'task'>('expense');
   const [quickAddMounted, setQuickAddMounted] = useState(false);
   const [QuickLogBottomSheet, setQuickLogSheet] = useState(() => lazy(loadQuickLog));
   const undoPending = useUndoStore((s) => s.pending !== null);
+  // v1.24 (NCC#437): Android Back. Any listener replaces Capacitor's default,
+  // so this one does it all: close the topmost kit overlay (the confirm dialog
+  // first, a dirty form asks before it goes), else history back, else exit.
+  // While the lock screen covers the shell, Back does what it always did and
+  // leaves the overlays under it alone. (AdoptionPrompt and a cold-start lock
+  // render instead of the shell, so this listener isn't there for them.)
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    const sub = CapacitorApp.addListener('backButton', ({ canGoBack }) => {
+      const locked = APP_LOCK_APPLIES && !useAuthStore.getState().unlocked;
+      const nav = { canGoBack, back: () => window.history.back(), exit: () => void CapacitorApp.exitApp() };
+      if (locked) {
+        if (canGoBack) nav.back();
+        else nav.exit();
+        return;
+      }
+      handleBack(nav);
+    });
+    return () => {
+      void sub.then((h) => h.remove());
+    };
+  }, []);
+
   // v1.22 (limecore#127): a launcher shortcut's link (lib/deepLinks), waiting
   // from before the shell mounted (cold start, sign-in) or arriving now.
   const navigateTo = useNavigate();
@@ -109,6 +135,10 @@ export default function AppShell() {
   }, [navigateTo]);
   const [QuickAddOverlay, setQuickAddSheet] = useState(() => lazy(loadQuickAdd));
   const location = useLocation();
+  // v1.24 (NCC#423): list-detail needs list 340 + detail ≥ 480 on a tablet,
+  // more than the 768 px column the other tablet screens use.
+  // v1.24 (E8): Life is two columns from 769 px, so it gets the wide column too.
+  const wideTablet = (location.pathname.startsWith('/settings') && !location.pathname.startsWith('/settings/life-profile')) || location.pathname === '/life';
   // v1.9 Item 14, Phase 1 — desktop shell. Above 769px the bottom tab bar is
   // replaced by a persistent SideNav and the content column widens.
   const tier = useShellTier();
@@ -226,7 +256,8 @@ export default function AppShell() {
       // App-start task reminder reconcile. Cancels orphan alarms for tasks
       // that were deleted while the app was closed, then re-arms every
       // currently-incomplete task with a future due date. Idempotent.
-      void reconcileTaskReminders(useTaskStore.getState().tasks);
+      // (#392) Loaded on demand: the reconcile runs after mount, not at startup.
+      void import('../lib/taskReminders').then((r) => r.reconcileTaskReminders(useTaskStore.getState().tasks));
       // Portfolio EoD tick — schedules (or cancels) today's 4:05pm + 4:35pm
       // ET alarms based on trading-day check + current holdings + Settings
       // toggle. Re-runs on every portfolio refresh too so the backup body
@@ -384,8 +415,15 @@ export default function AppShell() {
     return () => window.removeEventListener('keydown', onKey);
   }, [tier]);
 
-  const showFAB = location.pathname === '/' || location.pathname === '/tasks' ||
-    location.pathname === '/finance';
+  // NCC#424: while a field has the keyboard up, the tab bar and the FAB step
+  // aside, so the form and its Save stay reachable above the keyboard.
+  // v1.24 (#424): typing hides the bar and the FAB so they never ride on the
+  // keyboard; a kit sheet or dialog hides them too (Build Order step 5).
+  const overlay = useOverlayOpen();
+  const typing = useTextEntryFocus(isPhone) || overlay;
+  // v1.24 (NCC#425): phone only. On tablet and desktop the page header's
+  // "+ Log" opens the same sheet (AppHeader).
+  const showFAB = isPhone && !typing && hasQuickLog(location.pathname);
 
   return (
     // Phone keeps the original column exactly; tablet/desktop become a row
@@ -395,6 +433,11 @@ export default function AppShell() {
       {/* Wrapper so the banner + main stay a column inside the row. On phone
           it is a transparent passthrough — flex-1 column inside a column. */}
       <div className="flex flex-1 min-w-0 flex-col">
+        {/* NCC#420: the status-bar inset is an opaque block first in the
+            column, outside the scroller. As padding inside <main> it scrolled
+            away with the content, so text and the sticky header slid under
+            the status bar. The strips below it need only their own 0.5rem. */}
+        <div aria-hidden="true" className="status-inset bg-bg" />
         {/* v1.23 (limecore#136): a scheduled account deletion, with Cancel.
             First in the column, in flow (NCC#381): it pushes the header down
             rather than covering it. Strips here use `top-strip` (index.css). */}
@@ -419,7 +462,10 @@ export default function AppShell() {
         {/* v1.9 — that clearance only exists to clear the bottom bar, so above
             the phone tier (where the bar is gone) it is dead space; pb-10 just
             keeps the last card off the viewport edge. */}
-        <main className={`flex-1 overflow-y-auto safe-top ${isPhone ? 'pb-44' : 'pb-10'}`}>
+        {/* NCC#424: the phone pad clears the FAB (its top edge is 10.5rem plus
+            the gesture-bar inset) with 1.5rem to spare, so the last card's
+            end is never under it. */}
+        <main className={`flex-1 overflow-y-auto ${isPhone ? 'pb-safe-48' : 'pb-10'}`}>
           {/* v1.9 Item 14 — the column was `max-w-md` (448px) at every width,
               which is why a desktop window showed a phone-width strip.
               Revised TWICE after owner review, and the cap was the problem
@@ -436,7 +482,7 @@ export default function AppShell() {
             // grid gap; the side gutter (px-8) is deliberately twice that.
             // A 12px top against a 32px side read as an accident.
             className={`mx-auto w-full ${
-              isPhone ? 'pt-3 max-w-md px-4' : tier === 'tablet' ? 'pt-3 max-w-3xl px-5' : 'pt-4 px-8'
+              isPhone ? 'pt-3 max-w-md px-4' : tier === 'tablet' ? `pt-3 px-5 ${wideTablet ? 'max-w-5xl' : 'max-w-3xl'}` : 'pt-4 px-8'
             }`}
           >
             {/* v1.2 — PageTransition keyed on route's first segment cross-fades
@@ -458,8 +504,15 @@ export default function AppShell() {
           </div>
         </main>
       </div>
-      {showFAB && <QuickLogFAB onClick={() => (setQuickLogMounted(true), setQuickLogOpen(true))} />}
-      {isPhone && <BottomTabBar />}
+      {showFAB && (
+        <QuickLogFAB
+          onClick={() => (setQuickLogTab(quickLogTabFor(location.pathname)), setQuickLogMounted(true), setQuickLogOpen(true))}
+        />
+      )}
+      <QuickLogListener
+        onOpen={(tab) => (setQuickLogTab(tab ?? quickLogTabFor(location.pathname)), setQuickLogMounted(true), setQuickLogOpen(true))}
+      />
+      {isPhone && !typing && <BottomTabBar />}
       {/* One boundary each: a sheet still loading must not hide the other. */}
       {quickLogMounted && (
         <SheetBoundary
@@ -470,7 +523,7 @@ export default function AppShell() {
           }}
         >
           <Suspense fallback={null}>
-            <QuickLogBottomSheet open={quickLogOpen} onClose={() => setQuickLogOpen(false)} />
+            <QuickLogBottomSheet open={quickLogOpen} initialTab={quickLogTab} onClose={() => setQuickLogOpen(false)} />
           </Suspense>
         </SheetBoundary>
       )}
@@ -489,4 +542,18 @@ export default function AppShell() {
       )}
     </div>
   );
+}
+
+/** v1.24 (NCC#425): openQuickLog() from a page or the desktop "+ Log". */
+function QuickLogListener({ onOpen }: { onOpen: (tab?: 'expense' | 'task') => void }) {
+  const ref = useRef(onOpen);
+  useEffect(() => {
+    ref.current = onOpen;
+  });
+  useEffect(() => {
+    const h = (e: Event) => ref.current((e as CustomEvent<'expense' | 'task' | undefined>).detail);
+    window.addEventListener(QUICK_LOG_EVENT, h);
+    return () => window.removeEventListener(QUICK_LOG_EVENT, h);
+  }, []);
+  return null;
 }

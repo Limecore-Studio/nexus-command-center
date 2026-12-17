@@ -13,7 +13,7 @@
 // to that module's overview so the user can drill in.
 
 import { useEffect, useMemo, useState } from 'react';
-import { formatLocale, formatShortDate, localDateKey } from '../utils/formatters';
+import { formatLocale, formatShortDate, localDateKey, formatMinutes, formatNumber, formatPercent } from '../utils/formatters';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import AppHeader from '../components/AppHeader';
@@ -46,13 +46,6 @@ function formatRange(start: Date, end: Date): string {
   return `${day(start)} ${month(start)} – ${day(end)} ${month(end)} ${year(end)}`;
 }
 
-function formatHours(min: number): string {
-  if (min <= 0) return '0';
-  if (min < 60) return `${min}m`;
-  const h = Math.floor(min / 60);
-  const m = min % 60;
-  return m === 0 ? `${h}h` : `${h}h ${m}m`;
-}
 
 const TONE_STYLES = {
   positive: 'border-success/40 bg-success/5 text-success',
@@ -215,15 +208,14 @@ export default function WeeklyReview() {
 
         {rack && prior && (() => {
           const pct = (v: number, p: number) =>
-            p > 0 ? `${v >= p ? '+' : '−'}${Math.round((Math.abs(v - p) / p) * 100)}%` : '—';
+            p > 0 ? `${v >= p ? '+' : '−'}${formatPercent(Math.round((Math.abs(v - p) / p) * 100), 0)}` : '—';
           const cnt = (v: number, p: number) => (v === p ? '±0' : `${v > p ? '+' : '−'}${Math.abs(v - p)}`);
-          const hm = (m: number) => `${Math.floor(m / 60)}h${String(Math.round(m % 60)).padStart(2, '0')}`;
           const rows: LevelRow[] = [
             { key: 'spend', label: t('rack.levelSpend'), value: data.finance.spend, previous: prior.finance.spend,
               display: fmtMoney(data.finance.spend), delta: pct(data.finance.spend, prior.finance.spend), lowerIsBetter: true,
               onClick: () => navigate('/finance') },
             { key: 'study', label: t('rack.levelStudy'), value: data.studies.studyMinutes, previous: prior.studies.studyMinutes,
-              display: hm(data.studies.studyMinutes), delta: pct(data.studies.studyMinutes, prior.studies.studyMinutes),
+              display: formatMinutes(data.studies.studyMinutes), delta: pct(data.studies.studyMinutes, prior.studies.studyMinutes),
               onClick: () => navigate('/life') },
             { key: 'volume', label: t('rack.levelVolume'), value: data.fitness.totalVolumeKg, previous: prior.fitness.totalVolumeKg,
               display: `${Math.round(data.fitness.totalVolumeKg).toLocaleString(formatLocale())} kg`,
@@ -307,7 +299,7 @@ export default function WeeklyReview() {
             <div>
               <div className="text-[0.5625rem] uppercase tracking-wider text-text-muted">{t('weeklyReview.studied')}</div>
               <div className="font-heading font-bold text-base">
-                {formatHours(data.studies.studyMinutes)}
+                {formatMinutes(data.studies.studyMinutes)}
               </div>
               <div className="text-[0.5625rem] text-text-muted">{data.studies.minutesDelta}</div>
             </div>
@@ -318,7 +310,7 @@ export default function WeeklyReview() {
             <div>
               <div className="text-[0.5625rem] uppercase tracking-wider text-text-muted">{t('weeklyReview.gpa')}</div>
               <div className="font-heading font-bold text-base">
-                {data.studies.gpa != null ? data.studies.gpa.toFixed(2) : '—'}
+                {data.studies.gpa != null ? formatNumber(data.studies.gpa, 2) : '—'}
               </div>
             </div>
           </div>
@@ -329,7 +321,7 @@ export default function WeeklyReview() {
                 <div key={c.courseId} className="flex justify-between items-center gap-2 text-[0.625rem] text-text-muted">
                   <span className="truncate">{c.name}</span>
                   <span className="flex items-center gap-2">
-                    <span className="font-mono">{formatHours(c.minutes)}</span>
+                    <span className="font-mono">{formatMinutes(c.minutes)}</span>
                     {/* v1.22 (limecore#131): that course in StudyDesk. */}
                     <SuiteAppLink app="studydesk" route={`course/${c.courseId}`} />
                   </span>

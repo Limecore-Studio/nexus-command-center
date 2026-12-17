@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 import '../i18n/lazy/portfolio'; // fin.pfChart.* (NCC#355, loaded with this chart)
 import type { PortfolioSnapshot } from '../types/finance';
 import { SUCCESS, DANGER } from '../lib/themeColors';
+import { formatPercent } from '../utils/formatters';
 
 interface Props {
   snapshots: PortfolioSnapshot[];
@@ -93,7 +94,7 @@ export default function PortfolioValueChart({ snapshots, baseCurrency, formatCur
           {formatCurrency(last, baseCurrency)}
         </span>
         <span className={`text-xs font-medium ${trendUp ? 'text-success' : 'text-danger'}`}>
-          {trendUp ? '↑' : '↓'} {formatCurrency(Math.abs(change), baseCurrency)} ({changePct.toFixed(1)}%)
+          {trendUp ? '↑' : '↓'} {formatCurrency(Math.abs(change), baseCurrency)} ({formatPercent(changePct, 1)})
         </span>
       </div>
       <svg

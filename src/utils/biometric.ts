@@ -74,6 +74,43 @@ export async function authenticateBiometric(): Promise<{ ok: boolean; reason?: s
     });
     return { ok: true };
   } catch (e) {
-    return { ok: false, reason: (e as Error).message ?? 'Authentication cancelled.' };
+    const code = (e as { code?: unknown }).code;
+    const reason = bioFailureReason(typeof code === 'string' ? code : undefined);
+    // The plugin's own text is untranslated developer English: log it, show ours.
+    console.info('[bio] authenticate failed:', code, (e as Error)?.message);
+    return reason ? { ok: false, reason } : { ok: false };
+  }
+}
+
+/** What to tell the user when the prompt ends without a match, by the
+ *  plugin's `BiometryErrorType` code. `undefined` means say nothing.
+ *
+ *  NCC#422: the system cancels the prompt when the app isn't in front
+ *  (BiometricPrompt ERROR_CANCELED → `systemCancel`), e.g. the app was opened
+ *  behind another one. Nothing went wrong from the user's side, so the lock
+ *  screen stays quiet and the fingerprint button offers the prompt again. A
+ *  cancel the user made, a failed match and a lockout still say what
+ *  happened. */
+export function bioFailureReason(code: string | undefined): string | undefined {
+  switch (code) {
+    case 'systemCancel':
+    case 'appCancel':
+    case 'notInteractive':
+    case 'invalidContext':
+      return undefined;
+    case 'userCancel':
+    case 'userFallback':
+      return i18n.t('lock.bioCancelled');
+    case 'authenticationFailed':
+      return i18n.t('lock.bioFailed');
+    case 'biometryLockout':
+      return i18n.t('lock.bioLockout');
+    case 'biometryNotAvailable':
+    case 'biometryNotEnrolled':
+    case 'noDeviceCredential':
+    case 'passcodeNotSet':
+      return i18n.t('lock.bioUnavailable');
+    default:
+      return i18n.t('lock.bioFailed');
   }
 }

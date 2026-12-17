@@ -3,7 +3,10 @@ import { db } from '../db/database';
 import { Task } from '../types/tasks';
 import { generateId } from '../utils/uuid';
 import { enqueue } from '../db/syncQueue';
-import { cancelTaskReminder, scheduleTaskReminder } from '../lib/taskReminders';
+// v1.24 (#392): loaded on first use, not at startup. Every call is
+// fire-and-forget after a write, and `then` callbacks run in call order, so a
+// cancel still lands before the schedule that follows it.
+const reminders = () => import('../lib/taskReminders');
 
 export type TaskFilter = 'all' | 'today' | 'overdue' | 'done';
 
@@ -56,7 +59,7 @@ export const useTaskStore = create<TaskStore>((set, get) => ({
     // Fire-and-forget — failure to schedule shouldn't block the user from
     // creating the task. scheduleTaskReminder is itself a no-op if the
     // tasks toggle is off or there's no future dueDate.
-    void scheduleTaskReminder(task);
+    void reminders().then((r) => r.scheduleTaskReminder(task));
   },
 
   async updateTask(id, patch) {
@@ -76,8 +79,9 @@ export const useTaskStore = create<TaskStore>((set, get) => ({
     // ID, so an unchanged dueDate would just overwrite the same alarm. But
     // if the user cleared the dueDate or marked it completed, the schedule
     // call is a no-op and the cancel is what we needed.
-    await cancelTaskReminder(id);
-    void scheduleTaskReminder(updated);
+    const r = await reminders();
+    await r.cancelTaskReminder(id);
+    void r.scheduleTaskReminder(updated);
   },
 
   async toggleComplete(id) {
@@ -100,10 +104,10 @@ export const useTaskStore = create<TaskStore>((set, get) => ({
     await get().load();
     if (updated.completed) {
       // Done → no reason to keep pinging.
-      void cancelTaskReminder(id);
+      void reminders().then((r) => r.cancelTaskReminder(id));
     } else {
       // Un-completed (user changed their mind) → re-arm if dueDate still future.
-      void scheduleTaskReminder(updated);
+      void reminders().then((r) => r.scheduleTaskReminder(updated));
     }
   },
 
@@ -111,6 +115,6 @@ export const useTaskStore = create<TaskStore>((set, get) => ({
     await db.tasks.delete(id);
     await enqueue('task', id, 'delete', { id });
     await get().load();
-    void cancelTaskReminder(id);
+    void reminders().then((r) => r.cancelTaskReminder(id));
   },
 }));

@@ -1,0 +1,3 @@
+Ajustes, rehechos.
+
+Ajustes es ahora una lista de grupos, cada uno con su página. Los formularios y Quick Log están más ordenados, y el botón Atrás cierra primero la hoja superior y pregunta antes de descartar cambios. Life muestra dos columnas en pantallas anchas y una tarjeta para pausas. Los pasos y calorías vienen ahora de una sola fuente por día: Samsung Health y el contador del móvil ya no se suman. Actualiza todos tus dispositivos antes de usar pausas.

@@ -14,7 +14,7 @@
 // (20%), and work-life habit completion (10%). Only profiles that enable Work
 // surface its card.
 
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import AppHeader from '../components/AppHeader';
 import LifeScoreRing, { type RingSegment } from '../components/LifeScoreRing';
@@ -25,7 +25,9 @@ import { useFinanceStore } from '../store/useFinanceStore';
 import { useFitnessStore } from '../store/useFitnessStore';
 import { useBodyMetricsStore } from '../store/useBodyMetricsStore';
 import { bodySummary } from '../lib/bodyScale';
-import { formatShortDate } from '../utils/formatters';
+import { formatShortDate, formatNumber, formatPercent, formatRowDate } from '../utils/formatters';
+import { Stepper } from '../components/kit/Fields';
+import { PatternFinding, ToneMark } from '../components/PatternFinding';
 import { useStudiesStore } from '../store/useStudiesStore';
 import { useHabitsStore } from '../store/useHabitsStore';
 import { useGoalsStore } from '../store/useGoalsStore';
@@ -56,30 +58,23 @@ import {
   STUDY_TARGET_STEP_MINUTES,
   MIN_WEEKLY_WORKOUT_TARGET,
   MAX_WEEKLY_WORKOUT_TARGET,
+  BREAK_DOMAINS,
+  type BreakDomain,
   type DomainKey,
 } from '../lib/lifeProfile';
+import { breakFor } from '../lib/lifeBreaks';
 import { dateKey } from '../lib/habitStreaks';
 import HabitsDashboardStrip from '../components/HabitsDashboardStrip';
+import LifeBreaks from '../components/LifeBreaks';
+import { useStudyBreaksStore } from '../store/useStudyBreaksStore';
+import { withStudyDeskBreaks, type StudyDeskBreak } from '../lib/studyBreaks';
 import { DOMAIN } from '../lib/themeColors';
 import { formatStudyDuration } from '../lib/studyDuration';
 import { withStudyTargetThisWeek } from '../lib/studyTargetEdit';
 import '../i18n/lazy/studyTarget'; // life.dur*, lifeProfile.studyTarget* (NCC#360)
+import '../i18n/lazy/lifeBreak'; // life.break*, life.onBreak (NCC#379)
+import { insightText } from '../lib/insightText';
 
-const TONE_BORDER: Record<Insight['tone'], string> = {
-  positive: 'border-success/40',
-  negative: 'border-warning/40',
-  neutral: 'border-primary/40',
-};
-const TONE_TEXT: Record<Insight['tone'], string> = {
-  positive: 'text-success',
-  negative: 'text-warning',
-  neutral: 'text-primary',
-};
-const TONE_GLYPH: Record<Insight['tone'], string> = {
-  positive: '↑',
-  negative: '↓',
-  neutral: '◌',
-};
 const DOMAIN_LABEL_KEY: Record<Insight['domain'], string> = {
   'fitness-study': 'life.xFitnessStudy',
   'fitness-finance': 'life.xFitnessFinance',
@@ -103,6 +98,9 @@ const DOMAIN_SUBSCORE: Record<DomainKey, keyof Pick<LifeScore, 'workouts' | 'stu
   habits: 'habits',
 };
 
+/** Stable empty list, so the selector doesn't re-render on every store change. */
+const NO_BREAKS: StudyDeskBreak[] = [];
+
 export default function Life() {
   const { t } = useTranslation();
   const txns = useFinanceStore((s) => s.transactions);
@@ -122,6 +120,12 @@ export default function Life() {
   const aiEnabled = useSettingsStore((s) => s.aiEnabled);
   const loadProfile = useLifeProfileStore((s) => s.load);
   const setProfile = useLifeProfileStore((s) => s.setProfile);
+  // v1.24 (NCC#379, StudyDesk#365): StudyDesk's breaks, read-only and in
+  // memory. They join the manual Studies breaks for the score only; the stored
+  // profile never holds them. Empty offline, on an older server, or on error.
+  const loadStudyBreaks = useStudyBreaksStore((s) => s.load);
+  const studyDeskBreaks = useStudyBreaksStore((s) => (s.userId != null && s.userId === userId ? s.breaks : NO_BREAKS));
+  const scoreProfile = useMemo(() => withStudyDeskBreaks(profile, studyDeskBreaks), [profile, studyDeskBreaks]);
 
   // v1.9 (Item 3) — this week's workout target, adjustable for this week only.
   // The baseline lives in Life Profile settings; this is the "sick week, don't
@@ -154,6 +158,10 @@ export default function Life() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  useEffect(() => {
+    void loadStudyBreaks(userId ?? null);
+  }, [loadStudyBreaks, userId]);
+
   const goalData = useGoalDataSources();
   // ─── Work score (only meaningful when the profile enables Work) ─────────
   const workScore = useMemo(() => {
@@ -183,19 +191,13 @@ export default function Life() {
   const report = useMemo(
     () =>
       buildCrossDomainReport(workouts, studies, txns, budgets, habits, completions, 8, new Date(), {
-        profile,
+        profile: scoreProfile,
         currentWorkScore: workScore,
         workHasData: workLogs.length > 0,
         userId, // v1.22 (NCC#253): a budget shared to this user is not theirs
       }),
-    [workouts, studies, txns, budgets, habits, completions, profile, workScore, workLogs.length, userId],
+    [workouts, studies, txns, budgets, habits, completions, scoreProfile, workScore, workLogs.length, userId],
   );
-
-  const historyScrollRef = useRef<HTMLDivElement | null>(null);
-  useEffect(() => {
-    const el = historyScrollRef.current;
-    if (el) el.scrollLeft = el.scrollWidth;
-  }, [report.weeks.lifeScores.length]);
 
   const thisWeek = report.weeks.lifeScores[0];
 
@@ -212,7 +214,7 @@ export default function Life() {
     const study = order(w.study);
     const habitsW = order(w.habits);
     const finance = order(w.finance);
-    const pct = (v: number) => `${Math.round(v)}%`;
+    const pct = (v: number) => formatPercent(Math.round(v), 0);
     return {
       weekStarts: lifeScores.map((s) => s.weekStart),
       series: [
@@ -267,7 +269,8 @@ export default function Life() {
   const ringSegments: RingSegment[] = useMemo(
     () =>
       domains
-        .filter((k) => thisWeek?.measured[k])
+        // v1.24 (NCC#379): a domain on break is out of the composite, so out of the ring.
+        .filter((k) => thisWeek?.measured[k] && !thisWeek?.onBreak?.[k])
         .map((k) => ({
           key: k,
           score: thisWeek ? thisWeek[DOMAIN_SUBSCORE[k]] : 0,
@@ -281,9 +284,14 @@ export default function Life() {
   const workStats = useMemo(() => weeklyRatingStats(workLogs), [workLogs]);
 
   return (
-    <>
-      <AppHeader title={t('life.title')} back="/" backLabel={t('nav.home')} showAvatar={false} />
-      <div className="space-y-6">
+    // v1.24 (E8): a top-level tab, so no back chip and the title is "Life".
+    // From 769 px it is two columns inside the 1,200 px cap: the score and
+    // this week's targets on the left; breaks, body, habits, patterns and
+    // history on the right, all built from the phone's components.
+    <div className="desktop:max-w-[75rem] desktop:mx-auto">
+      <AppHeader title={t('nav.life')} />
+      <div className="life-cols">
+        <div className="life-col">
         {/* ─── THIS WEEK ─────────────────────────────────────────────── */}
         <section className="space-y-3">
           <h2 className="font-heading font-semibold text-xs uppercase tracking-wider text-text-muted px-1">
@@ -300,25 +308,40 @@ export default function Life() {
             <div className="panel p-4 flex flex-col items-center">
               <LifeScoreRing segments={ringSegments} size={200}>
                 <div className="flex flex-col items-center leading-none">
-                  <span className="font-heading text-5xl font-bold">{thisWeek.score}</span>
+                  {/* v1.24 (NCC#379): every counted domain on break leaves nothing
+                      to score; a 0 would read as a failed week. */}
+                  {ringSegments.length === 0 && thisWeek.onBreak ? (
+                    <span className="font-heading text-5xl font-bold text-text-faint" aria-label={t('life.onBreak')}>‖</span>
+                  ) : (
+                    <span className="font-heading text-5xl font-bold">{thisWeek.score}</span>
+                  )}
                   <span className="text-[0.625rem] uppercase tracking-wider text-text-muted mt-1">{t('domains.lifeScore')}</span>
                 </div>
               </LifeScoreRing>
               <div className="grid grid-cols-2 gap-2 w-full mt-4">
                 {domains.map((k) => {
                   const measured = thisWeek.measured[k];
+                  // v1.24 (NCC#379): out of this week's score on a break.
+                  const breakEnd = thisWeek.onBreak?.[k] && (BREAK_DOMAINS as readonly string[]).includes(k)
+                    ? breakFor(scoreProfile, k as BreakDomain, dateKey(new Date()))?.to
+                    : undefined;
                   return (
                     <DomainCard
                       key={k}
                       domain={k}
                       score={thisWeek[DOMAIN_SUBSCORE[k]]}
                       measured={measured}
+                      onBreak={thisWeek.onBreak?.[k] === true}
                       sub={
-                        !measured
+                        thisWeek.onBreak?.[k]
+                          ? breakEnd
+                            ? t('life.breakUntil', { date: formatShortDate(breakEnd) })
+                            : t('life.onBreak')
+                          : !measured
                           ? t('life.notCountedYet')
                           : k === 'work'
                             ? workStats.daysLoggedThisWeek > 0
-                              ? t('life.avgRating', { avg: workStats.weeklyRatingAvg.toFixed(1), count: workStats.daysLoggedThisWeek, unit: workStats.daysLoggedThisWeek === 1 ? t('life.day') : t('life.days') })
+                              ? t('life.avgRating', { avg: formatNumber(workStats.weeklyRatingAvg, 1), count: workStats.daysLoggedThisWeek, unit: workStats.daysLoggedThisWeek === 1 ? t('life.day') : t('life.days') })
                               : t('life.noRatingsYet')
                             : k === 'studies'
                               ? t('life.studyOfTarget', {
@@ -332,88 +355,62 @@ export default function Life() {
                 })}
               </div>
 
-              {/* Per-week workout target. Only where Fitness actually counts —
-                  a profile with fitness at 0 has no use for it. */}
-              {domains.includes('fitness') && (
-                <div className="w-full mt-3 flex items-center justify-between gap-3 px-1">
-                  <div className="min-w-0">
-                    <div className="text-[0.6875rem] text-text-muted">
-                      {t('life.weekTarget')}
-                    </div>
-                    {weekTarget !== baselineTarget && (
-                      <div className="text-[0.625rem] text-warning">
-                        {t('life.weekTargetAdjusted', { baseline: baselineTarget })}
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex items-center gap-2 flex-shrink-0">
-                    <button
-                      type="button"
-                      className="btn-ghost w-8 h-8 flex items-center justify-center text-base leading-none"
-                      aria-label={t('life.weekTargetLess')}
-                      disabled={weekTarget <= MIN_WEEKLY_WORKOUT_TARGET}
-                      onClick={() => onWeekTarget(weekTarget - 1)}
-                    >
-                      −
-                    </button>
-                    <span className="text-sm tabular-nums w-5 text-center" aria-live="polite">
-                      {weekTarget}
-                    </span>
-                    <button
-                      type="button"
-                      className="btn-ghost w-8 h-8 flex items-center justify-center text-base leading-none"
-                      aria-label={t('life.weekTargetMore')}
-                      disabled={weekTarget >= MAX_WEEKLY_WORKOUT_TARGET}
-                      onClick={() => onWeekTarget(weekTarget + 1)}
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {/* v1.23 (NCC#374): the study target, this week only, in half
-                  hours. Same rule and look as the workout row above. */}
-              {domains.includes('studies') && (
-                <div className="w-full mt-2 flex items-center justify-between gap-3 px-1">
-                  <div className="min-w-0">
-                    <div className="text-[0.6875rem] text-text-muted">
-                      {t('life.studyWeekTarget')}
-                    </div>
-                    {studyTarget !== studyBaseline && (
-                      <div className="text-[0.625rem] text-warning">
-                        {t('life.weekTargetAdjusted', { baseline: formatStudyDuration(studyBaseline, t) })}
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex items-center gap-2 flex-shrink-0">
-                    <button
-                      type="button"
-                      className="btn-ghost w-8 h-8 flex items-center justify-center text-base leading-none"
-                      aria-label={t('life.studyWeekLess')}
-                      disabled={studyTarget <= MIN_WEEKLY_STUDY_TARGET_MINUTES}
-                      onClick={() => onStudyWeekTarget(studyTarget - STUDY_TARGET_STEP_MINUTES)}
-                    >
-                      −
-                    </button>
-                    <span className="text-sm tabular-nums min-w-[3.5rem] text-center whitespace-nowrap" aria-live="polite">
-                      {formatStudyDuration(studyTarget, t)}
-                    </span>
-                    <button
-                      type="button"
-                      className="btn-ghost w-8 h-8 flex items-center justify-center text-base leading-none"
-                      aria-label={t('life.studyWeekMore')}
-                      disabled={studyTarget >= MAX_WEEKLY_STUDY_TARGET_MINUTES}
-                      onClick={() => onStudyWeekTarget(studyTarget + STUDY_TARGET_STEP_MINUTES)}
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-              )}
             </div>
           )}
         </section>
+
+        {/* ─── TARGET THIS WEEK (v1.24, E8) ────────────────────────────
+             The phone's steppers, under their own heading. The hint that a
+             week was adjusted is ink-2: a note, not a warning. */}
+        {report.ready && (domains.includes('fitness') || domains.includes('studies')) && (
+          <section className="space-y-3">
+            <h2 className="font-heading font-semibold text-xs uppercase tracking-wider text-text-muted px-1">
+              {t('life.targetThisWeek')}
+            </h2>
+            <div className="card flex flex-col gap-4">
+              {domains.includes('fitness') && (
+                <Stepper
+                  label={t('life.tgtWorkouts')}
+                  value={weekTarget}
+                  onChange={onWeekTarget}
+                  min={MIN_WEEKLY_WORKOUT_TARGET}
+                  max={MAX_WEEKLY_WORKOUT_TARGET}
+                  helper={weekTarget !== baselineTarget ? t('life.weekTargetAdjusted', { baseline: baselineTarget }) : undefined}
+                />
+              )}
+              {domains.includes('studies') && (
+                <Stepper
+                  label={t('life.tgtStudy')}
+                  value={studyTarget}
+                  onChange={onStudyWeekTarget}
+                  min={MIN_WEEKLY_STUDY_TARGET_MINUTES}
+                  max={MAX_WEEKLY_STUDY_TARGET_MINUTES}
+                  step={STUDY_TARGET_STEP_MINUTES}
+                  format={(m) => formatStudyDuration(m, t)}
+                  helper={
+                    studyTarget !== studyBaseline
+                      ? t('life.weekTargetAdjusted', { baseline: formatStudyDuration(studyBaseline, t) })
+                      : undefined
+                  }
+                />
+              )}
+            </div>
+          </section>
+        )}
+        </div>
+
+        <div className="life-col">
+        {/* ─── BREAKS (v1.24, NCC#379) ─────────────────────────────── */}
+        {report.ready && (
+          <section className="card life-breaks">
+            <LifeBreaks
+              profile={profile}
+              studyDesk={studyDeskBreaks}
+              domains={domains}
+              onChange={(next) => void setProfile(next)}
+            />
+          </section>
+        )}
 
         {/* ─── BODY (v1.19, NCC#214) ────────────────────────────────────
              LimeLog's body data, read-only: latest weight, height, BMI (by
@@ -464,7 +461,6 @@ export default function Life() {
             supporting sections below tile two-up at `desktop:` instead of
             running down a very long single column. Below 1201px this wrapper
             is a plain `space-y-6` stack, identical to before. */}
-        <div className="space-y-6 desktop:space-y-0 desk-grid">
         {/* ─── AI NARRATIVE ─────────────────────────────────────────── */}
         {/* Gated on the Settings opt-in. Off by default — this card used to
             generate itself on arrival, which is not what "opt-in" means. */}
@@ -478,7 +474,7 @@ export default function Life() {
               budget: thisWeek.budget,
               work: thisWeek.work,
               profile,
-              insightHeadlines: report.insights.map((i) => i.headline),
+              insightHeadlines: report.insights.map((i) => insightText(t, i.copy).headline),
             }}
           />
         )}
@@ -495,18 +491,18 @@ export default function Life() {
               </div>
             ) : (
               <div className="space-y-2 stagger-children">
-                {report.insights.map((ins) => (
-                  <article key={ins.id} className={`panel p-4 border-s-2 ${TONE_BORDER[ins.tone]}`}>
-                    <div className="text-[0.625rem] uppercase tracking-wider text-text-muted mb-1">
-                      {t(DOMAIN_LABEL_KEY[ins.domain])}
+                {report.insights.map((ins) => {
+                  return (
+                  // v1.24 (E8): the Home rule, ink finding + tone marker.
+                  <article key={ins.id} className="panel p-4">
+                    <div className="flex items-center justify-between gap-3 mb-2">
+                      <span className="text-xs text-text-muted">{t(DOMAIN_LABEL_KEY[ins.domain])}</span>
+                      <ToneMark tone={ins.tone} />
                     </div>
-                    <div className={`font-heading text-base font-bold leading-tight ${TONE_TEXT[ins.tone]} mb-1`}>
-                      <span aria-hidden className="me-1">{TONE_GLYPH[ins.tone]}</span>
-                      {ins.headline}
-                    </div>
-                    <div className="text-xs text-text-muted">{ins.detail}</div>
+                    <PatternFinding insight={ins} />
                   </article>
-                ))}
+                  );
+                })}
               </div>
             )}
           </section>
@@ -530,10 +526,12 @@ export default function Life() {
             <h2 className="font-heading font-semibold text-xs uppercase tracking-wider text-text-muted px-1">
               {t('life.history')}
             </h2>
-            <div ref={historyScrollRef} className="flex gap-2 overflow-x-auto no-scrollbar px-1 stagger-children">
-              {[...report.weeks.lifeScores].reverse().map((w) => (
-                <div key={w.weekStart} className="panel-2 p-3 flex-shrink-0 w-20 flex flex-col items-center">
-                  <div className="text-[0.5625rem] uppercase tracking-wider text-text-muted">{w.weekStart.slice(5)}</div>
+            {/* v1.24 (E8): newest first on the start side, with the week's
+                localised date ("7 Dec") and a fade at the trailing edge. */}
+            <div className="life-history flex gap-2 overflow-x-auto no-scrollbar px-1 stagger-children">
+              {report.weeks.lifeScores.map((w, i) => (
+                <div key={w.weekStart} className={`panel-2 p-3 flex-shrink-0 w-24 flex flex-col items-center ${i === 0 ? 'border-primary' : ''}`}>
+                  <div className="font-mono text-xs text-text-muted whitespace-nowrap">{formatRowDate(w.weekStart)}</div>
                   <div className="font-heading text-xl font-bold mt-1">{w.score}</div>
                   <div className="text-[0.5625rem] text-text-muted mt-0.5">{t('life.per100')}</div>
                 </div>
@@ -542,27 +540,39 @@ export default function Life() {
           </section>
         )}
         </div>
-
-        <div className="text-[0.625rem] text-text-muted text-center">
-          {t('life.footer')}
-        </div>
       </div>
-    </>
+
+      <div className="text-[0.625rem] text-text-muted text-center mt-6">
+        {t('life.footer')}
+      </div>
+    </div>
   );
 }
 
-function DomainCard({ domain, score, sub, measured = true }: { domain: DomainKey; score: number; sub?: string; measured?: boolean }) {
+function DomainCard({ domain, score, sub, measured = true, onBreak = false }: { domain: DomainKey; score: number; sub?: string; measured?: boolean; onBreak?: boolean }) {
   const { t } = useTranslation();
   // The work tile used to get a pink wash on top of its pink domain dot, which
   // said the same thing twice and put a sixth surface colour on the screen.
   // The dot carries domain identity; the tile is just a panel.
   return (
-    <div className={`panel p-3 ${measured ? '' : 'opacity-60'}`}>
+    <div className={`panel p-3 ${measured && !onBreak ? '' : 'opacity-60'}`}>
       <div className="flex items-center gap-1.5">
-        <span aria-hidden className="w-2 h-2 rounded-full" style={{ background: measured ? DOMAIN_COLOR[domain] : 'rgba(169,174,180,0.4)' }} />
+        {/* v1.24 (NCC#379): on break the dot is hollow, its colour kept. */}
+        <span
+          aria-hidden
+          className="w-2 h-2 rounded-full border"
+          style={
+            onBreak
+              ? { borderColor: DOMAIN_COLOR[domain] }
+              : { background: measured ? DOMAIN_COLOR[domain] : 'rgba(169,174,180,0.4)', borderColor: 'transparent' }
+          }
+        />
         <div className="sec">{t(`domains.${domain}`)}</div>
       </div>
-      <div className="readout mt-1 text-xl">{measured ? score : '—'}</div>
+      {/* A paused instrument: the pause mark stands where the reading would. */}
+      <div className="readout mt-1 text-xl" aria-label={onBreak ? t('life.onBreak') : undefined}>
+        {onBreak ? <span className="text-text-faint">‖</span> : measured ? score : '—'}
+      </div>
       {sub && <div className="text-[0.625rem] text-text-muted mt-0.5">{sub}</div>}
     </div>
   );

@@ -1,0 +1,3 @@
+Configurações, refeitas.
+
+As configurações agora são uma lista de grupos, cada um com sua página. Formulários e Quick Log estão mais organizados, e o botão Voltar fecha primeiro a janela de cima e pergunta antes de descartar alterações. Life ganha duas colunas em telas largas e um cartão para pausas. Passos e calorias agora vêm de uma única fonte por dia: o Samsung Health e o contador do celular não são mais somados. Atualize todos os aparelhos antes de usar pausas.

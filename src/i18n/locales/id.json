@@ -178,7 +178,10 @@
       "bone": "Massa tulang",
       "muscle": "Massa otot",
       "bodyAge": "Usia tubuh"
-    }
+    },
+    "targetThisWeek": "Target minggu ini",
+    "tgtWorkouts": "Latihan",
+    "tgtStudy": "Waktu belajar"
   },
   "onboarding": {
     "welcomeTitle": "Ayo siapkan sistem operasi hidupmu",
@@ -485,7 +488,10 @@
     "setPinFirst": "Atur PIN dulu — biometrik baru berfungsi SETELAH penyiapan awal",
     "bio": "Bio",
     "forgotPin": "Lupa PIN?",
-    "pinUnreadable": "Ponsel ini tidak dapat membaca PIN yang tersimpan saat ini. Coba mulai ulang aplikasi. Buka kunci dengan sidik jari tetap berfungsi jika aktif. Jika tidak, ketuk Lupa PIN? di bawah."
+    "pinUnreadable": "Ponsel ini tidak dapat membaca PIN yang tersimpan saat ini. Coba mulai ulang aplikasi. Buka kunci dengan sidik jari tetap berfungsi jika aktif. Jika tidak, ketuk Lupa PIN? di bawah.",
+    "bioCancelled": "Sidik jari dibatalkan. Masukkan PIN, atau ketuk Bio untuk mencoba lagi.",
+    "bioFailed": "Sidik jari tidak dikenali. Coba lagi, atau masukkan PIN.",
+    "bioLockout": "Terlalu banyak percobaan sidik jari. Masukkan PIN."
   },
   "tasks": {
     "new": "Baru",
@@ -507,7 +513,10 @@
     "shareTitle": "Bagikan \"{{title}}\"",
     "deleteConfirm": "Hapus \"{{title}}\"?",
     "markIncomplete": "Tandai belum selesai",
-    "completeTask": "Selesaikan tugas"
+    "completeTask": "Selesaikan tugas",
+    "emptyAll": "Tidak ada tugas terbuka. Apa pun yang Anda tambahkan, di sini atau dari Catat cepat, muncul di daftar ini.",
+    "emptyFilter": "Tidak ada apa pun di tampilan ini.",
+    "newTask": "Tugas baru"
   },
   "addtask": {
     "editTitle": "Ubah tugas",
@@ -923,7 +932,11 @@
       "watchlist": "Daftar pantauan",
       "watchlistSub": "Saham yang kamu pantau tapi belum dimiliki",
       "insights": "Wawasan",
-      "insightsSub": "Sinyal teknikal + fundamental"
+      "insightsSub": "Sinyal teknikal + fundamental",
+      "deleteTx": "Hapus transaksi",
+      "noTxYet": "Belum ada transaksi. Catat dengan + atau impor CSV bank.",
+      "logExpense": "Catat pengeluaran",
+      "showAllTx": "Tampilkan semua {{count}}"
     },
     "acctType": {
       "checking": "Rekening giro",
@@ -1557,7 +1570,8 @@
     "notePh": "Tambahkan catatan… (opsional)",
     "addNote": "+ Tambahkan catatan",
     "saveRating": "Simpan penilaian",
-    "updateRating": "Perbarui penilaian"
+    "updateRating": "Perbarui penilaian",
+    "log": "Catat"
   },
   "notifIntro": {
     "title": "Tetap terhubung",

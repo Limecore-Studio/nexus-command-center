@@ -142,6 +142,9 @@ export const SERVER_TABLES: readonly ServerTable[] = [
   { table: 'profiles', owner: 'id' },
   { table: 'user_preferences', orderBy: ['user_id'] },
   { table: 'supporter_entitlements', orderBy: ['user_id'] },
+  // v1.23 (limecore#136): a scheduled account erasure. No id column, so ranged
+  // by user_id. Found missing by the limecore#133 coverage check.
+  { table: 'pending_deletions', orderBy: ['user_id'] },
   // Only these columns are granted; the verification code itself is not.
   { table: 'kofi_alt_emails', columns: 'email, verified_at, code_expires_at, last_sent_at, user_id', orderBy: ['email'] },
   { table: 'app_opens', orderBy: ['opened_on', 'app'] },
@@ -185,6 +188,11 @@ export const SERVER_TABLES: readonly ServerTable[] = [
   { table: 'progress_counter_days' },
   { table: 'commitments' },
   { table: 'focus_timers', orderBy: ['user_id'] },
+  // v1.24, applied 2026-12-09 (StudyDesk#365 / #352): breaks and the official
+  // report-card GPA. Not yet in the vendored supabase/user-tables.json; the
+  // coverage check notes them until StudyDesk regenerates it.
+  { table: 'study_breaks' },
+  { table: 'gpa_official' },
   // LimeLog
   { table: 'workout_sessions' },
   { table: 'workout_sets' },

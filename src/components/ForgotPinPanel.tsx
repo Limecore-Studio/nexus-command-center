@@ -58,7 +58,7 @@ export default function ForgotPinPanel({ bioReady, onClose }: { bioReady: boolea
 
   return (
     <div
-      className="fixed inset-0 bg-bg/90 z-[60] flex items-end sm:items-center justify-center p-4 safe-bottom"
+      className="fixed inset-0 bg-bg/90 z-[60] flex items-end sm:items-center justify-center px-4 pt-4 pb-safe-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="fp-title"

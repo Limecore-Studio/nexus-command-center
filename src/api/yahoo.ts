@@ -120,7 +120,7 @@ interface YahooCacheEntry {
   currency: string;
 }
 
-async function fetchYahoo(
+export async function fetchYahoo(
   ticker: string,
   params?: Record<string, string>,
 ): Promise<YahooChartResponse> {

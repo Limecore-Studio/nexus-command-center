@@ -37,6 +37,7 @@ import { useFinanceStore } from '../store/useFinanceStore';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { ID_RANGES, scheduleNotification } from './notifications';
 import { hashSlot, slotAllocator } from './notifSlots';
+import { formatLocale, formatNumber } from '../utils/formatters';
 
 export type TargetSide = 'above' | 'below';
 
@@ -100,7 +101,10 @@ async function watchNotifId(itemId: string, side: TargetSide): Promise<number> {
 
 function formatPrice(n: number): string {
   // Sub-unit prices (most altcoins) need significant figures, not decimals.
-  return n >= 1 ? n.toFixed(2) : n.toPrecision(3);
+  // NCC#375: in the user's number format.
+  return n >= 1
+    ? formatNumber(n, 2)
+    : new Intl.NumberFormat(formatLocale(), { maximumSignificantDigits: 3, minimumSignificantDigits: 3 }).format(n);
 }
 
 /**

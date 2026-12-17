@@ -55,7 +55,7 @@ export default function SideNav({ rail, onToggle }: SideNavProps) {
           is typographic anyway — a cyan monogram plus Space Grotesk does the
           work, and the monogram alone survives the rail. */}
       <div
-        className={`safe-top flex items-center border-b border-border pb-4 pt-5 ${
+        className={`flex items-center border-b border-border pb-4 pt-safe-5 ${
           rail ? 'justify-center px-0' : 'gap-3 px-4'
         }`}
       >

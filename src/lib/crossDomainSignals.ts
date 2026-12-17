@@ -27,7 +27,7 @@ import type { StudySession } from '../types/studies';
 import type { Transaction, BudgetCategory } from '../types/finance';
 import type { Habit, HabitCompletion } from '../types/habits';
 import { isEligibleOn, dateKey } from './habitStreaks';
-import { type LifeProfile, type DomainKey, weeklyTargetFor, studyTargetFor } from './lifeProfile';
+import { type LifeProfile, type DomainKey, weeklyTargetFor, studyTargetFor, breakDaysOfWeek } from './lifeProfile';
 import { parseDateLocal } from '@/utils/formatters';
 
 // ─── Week bucketing ─────────────────────────────────────────────────────
@@ -269,14 +269,20 @@ export interface Insight {
    *  back-to-back. */
   id: string;
   domain: 'fitness-study' | 'fitness-finance' | 'habits-output' | 'life-score';
-  /** Short headline shown big on the card. */
-  headline: string;
-  /** Supporting line — the "27%" / "3 of 4 weeks" detail. */
-  detail: string;
+  /** v1.24 (NCC#427): what the headline and detail say, as data. The words
+   *  come from `insightText` (lib/insightText.ts) in the app's language, with
+   *  locale numbers; this module stays free of display text. */
+  copy: InsightCopy;
   /** Polarity for tint — positive (success), negative (warning/danger),
    *  neutral (text-muted). Drives the icon/color on the card. */
   tone: 'positive' | 'negative' | 'neutral';
 }
+
+/** The facts behind an insight's headline and detail line (NCC#427). */
+export type InsightCopy =
+  | { kind: 'study-on-workout-days'; dir: 'more' | 'less'; pct: number; weeks: number; workoutMin: number; restMin: number }
+  | { kind: 'spend-in-training-weeks'; dir: 'more' | 'less'; pct: number; highWeeks: number; lowWeeks: number }
+  | { kind: 'habits-output'; what: 'study' | 'train'; dir: 'more' | 'less'; pct: number };
 
 const MIN_WEEKS = 4;
 
@@ -295,22 +301,14 @@ function fitnessStudyInsight(
   const delta = (totalWorkoutDayMin - totalRestDayMin) / Math.max(totalRestDayMin, 1);
   if (Math.abs(delta) < 0.15) return null;
   const pct = Math.abs(Math.round(delta * 100));
+  const copy = (dir: 'more' | 'less'): InsightCopy => ({
+    kind: 'study-on-workout-days', dir, pct, weeks: MIN_WEEKS,
+    workoutMin: Math.round(totalWorkoutDayMin), restMin: Math.round(totalRestDayMin),
+  });
   if (delta > 0) {
-    return {
-      id: 'fs-workout-up',
-      domain: 'fitness-study',
-      headline: `You study ${pct}% more on workout days`,
-      detail: `Over the last ${MIN_WEEKS} weeks · ${Math.round(totalWorkoutDayMin)}m vs ${Math.round(totalRestDayMin)}m`,
-      tone: 'positive',
-    };
+    return { id: 'fs-workout-up', domain: 'fitness-study', copy: copy('more'), tone: 'positive' };
   }
-  return {
-    id: 'fs-workout-down',
-    domain: 'fitness-study',
-    headline: `You study ${pct}% less on workout days`,
-    detail: `Over the last ${MIN_WEEKS} weeks · ${Math.round(totalWorkoutDayMin)}m vs ${Math.round(totalRestDayMin)}m`,
-    tone: 'neutral',
-  };
+  return { id: 'fs-workout-down', domain: 'fitness-study', copy: copy('less'), tone: 'neutral' };
 }
 
 /** Fitness × Finance. Spending in high-training weeks (3+ sessions) vs
@@ -340,11 +338,10 @@ function fitnessFinanceInsight(
   return {
     id: delta > 0 ? 'ff-high-spend' : 'ff-low-spend',
     domain: 'fitness-finance',
-    headline:
-      delta > 0
-        ? `You spend ${pct}% more in high-training weeks`
-        : `You spend ${pct}% less in high-training weeks`,
-    detail: `${highWeeks.length} high-training weeks vs ${lowWeeks.length} low-training weeks`,
+    copy: {
+      kind: 'spend-in-training-weeks', dir: delta > 0 ? 'more' : 'less', pct,
+      highWeeks: highWeeks.length, lowWeeks: lowWeeks.length,
+    },
     tone: delta > 0 ? 'negative' : 'positive',
   };
 }
@@ -381,15 +378,10 @@ function habitsOutputInsight(
   const useStudy = Math.abs(studyDelta) >= Math.abs(fitDelta);
   const delta = useStudy ? studyDelta : fitDelta;
   const pct = Math.abs(Math.round(delta * 100));
-  const target = useStudy ? 'study more' : 'train more often';
   return {
     id: useStudy ? 'ho-study' : 'ho-train',
     domain: 'habits-output',
-    headline: `Hit your habits, ${target}`,
-    detail:
-      delta > 0
-        ? `${pct}% ${useStudy ? 'more study time' : 'more sessions'} in your best habit weeks`
-        : `${pct}% ${useStudy ? 'less study time' : 'fewer sessions'} in your best habit weeks`,
+    copy: { kind: 'habits-output', what: useStudy ? 'study' : 'train', dir: delta > 0 ? 'more' : 'less', pct },
     tone: delta > 0 ? 'positive' : 'neutral',
   };
 }
@@ -412,6 +404,23 @@ export interface LifeScore {
    *  un-engaged domain doesn't drag the score down. Consumers also use this
    *  to render "—" instead of a misleading 0. */
   measured: Record<DomainKey, boolean>;
+  /** v1.24 (NCC#379) — domains left out of this week's composite because the
+   *  user is on a break in them. Absent when there is none. */
+  onBreak?: Partial<Record<DomainKey, true>>;
+}
+
+/**
+ * v1.24 (NCC#379) — how much of a week a break leaves for one domain. `share`
+ * is the fraction of the WHOLE week that is not break (the target shrinks to
+ * match), `elapsedShare` the same for the days lived so far (the pace target).
+ * Null when no day of the week is on break: callers then run the exact
+ * pre-break formula, untouched.
+ */
+function breakShare(profile: LifeProfile | undefined, domain: DomainKey, weekKey: string, elapsedDays: number) {
+  const off = breakDaysOfWeek(profile, domain, weekKey);
+  if (!off.includes(true)) return null;
+  const active = (days: boolean[]) => days.filter((b) => !b).length;
+  return { share: active(off) / 7, elapsedShare: active(off.slice(0, elapsedDays)) / 7 };
 }
 
 /** Maps a LifeProfile domain key to its computed sub-score field. */
@@ -506,11 +515,23 @@ function lifeScoreForWeek(
   // week keeps the target that was in force while it was lived — the same
   // no-drift rule the pace adjustment above obeys.
   const weeklyTarget = weeklyTargetFor(opts?.profile, fit.weekStart);
-  const expectedSessions = weeklyTarget * pace;
-  const workouts =
-    fit.sessionsCount >= weeklyTarget
-      ? 100
-      : Math.min(100, (fit.sessionsCount / expectedSessions) * 100);
+  // v1.24 (NCC#379) — days on break leave the target and the pace target
+  // smaller in proportion; a week with no day left to judge drops the domain.
+  const elapsedDays = Math.round(pace * 7);
+  const onBreak: Partial<Record<DomainKey, true>> = {};
+  const paced = (domain: DomainKey, done: number, target: number): number => {
+    const brk = breakShare(opts?.profile, domain, fit.weekStart, elapsedDays);
+    if (!brk) {
+      // The pre-break formula, verbatim, so no score moves without a break.
+      return done >= target ? 100 : Math.min(100, (done / (target * pace)) * 100);
+    }
+    if (brk.elapsedShare === 0) {
+      onBreak[domain] = true;
+      return 0;
+    }
+    return done >= target * brk.share ? 100 : Math.min(100, (done / (target * brk.elapsedShare)) * 100);
+  };
+  const workouts = paced('fitness', fit.sessionsCount, weeklyTarget);
   // Same pacing treatment as workouts above. Scoring the in-progress week
   // against the full 240-minute target made the study score read artificially
   // low until Sunday — a user two days in with 70 minutes logged is on pace,
@@ -521,11 +542,7 @@ function lifeScoreForWeek(
   // v1.23 (NCC#360) — per-user and per-week, resolved from the scored week
   // like the workout target above.
   const studyTarget = studyTargetFor(opts?.profile, study.weekStart);
-  const expectedMinutes = studyTarget * pace;
-  const studyScore =
-    study.totalMinutes >= studyTarget
-      ? 100
-      : Math.min(100, (study.totalMinutes / expectedMinutes) * 100);
+  const studyScore = paced('studies', study.totalMinutes, studyTarget);
   const habitsScore = habits.hitRatio != null ? habits.hitRatio * 100 : 0;
   let budget = 50; // default mid when no budgets set
   if (fin.budgetAdherence != null) {
@@ -534,6 +551,9 @@ function lifeScoreForWeek(
     else budget = 100 * (1 - (fin.budgetAdherence - 1.0) / 0.2);
   }
   const work = Math.min(100, Math.max(0, opts?.workScore ?? 0));
+  // Work is a self-rating with no weekly target to shrink, so it only drops
+  // out when every day of the week so far has been on break.
+  if (breakShare(opts?.profile, 'work', fit.weekStart, elapsedDays)?.elapsedShare === 0) onBreak.work = true;
 
   const sub = {
     workouts: Math.round(workouts),
@@ -565,6 +585,7 @@ function lifeScoreForWeek(
       const w = opts.profile.domains[key];
       if (w <= 0) continue;
       if (!measured[key]) continue; // skip domains with no data this week
+      if (onBreak[key]) continue; // v1.24 (NCC#379): on break, re-weight the rest
       total += sub[DOMAIN_TO_SUBSCORE[key]] * w;
       weightSum += w;
     }
@@ -578,6 +599,7 @@ function lifeScoreForWeek(
     score,
     ...sub,
     measured,
+    ...(Object.keys(onBreak).length > 0 ? { onBreak } : {}),
   };
 }
 

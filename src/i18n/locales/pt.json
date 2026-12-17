@@ -178,7 +178,10 @@
       "bone": "Massa óssea",
       "muscle": "Massa muscular",
       "bodyAge": "Idade corporal"
-    }
+    },
+    "targetThisWeek": "Meta desta semana",
+    "tgtWorkouts": "Treinos",
+    "tgtStudy": "Tempo de estudo"
   },
   "onboarding": {
     "welcomeTitle": "Vamos configurar o sistema da sua vida",
@@ -487,7 +490,10 @@
     "setPinFirst": "Defina um PIN primeiro — a biometria só funciona APÓS a configuração inicial",
     "bio": "Bio",
     "forgotPin": "Esqueceu o PIN?",
-    "pinUnreadable": "Este telefone não consegue ler o PIN salvo agora. Tente reiniciar o app. O desbloqueio por impressão digital funciona se estiver ativado. Caso contrário, toque em Esqueceu o PIN? abaixo."
+    "pinUnreadable": "Este telefone não consegue ler o PIN salvo agora. Tente reiniciar o app. O desbloqueio por impressão digital funciona se estiver ativado. Caso contrário, toque em Esqueceu o PIN? abaixo.",
+    "bioCancelled": "Digital cancelada. Digite seu PIN ou toque em Bio para tentar de novo.",
+    "bioFailed": "Digital não reconhecida. Tente de novo ou digite seu PIN.",
+    "bioLockout": "Muitas tentativas de digital. Digite seu PIN."
   },
   "tasks": {
     "new": "Nova",
@@ -509,7 +515,10 @@
     "shareTitle": "Compartilhar \"{{title}}\"",
     "deleteConfirm": "Excluir \"{{title}}\"?",
     "markIncomplete": "Marcar como não concluída",
-    "completeTask": "Concluir tarefa"
+    "completeTask": "Concluir tarefa",
+    "emptyAll": "Nenhuma tarefa aberta. Tudo o que você adicionar, aqui ou pelo Registro rápido, aparece nesta lista.",
+    "emptyFilter": "Nada nesta visualização.",
+    "newTask": "Nova tarefa"
   },
   "addtask": {
     "editTitle": "Editar tarefa",
@@ -927,7 +936,11 @@
       "watchlist": "Lista de acompanhamento",
       "watchlistSub": "Ativos que você acompanha mas não possui",
       "insights": "Análises",
-      "insightsSub": "Sinais técnicos e fundamentalistas"
+      "insightsSub": "Sinais técnicos e fundamentalistas",
+      "deleteTx": "Excluir transação",
+      "noTxYet": "Ainda não há transações. Registre uma com + ou importe um CSV do banco.",
+      "logExpense": "Registrar despesa",
+      "showAllTx": "Mostrar todas ({{count}})"
     },
     "acctType": {
       "checking": "Conta corrente",
@@ -1597,7 +1610,8 @@
     "notePh": "Adicionar uma nota… (opcional)",
     "addNote": "+ Adicionar uma nota",
     "saveRating": "Guardar avaliação",
-    "updateRating": "Atualizar avaliação"
+    "updateRating": "Atualizar avaliação",
+    "log": "Registrar"
   },
   "notifIntro": {
     "title": "Mantenha-se a par",

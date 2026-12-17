@@ -103,7 +103,14 @@ describe('i18n plurals', () => {
     const gaps: string[] = [];
     for (const file of readdirSync(LOCALES).filter((f) => f.endsWith('.json'))) {
       const lng = file.slice(0, -5);
-      const forms = pluralForms(JSON.parse(readFileSync(join(LOCALES, file), 'utf8')));
+      // v1.24 (NCC#427): with the language's on-demand strings merged in, so a
+      // plural key in i18n/lazy/*.json is held to the same rule.
+      const forms = pluralForms(readdirSync(LAZY)
+        .filter((f) => f.endsWith('.json'))
+        .reduce<Record<string, unknown>>(
+          (acc, f) => deepMerge(acc, JSON.parse(readFileSync(join(LAZY, f), 'utf8'))[lng] ?? {}),
+          JSON.parse(readFileSync(join(LOCALES, file), 'utf8')),
+        ));
       const rules = new Intl.PluralRules(lng);
       const needed = new Set<string>();
       for (let n = 0; n <= 1000; n++) needed.add(rules.select(n));

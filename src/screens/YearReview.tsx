@@ -7,7 +7,7 @@
 // glance — 365 cells per module, plus the totals at the top.
 
 import { useMemo, useState } from 'react';
-import { formatLocale } from '../utils/formatters';
+import { formatLocale, formatHours } from '../utils/formatters';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import AppHeader from '../components/AppHeader';
@@ -168,7 +168,7 @@ export default function YearReview() {
           <div className="grid grid-cols-3 gap-2 mb-3">
             <Stat
               label={t('yearReview.studied')}
-              value={`${Math.round(data.studies.totalStudyMinutes / 60)}h`}
+              value={formatHours(Math.round(data.studies.totalStudyMinutes / 60), 0)}
             />
             <Stat label={t('yearReview.sessions')} value={String(data.studies.sessionCount)} />
             <Stat label={t('yearReview.courses')} value={String(data.studies.coursesAdded)} />

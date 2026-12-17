@@ -67,6 +67,9 @@ const Watchlist = lazy(() => import('./screens/finance/Watchlist'));
 const Insights = lazy(() => import('./screens/finance/Insights'));
 const SavingsGoals = lazy(() => import('./screens/finance/SavingsGoals'));
 const TasksOverview = lazy(() => import('./screens/tasks/TasksOverview'));
+// v1.24 polish kit gallery: dev builds only (import.meta.env.DEV is false in
+// production, so the route and its chunk are dropped from release builds).
+const KitGallery = import.meta.env.DEV ? lazy(() => import('./dev/KitGallery')) : null;
 const AddTask = lazy(() => import('./screens/tasks/AddTask'));
 const HabitsOverview = lazy(() => import('./screens/habits/HabitsOverview'));
 const AddHabit = lazy(() => import('./screens/habits/AddHabit'));
@@ -657,8 +660,11 @@ export default function App() {
           <Route path="/review" element={<WeeklyReview />} />
           <Route path="/review/year" element={<YearReview />} />
           <Route path="/goals" element={<Goals />} />
-          <Route path="/settings" element={<Settings />} />
+          {KitGallery && <Route path="/dev/kit" element={<KitGallery />} />}
           <Route path="/settings/life-profile" element={<LifeProfileSettings />} />
+          {/* v1.24 (NCC#423): one subpage per settings group. One route, so
+              the list-detail panes stay mounted as the subpage changes. */}
+          <Route path="/settings/:page?" element={<Settings />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

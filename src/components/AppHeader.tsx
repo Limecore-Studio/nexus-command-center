@@ -1,5 +1,8 @@
 import { ReactNode } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { Plus } from 'lucide-react';
+import { hasQuickLog, openQuickLog } from '../lib/quickLogTab';
+import { useShellTier } from '../lib/useShell';
 import { useTranslation } from 'react-i18next';
 import { useSessionStore, userInitials } from '../store/useSessionStore';
 import SyncDot from './SyncDot';
@@ -25,6 +28,9 @@ export default function AppHeader({ title, back, backLabel, action, showAvatar =
   const navigate = useNavigate();
   const user = useSessionStore((s) => s.user);
   const initials = userInitials(user);
+  // v1.24 (NCC#425): on tablet and desktop the FAB becomes "+ Log" here.
+  const { pathname } = useLocation();
+  const showLog = useShellTier() !== 'phone' && hasQuickLog(pathname);
 
   return (
     // v1.2 follow-up — title side gets `flex-1 min-w-0` so it CAN shrink
@@ -49,6 +55,12 @@ export default function AppHeader({ title, back, backLabel, action, showAvatar =
       </div>
       <div className="flex items-center gap-1.5 flex-shrink-0">
         {action}
+        {showLog && (
+          <button type="button" className="kit-btn kit-btn--primary" onClick={() => openQuickLog()}>
+            <Plus size={18} aria-hidden="true" />
+            {t('ql.log')}
+          </button>
+        )}
         {/* v1.22 (NCC#290): hidden unless something waits or failed. */}
         <SyncDot />
         {showAvatar && (

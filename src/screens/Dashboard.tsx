@@ -10,7 +10,6 @@ import { useActiveTheme } from '../lib/theme';
 import ModuleSummaryCard from '../components/ModuleSummaryCard';
 import HabitsDashboardStrip from '../components/HabitsDashboardStrip';
 import WorkRatingCard from '../components/WorkRatingCard';
-import CrossDomainCard from '../components/CrossDomainCard';
 import { computerNoteDue } from '../lib/computerApps';
 import { reviewCardDue } from '../lib/reviewCard';
 // v1.22 (NCC#278): loaded only on Sunday evening, once per week.
@@ -33,11 +32,17 @@ import { useSettingsStore } from '../store/useSettingsStore';
 import { computeGoalProgress } from '../lib/goals';
 import { useGoalDataSources } from '../lib/useGoalDataSources';
 import { buildWeeklyReview } from '../lib/weeklyReview';
-import { formatCurrency, isOverdue, isToday, localDateKey, parseDateLocal } from '../utils/formatters';
+import { formatCurrency, isOverdue, isToday, localDateKey, parseDateLocal, formatNumber, formatPercent } from '../utils/formatters';
 import { postedToday } from '../lib/postedToday';
+import { formatQuotePrice } from '../lib/quoteDisplay';
+
+const CrossDomainCard = lazy(() => import('../components/CrossDomainCard'));
 // v1.22 (NCC#294): loaded only on a day something was posted.
 const PostedTodayCard = lazy(() => import('../components/PostedTodayCard'));
 
+
+// v1.24 (E7): the brand name, not translated; sentence case like every title.
+const HQ_TITLE = 'Nexus HQ';
 export default function Dashboard() {
   const { t } = useTranslation();
   const transactions = useFinanceStore((s) => s.transactions);
@@ -128,7 +133,7 @@ export default function Dashboard() {
   // v1.22 (NCC#262): no grades yet is no GPA, not 0.00.
   const gpa = liveGpa(studies);
   const gpaDelta = studies && gpa != null && previousGpa != null
-    ? `${gpa - previousGpa >= 0 ? '↑' : '↓'} ${Math.abs(gpa - previousGpa).toFixed(2)} ${t('dash.pts')}`
+    ? `${gpa - previousGpa >= 0 ? '↑' : '↓'} ${formatNumber(Math.abs(gpa - previousGpa), 2)} ${t('dash.pts')}`
     : studies ? t('dash.coursesCount', { count: studyCourses.length }) : t('dash.noImports');
 
   // Same inputs and the same computeGoalProgress the Goals screen uses, so a
@@ -153,15 +158,16 @@ export default function Dashboard() {
   );
 
   // v1.19 (NCC#213): ≈ when a subject is between two report grades, as StudyDesk.
-  const gpaDisplay = studies && gpa != null ? (studies.gpaProjection ? '≈' : '') + gpa.toFixed(2) + scaleSuffix(gradeScale) : '—';
+  const gpaDisplay = studies && gpa != null ? (studies.gpaProjection ? '≈' : '') + formatNumber(gpa, 2) + scaleSuffix(gradeScale) : '—';
 
   return (
-    <>
+    // v1.24 (E7): capped at 1,200 px on desktop like the other dashboards.
+    <div className="desktop:max-w-[75rem] desktop:mx-auto">
       {/* v1.15 Item 10 — Goals and Review used to be two small chips here, and
           nowhere in persistent nav since the v1.3 scope reduction. They are
           full module cards below now, Braindump's treatment, rather than a
           fifth tab (no new bottom-nav tabs, owner call 2026-09-17). */}
-      <AppHeader title="NEXUS HQ" />
+      <AppHeader title={HQ_TITLE} />
       {/* v1.9 Item 14 — desktop arrangement, not a desktop redesign.
           Every card below is the same component with the same styling it has
           on the phone; only their arrangement changes. Below 1201px this is
@@ -175,7 +181,7 @@ export default function Dashboard() {
           then the module entry points.
           `items-start` matters — without it the grid stretches every column to
           the tallest one and the short cards grow dead space inside. */}
-      <div className="space-y-3 desktop:space-y-0 desk-grid">
+      <div className="space-y-3 desktop:space-y-0 desk-grid home-dash">
         <div className="desk-stack">
           {/* Rack: the inputs row — the suite made visible. Dashboard only. */}
           {rack && <RoutingStrip />}
@@ -213,7 +219,12 @@ export default function Dashboard() {
 
           {/* v1.2 — Cross-domain life-patterns rotator. Surfaces beneath the
               habits strip; handles its own baseline/quiet/insight states. */}
-          <CrossDomainCard />
+          {/* v1.24 (NCC#427): loaded on demand with its strings and the
+              pattern maths, off the startup bundle. The placeholder holds the
+              card's height so nothing below it jumps. */}
+          <Suspense fallback={<div aria-hidden="true" className="panel p-4 min-h-[4.75rem]" />}>
+            <CrossDomainCard />
+          </Suspense>
         </div>
 
         <div className="desk-stack">
@@ -279,13 +290,13 @@ export default function Dashboard() {
         <div className="desk-stack">
         <div className="sec mb-2">{t('dash.modules')}</div>
         <div className="grid grid-cols-1 gap-2">
-          <ModuleSummaryCard title={t('domains.finance')} icon="finance" tag={monthBudget > 0 ? t('dash.tagLive') : t('dash.tagIdle')} to="/finance">
+          <ModuleSummaryCard title={t('domains.finance')} icon="finance" tag={monthBudget > 0 ? t('dash.tagLive') : t('dash.tagIdle')} tone={monthBudget > 0 ? 'ok' : 'muted'} to="/finance">
             {monthBudget > 0 ? (
               <ProgressBar
                 label={t('dash.budgetUsed')}
                 value={monthExpenses}
                 max={monthBudget || 1}
-                format={(v, m) => `${Math.round((v / m) * 100)}%`}
+                format={(v, m) => formatPercent(Math.round((v / m) * 100), 0)}
               />
             ) : (
               <Empty msg={t('dash.noBudgetsYet')} />
@@ -293,14 +304,14 @@ export default function Dashboard() {
             {stockQuotes[0] ? (
               <ListRow
                 label={`${stockQuotes[0].ticker} ${stockQuotes[0].cached ? t('dash.cached') : ''}`}
-                value={`$${stockQuotes[0].quote.c.toFixed(2)}`}
+                value={formatQuotePrice(stockQuotes[0])}
               />
             ) : (
               <Empty msg={t('dash.noHoldings')} />
             )}
           </ModuleSummaryCard>
 
-          <ModuleSummaryCard title={t('nav.tasks')} icon="tasks" tag={tasksOverdue > 0 ? t('dash.tagOverdue') : tasksOpen.length > 0 ? t('dash.tagOpen') : t('dash.tagClear')} to="/tasks">
+          <ModuleSummaryCard title={t('nav.tasks')} icon="tasks" tag={tasksOverdue > 0 ? t('dash.tagOverdue') : tasksOpen.length > 0 ? t('dash.tagOpen') : t('dash.tagClear')} tone={tasksOverdue > 0 ? 'danger' : tasksOpen.length > 0 ? 'warn' : 'ok'} to="/tasks">
             {tasksOpen.length > 0 ? (
               tasksOpen.slice(0, 2).map((task) => (
                 <ListRow
@@ -327,6 +338,7 @@ export default function Dashboard() {
             title={t('domains.braindump')}
             icon="sparkle"
             tag={braindumpEntries.length > 0 ? t('dash.tagOpen') : t('dash.tagClear')}
+            tone={braindumpEntries.length > 0 ? 'warn' : 'ok'}
             to="/braindump"
           >
             {braindumpEntries.length > 0 ? (
@@ -346,11 +358,12 @@ export default function Dashboard() {
             title={t('dash.goals')}
             icon="goals"
             tag={activeGoals.length > 0 ? t('dash.tagOpen') : t('dash.tagClear')}
+            tone={activeGoals.length > 0 ? 'warn' : 'ok'}
             to="/goals"
           >
             {activeGoals.length > 0 ? (
               activeGoals.slice(0, 2).map(({ goal, pct }) => (
-                <ListRow key={goal.id} label={goal.title} value={`${pct}%`} />
+                <ListRow key={goal.id} label={goal.title} value={formatPercent(pct, 0)} />
               ))
             ) : (
               <>
@@ -368,7 +381,7 @@ export default function Dashboard() {
         </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }
 

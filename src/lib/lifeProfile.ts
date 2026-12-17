@@ -57,6 +57,28 @@ export interface LifeProfile {
    * profile that never set one scores exactly as before.
    */
   weeklyStudyTargets?: WeeklyTargetRule[];
+  /**
+   * v1.24 (NCC#379) — breaks: date ranges in which a domain has nothing to do
+   * (the week before Christmas for Studies, a holiday for Work). A day inside
+   * one does not count for that domain; a week that is all break drops the
+   * domain from that week's Life score (the others re-weight) instead of
+   * scoring it 0. Resolved from the scored week's own days, so closed weeks
+   * keep what was in force while they were lived. Absent or empty: every
+   * score is exactly what it was before breaks existed.
+   */
+  breaks?: DomainBreak[];
+}
+
+/** v1.24 (NCC#379) — the domains a break can apply to. Finance and Habits run
+ *  every week of the year, so they have none. */
+export const BREAK_DOMAINS = ['studies', 'work', 'fitness'] as const;
+export type BreakDomain = (typeof BREAK_DOMAINS)[number];
+
+/** One break: `from` to `to`, both local `YYYY-MM-DD` and inclusive. */
+export interface DomainBreak {
+  domain: BreakDomain;
+  from: string;
+  to: string;
 }
 
 /** Pre-v1.9 hardcoded value. Still the default when nothing has been set. */
@@ -175,6 +197,39 @@ export function withStudyTarget(
   return { ...profile, weeklyStudyTargets: withRule(profile.weeklyStudyTargets, fromWeekKey, clamped) };
 }
 
+// ─── v1.24 (NCC#379) breaks ─────────────────────────────────────────────
+
+// Date-only keys are stepped in UTC, where every day is 24 h, so a DST change
+// inside a week cannot skip or repeat a day.
+const DAY_MS = 86_400_000;
+const keyToUtc = (k: string) => Date.UTC(Number(k.slice(0, 4)), Number(k.slice(5, 7)) - 1, Number(k.slice(8, 10)));
+const utcToKey = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+
+/** `key` moved by `days` (negative goes back). */
+export function addDaysToKey(key: string, days: number): string {
+  return utcToKey(keyToUtc(key) + days * DAY_MS);
+}
+
+function isBreakDomain(d: unknown): d is BreakDomain {
+  return (BREAK_DOMAINS as readonly unknown[]).includes(d);
+}
+
+/**
+ * Which of the seven days starting at `weekKey` (Monday first) a break on
+ * `domain` covers. All false when there is none, which is every week for a
+ * profile that never set a break.
+ */
+export function breakDaysOfWeek(profile: LifeProfile | undefined, domain: DomainKey, weekKey: string): boolean[] {
+  const days = Array.from({ length: 7 }, (_, i) => addDaysToKey(weekKey, i));
+  const ranges = (profile?.breaks ?? []).filter((b) => b.domain === domain);
+  return days.map((d) => ranges.some((b) => b.from <= d && d <= b.to));
+}
+
+/** Breaks in a stable order: by domain, then start. */
+export function sortBreaks(list: DomainBreak[]): DomainBreak[] {
+  return list.sort((a, b) => a.domain.localeCompare(b.domain) || a.from.localeCompare(b.from));
+}
+
 /** A custom profile must keep at least this many domains enabled… */
 export const MIN_ENABLED_DOMAINS = 2;
 /** …and no enabled domain may drop below this weight. */
@@ -263,8 +318,55 @@ export function sanitiseLifeProfile(raw: unknown): LifeProfile {
     }
   }
 
-  const candidate: LifeProfile = { preset, domains, weeklyTargets, weeklyTargetOverrides, weeklyStudyTargets };
+  // v1.24 (NCC#379) — and the breaks, for the same reason.
+  const breaks = sortBreaks(
+    (Array.isArray(obj.breaks) ? obj.breaks : [])
+      .map((r) => r as Partial<DomainBreak>)
+      .filter(
+        (r): r is DomainBreak =>
+          isBreakDomain(r?.domain) &&
+          typeof r.from === 'string' && WEEK_KEY_RE.test(r.from) &&
+          typeof r.to === 'string' && WEEK_KEY_RE.test(r.to) &&
+          r.from <= r.to,
+      )
+      .map((r) => ({ domain: r.domain, from: r.from, to: r.to })),
+  );
+
+  // v1.24 (NCC#412) — fields a later version adds are carried through as they
+  // are. Rebuilding from named fields only is why a v1.23 device's write
+  // erased the breaks; this way the next new field survives this version.
+  const later: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(obj)) {
+    if (!KNOWN_PROFILE_KEYS.has(k) && k !== '__proto__' && k !== 'constructor') later[k] = v;
+  }
+
+  const candidate: LifeProfile = {
+    ...later,
+    preset,
+    domains,
+    weeklyTargets,
+    weeklyTargetOverrides,
+    weeklyStudyTargets,
+    breaks,
+  };
   return validateLifeProfile(candidate).valid ? candidate : clone(STUDENT_PROFILE);
+}
+
+/** The fields this version rebuilds; anything else in the JSONB is kept as is. */
+const KNOWN_PROFILE_KEYS = new Set([
+  'preset',
+  'domains',
+  'weeklyTargets',
+  'weeklyTargetOverrides',
+  'weeklyStudyTargets',
+  'breaks',
+]);
+
+/** NCC#412 — true when a stored profile was written by a build that predates
+ *  breaks (v1.23 and older). Every v1.24+ write carries a `breaks` array,
+ *  even an empty one, so a missing key means an older writer dropped it. */
+export function writtenBeforeBreaks(raw: unknown): boolean {
+  return !!raw && typeof raw === 'object' && !Array.isArray((raw as { breaks?: unknown }).breaks);
 }
 
 /** Week-start keys are `YYYY-MM-DD`; anything else is not ours and is dropped. */

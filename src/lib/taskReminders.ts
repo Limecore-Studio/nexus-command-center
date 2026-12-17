@@ -26,7 +26,6 @@
 import type { Task } from '../types/tasks';
 import { cancelCategory, cancelNotifications, ID_RANGES, reminderEpoch, scheduleNotification } from './notifications';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { useTaskStore } from '../store/useTaskStore';
 import i18n from '../i18n';
 import { formatLocale } from '../utils/formatters';
 import { slotAllocator } from './notifSlots';
@@ -226,5 +225,8 @@ export async function reconcileTaskRemindersIfChanged(
 /** Convenience: reconcile using the current task store state. Used by the
  *  Settings toggle handler. */
 export async function rearmTaskReminders(): Promise<void> {
+  // #392: imported here, not at the top. useTaskStore loads this module on
+  // demand, and a static import back would make the two a cycle.
+  const { useTaskStore } = await import('../store/useTaskStore');
   await reconcileTaskReminders(useTaskStore.getState().tasks);
 }

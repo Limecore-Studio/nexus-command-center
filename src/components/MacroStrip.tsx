@@ -10,6 +10,7 @@ import { useEffect, useMemo } from 'react';
 import { useFinanceStore } from '../store/useFinanceStore';
 import { useSettingsStore } from '../store/useSettingsStore';
 import SparkLine from './SparkLine';
+import { formatPercent } from '../utils/formatters';
 
 const BENCHMARKS = [
   { label: 'S&P 500', ticker: 'SPY', kind: 'equity' as const },
@@ -68,7 +69,7 @@ export default function MacroStrip() {
               <div className="h-4 mt-0.5" />
             )}
             <div className={`text-[0.625rem] font-medium ${r.dayPct >= 0 ? 'text-success' : 'text-danger'}`}>
-              {r.dayPct >= 0 ? '↑' : '↓'} {Math.abs(r.dayPct).toFixed(2)}%
+              {r.dayPct >= 0 ? '↑' : '↓'} {formatPercent(Math.abs(r.dayPct), 2)}
             </div>
           </div>
         ))}

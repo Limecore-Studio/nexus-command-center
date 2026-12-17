@@ -1,11 +1,18 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useConfirm } from '../../components/ConfirmDialog';
-import ListRow from '../../components/ListRow';
-import Glyph from '../../components/Glyph';
+import { X } from 'lucide-react';
 import { setApiKey, clearApiKey, maskKey } from '../../api/keys';
 import { allBudgetStats, type BudgetStats } from '../../api/cache';
 import { Section } from './parts';
+import { Row } from './rows';
+
+// Free sources NCC reads without a key; names are brands, not copy.
+const SOURCES: [name: string, tag: string][] = [
+  ['CoinGecko', 'settings.tagFree'],
+  ['Yahoo Finance', 'settings.tagFreeFallback'],
+  ['Health Connect', 'settings.tagSamsung'],
+];
 
 // Settings > API keys and Settings > API usage today. Split out of
 // Settings.tsx with their state (limecore#12).
@@ -52,74 +59,65 @@ export function ApiKeysSection() {
   };
 
   return (
-    <Section title={t('settings.apiKeys')}>
-      {editingSlot ? (
-        <div className="space-y-2 py-2">
-          <div className="text-[0.625rem] uppercase tracking-wider text-text-muted">
-            {editingSlot === 'finnhub' ? t('settings.finnhubSlot1') : t('settings.finnhubSlot2')}
-          </div>
-          <input
-            className="input"
-            placeholder={t('settings.finnhubPlaceholder')}
-            value={keyDraft}
-            onChange={(e) => setKeyDraft(e.target.value)}
-            autoFocus
-            autoCapitalize="off"
-            autoCorrect="off"
-            spellCheck={false}
-          />
-          <div className="flex gap-2">
-            <button className="btn flex-1" onClick={onSaveKey}>
-              {t('common.save')}
-            </button>
-            <button
-              className="btn-ghost flex-1"
-              onClick={() => setEditingSlot(null)}
-            >
-              {t('common.cancel')}
-            </button>
-          </div>
-          <div className="text-[0.625rem] text-text-muted">
-            {t('settings.finnhubHelp')}
-          </div>
-        </div>
-      ) : (
-        <>
-          {!finnhubKey && !finnhubKey2 && (
-            <div className="alert alert-warn text-xs mb-2">
-              <span className="w-2 h-2 rounded-full bg-warning" />
-              <span className="flex-1">
-                {t('settings.noFinnhubKey')}
-              </span>
+    <>
+      <Section title={t('settings.apiKeys')} foot={editingSlot ? undefined : t('settings.twoSlots')}>
+        {editingSlot ? (
+          <div className="set-pad">
+            <label className="kit-label" htmlFor="finnhub-key">
+              {editingSlot === 'finnhub' ? t('settings.finnhubSlot1') : t('settings.finnhubSlot2')}
+            </label>
+            <input
+              id="finnhub-key"
+              className="input set-input"
+              placeholder={t('settings.finnhubPlaceholder')}
+              value={keyDraft}
+              onChange={(e) => setKeyDraft(e.target.value)}
+              autoFocus
+              autoCapitalize="off"
+              autoCorrect="off"
+              spellCheck={false}
+            />
+            <p className="kit-helper">{t('settings.finnhubHelp')}</p>
+            <div className="set-actions set-actions--flush">
+              <button type="button" className="kit-btn kit-btn--primary" onClick={onSaveKey} disabled={!keyDraft.trim()}>
+                {t('common.save')}
+              </button>
+              <button type="button" className="kit-btn" onClick={() => setEditingSlot(null)}>
+                {t('common.cancel')}
+              </button>
             </div>
-          )}
-          <FinnhubKeyRow
-            label={t('settings.finnhubKey1')}
-            value={finnhubKey}
-            onEdit={() => {
-              setKeyDraft('');
-              setEditingSlot('finnhub');
-            }}
-            onClear={() => onClearKey('finnhub')}
-          />
-          <FinnhubKeyRow
-            label={t('settings.finnhubKey2')}
-            value={finnhubKey2}
-            onEdit={() => {
-              setKeyDraft('');
-              setEditingSlot('finnhub2');
-            }}
-            onClear={() => onClearKey('finnhub2')}
-          />
-          <div className="text-[0.625rem] text-text-muted py-1 px-1">
-            {t('settings.twoSlots')}
           </div>
-          <ListRow label="CoinGecko" tag={{ text: t('settings.tagFree'), tone: 'green' }} />
-          <ListRow label="Yahoo Finance" tag={{ text: t('settings.tagFreeFallback'), tone: 'green' }} />
-          <ListRow label="Health Connect" tag={{ text: t('settings.tagSamsung'), tone: 'muted' }} />
-        </>
-      )}
-    </Section>
+        ) : (
+          <>
+            {/* Pass 2: a missing key is said plainly, not in warning colour. */}
+            {!finnhubKey && !finnhubKey2 && <p className="set-msg">{t('settings.noFinnhubKey')}</p>}
+            <FinnhubKeyRow
+              label={t('settings.finnhubKey1')}
+              value={finnhubKey}
+              onEdit={() => {
+                setKeyDraft('');
+                setEditingSlot('finnhub');
+              }}
+              onClear={() => onClearKey('finnhub')}
+            />
+            <FinnhubKeyRow
+              label={t('settings.finnhubKey2')}
+              value={finnhubKey2}
+              onEdit={() => {
+                setKeyDraft('');
+                setEditingSlot('finnhub2');
+              }}
+              onClear={() => onClearKey('finnhub2')}
+            />
+          </>
+        )}
+      </Section>
+      <Section title={t('setx.grpSources')}>
+        {SOURCES.map(([name, tag]) => (
+          <Row key={name} title={name} value={t(tag)} />
+        ))}
+      </Section>
+    </>
   );
 }
 
@@ -140,30 +138,27 @@ export function ApiUsageSection() {
   }, []);
 
   return (
-    <Section title={t('settings.apiUsageToday')}>
+    <Section title={t('settings.apiUsageToday')} foot={t('settings.apiUsageResets')}>
       {budgets.map((b) => {
         const pct = b.max > 0 ? Math.min(100, (b.used / b.max) * 100) : 0;
         const exhausted = b.used >= b.max;
         return (
-          <div key={b.provider} className="py-2">
-            <div className="flex items-center justify-between text-xs">
+          <div key={b.provider} className="set-pad">
+            <div className="flex items-center justify-between gap-3 text-sm">
               <span className="capitalize">{b.provider}</span>
-              <span className={exhausted ? 'text-danger' : 'text-text-muted'}>
+              <span className={`set-mono ${exhausted ? 'text-danger-ink' : 'text-text-muted'}`}>
                 {b.used} / {b.max}
               </span>
             </div>
-            <div className="h-1 bg-surface2 rounded-sm mt-1 overflow-hidden">
+            <div className="h-1 bg-surface2 rounded-sm overflow-hidden">
               <div
-                className={`h-full ${exhausted ? 'bg-danger' : pct > 75 ? 'bg-warning' : 'bg-text-muted'}`}
+                className={`h-full ${exhausted ? 'bg-danger-ink' : pct > 75 ? 'bg-warning' : 'bg-text-muted'}`}
                 style={{ width: `${pct}%` }}
               />
             </div>
           </div>
         );
       })}
-      <div className="text-[0.625rem] text-text-muted">
-        {t('settings.apiUsageResets')}
-      </div>
     </Section>
   );
 }
@@ -183,32 +178,22 @@ function FinnhubKeyRow({
   onClear: () => void;
 }) {
   const { t } = useTranslation();
-
   return (
-    <div className="py-2 flex items-center justify-between gap-2">
-      <div className="min-w-0">
-        <div className="text-sm">{label}</div>
-        <div className={`text-[0.625rem] ${value ? 'text-text-muted' : 'text-warning'}`}>
-          {value ? maskKey(value) : t('settings.notSet')}
-        </div>
-      </div>
-      <div className="flex gap-1 flex-shrink-0">
-        <button
-          onClick={onEdit}
-          className="chip-micro py-1 press-spring"
-        >
-          {value ? t('common.edit') : t('settings.set')}
-        </button>
-        {value && (
-          <button
-            onClick={onClear}
-            aria-label={t('common.delete')}
-            className="chip-micro py-1 active:text-danger active:border-danger"
-          >
-            <Glyph name="close" size={11} />
+    <Row
+      title={label}
+      sub={<span className={value ? 'set-mono' : undefined}>{value ? maskKey(value) : t('settings.notSet')}</span>}
+      trail={
+        <span className="set-btns">
+          <button type="button" className="kit-btn" onClick={onEdit}>
+            {value ? t('common.edit') : t('settings.set')}
           </button>
-        )}
-      </div>
-    </div>
+          {value && (
+            <button type="button" className="kit-ic-btn" onClick={onClear} aria-label={t('common.delete')} title={t('common.delete')}>
+              <X size={18} aria-hidden="true" />
+            </button>
+          )}
+        </span>
+      }
+    />
   );
 }

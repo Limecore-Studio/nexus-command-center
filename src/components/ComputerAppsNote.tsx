@@ -27,7 +27,7 @@ export default function ComputerAppsNote({ userId, onDone }: { userId: string; o
           className="btn px-3 py-1.5 text-xs"
           onClick={() => {
             close();
-            navigate('/settings', { state: { scrollTo: 'computer' } });
+            navigate('/settings/computer');
           }}
         >
           {t('dash.computerNoteOpen')}

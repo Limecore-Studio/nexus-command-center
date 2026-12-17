@@ -2,11 +2,15 @@ import { ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Glyph from './Glyph';
 
+const DOT = { ok: 'bg-success', warn: 'bg-warning', danger: 'bg-danger', muted: 'bg-text-faint' } as const;
+
 interface ModuleSummaryCardProps {
   title: string;
   /** A Glyph name (see components/Glyph.tsx), not a character. */
   icon: string;
   tag?: string;
+  /** v1.24 (E7): the status dot's tone; the word carries the meaning. */
+  tone?: 'ok' | 'warn' | 'danger' | 'muted';
   to: string;
   children: ReactNode;
 }
@@ -17,7 +21,7 @@ interface ModuleSummaryCardProps {
  * stroke icon that takes its colour from the row rather than from the
  * platform's emoji font.
  */
-export default function ModuleSummaryCard({ title, icon, tag, to, children }: ModuleSummaryCardProps) {
+export default function ModuleSummaryCard({ title, icon, tag, tone = 'muted', to, children }: ModuleSummaryCardProps) {
   const navigate = useNavigate();
   return (
     <button
@@ -29,7 +33,12 @@ export default function ModuleSummaryCard({ title, icon, tag, to, children }: Mo
           <Glyph name={icon} size={15} className="text-text-muted" /> {title}
         </span>
         {tag && (
-          <span className="chip-micro h-6">{tag}</span>
+          // v1.24 (E7): status as text (dot + word), not an outline chip
+          // that looked tappable and did nothing.
+          <span className="inline-flex items-center gap-1.5 text-xs text-text-muted whitespace-nowrap">
+            <span aria-hidden className={`w-1.5 h-1.5 rounded-full ${DOT[tone]}`} />
+            {tag}
+          </span>
         )}
       </div>
       <div className="space-y-1.5 flex-1 flex flex-col justify-center">{children}</div>

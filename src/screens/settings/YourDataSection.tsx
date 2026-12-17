@@ -1,21 +1,32 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Download, Eraser, Trash2 } from 'lucide-react';
 import { useConfirm } from '../../components/ConfirmDialog';
+import { Sheet } from '../../components/kit/Overlay';
 import { useSessionStore } from '../../store/useSessionStore';
+import { useAuthStore } from '../../store/useAuthStore';
+import { APP_LOCK_APPLIES } from '../../lib/isDesktop';
+import { authenticateBiometric } from '../../utils/biometric';
 import { clearAllLocalData } from '../../db/database';
 import { downloadExport, deleteAccount } from '../../lib/dataRights';
 import { formatEraseDate } from '../../lib/pendingDeletion';
 import { formatLocale } from '../../utils/formatters';
-import { Section } from './parts';
+import { Group, Row } from './rows';
 
 // Settings > Your data (GDPR Art. 17 / 20). Split out of Settings.tsx with
-// its state (limecore#12).
+// its state (limecore#12). Buttons rather than a "write to us" address: a
+// right the user has to request is a right most of them never exercise.
+// v1.24 (NCC#423): Clear local data moved here from About; the destructive
+// rows sit last, and only Delete account is red.
 export default function YourDataSection() {
   const confirm = useConfirm();
   const { t } = useTranslation();
   const user = useSessionStore((s) => s.user);
+  const hasPin = useAuthStore((s) => s.hasPin);
+  const verifyPin = useAuthStore((s) => s.verifyPin);
   const [exporting, setExporting] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [askDelete, setAskDelete] = useState(false);
   const [dataMsg, setDataMsg] = useState<string | null>(null);
 
   // ── GDPR Art. 20 — portability ────────────────────────────────────────────
@@ -34,16 +45,56 @@ export default function YourDataSection() {
     }
   };
 
+  const onClearAll = async () => {
+    if (!(await confirm({ message: t('settings.clearAllConfirm') }))) return;
+    // PIN re-entry gate. Without this, briefly-unlocked devices left in
+    // someone else's hands could be nuked by a single tap. We require the PIN
+    // even though the user has already unlocked the app in this session.
+    // `hasPin` can still be true on a desktop install that set one before the
+    // lock was removed. Prompting there would demand a PIN the user can no
+    // longer see, change, or reset from Settings — turning a forgotten one into
+    // a permanent block on the very control that recovers from it.
+    if (hasPin && APP_LOCK_APPLIES) {
+      const entered = window.prompt(t('settings.pinReentry'));
+      if (!entered) return;
+      const result = await verifyPin(entered);
+      // v1.18.1 (limecore#58): a PIN this device can't read can't be checked.
+      // Clearing all data is the way out of that state, so a fingerprint
+      // stands in for the PIN here rather than blocking the wipe for good.
+      if (result.unreadable) {
+        const bio = await authenticateBiometric();
+        if (!bio.ok) {
+          alert(t('lock.pinUnreadable'));
+          return;
+        }
+      } else if (!result.ok) {
+        if (result.locked) {
+          alert(t('settings.wipeLocked', { n: result.locked.remainingSeconds }));
+        } else {
+          alert(t('settings.wrongPin'));
+        }
+        return;
+      }
+    }
+    await clearAllLocalData();
+    // v1.21.1 (NCC#259): the PIN and its counters too. They live in
+    // Preferences, which neither line here reached, so the same PIN was still
+    // asked for after the reload.
+    await (await import('../../lib/clearPin')).clearPin();
+    localStorage.clear();
+    location.reload();
+  };
+
   // ── GDPR Art. 17 — erasure ────────────────────────────────────────────────
-  // Two confirmations, because one account spans all three apps, so this
-  // erases LimeLog and StudyDesk data too, which the second one says.
+  // One account spans all three apps, so this erases LimeLog and StudyDesk
+  // data too. v1.24 (NCC#423): the two plain confirmations became one dialog
+  // that says so, with "Export my data first" beside it (design pass 2).
   //
   // v1.23 (limecore#136): the server schedules every request for 7 days and
   // emails the account a notice. Cancelling is the banner shown on the next
   // sign-in (components/PendingDeletionBanner).
   const onDeleteAccount = async () => {
-    if (!(await confirm({ message: t('settings.deleteAccountConfirm1') }))) return;
-    if (!(await confirm({ message: t('settings.deleteAccountConfirm2') }))) return;
+    setAskDelete(false);
     setDataMsg(null);
     setDeleting(true);
     try {
@@ -76,24 +127,62 @@ export default function YourDataSection() {
   };
 
   return (
-    <Section title={t('settings.yourData')}>
-      <div className="text-[0.625rem] text-text-muted px-1 pb-2 leading-relaxed">
-        {t('settings.yourDataNote')}
-      </div>
-      <button className="btn-ghost w-full" onClick={onExport} disabled={exporting}>
-        {exporting ? t('settings.exporting') : t('settings.exportData')}
-      </button>
-      <button
-        className="btn-ghost w-full mt-2 text-danger border-danger/40"
-        onClick={onDeleteAccount}
-        disabled={deleting}
-      >
-        {deleting ? t('settings.deletingAccount') : t('settings.deleteAccount')}
-      </button>
-      <div className="text-[0.625rem] text-text-muted px-1 pt-2 leading-relaxed">
-        {t('settings.deleteAccountNote')}
-      </div>
-      {dataMsg && <div className="text-[0.625rem] text-warning mt-1 px-1">{dataMsg}</div>}
-    </Section>
+    <>
+      <Group label={t('setx.grpExport')}>
+        <Row
+          icon={<Download size={22} />}
+          title={exporting ? t('settings.exporting') : t('settings.exportData')}
+          sub={t('setx.exportSub')}
+          onClick={() => void onExport()}
+          disabled={exporting}
+        />
+      </Group>
+      {dataMsg && (
+        <p className="set-msg" role="status">
+          {dataMsg}
+        </p>
+      )}
+      <Group label={t('setx.grpRemove')} foot={t('setx.removeNote')}>
+        <Row icon={<Eraser size={22} />} title={t('settings.clearAllData')} sub={t('setx.clearSub')} tone="ink" onClick={() => void onClearAll()} />
+        <Row
+          icon={<Trash2 size={22} />}
+          title={deleting ? t('settings.deletingAccount') : t('settings.deleteAccount')}
+          tone="danger"
+          onClick={() => setAskDelete(true)}
+          disabled={deleting}
+        />
+      </Group>
+      {askDelete && (
+        <Sheet
+          variant="dialog"
+          title={t('setx.deleteTitle')}
+          onClose={() => setAskDelete(false)}
+          actions={
+            <div className="set-del-bar">
+              <button
+                type="button"
+                className="kit-btn kit-btn--text"
+                onClick={() => {
+                  setAskDelete(false);
+                  void onExport();
+                }}
+              >
+                {t('setx.exportFirst')}
+              </button>
+              <button type="button" className="kit-btn" data-autofocus onClick={() => setAskDelete(false)}>
+                {t('common.cancel')}
+              </button>
+              <button type="button" className="kit-btn kit-btn--danger" onClick={() => void onDeleteAccount()}>
+                <Trash2 size={16} aria-hidden="true" />
+                {t('settings.deleteAccount')}
+              </button>
+            </div>
+          }
+        >
+          <span className="set-del-tag">{t('setx.deleteTag')}</span>
+          <p className="set-del-body">{t('setx.deleteBody')}</p>
+        </Sheet>
+      )}
+    </>
   );
 }

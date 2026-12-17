@@ -20,7 +20,7 @@ import RealizedPnLSection from '../../components/RealizedPnLSection';
 import PortfolioCashCard from '../../components/PortfolioCashCard';
 import { useFinanceStore } from '../../store/useFinanceStore';
 import { useSettingsStore } from '../../store/useSettingsStore';
-import { formatLocale } from '../../utils/formatters';
+import { formatLocale, formatNumber, formatPercent } from '../../utils/formatters';
 import { formatCacheAge } from '../../i18n/lazy/ui';
 import '../../i18n/lazy/portfolio'; // fin.port.cls* (NCC#373)
 import { convertSync, normalizeCurrency } from '../../api/fxRates';
@@ -526,7 +526,7 @@ export default function Portfolio() {
             <span className={totals.dayChange >= 0 ? 'text-success' : 'text-danger'}>
               {totals.dayChange >= 0 ? '↑' : '↓'} {fmt(Math.abs(totals.dayChange), baseCurrency)}
               {' '}
-              <span className="opacity-70">({t('fin.port.todayPct', { pct: Math.abs(totals.dayPct).toFixed(2) })})</span>
+              <span className="opacity-70">({t('fin.port.todayPct', { pct: formatNumber(Math.abs(totals.dayPct), 2) })})</span>
             </span>
           </div>
           {Math.abs(totals.cash) > 1e-9 && (
@@ -545,7 +545,7 @@ export default function Portfolio() {
                 <div className={`font-medium ${totals.pl >= 0 ? 'text-success' : 'text-danger'}`}>
                   {totals.pl >= 0 ? '+' : '−'}{fmt(Math.abs(totals.pl), baseCurrency)}
                   {totals.plPct != null && (
-                    <span className="opacity-70 ms-1">({totals.pl >= 0 ? '+' : ''}{totals.plPct.toFixed(1)}%)</span>
+                    <span className="opacity-70 ms-1">({totals.pl >= 0 ? '+' : ''}{formatPercent(totals.plPct, 1)})</span>
                   )}
                 </div>
               </div>
@@ -626,7 +626,7 @@ export default function Portfolio() {
                       />
                       <span className="flex-1 min-w-0 truncate">{t(`fin.port.cls${s.label}`, { defaultValue: s.label })}</span>
                       <span className="text-text-muted text-[0.625rem]">
-                        {pct.toFixed(0)}%
+                        {formatPercent(pct, 0)}
                       </span>
                     </div>
                   );
@@ -783,8 +783,8 @@ function HoldingRow({
   const trend = dayChangePct >= 0 ? 'up' : 'down';
   const weightLabel = weightPct != null
     ? weightPct >= 10
-      ? `${weightPct.toFixed(0)}%`
-      : `${weightPct.toFixed(1)}%`
+      ? formatPercent(weightPct, 0)
+      : formatPercent(weightPct, 1)
     : null;
   // Clamp the bar fill so we never overshoot the track when an FX hiccup
   // briefly skews one position above 100%.
@@ -838,13 +838,13 @@ function HoldingRow({
             </span>
           ) : (
             <span className={`text-[0.625rem] whitespace-nowrap ${dayChangePct >= 0 ? 'text-success' : 'text-danger'}`}>
-              {dayChangePct >= 0 ? '↑' : '↓'} {Math.abs(dayChangePct).toFixed(2)}%
+              {dayChangePct >= 0 ? '↑' : '↓'} {formatPercent(Math.abs(dayChangePct), 2)}
             </span>
           )}
           {plBase != null && plPct != null && (
             <span className={`text-[0.5625rem] whitespace-nowrap ${plBase >= 0 ? 'text-success' : 'text-danger'} opacity-80`}>
               {plBase >= 0 ? '+' : '−'}{fmtCompact(Math.abs(plBase), baseCurrency)}{' '}
-              ({plBase >= 0 ? '+' : ''}{plPct.toFixed(1)}%)
+              ({plBase >= 0 ? '+' : ''}{formatPercent(plPct, 1)})
             </span>
           )}
         </div>

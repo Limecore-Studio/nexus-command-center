@@ -46,6 +46,10 @@
 @layer base {
   :root {
     color-scheme: dark;
+    /* v1.24 (NCC#420) — the status-bar inset. Capacitor's SystemBars also
+       publishes it as --safe-area-inset-top, which covers WebViews whose
+       env() reads 0; whichever is larger wins. */
+    --inset-top: max(env(safe-area-inset-top), var(--safe-area-inset-top, 0px));
     /* v1.8 RTL — sign multiplier for transforms that have no logical form.
        `translateX` is always physical, so a sliding indicator anchored with a
        logical property (start-*) would travel away from its target once the
@@ -72,6 +76,19 @@
     --c-danger: 196 84 75;       /* #C4544B */
     --c-success: 78 154 107;     /* #4E9A6B */
     --c-warning: 185 138 60;     /* #B98A3C */
+    /* v1.24 polish kit tokens (design pass 2, Shared Patterns; same names in
+       StudyDesk and LimeLog). --c-focus is never the danger colour: a focused
+       field must not read as an error. --c-danger-ink is error TEXT and error
+       borders (5.4:1 on a panel); --c-danger keeps meters and fills.
+       --c-danger-fill carries white text at 4.6:1 (the design's #C4544B is
+       4.45). --c-field-border is 3:1 on both the panel and surface2 (WCAG
+       1.4.11); card hairlines stay --c-border. */
+    --c-focus: 232 163 61;       /* #E8A33D — the signal amber */
+    --c-danger-ink: 219 106 95;  /* #DB6A5F */
+    --c-danger-fill: 192 82 74;  /* #C0524A */
+    --c-field-border: 101 104 108; /* #65686C */
+    --sel-bg: rgb(var(--c-primary) / 0.12);
+    --press: rgb(var(--c-text) / 0.06);
 
     /* ─── v1.10 instrument palette ────────────────────────────────────────
      * The same seven values the Tailwind config exposes as utility classes,
@@ -238,18 +255,33 @@
   }
 }
 
+@layer base {
+  /* v1.24 polish kit (design pass 2, B states): a keyboard focus is a 2px
+     --c-focus ring in every theme, amber in Instrument and ink in Rack, never
+     the danger red. Pointer clicks show nothing (:focus-visible). */
+  :where(a, button, summary, [role='button'], [role='tab'], [role='switch'], [tabindex]:not([tabindex='-1'])):focus-visible {
+    outline: 2px solid rgb(var(--c-focus));
+    outline-offset: 2px;
+  }
+}
+
 @layer components {
   /* ─── NCC#381 — the strips above the scroll area ───────────────────────
    * OfflineBanner, PolicyUpdatedNote and PendingDeletionBanner stack at the
    * top of the shell's column, in flow, above <main>. `pt-2 safe-top` on one
    * element cannot work: both set padding-top and the utility wins, so the
    * inset was lost and the strip sat under the status bar. Here the FIRST
-   * strip takes the inset plus 0.5rem, later ones only 0.5rem, and <main>
-   * drops its own inset while a strip is above it (the strip already cleared
-   * the status bar), so the gap is never doubled. */
-  .top-strip { padding-top: calc(env(safe-area-inset-top) + 0.5rem); }
-  .top-strip ~ .top-strip { padding-top: 0.5rem; }
-  .top-strip ~ main { padding-top: 0; }
+   * strip took the inset plus 0.5rem and <main> dropped its own.
+   *
+   * NCC#420: the inset is now one opaque block, `.status-inset`, first in the
+   * column. The DOCUMENT scrolls (the shell is min-h-full), so the block is
+   * sticky: padding or an in-flow block at the top scrolled away with the
+   * content, and text slid under the status bar. z-30 keeps it over the
+   * page's own sticky parts (z-10) and under sheets (z-40/50). In-page sticky
+   * elements stick below it with `top: var(--inset-top)`. Strips sit below
+   * it and need only their 0.5rem. */
+  .status-inset { flex: none; position: sticky; top: 0; z-index: 30; height: var(--inset-top); }
+  .top-strip { padding-top: 0.5rem; }
 
   /* ─── v1.9 Item 14 — the desktop card grid ────────────────────────────
    *
@@ -309,6 +341,13 @@
        budget grid. They keep the same gap as everything else, so a spanning
        row and a tiled row sit on the same rhythm. */
     .desk-span { grid-column: 1 / -1; }
+
+    /* v1.24 (NCC#425): Finance Balance, three columns inside the 1,200 cap;
+       Recent transactions takes two of them. */
+    .fin-dash { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .fin-dash > .fin-recent { grid-column: span 2; }
+    /* v1.24 (E7): Home's three groups, three columns inside the cap. */
+    .home-dash { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
     /* Opt-in, for a grid child that WRAPS a card rather than being one
      * (Life's sections are a heading plus a card). Stretching the wrapper
@@ -493,11 +532,29 @@
   }
 
   .input {
-    @apply w-full bg-surface2 border border-border rounded-sm px-3 py-3 text-sm text-text placeholder:text-text-faint focus:outline-none focus:border-primary;
+    /* v1.24 (#424, kit tokens): 3:1 field edge; focus is --focus, never red. */
+    @apply w-full bg-surface2 border border-field-border rounded-sm px-3 py-3 text-sm text-text placeholder:text-text-faint focus:outline-none focus:border-focus;
   }
 
   .stat-box {
     @apply bg-surface border border-border rounded-md p-3 flex flex-col gap-0.5;
+    /* NCC#393 — a grid item's min-width is its content by default, so a long
+       figure ("12 345,67 kr") widened its half of a 2-up grid past the screen
+       instead of shrinking. min-width: 0 keeps it in its track; the container
+       lets .readout-fit size the figure to the box it actually got. */
+    min-width: 0;
+    container-type: inline-size;
+  }
+  /* NCC#393 — the figure shrinks to fit its box. --chars is its length, set by
+     StatCard; IBM Plex Mono advances 0.6em a character, so N characters need
+     N × 0.6em. Short values keep the full readout-lg size; nothing goes below
+     0.875rem, and past that it wraps rather than spills. Where container units
+     are missing (very old WebViews) the figure keeps readout-lg and wraps. */
+  .readout-fit { overflow-wrap: anywhere; }
+  @supports (width: 1cqi) {
+    .readout-fit.readout-lg {
+      font-size: clamp(0.875rem, calc(100cqi / (var(--chars, 1) * 0.6)), 1.75rem);
+    }
   }
 
   .alert {
@@ -603,3 +660,39 @@
 .onb-seg.cur > i { width: 100%; }
 .onb-body { animation: onbBody 0.3s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @keyframes onbBody { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* v1.24 (E8): Life. One column on the phone; two from 769 px (score and
+   targets / breaks, body, habits, patterns, history). */
+.life-cols, .life-col { display: flex; flex-direction: column; gap: 1.5rem; }
+@media (min-width: 769px) {
+  .life-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
+/* LifeBreaks was drawn inside the score panel; in its own card it drops the rule above it. */
+.life-breaks > div:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+/* History fades out at the trailing edge, so more weeks read as "scroll". */
+.life-history {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent);
+}
+[dir='rtl'] .life-history {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 64px), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - 64px), transparent);
+}
+
+/* v1.24 (NCC#433): scripts that join their letters. Letter-spacing splits
+   Arabic into isolated letters and breaks Devanagari's headline bar, so any
+   tracking (Tailwind tracking-*, .sec, theme labels, kit labels) is off in
+   Arabic and Hindi. !important on purpose: this corrects the script, and it
+   must win over every themed or component rule that sets tracking. */
+html:is(:lang(ar), :lang(hi)) *,
+html:is(:lang(ar), :lang(hi)) *::before,
+html:is(:lang(ar), :lang(hi)) *::after {
+  letter-spacing: 0 !important;
+}
+/* Caps labels: no caps (none of these scripts has them) and the text face
+   instead of Plex Mono, whose fallback draws these scripts poorly. Numeric
+   readouts keep mono for aligned digits. (Pass 2, Settings Components §5.) */
+html:is(:lang(ar), :lang(hi), :lang(zh)) :is(.sec, .chip-micro, .font-mono.uppercase, .kit-btn, .set-mono) {
+  text-transform: none;
+  font-family: inherit;
+}

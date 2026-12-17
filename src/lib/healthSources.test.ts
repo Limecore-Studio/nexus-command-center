@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { SAMSUNG_HEALTH, localDayKey, stepsByDay, type StepsRecordLike } from './stepSources';
+import { SAMSUNG_HEALTH, localDayKey, caloriesByDay, stepsByDay, type HealthRecordLike } from './healthSources';
 
 const PHONE = 'android'; // Health Connect's own phone-sensor count
 const FIT = 'com.google.android.apps.fitness';
 
 /** A record at local `day` `hour`:00 from `origin`. */
-const rec = (day: string, hour: number, count: number, origin?: string): StepsRecordLike => {
+const rec = (day: string, hour: number, count: number, origin?: string): HealthRecordLike => {
   const [y, m, d] = day.split('-').map(Number);
   return {
     startTime: new Date(y, m - 1, d, hour).toISOString(),
@@ -68,5 +68,38 @@ describe('stepsByDay (NCC#443): one source per day, never a sum', () => {
     ]);
     expect(out.get('2026-12-15')).toBe(2000);
     expect(out.size).toBe(1);
+  });
+});
+
+/** A calorie record (patched plugin shape) at local `day` `hour`:00. */
+const kcal = (day: string, hour: number, value: unknown, origin: string): HealthRecordLike => {
+  const [y, m, d] = day.split('-').map(Number);
+  return { startTime: new Date(y, m - 1, d, hour).toISOString(), kcal: value as number, metadata: { dataOrigin: origin } };
+};
+
+describe('caloriesByDay (NCC#443): the steps rule for calories', () => {
+  it('takes Samsung Health, never the sum of Samsung and the phone', () => {
+    const out = caloriesByDay([
+      kcal('2026-12-15', 8, 1200, SAMSUNG_HEALTH),
+      kcal('2026-12-15', 18, 900.5, SAMSUNG_HEALTH),
+      kcal('2026-12-15', 9, 1800, PHONE),
+    ]);
+    expect(out?.get('2026-12-15')).toBe(2100.5);
+  });
+
+  it('without Samsung Health, takes the single largest source', () => {
+    const out = caloriesByDay([kcal('2026-12-15', 8, 400, PHONE), kcal('2026-12-15', 9, 650, FIT)]);
+    expect(out?.get('2026-12-15')).toBe(650);
+  });
+
+  it('is null when any record has no numeric kcal (plugin patch missing)', () => {
+    const unpatched = 'ActiveCaloriesBurnedRecord(startTime=…)' as unknown as HealthRecordLike;
+    expect(caloriesByDay([kcal('2026-12-15', 8, 500, PHONE), unpatched])).toBeNull();
+    expect(caloriesByDay([kcal('2026-12-15', 8, 'NaN', PHONE)])).toBeNull();
+    expect(caloriesByDay([{ startTime: new Date().toISOString(), metadata: { dataOrigin: PHONE } }])).toBeNull();
+  });
+
+  it('no records is an empty day, not null', () => {
+    expect(caloriesByDay([])?.size).toBe(0);
   });
 });

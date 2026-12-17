@@ -1,0 +1,42 @@
+diff --git a/node_modules/@devmaxime/capacitor-health-connect/android/src/main/java/com/devmaxime/capacitor/health/connect/RecordConverter.kt b/node_modules/@devmaxime/capacitor-health-connect/android/src/main/java/com/devmaxime/capacitor/health/connect/RecordConverter.kt
+index 2953566..feed470 100644
+--- a/node_modules/@devmaxime/capacitor-health-connect/android/src/main/java/com/devmaxime/capacitor/health/connect/RecordConverter.kt
++++ b/node_modules/@devmaxime/capacitor-health-connect/android/src/main/java/com/devmaxime/capacitor/health/connect/RecordConverter.kt
+@@ -8,6 +8,8 @@ import androidx.health.connect.client.records.ExerciseSessionRecord
+ import androidx.health.connect.client.records.StepsRecord
+ import androidx.health.connect.client.records.SleepSessionRecord
+ import androidx.health.connect.client.records.RestingHeartRateRecord
++import androidx.health.connect.client.records.ActiveCaloriesBurnedRecord
++import androidx.health.connect.client.records.TotalCaloriesBurnedRecord
+ import androidx.health.connect.client.records.ExerciseSegment
+ import androidx.health.connect.client.records.ExerciseLap
+ import androidx.health.connect.client.records.ExerciseRoute
+@@ -96,6 +98,28 @@ fun convertRecordToJson(record: Record): Any {
+             obj.put("metadata", convertMetadataToJson(record.metadata))
+             obj
+         }
++        // Calorie records, so a reader can total them per source (dataOrigin)
++        // instead of the aggregate, which adds every source together.
++        is ActiveCaloriesBurnedRecord -> {
++            val obj = JSObject()
++            obj.put("startTime", record.startTime.toString())
++            obj.put("startZoneOffset", record.startZoneOffset?.toString() ?: "")
++            obj.put("endTime", record.endTime.toString())
++            obj.put("endZoneOffset", record.endZoneOffset?.toString() ?: "")
++            obj.put("kcal", record.energy.inKilocalories)
++            obj.put("metadata", convertMetadataToJson(record.metadata))
++            obj
++        }
++        is TotalCaloriesBurnedRecord -> {
++            val obj = JSObject()
++            obj.put("startTime", record.startTime.toString())
++            obj.put("startZoneOffset", record.startZoneOffset?.toString() ?: "")
++            obj.put("endTime", record.endTime.toString())
++            obj.put("endZoneOffset", record.endZoneOffset?.toString() ?: "")
++            obj.put("kcal", record.energy.inKilocalories)
++            obj.put("metadata", convertMetadataToJson(record.metadata))
++            obj
++        }
+         // Add additional custom conversions for other record types here if needed.
+         else -> record.toString()
+     }

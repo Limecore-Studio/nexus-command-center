@@ -2,7 +2,7 @@
 // Connect data layer (which Samsung Health writes to on Samsung phones).
 
 import { Capacitor } from '@capacitor/core';
-import { localDayKey, stepsByDay, type StepsRecordLike } from '../lib/stepSources';
+import { caloriesByDay, localDayKey, stepsByDay, type HealthRecordLike } from '../lib/healthSources';
 
 interface HealthCapability {
   available: boolean;
@@ -10,7 +10,9 @@ interface HealthCapability {
   needsInstall?: boolean;
 }
 
-type RecordType = 'Steps' | 'Weight' | 'ActivitySession' | 'SleepSession' | 'RestingHeartRate';
+type RecordType =
+  | 'Steps' | 'Weight' | 'ActivitySession' | 'SleepSession' | 'RestingHeartRate'
+  | 'ActiveCaloriesBurned' | 'TotalCaloriesBurned';
 type AggregateRecordType = 'Steps' | 'Distance' | 'TotalCaloriesBurned' | 'ActiveCaloriesBurned' | 'HeartRate';
 
 interface PermissionsResponse {
@@ -132,21 +134,26 @@ function startOfDay(d: Date): Date {
   return x;
 }
 
-/** NCC#443 — every Steps record in [start, end), all pages. Read record by
- *  record (not aggregateRecords) because the source is needed to avoid
- *  adding Samsung Health's count to the phone's own. */
-async function readStepRecords(mod: HealthConnectModule, start: Date, end: Date): Promise<StepsRecordLike[]> {
-  const records: StepsRecordLike[] = [];
+/** NCC#443 — every record of `type` in [start, end), all pages. Read record
+ *  by record (not aggregateRecords) because the source is needed to avoid
+ *  adding Samsung Health's figure to the phone's own. */
+async function readAllRecords(
+  mod: HealthConnectModule,
+  type: 'Steps' | 'ActiveCaloriesBurned' | 'TotalCaloriesBurned',
+  start: Date,
+  end: Date,
+): Promise<HealthRecordLike[]> {
+  const records: HealthRecordLike[] = [];
   let pageToken: string | undefined;
   for (let page = 0; page < 50; page++) {
     const result = await mod.HealthConnect.readRecords({
-      type: 'Steps',
+      type,
       start: start.toISOString(),
       end: end.toISOString(),
       pageSize: 1000,
       ...(pageToken ? { pageToken } : {}),
     });
-    records.push(...((result.records ?? []) as StepsRecordLike[]));
+    records.push(...((result.records ?? []) as HealthRecordLike[]));
     pageToken = result.nextPageToken || undefined;
     if (!pageToken) break;
   }
@@ -158,8 +165,29 @@ export async function readTodaySteps(): Promise<number | null> {
   if (!mod) return null;
   try {
     const start = startOfDay(new Date());
-    const records = await readStepRecords(mod, start, new Date());
+    const records = await readAllRecords(mod, 'Steps', start, new Date());
     return stepsByDay(records).get(localDayKey(start)) ?? 0;
+  } catch {
+    return null;
+  }
+}
+
+/** NCC#443 — today's kcal of one calorie type, one source (the steps rule).
+ *  Null, with a warning, when a record has no numeric `kcal`: the plugin
+ *  patch is missing, and the aggregate would add every source together. */
+export async function readTodayCalories(
+  type: 'ActiveCaloriesBurned' | 'TotalCaloriesBurned',
+): Promise<number | null> {
+  const mod = await loadPlugin();
+  if (!mod) return null;
+  try {
+    const start = startOfDay(new Date());
+    const byDay = caloriesByDay(await readAllRecords(mod, type, start, new Date()));
+    if (!byDay) {
+      console.warn(`[health] ${type} record without kcal: is the plugin patch applied?`);
+      return null;
+    }
+    return Math.round(byDay.get(localDayKey(start)) ?? 0);
   } catch {
     return null;
   }
@@ -176,7 +204,7 @@ export async function readWeeklySteps(): Promise<number[] | null> {
     monday.setDate(today.getDate() - (day - 1));
     const sunday = new Date(monday);
     sunday.setDate(monday.getDate() + 7);
-    const byDay = stepsByDay(await readStepRecords(mod, monday, sunday));
+    const byDay = stepsByDay(await readAllRecords(mod, 'Steps', monday, sunday));
     const buckets: number[] = [0, 0, 0, 0, 0, 0, 0];
     for (let i = 0; i < 7; i++) {
       const d = new Date(monday);

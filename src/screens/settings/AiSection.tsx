@@ -6,7 +6,8 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { maskKey } from '../../api/keys';
-import Glyph from '../../components/Glyph';
+import { X } from 'lucide-react';
+import { Group, Row } from './rows';
 import {
   clearAiKey,
   DEFAULT_AI_MODEL,
@@ -65,79 +66,78 @@ export default function AiSection({
   };
 
   return (
-    <div className="space-y-1">
-      <div className="py-2 flex items-center justify-between gap-2">
-        <div className="min-w-0">
-          <div className="text-sm">{t('ai.keyLabel')}</div>
-          <div className={`text-[0.625rem] ${key ? 'text-text-muted' : 'text-warning'}`}>
-            {key ? maskKey(key) : t('settings.notSet')}
+    // v1.24 (NCC#423): the switch leads the group; the key and the model
+    // follow. Consent has to be informed where it is given, so the terms sit
+    // under this group (its footnote) and not only in the policy.
+    <Group label={t('setx.grpAi')} foot={t('ai.terms')}>
+      {toggle(!key)}
+      {key === '' && <p className="set-msg">{t('ai.needKey')}</p>}
+      <Row
+        title={t('ai.keyLabel')}
+        sub={<span className={key ? 'set-mono' : undefined}>{key ? maskKey(key) : t('settings.notSet')}</span>}
+        info={{ title: t('ai.keyLabel'), body: t('ai.keyHelp') }}
+        trail={
+          <span className="set-btns">
+            <button type="button" className="kit-btn" onClick={() => setEditing((e) => !e)} aria-expanded={editing}>
+              {key ? t('common.edit') : t('settings.set')}
+            </button>
+            {key && (
+              <button
+                type="button"
+                className="kit-ic-btn"
+                aria-label={t('common.delete')}
+                title={t('common.delete')}
+                onClick={async () => {
+                  await clearAiKey();
+                  setKey('');
+                  setResult(null);
+                }}
+              >
+                <X size={18} aria-hidden="true" />
+              </button>
+            )}
+          </span>
+        }
+      />
+      {editing && (
+        <div className="set-pad">
+          <div className="flex gap-2">
+            <input
+              className="input set-input"
+              type="password"
+              autoComplete="off"
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              aria-label={t('ai.keyLabel')}
+            />
+            <button type="button" className="kit-btn kit-btn--primary" disabled={!draft.trim()} onClick={() => void saveKey()}>
+              {t('common.save')}
+            </button>
           </div>
         </div>
-        <div className="flex gap-1 flex-shrink-0">
-          <button className="chip-micro py-1 press-spring" onClick={() => setEditing((e) => !e)}>
-            {key ? t('common.edit') : t('settings.set')}
-          </button>
-          {key && (
-            <button
-              className="chip-micro py-1 active:text-danger active:border-danger"
-              aria-label={t('common.delete')}
-              onClick={async () => {
-                await clearAiKey();
-                setKey('');
-                setResult(null);
-              }}
-            >
-              <Glyph name="close" size={11} />
-            </button>
-          )}
-        </div>
-      </div>
-      {editing && (
-        <div className="flex gap-2 pb-2">
-          <input
-            className="input text-sm"
-            type="password"
-            autoComplete="off"
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            aria-label={t('ai.keyLabel')}
-          />
-          <button className="btn px-3 py-2 text-xs" disabled={!draft.trim()} onClick={() => void saveKey()}>
-            {t('common.save')}
-          </button>
-        </div>
       )}
-      <div className="text-[0.625rem] text-text-muted px-1 leading-relaxed">{t('ai.keyHelp')}</div>
-
-      <label className="block pt-2">
-        <span className="text-sm">{t('ai.model')}</span>
+      <label className="set-pad">
+        <span className="set-title">{t('ai.model')}</span>
         <input
-          className="input text-sm mt-1"
+          className="input set-input set-mono"
           value={model}
           onChange={(e) => setModel(e.target.value)}
           onBlur={() => void setAiModel(model)}
           spellCheck={false}
           autoCapitalize="off"
         />
-        <span className="block text-[0.625rem] text-text-muted mt-1">{t('ai.modelHint', { model: DEFAULT_AI_MODEL })}</span>
+        <span className="kit-helper">{t('ai.modelHint', { model: DEFAULT_AI_MODEL })}</span>
       </label>
-
-      <div className="flex items-center gap-2 py-2">
-        <button className="chip-micro py-1" disabled={!key || testing} onClick={() => void test()}>
+      <div className="set-actions">
+        <button type="button" className="kit-btn" disabled={!key || testing} onClick={() => void test()}>
           {testing ? t('ai.testing') : t('ai.test')}
         </button>
         {result && (
-          <span role="status" className={`text-[0.625rem] ${result === 'ok' ? 'text-success' : 'text-warning'}`}>
+          <span role="status" className={`self-center text-sm ${result === 'ok' ? 'text-success' : 'text-warning'}`}>
             {result === 'ok' ? t('ai.testOk') : t(`ai.err.${result}`)}
           </span>
         )}
       </div>
-
-      {toggle(!key)}
-      {key === '' && <div className="text-[0.625rem] text-text-muted px-1">{t('ai.needKey')}</div>}
-      {/* Consent has to be informed where it is given, so this sits on the
-          switch and not only in the policy. */}
-      <div className="text-[0.625rem] text-text-muted px-1 pb-1 leading-relaxed">{t('ai.terms')}</div>
-    </div>
+    </Group>
   );
 }

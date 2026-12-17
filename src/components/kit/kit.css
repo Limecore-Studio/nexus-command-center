@@ -211,8 +211,8 @@
 }
 .kit-chip:hover { background: var(--press); }
 .kit-chip:disabled { opacity: 0.38; cursor: default; }
-.kit-chip[aria-checked='true'] { background: rgb(var(--c-primary)); border-color: rgb(var(--c-primary)); color: rgb(var(--c-bg)); font-weight: 600; }
-.kit-chips--multi .kit-chip[aria-checked='true'] { background: var(--sel-bg); border-color: rgb(var(--c-text)); color: rgb(var(--c-text)); }
+.kit-chip[aria-checked='true'], .kit-chip[aria-selected='true'] { background: rgb(var(--c-primary)); border-color: rgb(var(--c-primary)); color: rgb(var(--c-bg)); font-weight: 600; }
+.kit-chips--multi .kit-chip[aria-checked='true'], .kit-chip[aria-selected='true'] { background: var(--sel-bg); border-color: rgb(var(--c-text)); color: rgb(var(--c-text)); }
 .kit-chips[aria-invalid='true'] .kit-chip { border-color: rgb(var(--c-danger-ink)); }
 .kit-seg { display: flex; border: 1px solid rgb(var(--c-field-border)); border-radius: 2px; overflow: hidden; }
 .kit-seg button {

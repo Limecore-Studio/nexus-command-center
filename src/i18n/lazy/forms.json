@@ -1,0 +1,192 @@
+{
+  "en": {
+    "frm": {
+      "enterAmount": "Enter an amount.",
+      "enterDescription": "Enter a description.",
+      "chooseAccount": "Choose an account.",
+      "enterTitle": "Enter a title.",
+      "category": "Category",
+      "account": "Account",
+      "dueDate": "Due date",
+      "dueTime": "Time",
+      "noCategory": "No category",
+      "priority": "Priority",
+      "taskTabs": "What to log",
+      "fromAccount": "From account",
+      "toAccount": "To account",
+      "date": "Date",
+      "notes": "Notes"
+    }
+  },
+  "fi": {
+    "frm": {
+      "enterAmount": "Anna summa.",
+      "enterDescription": "Anna kuvaus.",
+      "chooseAccount": "Valitse tili.",
+      "enterTitle": "Anna otsikko.",
+      "category": "Kategoria",
+      "account": "Tili",
+      "dueDate": "Eräpäivä",
+      "dueTime": "Aika",
+      "noCategory": "Ei kategoriaa",
+      "priority": "Prioriteetti",
+      "taskTabs": "Mitä kirjataan",
+      "fromAccount": "Tililtä",
+      "toAccount": "Tilille",
+      "date": "Päivä",
+      "notes": "Muistiinpanot"
+    }
+  },
+  "de": {
+    "frm": {
+      "enterAmount": "Gib einen Betrag ein.",
+      "enterDescription": "Gib eine Beschreibung ein.",
+      "chooseAccount": "Wähle ein Konto.",
+      "enterTitle": "Gib einen Titel ein.",
+      "category": "Kategorie",
+      "account": "Konto",
+      "dueDate": "Fällig am",
+      "dueTime": "Uhrzeit",
+      "noCategory": "Keine Kategorie",
+      "priority": "Priorität",
+      "taskTabs": "Was erfassen",
+      "fromAccount": "Von Konto",
+      "toAccount": "Auf Konto",
+      "date": "Datum",
+      "notes": "Notizen"
+    }
+  },
+  "es": {
+    "frm": {
+      "enterAmount": "Introduce un importe.",
+      "enterDescription": "Introduce una descripción.",
+      "chooseAccount": "Elige una cuenta.",
+      "enterTitle": "Introduce un título.",
+      "category": "Categoría",
+      "account": "Cuenta",
+      "dueDate": "Fecha límite",
+      "dueTime": "Hora",
+      "noCategory": "Sin categoría",
+      "priority": "Prioridad",
+      "taskTabs": "Qué registrar",
+      "fromAccount": "Cuenta de origen",
+      "toAccount": "Cuenta de destino",
+      "date": "Fecha",
+      "notes": "Notas"
+    }
+  },
+  "fr": {
+    "frm": {
+      "enterAmount": "Saisissez un montant.",
+      "enterDescription": "Saisissez une description.",
+      "chooseAccount": "Choisissez un compte.",
+      "enterTitle": "Saisissez un titre.",
+      "category": "Catégorie",
+      "account": "Compte",
+      "dueDate": "Échéance",
+      "dueTime": "Heure",
+      "noCategory": "Sans catégorie",
+      "priority": "Priorité",
+      "taskTabs": "Que saisir",
+      "fromAccount": "Compte source",
+      "toAccount": "Compte de destination",
+      "date": "Date",
+      "notes": "Notes"
+    }
+  },
+  "pt": {
+    "frm": {
+      "enterAmount": "Informe um valor.",
+      "enterDescription": "Informe uma descrição.",
+      "chooseAccount": "Escolha uma conta.",
+      "enterTitle": "Informe um título.",
+      "category": "Categoria",
+      "account": "Conta",
+      "dueDate": "Data de vencimento",
+      "dueTime": "Hora",
+      "noCategory": "Sem categoria",
+      "priority": "Prioridade",
+      "taskTabs": "O que registrar",
+      "fromAccount": "Conta de origem",
+      "toAccount": "Conta de destino",
+      "date": "Data",
+      "notes": "Notas"
+    }
+  },
+  "id": {
+    "frm": {
+      "enterAmount": "Masukkan jumlah.",
+      "enterDescription": "Masukkan deskripsi.",
+      "chooseAccount": "Pilih akun.",
+      "enterTitle": "Masukkan judul.",
+      "category": "Kategori",
+      "account": "Akun",
+      "dueDate": "Tenggat",
+      "dueTime": "Waktu",
+      "noCategory": "Tanpa kategori",
+      "priority": "Prioritas",
+      "taskTabs": "Yang dicatat",
+      "fromAccount": "Dari akun",
+      "toAccount": "Ke akun",
+      "date": "Tanggal",
+      "notes": "Catatan"
+    }
+  },
+  "hi": {
+    "frm": {
+      "enterAmount": "राशि दर्ज करें।",
+      "enterDescription": "विवरण दर्ज करें।",
+      "chooseAccount": "खाता चुनें।",
+      "enterTitle": "शीर्षक दर्ज करें।",
+      "category": "श्रेणी",
+      "account": "खाता",
+      "dueDate": "नियत तारीख",
+      "dueTime": "समय",
+      "noCategory": "कोई श्रेणी नहीं",
+      "priority": "प्राथमिकता",
+      "taskTabs": "क्या दर्ज करें",
+      "fromAccount": "किस खाते से",
+      "toAccount": "किस खाते में",
+      "date": "तारीख",
+      "notes": "नोट"
+    }
+  },
+  "zh": {
+    "frm": {
+      "enterAmount": "请输入金额。",
+      "enterDescription": "请输入描述。",
+      "chooseAccount": "请选择账户。",
+      "enterTitle": "请输入标题。",
+      "category": "类别",
+      "account": "账户",
+      "dueDate": "截止日期",
+      "dueTime": "时间",
+      "noCategory": "无类别",
+      "priority": "优先级",
+      "taskTabs": "记录内容",
+      "fromAccount": "转出账户",
+      "toAccount": "转入账户",
+      "date": "日期",
+      "notes": "备注"
+    }
+  },
+  "ar": {
+    "frm": {
+      "enterAmount": "أدخل مبلغًا.",
+      "enterDescription": "أدخل وصفًا.",
+      "chooseAccount": "اختر حسابًا.",
+      "enterTitle": "أدخل عنوانًا.",
+      "category": "الفئة",
+      "account": "الحساب",
+      "dueDate": "تاريخ الاستحقاق",
+      "dueTime": "الوقت",
+      "noCategory": "بلا فئة",
+      "priority": "الأولوية",
+      "taskTabs": "ما الذي تسجّله",
+      "fromAccount": "من حساب",
+      "toAccount": "إلى حساب",
+      "date": "التاريخ",
+      "notes": "ملاحظات"
+    }
+  }
+}

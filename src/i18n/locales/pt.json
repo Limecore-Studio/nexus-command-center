@@ -512,7 +512,10 @@
     "shareTitle": "Compartilhar \"{{title}}\"",
     "deleteConfirm": "Excluir \"{{title}}\"?",
     "markIncomplete": "Marcar como não concluída",
-    "completeTask": "Concluir tarefa"
+    "completeTask": "Concluir tarefa",
+    "emptyAll": "Nenhuma tarefa aberta. Tudo o que você adicionar, aqui ou pelo Registro rápido, aparece nesta lista.",
+    "emptyFilter": "Nada nesta visualização.",
+    "newTask": "Nova tarefa"
   },
   "addtask": {
     "editTitle": "Editar tarefa",
@@ -930,7 +933,11 @@
       "watchlist": "Lista de acompanhamento",
       "watchlistSub": "Ativos que você acompanha mas não possui",
       "insights": "Análises",
-      "insightsSub": "Sinais técnicos e fundamentalistas"
+      "insightsSub": "Sinais técnicos e fundamentalistas",
+      "deleteTx": "Excluir transação",
+      "noTxYet": "Ainda não há transações. Registre uma com + ou importe um CSV do banco.",
+      "logExpense": "Registrar despesa",
+      "showAllTx": "Mostrar todas ({{count}})"
     },
     "acctType": {
       "checking": "Conta corrente",
@@ -1600,7 +1607,8 @@
     "notePh": "Adicionar uma nota… (opcional)",
     "addNote": "+ Adicionar uma nota",
     "saveRating": "Guardar avaliação",
-    "updateRating": "Atualizar avaliação"
+    "updateRating": "Atualizar avaliação",
+    "log": "Registrar"
   },
   "notifIntro": {
     "title": "Mantenha-se a par",

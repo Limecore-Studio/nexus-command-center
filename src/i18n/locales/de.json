@@ -556,7 +556,10 @@
     "shareTitle": "\"{{title}}\" teilen",
     "deleteConfirm": "\"{{title}}\" löschen?",
     "markIncomplete": "Als unerledigt markieren",
-    "completeTask": "Aufgabe abschließen"
+    "completeTask": "Aufgabe abschließen",
+    "emptyAll": "Keine offenen Aufgaben. Alles, was du hier oder über Schnell erfassen hinzufügst, erscheint in dieser Liste.",
+    "emptyFilter": "In dieser Ansicht ist nichts.",
+    "newTask": "Neue Aufgabe"
   },
   "addtask": {
     "editTitle": "Aufgabe bearbeiten",
@@ -791,7 +794,11 @@
       "watchlist": "Beobachtungsliste",
       "watchlistSub": "Titel, die du verfolgst, aber nicht besitzt",
       "insights": "Einblicke",
-      "insightsSub": "Technische + fundamentale Signale"
+      "insightsSub": "Technische + fundamentale Signale",
+      "deleteTx": "Buchung löschen",
+      "noTxYet": "Noch keine Buchungen. Erfasse eine mit + oder importiere eine Bank-CSV.",
+      "logExpense": "Ausgabe erfassen",
+      "showAllTx": "Alle {{count}} anzeigen"
     },
     "acctType": {
       "checking": "Girokonto",
@@ -1580,7 +1587,8 @@
     "notePh": "Notiz hinzufügen… (optional)",
     "addNote": "+ Notiz hinzufügen",
     "saveRating": "Bewertung speichern",
-    "updateRating": "Bewertung aktualisieren"
+    "updateRating": "Bewertung aktualisieren",
+    "log": "Erfassen"
   },
   "notifIntro": {
     "title": "Auf dem Laufenden bleiben",

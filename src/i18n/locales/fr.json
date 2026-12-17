@@ -557,7 +557,10 @@
     "shareTitle": "Partager \"{{title}}\"",
     "deleteConfirm": "Supprimer \"{{title}}\" ?",
     "markIncomplete": "Marquer non terminée",
-    "completeTask": "Terminer la tâche"
+    "completeTask": "Terminer la tâche",
+    "emptyAll": "Aucune tâche ouverte. Tout ce que vous ajoutez, ici ou depuis la saisie rapide, apparaît dans cette liste.",
+    "emptyFilter": "Rien dans cette vue.",
+    "newTask": "Nouvelle tâche"
   },
   "addtask": {
     "editTitle": "Modifier la tâche",
@@ -793,7 +796,11 @@
       "watchlistSub": "Titres que vous suivez sans les détenir",
       "insights": "Analyses",
       "insightsSub": "Signaux techniques + fondamentaux",
-      "holdingsPositions_many": "{{count}} positions · appuyez pour gérer"
+      "holdingsPositions_many": "{{count}} positions · appuyez pour gérer",
+      "deleteTx": "Supprimer la transaction",
+      "noTxYet": "Aucune transaction pour l’instant. Ajoutez-en une avec + ou importez un CSV bancaire.",
+      "logExpense": "Saisir une dépense",
+      "showAllTx": "Tout afficher ({{count}})"
     },
     "acctType": {
       "checking": "Compte courant",
@@ -1600,7 +1607,8 @@
     "notePh": "Ajouter une note… (facultatif)",
     "addNote": "+ Ajouter une note",
     "saveRating": "Enregistrer la note",
-    "updateRating": "Mettre à jour la note"
+    "updateRating": "Mettre à jour la note",
+    "log": "Saisir"
   },
   "notifIntro": {
     "title": "Restez informé",

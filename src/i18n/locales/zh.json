@@ -555,7 +555,10 @@
     "shareTitle": "共享“{{title}}”",
     "deleteConfirm": "删除“{{title}}”？",
     "markIncomplete": "标记为未完成",
-    "completeTask": "完成任务"
+    "completeTask": "完成任务",
+    "emptyAll": "没有未完成的任务。你在这里或在快速记录中添加的内容都会显示在此列表中。",
+    "emptyFilter": "此视图中没有内容。",
+    "newTask": "新建任务"
   },
   "addtask": {
     "editTitle": "编辑任务",
@@ -790,7 +793,11 @@
       "watchlist": "关注列表",
       "watchlistSub": "你关注但未持有的代码",
       "insights": "洞察",
-      "insightsSub": "技术 + 基本面信号"
+      "insightsSub": "技术 + 基本面信号",
+      "deleteTx": "删除交易",
+      "noTxYet": "还没有交易。用 + 记录一笔，或导入银行 CSV。",
+      "logExpense": "记一笔支出",
+      "showAllTx": "显示全部 {{count}} 条"
     },
     "acctType": {
       "checking": "活期账户",
@@ -1566,7 +1573,8 @@
     "notePh": "添加备注…（可选）",
     "addNote": "+ 添加备注",
     "saveRating": "保存评分",
-    "updateRating": "更新评分"
+    "updateRating": "更新评分",
+    "log": "记录"
   },
   "notifIntro": {
     "title": "随时掌握动态",

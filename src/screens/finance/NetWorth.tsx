@@ -410,7 +410,7 @@ export default function NetWorth() {
                   aria-label={t('fin.nwt.currency')}
                   value={effectiveTrendCurrency}
                   onChange={(e) => setTrendCurrency(e.target.value)}
-                  className="text-[0.625rem] uppercase tracking-wider bg-surface2 border border-border rounded-sm px-1.5 py-0.5 text-text-muted focus:outline-none focus:border-primary"
+                  className="text-[0.625rem] uppercase tracking-wider bg-surface2 border border-field-border rounded-sm px-1.5 py-0.5 text-text-muted focus:outline-none focus:border-focus"
                 >
                   {currencyOptions(formatLocale()).map((c) => (
                     <option key={c.code} value={c.code}>

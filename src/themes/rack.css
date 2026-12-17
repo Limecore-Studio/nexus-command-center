@@ -63,6 +63,14 @@
   /* Advisory takes the dim needle rather than a new hue: same family as the
      signal, visibly dimmer, exactly the rule the free theme states. */
   --c-warning: 166 60 39;
+  /* v1.24 polish kit tokens. Focus is the silkscreen ink: the needle red read
+     as an error on every focused field (NCC#424). Rack's --c-danger (#8C2E33)
+     is 1.7:1 on the faceplate, so error text and borders use --c-danger-ink
+     (5.2:1). The field edge is 3:1 on the faceplate and on surface2. */
+  --c-focus: 217 212 199;       /* #D9D4C7 */
+  --c-danger-ink: 229 127 138;  /* #E57F8A */
+  --c-danger-fill: 184 67 78;   /* #B8434E — white text 5.3:1 */
+  --c-field-border: 122 125 129; /* #7A7D81 */
 
   /* The same palette for the hand-written rules in index.css that cannot go
      through a Tailwind class (ticks, grid rules, bars). */

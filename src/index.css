@@ -76,6 +76,19 @@
     --c-danger: 196 84 75;       /* #C4544B */
     --c-success: 78 154 107;     /* #4E9A6B */
     --c-warning: 185 138 60;     /* #B98A3C */
+    /* v1.24 polish kit tokens (design pass 2, Shared Patterns; same names in
+       StudyDesk and LimeLog). --c-focus is never the danger colour: a focused
+       field must not read as an error. --c-danger-ink is error TEXT and error
+       borders (5.4:1 on a panel); --c-danger keeps meters and fills.
+       --c-danger-fill carries white text at 4.6:1 (the design's #C4544B is
+       4.45). --c-field-border is 3:1 on both the panel and surface2 (WCAG
+       1.4.11); card hairlines stay --c-border. */
+    --c-focus: 232 163 61;       /* #E8A33D — the signal amber */
+    --c-danger-ink: 219 106 95;  /* #DB6A5F */
+    --c-danger-fill: 192 82 74;  /* #C0524A */
+    --c-field-border: 101 104 108; /* #65686C */
+    --sel-bg: rgb(var(--c-primary) / 0.12);
+    --press: rgb(var(--c-text) / 0.06);
 
     /* ─── v1.10 instrument palette ────────────────────────────────────────
      * The same seven values the Tailwind config exposes as utility classes,
@@ -239,6 +252,16 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+@layer base {
+  /* v1.24 polish kit (design pass 2, B states): a keyboard focus is a 2px
+     --c-focus ring in every theme, amber in Instrument and ink in Rack, never
+     the danger red. Pointer clicks show nothing (:focus-visible). */
+  :where(a, button, summary, [role='button'], [role='tab'], [role='switch'], [tabindex]:not([tabindex='-1'])):focus-visible {
+    outline: 2px solid rgb(var(--c-focus));
+    outline-offset: 2px;
   }
 }
 
@@ -502,7 +525,8 @@
   }
 
   .input {
-    @apply w-full bg-surface2 border border-border rounded-sm px-3 py-3 text-sm text-text placeholder:text-text-faint focus:outline-none focus:border-primary;
+    /* v1.24 (#424, kit tokens): 3:1 field edge; focus is --focus, never red. */
+    @apply w-full bg-surface2 border border-field-border rounded-sm px-3 py-3 text-sm text-text placeholder:text-text-faint focus:outline-none focus:border-focus;
   }
 
   .stat-box {

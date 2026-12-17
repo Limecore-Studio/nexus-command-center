@@ -1,0 +1,3 @@
+Asetukset uusittu.
+
+Asetukset on nyt luettelo ryhmistä, joilla kullakin on oma sivunsa. Lomakkeet ja Quick Log ovat selkeämpiä, ja Takaisin-painike sulkee ensin päällimmäisen ikkunan ja kysyy ennen kuin muutokset hylätään. Life näyttää leveällä näytöllä kaksi saraketta ja oman kortin tauoille. Askeleet ja kalorit tulevat nyt yhdestä lähteestä päivässä, joten Samsung Healthia ja puhelimen omaa laskuria ei lasketa yhteen. Päivitä kaikki laitteet ennen taukojen käyttöä.

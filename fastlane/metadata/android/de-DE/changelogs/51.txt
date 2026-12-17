@@ -1,0 +1,3 @@
+Einstellungen, neu gebaut.
+
+Die Einstellungen sind jetzt eine Liste von Gruppen mit je eigener Seite. Formulare und Quick Log sind aufgeräumter, und die Zurück-Taste schließt zuerst das oberste Fenster und fragt, bevor Änderungen verloren gehen. Life zeigt auf breiten Bildschirmen zwei Spalten und eine Karte für Pausen. Schritte und Kalorien kommen jetzt aus einer Quelle pro Tag, Samsung Health und der Zähler des Handys werden nicht mehr addiert. Aktualisiere alle Geräte, bevor du Pausen nutzt.

@@ -1,0 +1,3 @@
+Pengaturan, dibuat ulang.
+
+Pengaturan kini berupa daftar grup, masing-masing dengan halamannya sendiri. Formulir dan Quick Log lebih rapi, dan tombol Kembali menutup lembar teratas lebih dulu serta bertanya sebelum membuang perubahan. Life menampilkan dua kolom di layar lebar dan kartu untuk jeda. Langkah dan kalori kini berasal dari satu sumber per hari, jadi Samsung Health dan penghitung ponsel tidak lagi dijumlahkan. Perbarui semua perangkat sebelum memakai jeda.

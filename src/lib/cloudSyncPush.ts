@@ -9,7 +9,7 @@ import type { Transaction, BudgetCategory, PortfolioHolding, PortfolioLot, Manua
 import { isManuallyPriced } from '../types/finance';
 import type { CoursePushPayload, Grade } from '../types/studies';
 import type { Task, TaskPriority } from '../types/tasks';
-import type { Goal } from '../types/goals';
+import type { Goal, Roadmap } from '../types/goals';
 import type { Habit, HabitCompletion } from '../types/habits';
 import type { WorkQualityLog } from '../types/work';
 import type { BraindumpEntry } from '../types/braindump';
@@ -379,6 +379,11 @@ async function pushGoal(item: SyncQueueItem, ctx: PushContext): Promise<void> {
     completed: local.completed,
     completed_at: local.completedAt ?? null,
     updated_at: updatedAt,
+    // v2 (NCC#450): the roadmap columns only once this goal has had a roadmap
+    // set or cleared, so a goal that never used one still pushes to a server
+    // that has not had the roadmaps migration yet.
+    ...(local.roadmapId !== undefined ? { roadmap_id: local.roadmapId } : {}),
+    ...(local.position !== undefined ? { position: local.position } : {}),
     // v1.16 (limecore#27, registry P6): `deleted_at` only when the goal IS
     // deleted. Sending `deleted_at: null` for every live edit made each one an
     // explicit revival, so an edit from a device that had not yet seen a
@@ -412,6 +417,11 @@ async function pushTask(item: SyncQueueItem, ctx: PushContext): Promise<void> {
     due_date: local.dueDate ? dueLocalDate(local.dueDate) : null,
     due_at: local.dueDate ? dueAtForServer(local.dueDate) : null,
     updated_at: updatedAt,
+    // v2 (NCC#450, #129 / #130): the link and the tags only once a task has
+    // had them set or cleared (see Task.goalId), so every other task keeps
+    // pushing to a server that has not had the migration yet.
+    ...(local.goalId !== undefined ? { goal_id: local.goalId ? legacyIdToUuid(local.goalId) : null } : {}),
+    ...(local.tags !== undefined ? { tags: local.tags } : {}),
   };
   const { error } = await supabase.from('tasks').upsert(row);
   if (error) throw error;
@@ -848,6 +858,26 @@ async function pushRecurringRule(item: SyncQueueItem, ctx: PushContext): Promise
   if (error) throw error;
 }
 
+// v2 (NCC#450, #131) — a roadmap. Deletes are tombstones; the goals in it are
+// taken out of it by the store (they stay, as ordinary goals).
+async function pushRoadmap(item: SyncQueueItem, ctx: PushContext): Promise<void> {
+  if (item.operation === 'delete') {
+    await softDelete('roadmaps', item.entityId);
+    return;
+  }
+  const local: Roadmap = JSON.parse(item.payload);
+  const row = {
+    id: legacyIdToUuid(local.id),
+    user_id: ctx.userId,
+    title: local.title,
+    notes: local.notes ?? null,
+    created_at: local.createdAt,
+    updated_at: stampOf(item, local),
+  };
+  const { error } = await supabase.from('roadmaps').upsert(row);
+  if (error) throw error;
+}
+
 /**
  * v1.22 (NCC#247) — a rule's materialisation progress, and nothing else.
  * Materialising used to queue the whole rule stamped "now", so a device
@@ -925,6 +955,7 @@ export const pushHandlers: Record<SyncQueueItem['entityType'], (item: SyncQueueI
   habit_completion: pushHabitCompletion,
   work_quality_log: pushWorkQualityLog,
   recurring_rule: pushRecurringRule,
+  roadmap: pushRoadmap,
   recurring_rule_progress: pushRecurringRuleProgress,
   holding_aggregates: pushHoldingAggregates,
   // grade_import is a local-only snapshot concept — courses sync individually.

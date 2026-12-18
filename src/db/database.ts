@@ -3,7 +3,7 @@ import { Transaction, BudgetCategory, PortfolioHolding, PortfolioLot, ApiCacheEn
 import { Course, Grade, GradeImport, StudySession } from '../types/studies';
 import { WorkoutSession, WorkoutSet, BodyMetric } from '../types/fitness';
 import { Task } from '../types/tasks';
-import { Goal } from '../types/goals';
+import { Goal, Roadmap } from '../types/goals';
 import { Habit, HabitCompletion } from '../types/habits';
 import { WorkQualityLog } from '../types/work';
 import { BraindumpEntry } from '../types/braindump';
@@ -100,6 +100,8 @@ export interface SyncQueueItem {
     | 'braindump_entry'
     // v1.19 - NCC#202 recurring rules.
     | 'recurring_rule'
+    // v2 - NCC#450 roadmaps.
+    | 'roadmap'
     // v1.22 (NCC#247) - writes of derived columns only, never the whole row:
     // a rule's materialisation progress, and a holding's lot aggregates.
     | 'recurring_rule_progress'
@@ -198,6 +200,8 @@ class NexusDB extends Dexie {
   braindumpEntries!: Table<BraindumpEntry, string>;
   // v1.19 - NCC#202.
   recurringRules!: Table<RecurringRule, string>;
+  // v2 - NCC#450.
+  roadmaps!: Table<Roadmap, string>;
 
   // v15 — BUG-23 Stock Sales Tracking (v1.3.1). One row per realized sale.
   // FIFO cost basis computed at sale time; realized P&L is Σ realizedGainLoss.
@@ -893,6 +897,13 @@ class NexusDB extends Dexie {
     this.version(24).stores({
       recurringRules: 'id, kind, syncStatus',
     });
+
+    // v25 - v2, NCC#450 roadmaps. Additive: one new table, no upgrade hook.
+    // Tasks gain `goalId` / `tags` and goals gain `roadmapId` / `position`,
+    // all unindexed (a user's tasks are a scan, never a lookup by link).
+    this.version(25).stores({
+      roadmaps: 'id, syncStatus',
+    });
   }
 }
 
@@ -930,6 +941,7 @@ export async function clearAllLocalData(): Promise<void> {
       db.workQualityLogs,
       db.braindumpEntries,
       db.recurringRules,
+      db.roadmaps,
       db.syncQueue,
     ],
     async () => {
@@ -962,6 +974,7 @@ export async function clearAllLocalData(): Promise<void> {
         db.workQualityLogs.clear(),
         db.braindumpEntries.clear(),
         db.recurringRules.clear(),
+        db.roadmaps.clear(),
         db.syncQueue.clear(),
       ]);
     }

@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { PickerField } from '../../components/kit/Pickers';
+import '../../i18n/lazy/forms'; // frm.currency
 import { formatLocale, localDateKey } from '../../utils/formatters';
 import { currencyOptions } from '../../lib/currencies';
 import { useTranslation } from 'react-i18next';
@@ -22,6 +24,7 @@ import { numberInput } from '@/lib/numberInput';
 // editing the ticker shouldn't accidentally erase your purchase history.
 export default function ManageHoldings() {
   const { t } = useTranslation();
+  const currencyPickerOptions = currencyOptions(formatLocale()).map((c) => ({ value: c.code, label: c.label }));
   const navigate = useNavigate();
   const holdings = useFinanceStore((s) => s.holdings);
   const portfolioLots = useFinanceStore((s) => s.portfolioLots);
@@ -314,35 +317,33 @@ export default function ManageHoldings() {
             {assetType === 'bond' && (
               <div className="panel-2 p-2.5 space-y-2">
                 <div className="text-[0.625rem] uppercase tracking-wider text-text-muted">{t('bonds.terms')}</div>
-                <div className="flex gap-2">
+                <div className="flex items-end gap-2">
                   <label className="flex-1 min-w-0">
                     <span className="text-[0.625rem] text-text-muted block mb-0.5">{t('bonds.faceValue')}</span>
                     <input className="input w-full" inputMode="decimal" value={faceValue} onChange={(e) => setFaceValue(e.target.value)} />
                   </label>
-                  <label className="w-[96px]">
-                    <span className="text-[0.625rem] text-text-muted block mb-0.5">{t('bonds.currency')}</span>
-                    <select className="input w-full" value={bondCurrency}
-                      onChange={(e) => { setBondCurrency(e.target.value); setFirstCurrency(e.target.value); setManualCurrency(e.target.value); }}>
-                      {currencyOptions(formatLocale()).map((c) => (
-                        <option key={c.code} value={c.code}>{c.label}</option>
-                      ))}
-                    </select>
-                  </label>
+                  <div className="w-[160px]">
+                    <PickerField
+                      label={t('bonds.currency')}
+                      value={bondCurrency}
+                      onChange={(v) => { setBondCurrency(v); setFirstCurrency(v); setManualCurrency(v); }}
+                      options={currencyPickerOptions}
+                    />
+                  </div>
                 </div>
                 <div className="flex gap-2">
                   <label className="flex-1 min-w-0">
                     <span className="text-[0.625rem] text-text-muted block mb-0.5">{t('bonds.couponRate')}</span>
                     <input className="input w-full" inputMode="decimal" placeholder="0" value={couponRate} onChange={(e) => setCouponRate(e.target.value)} />
                   </label>
-                  <label className="flex-1 min-w-0">
-                    <span className="text-[0.625rem] text-text-muted block mb-0.5">{t('bonds.frequency')}</span>
-                    <select className="input w-full" value={couponFreq}
-                      onChange={(e) => setCouponFreq(Number(e.target.value) as BondTerms['couponFrequency'])}>
-                      {([1, 2, 4] as const).map((n) => (
-                        <option key={n} value={n}>{t(`bonds.freq_${n}`)}</option>
-                      ))}
-                    </select>
-                  </label>
+                  <div className="flex-1 min-w-0">
+                    <PickerField
+                      label={t('bonds.frequency')}
+                      value={String(couponFreq)}
+                      onChange={(v) => setCouponFreq(Number(v) as BondTerms['couponFrequency'])}
+                      options={([1, 2, 4] as const).map((n) => ({ value: String(n), label: t(`bonds.freq_${n}`) }))}
+                    />
+                  </div>
                 </div>
                 <div className="flex gap-2">
                   <label className="flex-1 min-w-0">
@@ -361,15 +362,13 @@ export default function ManageHoldings() {
                 custom holding; for a bond it replaces the book value. */}
             {isManuallyPriced(assetType) && (
               <div className="space-y-1">
-                <div className="flex gap-2">
+                <div className="flex items-end gap-2">
                   <input className="input flex-1 min-w-0" inputMode="decimal" value={manualPrice}
                     placeholder={assetType === 'bond' ? t('bonds.marketPriceOptional') : t('bonds.pricePerUnit')}
                     onChange={(e) => setManualPrice(e.target.value)} />
-                  <select className="input max-w-[88px]" value={manualCurrency} onChange={(e) => setManualCurrency(e.target.value)}>
-                    {currencyOptions(formatLocale()).map((c) => (
-                      <option key={c.code} value={c.code}>{c.label}</option>
-                    ))}
-                  </select>
+                  <div className="w-[140px] flex-shrink-0">
+                    <PickerField label={t('frm.currency')} value={manualCurrency} onChange={setManualCurrency} options={currencyPickerOptions} />
+                  </div>
                 </div>
                 {assetType === 'bond' && manualPrice.trim() !== '' && (
                   <button type="button" className="text-[0.6875rem] text-text-muted active:text-text" onClick={() => setManualPrice('')}>
@@ -383,7 +382,7 @@ export default function ManageHoldings() {
                 <div className="text-[0.625rem] uppercase tracking-wider text-text-muted mt-1">
                   {t('fin.mh.firstPurchase')}
                 </div>
-                <div className="flex gap-2">
+                <div className="flex items-end gap-2">
                   <input
                     className="input flex-1"
                     placeholder={t('fin.mh.quantity')}
@@ -398,15 +397,9 @@ export default function ManageHoldings() {
                     value={firstPrice}
                     onChange={(e) => setFirstPrice(e.target.value)}
                   />
-                  <select
-                    className="input max-w-[88px]"
-                    value={firstCurrency}
-                    onChange={(e) => setFirstCurrency(e.target.value)}
-                  >
-                    {currencyOptions(formatLocale()).map((c) => (
-                      <option key={c.code} value={c.code}>{c.label}</option>
-                    ))}
-                  </select>
+                  <div className="w-[140px] flex-shrink-0">
+                    <PickerField label={t('frm.currency')} value={firstCurrency} onChange={setFirstCurrency} options={currencyPickerOptions} />
+                  </div>
                 </div>
                 <input
                   className="input"

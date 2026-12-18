@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { PickerField } from '../../components/kit/Pickers';
 import { useTranslation } from 'react-i18next';
 import AppHeader from '../../components/AppHeader';
 import RowActions from '../../components/RowActions';
@@ -168,19 +169,15 @@ export default function ManageBudgets() {
                 budget module to net worth so the user doesn't have to
                 hand-update bank balances after every transaction. */}
             <div>
-              <div className="sec mb-1">{t('fin.budg.linkedAccount')}</div>
-              <select
-                className="input w-full"
+              <PickerField
+                label={t('fin.budg.linkedAccount')}
                 value={linkedAssetId}
-                onChange={(e) => setLinkedAssetId(e.target.value)}
-              >
-                <option value="">{t('fin.budg.none')}</option>
-                {manualAssets.map((a) => (
-                  <option key={a.id} value={a.id}>
-                    {a.name} ({a.currency})
-                  </option>
-                ))}
-              </select>
+                onChange={setLinkedAssetId}
+                options={[
+                  { value: '', label: t('fin.budg.none') },
+                  ...manualAssets.map((a) => ({ value: a.id, label: `${a.name} (${a.currency})` })),
+                ]}
+              />
               <div className="text-[0.625rem] text-text-muted mt-1">
                 {linkedAssetId
                   ? t('fin.budg.linkedOn')

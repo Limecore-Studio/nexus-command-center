@@ -5,6 +5,8 @@
 // aggregates in sync via recomputeHoldingAggregates() on every CRUD call.
 
 import { useMemo, useState } from 'react';
+import { PickerField } from '../../components/kit/Pickers';
+import '../../i18n/lazy/forms'; // frm.currency
 import { currencyOptions } from '../../lib/currencies';
 import { formatLocale, localDateKey } from '../../utils/formatters';
 import { useTranslation } from 'react-i18next';
@@ -28,6 +30,7 @@ function formatNumber(n: number, max = 4): string {
 
 export default function ManageLots() {
   const { t } = useTranslation();
+  const currencyPickerOptions = currencyOptions(formatLocale()).map((c) => ({ value: c.code, label: c.label }));
   const { id: holdingId } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const holding = useFinanceStore((s) => s.holdings.find((h) => h.id === holdingId));
@@ -323,7 +326,7 @@ export default function ManageLots() {
             <div className="font-heading font-semibold text-sm">
               {editingId ? t('fin.ml.editPurchase') : t('fin.ml.newPurchase')}
             </div>
-            <div className="flex gap-2">
+            <div className="flex items-end gap-2">
               <input
                 className="input flex-1"
                 placeholder={t('fin.ml.quantity')}
@@ -339,15 +342,9 @@ export default function ManageLots() {
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
               />
-              <select
-                className="input max-w-[88px]"
-                value={currency}
-                onChange={(e) => setCurrency(e.target.value)}
-              >
-                {currencyOptions(formatLocale()).map((c) => (
-                  <option key={c.code} value={c.code}>{c.label}</option>
-                ))}
-              </select>
+              <div className="w-[140px] flex-shrink-0">
+                <PickerField label={t('frm.currency')} value={currency} onChange={setCurrency} options={currencyPickerOptions} />
+              </div>
             </div>
             <input
               className="input"
@@ -382,7 +379,7 @@ export default function ManageLots() {
             <div className="text-[0.625rem] text-text-muted">
               {t('fin.ml.unitsAvailable', { units: formatNumber(remainingShares) })}
             </div>
-            <div className="flex gap-2">
+            <div className="flex items-end gap-2">
               <input
                 className="input flex-1"
                 placeholder={t('fin.ml.sharesToSell')}
@@ -398,15 +395,9 @@ export default function ManageLots() {
                 value={sellPrice}
                 onChange={(e) => setSellPrice(e.target.value)}
               />
-              <select
-                className="input max-w-[88px]"
-                value={sellCurrency}
-                onChange={(e) => setSellCurrency(e.target.value)}
-              >
-                {currencyOptions(formatLocale()).map((c) => (
-                  <option key={c.code} value={c.code}>{c.label}</option>
-                ))}
-              </select>
+              <div className="w-[140px] flex-shrink-0">
+                <PickerField label={t('frm.currency')} value={sellCurrency} onChange={setSellCurrency} options={currencyPickerOptions} />
+              </div>
             </div>
             <input
               className="input"

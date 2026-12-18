@@ -7,6 +7,8 @@
 // deposit to cover. Self-contained: reads + writes the finance store directly.
 
 import { useMemo, useState } from 'react';
+import { PickerField } from './kit/Pickers';
+import '../i18n/lazy/forms'; // frm.account
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import '../i18n/lazy/portfolio'; // fin.pfCash.* (NCC#355, loaded with this card)
@@ -118,7 +120,7 @@ export default function PortfolioCashCard() {
           <div className="text-[0.6875rem] uppercase tracking-wider text-text-muted">
             {mode === 'deposit' ? t('fin.pfCash.depositHead') : t('fin.pfCash.withdrawHead')}
           </div>
-          <div className="flex gap-2">
+          <div className="flex items-end gap-2">
             <input
               className="input flex-1"
               placeholder={t('fin.pfCash.amount', { currency: baseCurrency })}
@@ -127,16 +129,18 @@ export default function PortfolioCashCard() {
               onChange={(e) => setAmount(e.target.value)}
               autoFocus
             />
-            <select
-              className="input flex-1"
-              value={accountId}
-              onChange={(e) => setAccountId(e.target.value)}
-            >
-              {liquidAccounts.length === 0 && <option value="">{t('fin.pfCash.noAccount')}</option>}
-              {liquidAccounts.map((a) => (
-                <option key={a.id} value={a.id}>{a.name}</option>
-              ))}
-            </select>
+            <div className="flex-1 min-w-0">
+              <PickerField
+                label={t('frm.account')}
+                value={accountId}
+                onChange={setAccountId}
+                options={
+                  liquidAccounts.length === 0
+                    ? [{ value: '', label: t('fin.pfCash.noAccount') }]
+                    : liquidAccounts.map((a) => ({ value: a.id, label: a.name }))
+                }
+              />
+            </div>
           </div>
           {error && <div className="text-[0.6875rem] text-danger">{error}</div>}
           <div className="flex gap-2">

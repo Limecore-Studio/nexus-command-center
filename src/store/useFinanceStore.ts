@@ -30,6 +30,7 @@ import { useSettingsStore } from './useSettingsStore';
 import { useSessionStore } from './useSessionStore';
 import i18n from '../i18n';
 import { checkBudgetThresholds } from '../lib/budgetAlerts';
+import { isPortfolioTransfer } from '../lib/portfolioCash';
 // v1.2 follow-up — CTO Account refactor. The BUG-6 budgetAssetBridge helper
 // is no longer wired (and the file removed): in the Account model every
 // transaction already carries `accountId`, and `computeAccountBalance`
@@ -103,6 +104,9 @@ interface FinanceStore {
     patch: Partial<Omit<Transaction, 'id' | 'createdAt'>>
   ) => Promise<void>;
   deleteTransaction: (id: string) => Promise<void>;
+  /** v2 (NCC#286): delete a portfolio deposit/withdrawal cash entry together
+   *  with the transfer on the account that it belongs to. */
+  deletePortfolioMove: (cashEntryId: string) => Promise<void>;
   /** v1.9 Item 14b #4 — CSV import. Returns the number written. */
   addTransactionsBulk: (
     rows: Omit<Transaction, 'id' | 'createdAt' | 'syncStatus'>[]
@@ -285,15 +289,26 @@ export const useFinanceStore = create<FinanceStore>((set, get) => ({
     // Budget alert hook — fire-and-forget. Recomputes spend% per category
     // and notifies on any newly-crossed 80%/100% threshold. The helper is
     // idempotent so re-running on every txn is fine.
-    void checkBudgetThresholds(get().transactions, get().budgetCategories);
+    void checkBudgetThresholds(get().transactions, get().budgetCategories, get().fxRates);
   },
 
   async updateTransaction(id, patch) {
     const existing = await db.transactions.get(id);
     if (!existing) return;
+    // v2 (NCC#286): a move to or from the portfolio is a transfer with one
+    // side plus a cash entry of the same size. Changing its amount, type or
+    // accounts here would leave the two out of step (money made or lost), so
+    // only what does not touch the money can change.
+    const safePatch = { ...patch };
+    if (isPortfolioTransfer(existing)) {
+      delete safePatch.amount;
+      delete safePatch.type;
+      delete safePatch.accountId;
+      delete safePatch.destinationAccountId;
+    }
     const updated: Transaction = {
       ...existing,
-      ...patch,
+      ...safePatch,
       id,
       syncStatus: 'pending',
     };
@@ -306,10 +321,13 @@ export const useFinanceStore = create<FinanceStore>((set, get) => ({
     // derived from the transaction set, so changing accountId (or any
     // other field) is automatically reflected in every account's
     // computeAccountBalance the next time a selector reads it.
-    void checkBudgetThresholds(get().transactions, get().budgetCategories);
+    void checkBudgetThresholds(get().transactions, get().budgetCategories, get().fxRates);
   },
 
   async deleteTransaction(id) {
+    // v2 (NCC#286): a portfolio move's cash entry goes with its transfer, or
+    // the account gets its money back while portfolio cash keeps it.
+    await removeCashEntriesFor(set, get, id);
     await db.transactions.delete(id);
     await enqueue('transaction', id, 'delete', { id });
     set({ transactions: get().transactions.filter((t) => t.id !== id) });
@@ -318,7 +336,17 @@ export const useFinanceStore = create<FinanceStore>((set, get) => ({
     // derived balance recomputes without its contribution.
     // Delete can drop spend below 80% → wipe the tracker so future re-cross
     // fires again. checkBudgetThresholds handles that bookkeeping itself.
-    void checkBudgetThresholds(get().transactions, get().budgetCategories);
+    void checkBudgetThresholds(get().transactions, get().budgetCategories, get().fxRates);
+  },
+
+  async deletePortfolioMove(cashEntryId) {
+    const entry = get().portfolioCashEntries.find((e) => e.id === cashEntryId);
+    if (!entry) return;
+    const tx = entry.relatedId && !entry.accountId ? get().transactions.find((t) => t.id === entry.relatedId) : undefined;
+    // deleteTransaction removes the cash entry too. Without a linked transfer
+    // (an older, account-based move) only the entry is removed.
+    if (tx) await get().deleteTransaction(tx.id);
+    else await removeCashEntriesFor(set, get, cashEntryId, 'id');
   },
 
   // v1.9 Item 14b #4 — CSV import writes hundreds of rows at once. Looping
@@ -347,7 +375,7 @@ export const useFinanceStore = create<FinanceStore>((set, get) => ({
       a.date === b.date ? b.createdAt.localeCompare(a.createdAt) : b.date.localeCompare(a.date),
     );
     set({ transactions: merged });
-    void checkBudgetThresholds(merged, get().budgetCategories);
+    void checkBudgetThresholds(merged, get().budgetCategories, get().fxRates);
     return txs.length;
   },
 
@@ -372,7 +400,7 @@ export const useFinanceStore = create<FinanceStore>((set, get) => ({
       budgetCategories: get().budgetCategories.map((c) => (c.id === id ? updated : c)),
     });
     // Lowering a monthlyLimit can push current spend over a threshold — re-check.
-    void checkBudgetThresholds(get().transactions, get().budgetCategories);
+    void checkBudgetThresholds(get().transactions, get().budgetCategories, get().fxRates);
   },
 
   async deleteBudgetCategory(id) {
@@ -1082,15 +1110,16 @@ async function removeCashEntriesFor(
   setState: (partial: Partial<FinanceStore>) => void,
   getState: () => FinanceStore,
   relatedId: string,
+  by: 'relatedId' | 'id' = 'relatedId',
 ): Promise<void> {
-  const toRemove = getState().portfolioCashEntries.filter((e) => e.relatedId === relatedId);
+  const toRemove = getState().portfolioCashEntries.filter((e) => e[by] === relatedId);
   if (toRemove.length === 0) return;
   for (const e of toRemove) {
     await db.portfolioCashEntries.delete(e.id);
     await enqueue('portfolio_cash_entry', e.id, 'delete', { id: e.id });
   }
   setState({
-    portfolioCashEntries: getState().portfolioCashEntries.filter((e) => e.relatedId !== relatedId),
+    portfolioCashEntries: getState().portfolioCashEntries.filter((e) => e[by] !== relatedId),
   });
 }
 

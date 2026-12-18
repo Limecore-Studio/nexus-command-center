@@ -4,6 +4,7 @@ import AppHeader from '../../components/AppHeader';
 import RowActions from '../../components/RowActions';
 import ShareModal from '../../components/ShareModal';
 import { useFinanceStore } from '../../store/useFinanceStore';
+import { limitInBase } from '../../lib/budgetLimit';
 import { useSessionStore } from '../../store/useSessionStore';
 import { useSettingsStore } from '../../store/useSettingsStore';
 import { currencySymbol, formatMoney } from '../../lib/currencies';
@@ -29,6 +30,7 @@ export default function ManageBudgets() {
   const { t } = useTranslation();
   const baseCurrency = useSettingsStore((s) => s.baseCurrency);
   const categories = useFinanceStore((s) => s.budgetCategories);
+  const fxRates = useFinanceStore((s) => s.fxRates);
   const addCategory = useFinanceStore((s) => s.addBudgetCategory);
   const updateCategory = useFinanceStore((s) => s.updateBudgetCategory);
   const deleteCategory = useFinanceStore((s) => s.deleteBudgetCategory);
@@ -233,7 +235,7 @@ export default function ManageBudgets() {
                       </span>
                     )}
                   </div>
-                  <div className="text-[0.625rem] text-text-muted">{t('fin.budg.perMonth', { amount: formatMoney(c.monthlyLimit, baseCurrency, { locale: formatLocale() }) })}</div>
+                  <div className="text-[0.625rem] text-text-muted">{t('fin.budg.perMonth', { amount: formatMoney(limitInBase(c, baseCurrency, fxRates, currentUserId), baseCurrency, { locale: formatLocale() }) })}</div>
                 </div>
                 <RowActions
                   onShare={SHARING_ENABLED && !sharedFromOther ? () => setSharing(c) : undefined}

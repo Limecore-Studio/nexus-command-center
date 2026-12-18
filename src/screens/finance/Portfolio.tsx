@@ -12,7 +12,7 @@ import { useShellTier } from '../../lib/useShell';
 import EarningsStrip from '../../components/EarningsStrip';
 import DividendTracker from '../../components/DividendTracker';
 import { isHoldingClosed } from '../../lib/positionStatus';
-import { portfolioCashBalance } from '../../lib/portfolioCash';
+import { allocationBase, portfolioCashBalance } from '../../lib/portfolioCash';
 import MacroStrip from '../../components/MacroStrip';
 import InsightsCard from '../../components/InsightsCard';
 import RatingPill from '../../components/RatingPill';
@@ -330,9 +330,12 @@ export default function Portfolio() {
     // Headline value includes cash; day-change % stays scoped to invested
     // positions (cash doesn't move day to day) so the percentage isn't diluted.
     const total = positionsValue + cash;
+    // v2 (NCC#211): weights are shares of what is held, so negative cash (a
+    // purchase not yet covered by a deposit) is left out of the denominator.
+    const allocBase = allocationBase(positionsValue, cash);
     const dayPct = positionsValue - dayChange > 0 ? (dayChange / (positionsValue - dayChange)) * 100 : 0;
     const plPct = cost > 0 ? (pl / cost) * 100 : null;
-    return { total, positionsValue, cash, dayChange, dayPct, cost, pl, plPct, missingFx, hasCost };
+    return { total, allocBase, positionsValue, cash, dayChange, dayPct, cost, pl, plPct, missingFx, hasCost };
   }, [positions, cash]);
 
   // Allocation slices for the donut. Three views; same shape so the donut
@@ -580,7 +583,7 @@ export default function Portfolio() {
                 dayPct: p.dayChangePct,
                 onClick: () => setDetailHolding(p.holding),
               }))}
-            total={totals.total}
+            total={totals.allocBase}
             positionsValue={totals.positionsValue}
             baseCurrency={baseCurrency}
             fmt={fmt}
@@ -617,7 +620,7 @@ export default function Portfolio() {
               />
               <div className="flex-1 min-w-0 space-y-1.5">
                 {allocationSlices.map((s, i) => {
-                  const pct = totals.total > 0 ? (s.value / totals.total) * 100 : 0;
+                  const pct = totals.allocBase > 0 ? (s.value / totals.allocBase) * 100 : 0;
                   return (
                     <div key={s.label} className="flex items-center gap-2 text-xs">
                       <span
@@ -664,7 +667,7 @@ export default function Portfolio() {
         {isDesktop ? (
           <HoldingsTable
             rows={positions}
-            totalBase={totals.total}
+            totalBase={totals.allocBase}
             baseCurrency={baseCurrency}
             onSelect={setDetailHolding}
           />
@@ -689,7 +692,7 @@ export default function Portfolio() {
               position={p}
               sparkline={sparklines[p.sparkKey]}
               baseCurrency={baseCurrency}
-              weightPct={totals.total > 0 && p.valueBase != null ? (p.valueBase / totals.total) * 100 : null}
+              weightPct={totals.allocBase > 0 && p.valueBase != null ? (p.valueBase / totals.allocBase) * 100 : null}
               onTap={() => setDetailHolding(p.holding)}
             />
           ))}
@@ -714,7 +717,7 @@ export default function Portfolio() {
               position={p}
               sparkline={sparklines[p.sparkKey]}
               baseCurrency={baseCurrency}
-              weightPct={totals.total > 0 && p.valueBase != null ? (p.valueBase / totals.total) * 100 : null}
+              weightPct={totals.allocBase > 0 && p.valueBase != null ? (p.valueBase / totals.allocBase) * 100 : null}
               onTap={() => setDetailHolding(p.holding)}
             />
           ))}
@@ -735,7 +738,7 @@ export default function Portfolio() {
                 position={p}
                 sparkline={undefined}
                 baseCurrency={baseCurrency}
-                weightPct={totals.total > 0 && p.valueBase != null ? (p.valueBase / totals.total) * 100 : null}
+                weightPct={totals.allocBase > 0 && p.valueBase != null ? (p.valueBase / totals.allocBase) * 100 : null}
                 onTap={() => navigate(`/finance/portfolio/lots/${p.holding.id}`)}
               />
             ))}

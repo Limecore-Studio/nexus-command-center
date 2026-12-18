@@ -371,6 +371,10 @@ export async function pullAll(_userId: string, only?: ReadonlySet<string>): Prom
         date: r.date,
         type: (isTransfer ? 'transfer' : r.type) as Transaction['type'],
         recurringRuleId: r.recurring_rule_id ?? undefined,
+        // v2 (NCC#222)
+        ...(r.original_currency != null && r.original_amount != null
+          ? { originalAmount: Number(r.original_amount), originalCurrency: r.original_currency as string }
+          : {}),
         syncStatus: 'synced',
         createdAt: r.created_at,
       };
@@ -393,6 +397,7 @@ export async function pullAll(_userId: string, only?: ReadonlySet<string>): Prom
       id: r.id,
       name: r.name,
       monthlyLimit: Number(r.monthly_limit ?? 0),
+      currency: r.currency ?? undefined,
       icon: r.color ?? undefined,
       createdAt: r.created_at,
       ownerId: r.user_id,

@@ -21,6 +21,7 @@ const ComputerAppsNote = lazy(() => import('../components/ComputerAppsNote'));
 import ListRow from '../components/ListRow';
 import ProgressBar from '../components/ProgressBar';
 import { useFinanceStore } from '../store/useFinanceStore';
+import { limitInBase } from '../lib/budgetLimit';
 import { useStudiesStore } from '../store/useStudiesStore';
 import { liveGpa } from '../utils/gpa';
 import { gpaSuffix as scaleSuffix, meterValue } from '../lib/gradeScale';
@@ -50,6 +51,7 @@ export default function Dashboard() {
   const [postedDismissed, setPostedDismissed] = useState(false);
   const posted = useMemo(() => (postedDismissed ? [] : postedToday(transactions)), [transactions, postedDismissed]);
   const budgetCategories = useFinanceStore((s) => s.budgetCategories);
+  const fxRates = useFinanceStore((s) => s.fxRates);
   const stockQuotes = useFinanceStore((s) => s.stockQuotes);
 
   const studies = useStudiesStore((s) => s.currentImport);
@@ -94,8 +96,8 @@ export default function Dashboard() {
   }, [transactions]);
 
   const monthBudget = useMemo(
-    () => budgetCategories.reduce((s, c) => s + c.monthlyLimit, 0),
-    [budgetCategories]
+    () => budgetCategories.reduce((s, c) => s + limitInBase(c, baseCurrency, fxRates, user?.id), 0),
+    [budgetCategories, baseCurrency, fxRates, user?.id]
   );
   const budgetPct = monthBudget > 0 ? Math.round((monthExpenses / monthBudget) * 100) : 0;
   // v1.15 (Item 13) — Rack adds two things the free theme never renders.

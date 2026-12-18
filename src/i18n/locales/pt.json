@@ -462,8 +462,6 @@
       "instrument": "Instrumento",
       "rack": "Rack"
     },
-    "themeLockedAria": "{{name}} — tema de apoiador, bloqueado",
-    "themeSupporterNote": "Rack é um tema de apoiador. Ele é liberado quando você apoia o desenvolvimento no Ko-fi, logo abaixo.",
     "fdroidCheck": "Procurar atualizações no F-Droid",
     "fdroidCheckNote": "Uma vez por dia, o Nexus Command Center pergunta ao f-droid.org qual é a versão mais recente. Nada sobre você é enviado. Desativado, o pedido deixa de ser feito.",
     "signOutUnsynced_one": "{{count}} alteração ainda não foi sincronizada. “Manter dados locais” a guarda neste dispositivo e a envia na próxima vez que você entrar aqui; apagar a exclui. Até lá, se os dados deste dispositivo forem apagados, as alterações não sincronizadas serão perdidas.",

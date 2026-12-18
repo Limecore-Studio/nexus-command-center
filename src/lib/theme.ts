@@ -1,6 +1,7 @@
-// Theme selection — "instrument" (the free v1.10 default) plus "rack".
+// Theme selection — "instrument" (the v1.10 default) plus "rack". Both are free
+// for everyone (v2, NCC#452): there is no entitlement and nothing is locked.
 //
-// The free theme is defined on bare `:root` and is never edited. Rack is an
+// The default theme is defined on bare `:root` and is never edited. Rack is an
 // additive `[data-theme="rack"]` scope over the same custom-property names,
 // so removing the attribute returns the app to v1.10 exactly. That is the
 // regression gate the handoff asks for, and it is why `applyTheme('instrument')`
@@ -11,25 +12,16 @@
 // of the instrument theme), and this module owns every change after that.
 
 import { useSyncExternalStore } from 'react';
-import { isEntitled } from './entitlement';
 
 export const FREE_THEME = 'instrument' as const;
-export const PAID_THEMES = ['rack'] as const;
-export type ThemeId = typeof FREE_THEME | (typeof PAID_THEMES)[number];
-export const THEMES: ThemeId[] = [FREE_THEME, ...PAID_THEMES];
+export const EXTRA_THEMES = ['rack'] as const;
+export type ThemeId = typeof FREE_THEME | (typeof EXTRA_THEMES)[number];
+export const THEMES: ThemeId[] = [FREE_THEME, ...EXTRA_THEMES];
 
 /** Shared with the pre-paint pass in public/theme-boot.js — two readers of one value. */
 export const THEME_KEY = 'nexus.theme';
 
-export function isPaidTheme(theme: ThemeId): boolean {
-  return (PAID_THEMES as readonly string[]).includes(theme);
-}
-
-/**
- * What the user last chose, regardless of whether they may currently use it.
- * Kept separate from `activeTheme()` so a lapsed supporter who renews gets
- * their theme back rather than having silently been reset.
- */
+/** What the user last chose. An unknown or missing value is the default theme. */
 export function preferredTheme(): ThemeId {
   try {
     const v = localStorage.getItem(THEME_KEY) as ThemeId | null;
@@ -39,11 +31,9 @@ export function preferredTheme(): ThemeId {
   }
 }
 
-/** What should actually render. A paid theme with no entitlement falls back
- *  to the free one silently — never to a half-applied theme. */
+/** What should actually render: the saved choice, which is always allowed. */
 export function activeTheme(): ThemeId {
-  const pref = preferredTheme();
-  return isPaidTheme(pref) && !isEntitled() ? FREE_THEME : pref;
+  return preferredTheme();
 }
 
 /** v1.15 — fired on window after every apply. */
@@ -84,7 +74,21 @@ export function setPreferredTheme(theme: ThemeId): ThemeId {
   return applyTheme(activeTheme());
 }
 
-/** Re-resolve after anything that can change entitlement. Idempotent. */
+/** Re-apply the saved theme. Idempotent. */
 export function syncTheme(): ThemeId {
   return applyTheme(activeTheme());
+}
+
+/**
+ * v2 (NCC#452): the supporter entitlement cache is gone with the perk. Drop
+ * what an older version left in storage so a signed-out device carries no
+ * trace of it. The chosen theme (`nexus.theme`) is untouched, so a device that
+ * had Rack cached keeps it after updating.
+ */
+export function dropLegacyEntitlementCache(): void {
+  try {
+    localStorage.removeItem('nexus.entitlement');
+  } catch {
+    /* storage unavailable — nothing to drop */
+  }
 }

@@ -462,8 +462,6 @@
       "instrument": "الأداة",
       "rack": "Rack"
     },
-    "themeLockedAria": "{{name}} — سمة للداعمين، مقفلة",
-    "themeSupporterNote": "Rack سمة للداعمين. تُفتح عندما تدعم التطوير على Ko-fi، في الأسفل.",
     "fdroidCheck": "التحقق من التحديثات على F-Droid",
     "fdroidCheckNote": "يسأل Nexus Command Center موقع f-droid.org مرة واحدة يوميًا عن أحدث إصدار. لا يُرسل أي شيء عنك. عند إيقافه لا يُرسل الطلب إطلاقًا.",
     "signOutUnsynced_zero": "لا توجد تغييرات غير متزامنة.",

@@ -27,7 +27,6 @@ vi.mock('./currencyRebase', async (importOriginal) => {
   };
 });
 
-vi.mock('../lib/entitlement', () => ({ clearEntitlement: vi.fn() }));
 vi.mock('../api/fxRates', () => ({
   // USD-based: 1 EUR = 90 INR.
   ensureFxRates: async () => ({ base: 'USD', rates: { EUR: 0.9, INR: 81 }, ts: 0 }),

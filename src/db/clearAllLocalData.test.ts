@@ -1,8 +1,5 @@
-import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import Dexie from 'dexie';
-
-// See database.test.ts for why this seam is stubbed.
-vi.mock('../lib/entitlement', () => ({ clearEntitlement: vi.fn() }));
 
 // v1.16, limecore#7.
 //

@@ -9,7 +9,6 @@ import { WorkQualityLog } from '../types/work';
 import { BraindumpEntry } from '../types/braindump';
 import type { RecurringRule } from '../types/recurring';
 import { generateId } from '../utils/uuid';
-import { clearEntitlement } from '../lib/entitlement';
 import { cancelAllReminders } from '../lib/notifications';
 import { Preferences } from '@capacitor/preferences';
 
@@ -966,12 +965,6 @@ export async function clearAllLocalData(): Promise<void> {
       ]);
     }
   );
-  // v1.12 Item 5 — the supporter entitlement is cached in localStorage so a
-  // perk survives being offline, which also means it survives a sign-out
-  // unless something clears it. Cleared here rather than at each sign-out call
-  // site because this function is the single entry point every one of them
-  // already goes through — Settings, AdoptionPrompt and the App-level wipe.
-  clearEntitlement();
   // v1.18.1 — the person's own values kept outside Dexie go too. After a
   // Discard, the life profile and the onboarded flag were back-filled into the
   // next account's cloud (useLifeProfileStore.load, hydrateOnboardedFromCloud),

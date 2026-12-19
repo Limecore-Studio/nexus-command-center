@@ -95,7 +95,16 @@ await sharp({ create: { width: SIZE, height: SIZE, channels: 4, background: CLEA
 await solid().composite([{ input: mark, left: at, top: at }]).png().toFile(join(RES, 'icon-only.png'));
 
 // ── Web ────────────────────────────────────────────────────────────────────
-await copyFile(join(BRAND, 'ncc-favicon-color.svg'), join(PUB, 'favicon.svg'));
+// The browser tab's SVG favicon switches with the tab: the kit's navy arch and
+// stem (#152A49) vanish on a dark tab, so under prefers-color-scheme: dark they
+// take the white the kit's own dark app icon uses. The cyan and cobalt routes
+// stay. The kit master is untouched; the .ico and PNG fallbacks stay the colour
+// mark (they do not follow the scheme).
+const faviconSvg = (await read('ncc-favicon-color.svg'))
+  .toString()
+  .replaceAll('stroke="#152A49"', 'class="ink" stroke="#152A49"')
+  .replace(/(<svg[^>]*>)/, '$1\n<style>@media (prefers-color-scheme: dark) { .ink { stroke: #FFFFFF; } }</style>');
+await writeFile(join(PUB, 'favicon.svg'), faviconSvg);
 await copyFile(join(BRAND, 'ncc-favicon-color.ico'), join(PUB, 'favicon.ico'));
 await writeFile(join(PUB, 'favicon-32.png'), await render(await read('ncc-favicon-color.svg'), 32, 64));
 const touch = await square(180); // as the app icon, square; iOS rounds it

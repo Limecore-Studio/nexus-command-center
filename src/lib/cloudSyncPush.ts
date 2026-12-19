@@ -149,6 +149,11 @@ async function pushTransaction(item: SyncQueueItem, ctx: PushContext): Promise<v
     description,
     date: local.date,
     updated_at: stampOf(item),
+    // v2 (NCC#222): only for a foreign-currency transaction, so every other
+    // push is the row it always was (and works before the columns exist).
+    ...(local.originalCurrency && local.originalAmount != null
+      ? { original_amount: local.originalAmount, original_currency: local.originalCurrency }
+      : {}),
   };
   await upsertMaybeGenerated('transactions', row, item, local.recurringRuleId);
 }

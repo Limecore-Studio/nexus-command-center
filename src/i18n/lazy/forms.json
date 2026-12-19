@@ -15,7 +15,11 @@
       "fromAccount": "From account",
       "toAccount": "To account",
       "date": "Date",
-      "notes": "Notes"
+      "notes": "Notes",
+      "portfolioMove": "This is a move to or from your portfolio. Its amount and account stay fixed so portfolio cash keeps matching. Delete it to undo the whole move.",
+      "currency": "Currency",
+      "approxBase": "About {{amount}} at today’s rate. Budgets and net worth use this figure.",
+      "noRate": "No exchange rate for {{currency}} is loaded yet. Check your connection and try again."
     }
   },
   "fi": {
@@ -34,7 +38,11 @@
       "fromAccount": "Tililtä",
       "toAccount": "Tilille",
       "date": "Päivä",
-      "notes": "Muistiinpanot"
+      "notes": "Muistiinpanot",
+      "portfolioMove": "Tämä on siirto salkkuun tai salkusta. Summa ja tili pysyvät lukittuina, jotta salkun käteinen täsmää. Poista siirto kumotaksesi sen kokonaan.",
+      "currency": "Valuutta",
+      "approxBase": "Noin {{amount}} tämän päivän kurssilla. Budjetit ja nettovarallisuus käyttävät tätä lukua.",
+      "noRate": "Valuutan {{currency}} kurssia ei ole vielä ladattu. Tarkista yhteys ja yritä uudelleen."
     }
   },
   "de": {
@@ -53,7 +61,11 @@
       "fromAccount": "Von Konto",
       "toAccount": "Auf Konto",
       "date": "Datum",
-      "notes": "Notizen"
+      "notes": "Notizen",
+      "portfolioMove": "Das ist eine Übertragung vom oder zum Portfolio. Betrag und Konto bleiben fest, damit das Portfolio-Guthaben stimmt. Lösche sie, um die ganze Übertragung rückgängig zu machen.",
+      "currency": "Währung",
+      "approxBase": "Etwa {{amount}} zum heutigen Kurs. Budgets und Vermögen verwenden diesen Wert.",
+      "noRate": "Für {{currency}} ist noch kein Wechselkurs geladen. Prüfe die Verbindung und versuche es erneut."
     }
   },
   "es": {
@@ -72,7 +84,11 @@
       "fromAccount": "Cuenta de origen",
       "toAccount": "Cuenta de destino",
       "date": "Fecha",
-      "notes": "Notas"
+      "notes": "Notas",
+      "portfolioMove": "Es un movimiento desde o hacia tu cartera. El importe y la cuenta quedan fijos para que el efectivo de la cartera siga cuadrando. Bórralo para deshacer todo el movimiento.",
+      "currency": "Moneda",
+      "approxBase": "Unos {{amount}} al cambio de hoy. Los presupuestos y el patrimonio usan esta cifra.",
+      "noRate": "Aún no hay tipo de cambio cargado para {{currency}}. Revisa la conexión e inténtalo de nuevo."
     }
   },
   "fr": {
@@ -91,7 +107,11 @@
       "fromAccount": "Compte source",
       "toAccount": "Compte de destination",
       "date": "Date",
-      "notes": "Notes"
+      "notes": "Notes",
+      "portfolioMove": "C'est un mouvement vers ou depuis votre portefeuille. Le montant et le compte restent figés pour que les liquidités du portefeuille restent justes. Supprimez-le pour annuler tout le mouvement.",
+      "currency": "Devise",
+      "approxBase": "Environ {{amount}} au taux du jour. Les budgets et le patrimoine utilisent ce montant.",
+      "noRate": "Aucun taux de change n’est encore chargé pour {{currency}}. Vérifiez la connexion et réessayez."
     }
   },
   "pt": {
@@ -110,7 +130,11 @@
       "fromAccount": "Conta de origem",
       "toAccount": "Conta de destino",
       "date": "Data",
-      "notes": "Notas"
+      "notes": "Notas",
+      "portfolioMove": "Este é um movimento de ou para a sua carteira. O valor e a conta ficam fixos para que o saldo da carteira continue certo. Apague-o para desfazer o movimento inteiro.",
+      "currency": "Moeda",
+      "approxBase": "Cerca de {{amount}} à cotação de hoje. Orçamentos e patrimônio usam este valor.",
+      "noRate": "Ainda não há cotação carregada para {{currency}}. Verifique a conexão e tente de novo."
     }
   },
   "id": {
@@ -129,7 +153,11 @@
       "fromAccount": "Dari akun",
       "toAccount": "Ke akun",
       "date": "Tanggal",
-      "notes": "Catatan"
+      "notes": "Catatan",
+      "portfolioMove": "Ini adalah perpindahan dana ke atau dari portofolio Anda. Jumlah dan akunnya dikunci agar kas portofolio tetap cocok. Hapus untuk membatalkan seluruh perpindahan.",
+      "currency": "Mata uang",
+      "approxBase": "Sekitar {{amount}} dengan kurs hari ini. Anggaran dan kekayaan bersih memakai angka ini.",
+      "noRate": "Kurs untuk {{currency}} belum dimuat. Periksa koneksi lalu coba lagi."
     }
   },
   "hi": {
@@ -148,7 +176,11 @@
       "fromAccount": "किस खाते से",
       "toAccount": "किस खाते में",
       "date": "तारीख",
-      "notes": "नोट"
+      "notes": "नोट",
+      "portfolioMove": "यह आपके पोर्टफ़ोलियो में या उससे किया गया स्थानांतरण है। पोर्टफ़ोलियो का नकद मेल खाता रहे, इसलिए राशि और खाता बदले नहीं जा सकते। पूरे स्थानांतरण को पलटने के लिए इसे हटाएँ।",
+      "currency": "मुद्रा",
+      "approxBase": "आज की दर पर लगभग {{amount}}। बजट और नेट वर्थ इसी आँकड़े का उपयोग करते हैं।",
+      "noRate": "{{currency}} की विनिमय दर अभी लोड नहीं हुई है। कनेक्शन जाँचें और फिर कोशिश करें।"
     }
   },
   "zh": {
@@ -167,7 +199,11 @@
       "fromAccount": "转出账户",
       "toAccount": "转入账户",
       "date": "日期",
-      "notes": "备注"
+      "notes": "备注",
+      "portfolioMove": "这是转入或转出投资组合的资金划转。金额和账户保持固定，以便投资组合现金保持一致。删除它即可撤销整笔划转。",
+      "currency": "币种",
+      "approxBase": "按今日汇率约 {{amount}}。预算和净资产使用这个数值。",
+      "noRate": "尚未加载 {{currency}} 的汇率。请检查网络后重试。"
     }
   },
   "ar": {
@@ -186,7 +222,11 @@
       "fromAccount": "من حساب",
       "toAccount": "إلى حساب",
       "date": "التاريخ",
-      "notes": "ملاحظات"
+      "notes": "ملاحظات",
+      "portfolioMove": "هذه حركة إلى المحفظة أو منها. يبقى المبلغ والحساب ثابتين حتى يظل نقد المحفظة متطابقًا. احذفها للتراجع عن الحركة بالكامل.",
+      "currency": "العملة",
+      "approxBase": "نحو {{amount}} بسعر اليوم. تستخدم الميزانيات وصافي الثروة هذا الرقم.",
+      "noRate": "لم يتم تحميل سعر صرف {{currency}} بعد. تحقق من الاتصال وحاول مرة أخرى."
     }
   }
 }

@@ -13,6 +13,8 @@
 // reserve on the Savings screen; this card mirrors it.
 
 import { useMemo, useState } from 'react';
+import { PickerField } from '../../components/kit/Pickers';
+import '../../i18n/lazy/forms'; // frm.currency
 import { currencyOptions, formatMoney } from '../../lib/currencies';
 import { formatLocale, localDateKey, formatNumber } from '../../utils/formatters';
 import { useTranslation } from 'react-i18next';
@@ -406,18 +408,14 @@ export default function NetWorth() {
                     {t('fin.nwt.months', { count: m })}
                   </button>
                 ))}
-                <select
-                  aria-label={t('fin.nwt.currency')}
-                  value={effectiveTrendCurrency}
-                  onChange={(e) => setTrendCurrency(e.target.value)}
-                  className="text-[0.625rem] uppercase tracking-wider bg-surface2 border border-field-border rounded-sm px-1.5 py-0.5 text-text-muted focus:outline-none focus:border-focus"
-                >
-                  {currencyOptions(formatLocale()).map((c) => (
-                    <option key={c.code} value={c.code}>
-                      {c.code}
-                    </option>
-                  ))}
-                </select>
+                <div className="w-[150px]">
+                  <PickerField
+                    label={t('fin.nwt.currency')}
+                    value={effectiveTrendCurrency}
+                    onChange={setTrendCurrency}
+                    options={currencyOptions(formatLocale()).map((c) => ({ value: c.code, label: c.label }))}
+                  />
+                </div>
               </div>
             </div>
 
@@ -545,7 +543,7 @@ export default function NetWorth() {
               <div className="sec mb-1">
                 {editing ? t('fin.nw.currentBalance') : t('fin.nw.startingBalance')}
               </div>
-              <div className="flex gap-2">
+              <div className="flex items-end gap-2">
                 <input
                   className="input flex-1"
                   placeholder={editing ? t('fin.nw.currentBalance') : t('fin.nw.startingBalance')}
@@ -553,15 +551,14 @@ export default function NetWorth() {
                   value={value}
                   onChange={(e) => setValue(e.target.value)}
                 />
-                <select
-                  className="input max-w-[88px]"
-                  value={currency}
-                  onChange={(e) => setCurrency(e.target.value)}
-                >
-                  {currencyOptions(formatLocale()).map((c) => (
-                    <option key={c.code} value={c.code}>{c.label}</option>
-                  ))}
-                </select>
+                <div className="w-[140px] flex-shrink-0">
+                  <PickerField
+                    label={t('frm.currency')}
+                    value={currency}
+                    onChange={setCurrency}
+                    options={currencyOptions(formatLocale()).map((c) => ({ value: c.code, label: c.label }))}
+                  />
+                </div>
               </div>
               {editing && (
                 <div className="text-[0.625rem] text-text-muted mt-1">

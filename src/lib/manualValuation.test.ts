@@ -149,4 +149,28 @@ describe('coupons and redemption through the recurring engine', () => {
     expect((await db.portfolioCashEntries.toArray()).map((c) => c.type)).toEqual(['dividend', 'dividend']);
     expect(await db.stockSales.count()).toBe(0);
   });
+
+  // NCC#210: a lot edited to an earlier purchase date moves the rule's start
+  // earlier, past which its progress already is.
+  it('writes the coupons a back-dated lot adds, once, without touching the ones already there', async () => {
+    await db.portfolioHoldings.put(bond());
+    await db.portfolioLots.put(lot({ id: 'l1', quantity: 10, purchaseDate: '2028-01-10' }));
+    await materializeDue(deps('2029-01-01'));
+    const first = await db.portfolioCashEntries.toArray();
+    expect(first).toHaveLength(1);
+    const before = (await db.recurringRules.toArray())[0];
+
+    await db.portfolioLots.put(lot({ id: 'l1', quantity: 10, purchaseDate: '2026-03-01' }));
+    await materializeDue(deps('2029-01-01'));
+    const all = await db.portfolioCashEntries.toArray();
+    expect(all).toHaveLength(3);
+    expect(all.map((c) => c.id)).toContain(first[0].id); // the one already there is not rewritten
+    expect(all.every((c) => c.amount === 40)).toBe(true);
+    const after = (await db.recurringRules.toArray())[0];
+    expect(after.startDate).toBe('2026-06-15');
+    expect(after.lastMaterializedDate).toBe(before.lastMaterializedDate);
+
+    // And it is a one-off.
+    expect((await materializeDue(deps('2029-01-01'))).created).toBe(0);
+  });
 });

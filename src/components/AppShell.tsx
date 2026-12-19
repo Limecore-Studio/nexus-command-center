@@ -235,6 +235,16 @@ export default function AppShell() {
       // v1.19 (NCC#202): write recurring rules' due occurrences (missed days
       // included). After settings, for the base currency. Runs again after
       // every pull (useSyncStore) and when prices arrive (below).
+      // v2 (NCC#454): a guest has no pull to wait for, so the one-time orphaned
+      // portfolio cash repair runs here. A signed-in user's runs after a clean pull.
+      void import('../lib/guestMode')
+        .then((g) => g.isGuestMode())
+        .then(async (guest) => {
+          if (!guest) return;
+          const { repairOrphanedCash } = await import('../lib/orphanCashRepair');
+          if (await repairOrphanedCash()) await useFinanceStore.getState().load();
+        })
+        .catch(() => {});
       void recurringStore().then((s) => s.materialize());
       // v1.2 follow-up — BUG-5. Migrate the legacy savingsBufferAmount into
       // the unified Emergency Buffer goal. Reads the setting after settings +
@@ -252,6 +262,7 @@ export default function AppShell() {
       void checkBudgetThresholds(
         useFinanceStore.getState().transactions,
         useFinanceStore.getState().budgetCategories,
+        useFinanceStore.getState().fxRates,
       );
       // App-start task reminder reconcile. Cancels orphan alarms for tasks
       // that were deleted while the app was closed, then re-arms every

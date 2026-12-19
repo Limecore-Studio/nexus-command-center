@@ -1,9 +1,11 @@
 import { useState } from 'react';
+import { PickerField } from '../../components/kit/Pickers';
 import { useTranslation } from 'react-i18next';
 import AppHeader from '../../components/AppHeader';
 import RowActions from '../../components/RowActions';
 import ShareModal from '../../components/ShareModal';
 import { useFinanceStore } from '../../store/useFinanceStore';
+import { limitInBase } from '../../lib/budgetLimit';
 import { useSessionStore } from '../../store/useSessionStore';
 import { useSettingsStore } from '../../store/useSettingsStore';
 import { currencySymbol, formatMoney } from '../../lib/currencies';
@@ -29,6 +31,7 @@ export default function ManageBudgets() {
   const { t } = useTranslation();
   const baseCurrency = useSettingsStore((s) => s.baseCurrency);
   const categories = useFinanceStore((s) => s.budgetCategories);
+  const fxRates = useFinanceStore((s) => s.fxRates);
   const addCategory = useFinanceStore((s) => s.addBudgetCategory);
   const updateCategory = useFinanceStore((s) => s.updateBudgetCategory);
   const deleteCategory = useFinanceStore((s) => s.deleteBudgetCategory);
@@ -166,19 +169,15 @@ export default function ManageBudgets() {
                 budget module to net worth so the user doesn't have to
                 hand-update bank balances after every transaction. */}
             <div>
-              <div className="sec mb-1">{t('fin.budg.linkedAccount')}</div>
-              <select
-                className="input w-full"
+              <PickerField
+                label={t('fin.budg.linkedAccount')}
                 value={linkedAssetId}
-                onChange={(e) => setLinkedAssetId(e.target.value)}
-              >
-                <option value="">{t('fin.budg.none')}</option>
-                {manualAssets.map((a) => (
-                  <option key={a.id} value={a.id}>
-                    {a.name} ({a.currency})
-                  </option>
-                ))}
-              </select>
+                onChange={setLinkedAssetId}
+                options={[
+                  { value: '', label: t('fin.budg.none') },
+                  ...manualAssets.map((a) => ({ value: a.id, label: `${a.name} (${a.currency})` })),
+                ]}
+              />
               <div className="text-[0.625rem] text-text-muted mt-1">
                 {linkedAssetId
                   ? t('fin.budg.linkedOn')
@@ -233,7 +232,7 @@ export default function ManageBudgets() {
                       </span>
                     )}
                   </div>
-                  <div className="text-[0.625rem] text-text-muted">{t('fin.budg.perMonth', { amount: formatMoney(c.monthlyLimit, baseCurrency, { locale: formatLocale() }) })}</div>
+                  <div className="text-[0.625rem] text-text-muted">{t('fin.budg.perMonth', { amount: formatMoney(limitInBase(c, baseCurrency, fxRates, currentUserId), baseCurrency, { locale: formatLocale() }) })}</div>
                 </div>
                 <RowActions
                   onShare={SHARING_ENABLED && !sharedFromOther ? () => setSharing(c) : undefined}

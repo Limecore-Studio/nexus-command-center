@@ -353,10 +353,20 @@ async function writeYield(rule: Extract<RecurringRule, { kind: 'yield' }>, date:
 export async function materializeDue(deps: MaterializeDeps): Promise<MaterializeResult> {
   const out: MaterializeResult = { created: 0, touchedHoldings: [] };
   // v1.19 (NCC#204): bonds' coupon rules follow their holdings' terms.
-  await reconcileCouponRules();
+  const movedEarlier = await reconcileCouponRules();
   for (const rule of await db.recurringRules.toArray()) {
     if (rule.pausedAt) continue;
     let last = rule.lastMaterializedDate;
+    // v2 (NCC#210): a coupon rule whose start moved earlier has progress past
+    // the new dates. Write those once, without touching the progress; each id
+    // is a pure function of (rule, date), so a repeat is a no-op.
+    const oldStart = movedEarlier.get(rule.id);
+    if (oldStart && last) {
+      const missed = occurrencesBetween(rule, undefined, deps.today).filter((d) => d < oldStart && d <= last!);
+      for (const date of missed) {
+        if (!(await writeOccurrence(rule, date, deps, out))) break;
+      }
+    }
     let waitingSince: string | undefined;
     let dates = occurrencesBetween(rule, last, deps.today);
     // v1.20 (NCC#203): a yield lot is worked out from the 1st through the day

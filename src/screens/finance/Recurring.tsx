@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { PickerField } from '../../components/kit/Pickers';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 import AppHeader from '../../components/AppHeader';
@@ -261,11 +262,10 @@ export default function Recurring() {
     [rules, accounts, holdings, baseCurrency, t],
   );
 
-  const accountOptions = accounts.map((a) => (
-    <option key={a.id} value={a.id}>
-      {a.name} ({a.currency})
-    </option>
-  ));
+  const accountOptions = [
+    { value: '', label: t('recurring.choose') },
+    ...accounts.map((a) => ({ value: a.id, label: `${a.name} (${a.currency})` })),
+  ];
 
   return (
     <>
@@ -316,46 +316,39 @@ export default function Recurring() {
                 <input className="input" inputMode="decimal" value={draft.amount}
                   placeholder={t('recurring.amountIn', { currency: baseCurrency })}
                   onChange={(e) => set({ amount: e.target.value })} />
-                <label className="block">
-                  <span className="sec mb-1 block">{draft.txType === 'transfer' ? t('recurring.fromAccount') : t('recurring.account')}</span>
-                  <select className="input w-full" value={draft.accountId} onChange={(e) => set({ accountId: e.target.value })}>
-                    <option value="">{t('recurring.choose')}</option>
-                    {accountOptions}
-                  </select>
-                </label>
+                <PickerField
+                  label={draft.txType === 'transfer' ? t('recurring.fromAccount') : t('recurring.account')}
+                  value={draft.accountId}
+                  onChange={(v) => set({ accountId: v })}
+                  options={accountOptions}
+                />
                 {draft.txType === 'transfer' && (
-                  <label className="block">
-                    <span className="sec mb-1 block">{t('recurring.toAccount')}</span>
-                    <select className="input w-full" value={draft.destinationAccountId}
-                      onChange={(e) => set({ destinationAccountId: e.target.value })}>
-                      <option value="">{t('recurring.choose')}</option>
-                      {accountOptions}
-                    </select>
-                  </label>
+                  <PickerField
+                    label={t('recurring.toAccount')}
+                    value={draft.destinationAccountId}
+                    onChange={(v) => set({ destinationAccountId: v })}
+                    options={accountOptions}
+                  />
                 )}
                 {draft.txType === 'expense' && (
-                  <label className="block">
-                    <span className="sec mb-1 block">{t('recurring.category')}</span>
-                    <select className="input w-full" value={draft.categoryId} onChange={(e) => set({ categoryId: e.target.value })}>
-                      <option value="">{t('recurring.none')}</option>
-                      {categories.map((c) => (
-                        <option key={c.id} value={c.id}>{c.name}</option>
-                      ))}
-                    </select>
-                  </label>
+                  <PickerField
+                    label={t('recurring.category')}
+                    value={draft.categoryId}
+                    onChange={(v) => set({ categoryId: v })}
+                    options={[{ value: '', label: t('recurring.none') }, ...categories.map((c) => ({ value: c.id, label: c.name }))]}
+                  />
                 )}
               </>
             )}
 
             {draft.kind === 'cash_deposit' && (
               <>
-                <label className="block">
-                  <span className="sec mb-1 block">{t('recurring.fromAccount')}</span>
-                  <select className="input w-full" value={draft.accountId} onChange={(e) => set({ accountId: e.target.value })}>
-                    <option value="">{t('recurring.choose')}</option>
-                    {accountOptions}
-                  </select>
-                </label>
+                <PickerField
+                  label={t('recurring.fromAccount')}
+                  value={draft.accountId}
+                  onChange={(v) => set({ accountId: v })}
+                  options={accountOptions}
+                />
                 <input className="input" inputMode="decimal" value={draft.amount}
                   placeholder={t('recurring.amountIn', { currency: baseCurrency })}
                   onChange={(e) => set({ amount: e.target.value })} />
@@ -366,19 +359,18 @@ export default function Recurring() {
             )}
 
             {(draft.kind === 'buy' || draft.kind === 'yield') && (
-              <label className="block">
-                  <span className="sec mb-1 block">{t('recurring.holding')}</span>
-                  <select className="input w-full" value={draft.holdingId}
-                    onChange={(e) => {
-                      const h = holdings.find((x) => x.id === e.target.value);
-                      set({ holdingId: e.target.value, currency: h?.costCurrency ?? draft.currency });
-                    }}>
-                    <option value="">{t('recurring.choose')}</option>
-                    {holdings.map((h) => (
-                      <option key={h.id} value={h.id}>{h.ticker}{h.name && h.name !== h.ticker ? ` · ${h.name}` : ''}</option>
-                    ))}
-                  </select>
-              </label>
+              <PickerField
+                label={t('recurring.holding')}
+                value={draft.holdingId}
+                onChange={(v) => {
+                  const h = holdings.find((x) => x.id === v);
+                  set({ holdingId: v, currency: h?.costCurrency ?? draft.currency });
+                }}
+                options={[
+                  { value: '', label: t('recurring.choose') },
+                  ...holdings.map((h) => ({ value: h.id, label: `${h.ticker}${h.name && h.name !== h.ticker ? ` · ${h.name}` : ''}` })),
+                ]}
+              />
             )}
 
             {draft.kind === 'yield' && (

@@ -6,7 +6,7 @@
 // is a plain sum. Entries in a currency we can't convert yet are skipped (the
 // caller can flag "partial" by comparing counts if it cares).
 
-import type { PortfolioCashEntry } from '../types/finance';
+import type { PortfolioCashEntry, Transaction } from '../types/finance';
 import { convertSync } from '../api/fxRates';
 
 export function portfolioCashBalance(
@@ -70,3 +70,20 @@ export function laterPortfolioMoves(
   }
   return sum;
 }
+
+// v2 (NCC#286) — a move between an account and the portfolio is stored as a
+// transfer with ONE side (a deposit has a source only, a withdrawal a
+// destination only) plus a cash entry linked to it. Nothing else creates a
+// one-sided transfer: the transaction form requires both accounts.
+export const isPortfolioTransfer = (tx: Pick<Transaction, 'type' | 'accountId' | 'destinationAccountId'>): boolean =>
+  tx.type === 'transfer' && Boolean(tx.accountId) !== Boolean(tx.destinationAccountId);
+
+/**
+ * v2 (NCC#211) — the base that holding weights and allocation percentages are
+ * taken against: invested value plus cash that is actually there. Negative
+ * cash (purchases not yet covered by a deposit) is owed money, not a holding,
+ * so it must not shrink the denominator: one €968 holding next to −€800 cash
+ * showed "577%".
+ */
+export const allocationBase = (positionsValue: number, cash: number): number =>
+  positionsValue + Math.max(0, cash);

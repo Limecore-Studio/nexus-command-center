@@ -29,6 +29,8 @@
 import type { Transaction, BudgetCategory } from '../types/finance';
 import { scheduleNotification, ID_RANGES } from './notifications';
 import { useSettingsStore } from '../store/useSettingsStore';
+import { useSessionStore } from '../store/useSessionStore';
+import { limitInBase } from './budgetLimit';
 import i18n from '../i18n';
 import { formatCurrency } from '../utils/formatters';
 import { hashSlot, slotAllocator } from './notifSlots';
@@ -86,6 +88,7 @@ function spentThisMonth(
 export async function checkBudgetThresholds(
   transactions: Transaction[],
   budgetCategories: BudgetCategory[],
+  fxRates: Record<string, number> | null = null,
 ): Promise<void> {
   // Gate on master + per-category Settings toggles. Either being off means
   // we don't compute or schedule anything — cheap early-out.
@@ -95,10 +98,13 @@ export async function checkBudgetThresholds(
 
   const yearMonth = currentYearMonth();
 
+  const userId = useSessionStore.getState().user?.id;
   for (const cat of budgetCategories) {
     if (!cat.monthlyLimit || cat.monthlyLimit <= 0) continue;
+    // v2 (NCC#243): another user's shared budget is in their currency.
+    const limit = limitInBase(cat, useSettingsStore.getState().baseCurrency, fxRates, userId);
     const spent = spentThisMonth(transactions, cat.id, yearMonth);
-    const pct = (spent / cat.monthlyLimit) * 100;
+    const pct = (spent / limit) * 100;
     const trackerKey = lastFiredKey(cat.id, yearMonth);
 
     // Below 80%? Wipe the tracker so a future re-cross can fire again.
@@ -120,7 +126,7 @@ export async function checkBudgetThresholds(
     const body = i18n.t('notif.budget.body', {
       name: `${cat.icon ? cat.icon + ' ' : ''}${cat.name}`,
       spent: formatCurrency(spent, base),
-      limit: formatCurrency(cat.monthlyLimit, base),
+      limit: formatCurrency(limit, base),
       pct: Math.round(pct),
     });
 

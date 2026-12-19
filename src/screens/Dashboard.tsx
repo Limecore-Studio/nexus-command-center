@@ -39,7 +39,7 @@ import { formatQuotePrice } from '../lib/quoteDisplay';
 
 import { useShellTier } from '../lib/useShell';
 import {
-  addItem, clampSpan, columnsFor, loadLayout, moveItem, nextSpan, removeItem, resetLayout, saveLayout, setSpan,
+  clampSpan, columnsFor, loadLayout, resetLayout, saveLayout,
   type LayoutItem, type WidgetId,
 } from '../lib/homeLayout';
 
@@ -66,6 +66,9 @@ export default function Dashboard() {
     saveLayout(tier, next);
     setSaved({ tier, items: next });
   };
+  // The edit helpers load with the Arrange panel, not at startup.
+  const edit = (f: (m: typeof import('../lib/homeLayoutEdit')) => LayoutItem[]) =>
+    void import('../lib/homeLayoutEdit').then((m) => update(f(m)));
   const transactions = useFinanceStore((s) => s.transactions);
   // v1.22 (NCC#294): what recurring rules posted today; dismissing hides it.
   const [postedDismissed, setPostedDismissed] = useState(false);
@@ -419,9 +422,9 @@ export default function Dashboard() {
                   tier={tier}
                   first={i === 0}
                   last={i === items.length - 1}
-                  onMove={(d) => update(moveItem(items, item.id, d))}
-                  onResize={() => update(setSpan(items, item.id, nextSpan(clampSpan(item.span, tier), tier), tier))}
-                  onRemove={() => update(removeItem(items, item.id))}
+                  onMove={(d) => edit((m) => m.moveItem(items, item.id, d))}
+                  onResize={() => edit((m) => m.setSpan(items, item.id, m.nextSpan(clampSpan(item.span, tier), tier), tier))}
+                  onRemove={() => edit((m) => m.removeItem(items, item.id))}
                 />
               </Suspense>
             )}
@@ -434,7 +437,7 @@ export default function Dashboard() {
       </div>
       {editing && (
         <Suspense fallback={null}>
-          <ArrangePanel items={items} onAdd={(id) => update(addItem(items, id))} onReset={() => setSaved({ tier, items: resetLayout(tier) })} />
+          <ArrangePanel items={items} onAdd={(id) => edit((m) => m.addItem(items, id))} onReset={() => setSaved({ tier, items: resetLayout(tier) })} />
         </Suspense>
       )}
     </div>

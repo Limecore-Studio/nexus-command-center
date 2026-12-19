@@ -3,7 +3,8 @@
 // home screen's arrange feature (strings: i18n/lazy/home).
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, ArrowRight, Columns2, Plus, X } from 'lucide-react';
-import { hiddenWidgets, type LayoutItem, type Span, type WidgetId } from '../lib/homeLayout';
+import { type LayoutItem, type Span, type WidgetId } from '../lib/homeLayout';
+import { hiddenWidgets } from '../lib/homeLayoutEdit';
 import type { ShellTier } from '../lib/useShell';
 import { columnsFor } from '../lib/homeLayout';
 import '../i18n/lazy/home';

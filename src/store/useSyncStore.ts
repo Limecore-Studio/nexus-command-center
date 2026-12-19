@@ -203,12 +203,8 @@ async function runSync(set: StoreApi<SyncStore>['setState']): Promise<void> {
 
 async function afterPull(userId: string): Promise<void> {
   // v2 (NCC#454): only reached after a pull without errors, so a transaction
-  // that is missing here really is gone. Once per device; loaded on demand.
-  try {
-    await (await import('../lib/orphanCashRepair')).repairOrphanedCash();
-  } catch (e) {
-    console.warn('[sync] orphaned cash repair failed:', (e as Error).message);
-  }
+  // missing here really is gone. Once per device; loaded on demand.
+  await (await import('../lib/orphanCashRepair')).repairQuietly();
   await reloadDataStores();
   // v1.18.1 (NCC#186) — tasks that arrived with this pull get their
   // reminders. AppShell's mount reconcile runs before the first pull, so

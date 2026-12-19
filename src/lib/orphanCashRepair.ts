@@ -95,3 +95,20 @@ export async function repairOrphanedCash(): Promise<OrphanCashResult | null> {
   }
   return result;
 }
+
+/** A guest has no pull to wait for, so the repair runs at app start for them
+ *  (a signed-in user's runs after a clean pull, see useSyncStore.afterPull).
+ *  Reloads the finance store when something was removed. */
+export async function repairForGuest(): Promise<void> {
+  if (!(await (await import('./guestMode')).isGuestMode())) return;
+  if (await repairOrphanedCash()) await (await import('../store/useFinanceStore')).useFinanceStore.getState().load();
+}
+
+/** repairOrphanedCash for callers that must not fail on it (a sync). */
+export async function repairQuietly(): Promise<void> {
+  try {
+    await repairOrphanedCash();
+  } catch (e) {
+    console.warn('[sync] orphaned cash repair failed:', (e as Error).message);
+  }
+}

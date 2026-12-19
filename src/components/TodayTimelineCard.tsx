@@ -31,7 +31,9 @@ const DOT: Record<TodayItem['source'], string> = {
   workout: 'bg-text-muted',
 };
 
-export default function TodayTimelineCard() {
+// `rows` (NCC#462, the widget's height): how many entries show, the rest as
+// "+N"; `compact`: half width on a phone, so the second line of each entry drops.
+export default function TodayTimelineCard({ rows = Infinity, compact = false }: { rows?: number; compact?: boolean }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const userId = useSessionStore((s) => s.user?.id);
@@ -104,7 +106,7 @@ export default function TodayTimelineCard() {
         <div className="text-[0.6875rem] text-text-muted/70 italic">{t('home.today.empty')}</div>
       ) : (
         <ul className="space-y-0.5">
-          {items.map((it) => {
+          {items.slice(0, rows).map((it) => {
             const label = it.kind === 'exam' ? t('home.today.exam') : it.kind === 'assignment' ? t('home.today.assignment') : undefined;
             const Row = it.to ? 'button' : 'div';
             return (
@@ -117,13 +119,14 @@ export default function TodayTimelineCard() {
                   <span aria-hidden className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${DOT[it.source]}`} />
                   <span className={`flex-1 min-w-0 flex flex-col ${it.done ? 'text-text-muted' : ''}`}>
                     <span className={`text-sm truncate ${it.done && it.source === 'habit' ? 'line-through' : ''}`}>{it.title}</span>
-                    {(it.detail || label) && <span className="text-[0.6875rem] text-text-muted truncate">{[label, it.detail].filter(Boolean).join(' · ')}</span>}
+                    {!compact && (it.detail || label) && <span className="text-[0.6875rem] text-text-muted truncate">{[label, it.detail].filter(Boolean).join(' · ')}</span>}
                   </span>
                   {it.done && it.source === 'habit' && <Check size={14} className="text-success flex-shrink-0" aria-hidden="true" />}
                 </Row>
               </li>
             );
           })}
+          {items.length > rows && <li className="py-1.5 text-xs text-text-muted tabular-nums">+{items.length - rows}</li>}
         </ul>
       )}
     </section>

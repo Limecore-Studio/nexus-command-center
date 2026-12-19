@@ -25,17 +25,27 @@ export type WidgetId = (typeof WIDGET_IDS)[number];
 /** How many columns of the grid a widget takes. */
 export type Span = 1 | 2 | 3;
 
+/** NCC#462: how much a widget shows. Small / medium / large; a layout saved
+ *  before heights existed has none, and none reads as medium. */
+export type Height = 's' | 'm' | 'l';
+export const HEIGHTS: readonly Height[] = ['s', 'm', 'l'];
+
 export interface LayoutItem {
   id: WidgetId;
   span: Span;
+  height?: Height;
 }
+
+/** How many list rows a widget shows at each height (tasks 3 / 5 / 8). */
+export const HEIGHT_ROWS: Record<Height, number> = { s: 3, m: 5, l: 8 };
+export const heightOf = (item: Pick<LayoutItem, 'height'>): Height => item.height ?? 'm';
 
 export const isWidgetId = (v: unknown): v is WidgetId => typeof v === 'string' && (WIDGET_IDS as readonly string[]).includes(v);
 
-/** Columns of the home grid at a tier (the desktop grid was three columns
- *  already; tablet two; the phone one). */
-export function columnsFor(tier: ShellTier): 1 | 2 | 3 {
-  return tier === 'desktop' ? 3 : tier === 'tablet' ? 2 : 1;
+/** Columns of the home grid at a tier: two on a phone (NCC#462: a widget there
+ *  is half or full width) and on a tablet, three on a desktop. */
+export function columnsFor(tier: ShellTier): 2 | 3 {
+  return tier === 'desktop' ? 3 : 2;
 }
 
 export function clampSpan(span: number, tier: ShellTier): Span {
@@ -47,7 +57,9 @@ export function clampSpan(span: number, tier: ShellTier): Span {
 /** What a device shows before the user changes anything. */
 export function defaultLayout(tier: ShellTier): LayoutItem[] {
   const order: WidgetId[] = ['today', 'habits', 'work', 'patterns', 'overview', 'finance', 'tasks', 'braindump', 'goals', 'review'];
-  return order.map((id) => ({ id, span: id === 'today' && tier === 'tablet' ? 2 : 1 }));
+  // The phone's grid is two columns, so a card there is full width unless the
+  // user halves it (what the single column always showed).
+  return order.map((id) => ({ id, span: tier === 'phone' || (id === 'today' && tier === 'tablet') ? 2 : 1 }));
 }
 
 /** A stored value → a layout for `tier`, or null when it is unusable. Unknown
@@ -58,15 +70,21 @@ export function parseLayout(raw: unknown, tier: ShellTier): LayoutItem[] | null 
   const out: LayoutItem[] = [];
   for (const r of raw) {
     if (!r || typeof r !== 'object') continue;
-    const { id, span } = r as { id?: unknown; span?: unknown };
+    const { id, span, height } = r as { id?: unknown; span?: unknown; height?: unknown };
     if (!isWidgetId(id) || seen.has(id)) continue;
     seen.add(id);
-    out.push({ id, span: clampSpan(Number(span), tier) });
+    // A missing or unknown height stays missing (read as medium), so an old
+    // layout is saved back exactly as it was loaded.
+    const h = (HEIGHTS as readonly unknown[]).includes(height) ? (height as Height) : undefined;
+    out.push({ id, span: clampSpan(Number(span), tier), ...(h && { height: h }) });
   }
   return out;
 }
 
-const key = (tier: ShellTier) => `nexus.home.layout.${tier}`;
+// The phone's key changed with its grid (NCC#462): layouts saved under the old
+// one were laid out for a single column, where every card was full width.
+const key = (tier: ShellTier) => `nexus.home.layout.${tier === 'phone' ? 'phone2' : tier}`;
+const LEGACY_PHONE = 'nexus.home.layout.phone';
 
 export function loadLayout(tier: ShellTier): LayoutItem[] {
   try {
@@ -74,6 +92,10 @@ export function loadLayout(tier: ShellTier): LayoutItem[] {
     if (raw) {
       const parsed = parseLayout(JSON.parse(raw), tier);
       if (parsed) return parsed;
+    } else if (tier === 'phone') {
+      const old = localStorage.getItem(LEGACY_PHONE);
+      const parsed = old ? parseLayout(JSON.parse(old), tier) : null;
+      if (parsed) return parsed.map((i) => ({ ...i, span: 2 }));
     }
   } catch {
     /* unreadable: the default */

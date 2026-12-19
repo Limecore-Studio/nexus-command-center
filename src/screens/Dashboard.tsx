@@ -4,8 +4,6 @@ import AppHeader from '../components/AppHeader';
 import StatCard from '../components/StatCard';
 import SuiteAppLink from '../components/SuiteAppLink';
 import RoutingStrip from '../components/RoutingStrip';
-import RackBudgetMeter from '../components/RackBudgetMeter';
-import { RackMeterBank, RackChannels } from '../components/RackDashboard';
 import { useActiveTheme } from '../lib/theme';
 import ModuleSummaryCard from '../components/ModuleSummaryCard';
 import HabitsDashboardStrip from '../components/HabitsDashboardStrip';
@@ -39,10 +37,14 @@ import { formatQuotePrice } from '../lib/quoteDisplay';
 
 import { useShellTier } from '../lib/useShell';
 import {
-  clampSpan, columnsFor, loadLayout, resetLayout, saveLayout,
-  type LayoutItem, type WidgetId,
+  HEIGHT_ROWS, clampSpan, columnsFor, heightOf, loadLayout, resetLayout, saveLayout,
+  type Height, type LayoutItem, type WidgetId,
 } from '../lib/homeLayout';
 
+// The Rack theme's meters, loaded only when that theme is active.
+const RackBudgetMeter = lazy(() => import('../components/RackBudgetMeter'));
+const RackMeterBank = lazy(() => import('../components/RackDashboard').then((m) => ({ default: m.RackMeterBank })));
+const RackChannels = lazy(() => import('../components/RackDashboard').then((m) => ({ default: m.RackChannels })));
 const CrossDomainCard = lazy(() => import('../components/CrossDomainCard'));
 // v2 (NCC#449): the Today timeline and the arrange controls, with their strings.
 const TodayTimelineCard = lazy(() => import('../components/TodayTimelineCard'));
@@ -185,37 +187,42 @@ export default function Dashboard() {
   // v1.19 (NCC#213): ≈ when a subject is between two report grades, as StudyDesk.
   const gpaDisplay = studies && gpa != null ? (studies.gpaProjection ? '≈' : '') + formatNumber(gpa, 2) + scaleSuffix(gradeScale) : '—';
 
-  const widgets: Record<WidgetId, ReactNode> = {
-    today: (
+  // Each widget is drawn for a height (how many rows it shows) and, on a phone,
+  // for half width (`compact`: tags and secondary lines drop out).
+  const widgets: Record<WidgetId, (h: Height, compact: boolean) => ReactNode> = {
+    today: (h, compact) => (
       <Suspense fallback={<div aria-hidden="true" className="panel p-4 min-h-[8rem]" />}>
-        <TodayTimelineCard />
+        <TodayTimelineCard rows={HEIGHT_ROWS[h]} compact={compact} />
       </Suspense>
     ),
-    habits: <HabitsDashboardStrip />,
+    habits: (h) => <HabitsDashboardStrip limit={HEIGHT_ROWS[h]} />,
     // v1.5 — Work domain daily self-assessment. Self-gates: renders only when
     // the active Life Profile includes Work, on weekday afternoons.
-    work: <WorkRatingCard />,
+    work: () => <WorkRatingCard />,
     // v1.2 — Cross-domain life-patterns rotator; handles its own baseline /
     // quiet / insight states. v1.24 (NCC#427): loaded on demand; the
     // placeholder holds the card's height so nothing below it jumps.
-    patterns: (
+    patterns: () => (
       <Suspense fallback={<div aria-hidden="true" className="panel p-4 min-h-[4.75rem]" />}>
         <CrossDomainCard />
       </Suspense>
     ),
-    overview: (
+    overview: (h, compact) => (
       <div>
           <div className="sec mb-2">{t('dash.overview')}</div>
           {/* Rack: the budget read off a meter face with the limit printed on
               it. Only when there is a budget to read. */}
           {rack && monthBudget > 0 && (
             <div className="mb-2">
-              <RackBudgetMeter spent={monthExpenses} limit={monthBudget} lastMonthSpent={lastMonthExpenses} />
+              <Suspense fallback={null}>
+                <RackBudgetMeter spent={monthExpenses} limit={monthBudget} lastMonthSpent={lastMonthExpenses} />
+              </Suspense>
             </div>
           )}
           {/* Stays 2-up in its column at every width — these are four small
               stat tiles and a 1×4 row of them reads as a strip, not a group. */}
           {rack ? (
+            <Suspense fallback={null}>
             <div className="space-y-2">
               <RackMeterBank
                 // v1.18.2: the meter runs over the account's scale. On a
@@ -232,8 +239,9 @@ export default function Dashboard() {
               />
               <RackChannels tasks={tasks} />
             </div>
+            </Suspense>
           ) : (
-          <div className="grid grid-cols-2 gap-2">
+          <div className={`grid ${compact ? 'grid-cols-1' : 'grid-cols-2'} gap-2`}>
             <StatCard
               value={formatCurrency(Math.max(0, monthBudget - monthExpenses), baseCurrency)}
               label={t('dash.budgetLeft')}
@@ -248,24 +256,24 @@ export default function Dashboard() {
               tone={studies ? 'success' : 'default'}
               action={<SuiteAppLink app="studydesk" route="plan" />}
             />
-            <StatCard
+            {h !== 's' && <StatCard
               value={`${workoutsThisWeek}×`}
               label={t('dash.workoutsWk')}
               sub={workoutsThisWeek >= 4 ? t('dash.onTarget') : workoutsThisWeek === 0 ? t('dash.noWorkoutsYet') : t('dash.pushHarder')}
               action={<SuiteAppLink app="limelog" route="today" />}
-            />
-            <StatCard
+            />}
+            {h !== 's' && <StatCard
               value={tasksToday}
               label={t('dash.tasksToday')}
               sub={tasksOverdue > 0 ? t('dash.overdueWarn', { count: tasksOverdue }) : t('dash.allOnTrack')}
               tone={tasksOverdue > 0 ? 'danger' : 'default'}
-            />
+            />}
           </div>
           )}
       </div>
     ),
-    finance: (
-      <ModuleSummaryCard title={t('domains.finance')} icon="finance" tag={monthBudget > 0 ? t('dash.tagLive') : t('dash.tagIdle')} tone={monthBudget > 0 ? 'ok' : 'muted'} to="/finance">
+    finance: (h, compact) => (
+      <ModuleSummaryCard title={t('domains.finance')} icon="finance" tag={monthBudget > 0 ? t('dash.tagLive') : t('dash.tagIdle')} tone={monthBudget > 0 ? 'ok' : 'muted'} to="/finance" compact={compact}>
             {monthBudget > 0 ? (
               <ProgressBar
                 label={t('dash.budgetUsed')}
@@ -276,24 +284,28 @@ export default function Dashboard() {
             ) : (
               <Empty msg={t('dash.noBudgetsYet')} />
             )}
-            {stockQuotes[0] ? (
-              <ListRow
-                label={`${stockQuotes[0].ticker} ${stockQuotes[0].cached ? t('dash.cached') : ''}`}
-                value={formatQuotePrice(stockQuotes[0])}
-              />
+            {/* Small: the budget alone; medium: and a holding; large: three. */}
+            {h !== 's' && (stockQuotes[0] ? (
+              stockQuotes.slice(0, h === 'l' ? 3 : 1).map((q) => (
+                <ListRow
+                  key={q.ticker}
+                  label={`${q.ticker} ${q.cached ? t('dash.cached') : ''}`}
+                  value={formatQuotePrice(q)}
+                />
+              ))
             ) : (
               <Empty msg={t('dash.noHoldings')} />
-            )}
+            ))}
           </ModuleSummaryCard>
     ),
-    tasks: (
-          <ModuleSummaryCard title={t('nav.tasks')} icon="tasks" tag={tasksOverdue > 0 ? t('dash.tagOverdue') : tasksOpen.length > 0 ? t('dash.tagOpen') : t('dash.tagClear')} tone={tasksOverdue > 0 ? 'danger' : tasksOpen.length > 0 ? 'warn' : 'ok'} to="/tasks">
+    tasks: (h, compact) => (
+          <ModuleSummaryCard title={t('nav.tasks')} icon="tasks" tag={tasksOverdue > 0 ? t('dash.tagOverdue') : tasksOpen.length > 0 ? t('dash.tagOpen') : t('dash.tagClear')} tone={tasksOverdue > 0 ? 'danger' : tasksOpen.length > 0 ? 'warn' : 'ok'} to="/tasks" compact={compact}>
             {tasksOpen.length > 0 ? (
-              tasksOpen.slice(0, 2).map((task) => (
+              tasksOpen.slice(0, HEIGHT_ROWS[h]).map((task) => (
                 <ListRow
                   key={task.id}
                   label={task.title}
-                  tag={task.dueDate && isOverdue(task.dueDate) ? { text: t('dash.late'), tone: 'red' } :
+                  tag={compact ? undefined : task.dueDate && isOverdue(task.dueDate) ? { text: t('dash.late'), tone: 'red' } :
                        task.dueDate && isToday(task.dueDate) ? { text: t('dash.today'), tone: 'amber' } : undefined}
                 />
               ))
@@ -306,16 +318,17 @@ export default function Dashboard() {
             {tasksOpen.length === 1 && <Empty msg=" " />}
           </ModuleSummaryCard>
     ),
-    braindump: (
+    braindump: (h, compact) => (
           <ModuleSummaryCard
             title={t('domains.braindump')}
             icon="sparkle"
             tag={braindumpEntries.length > 0 ? t('dash.tagOpen') : t('dash.tagClear')}
             tone={braindumpEntries.length > 0 ? 'warn' : 'ok'}
             to="/braindump"
+            compact={compact}
           >
             {braindumpEntries.length > 0 ? (
-              braindumpEntries.slice(0, 2).map((e) => (
+              braindumpEntries.slice(0, HEIGHT_ROWS[h]).map((e) => (
                 <ListRow key={e.id} label={firstLineOf(e.content)} />
               ))
             ) : (
@@ -327,17 +340,18 @@ export default function Dashboard() {
             {braindumpEntries.length === 1 && <Empty msg=" " />}
           </ModuleSummaryCard>
     ),
-    goals: (
+    goals: (h, compact) => (
           <ModuleSummaryCard
             title={t('dash.goals')}
             icon="goals"
             tag={activeGoals.length > 0 ? t('dash.tagOpen') : t('dash.tagClear')}
             tone={activeGoals.length > 0 ? 'warn' : 'ok'}
             to="/goals"
+            compact={compact}
           >
             {activeGoals.length > 0 ? (
-              activeGoals.slice(0, 2).map(({ goal, pct }) => (
-                <ListRow key={goal.id} label={goal.title} value={formatPercent(pct, 0)} />
+              activeGoals.slice(0, HEIGHT_ROWS[h]).map(({ goal, pct }) => (
+                <ListRow key={goal.id} label={goal.title} value={compact ? undefined : formatPercent(pct, 0)} />
               ))
             ) : (
               <>
@@ -348,10 +362,11 @@ export default function Dashboard() {
             {activeGoals.length === 1 && <Empty msg=" " />}
           </ModuleSummaryCard>
     ),
-    review: (
+    review: (h) => (
           <ModuleSummaryCard title={t('dash.review')} icon="calendar" to="/review">
             <ListRow label={t('weeklyReview.tasks')} value={String(week.tasks.completed)} />
-            <ListRow label={t('weeklyReview.workouts')} value={String(week.fitness.workoutCount)} />
+            {h !== 's' && <ListRow label={t('weeklyReview.workouts')} value={String(week.fitness.workoutCount)} />}
+            {h === 'l' && <ListRow label={t('weeklyReview.studied')} value={`${formatNumber(Math.round(week.studies.studyMinutes / 6) / 10, 1)} h`} />}
           </ModuleSummaryCard>
     ),
   };
@@ -419,18 +434,20 @@ export default function Dashboard() {
                 <WidgetControls
                   id={item.id}
                   span={clampSpan(item.span, tier)}
+                  height={heightOf(item)}
                   tier={tier}
                   first={i === 0}
                   last={i === items.length - 1}
                   onMove={(d) => edit((m) => m.moveItem(items, item.id, d))}
                   onResize={() => edit((m) => m.setSpan(items, item.id, m.nextSpan(clampSpan(item.span, tier), tier), tier))}
+                  onHeight={() => edit((m) => m.setHeight(items, item.id, m.nextHeight(item.id, heightOf(item))))}
                   onRemove={() => edit((m) => m.removeItem(items, item.id))}
                 />
               </Suspense>
             )}
             {/* While arranging, taps move cards instead of opening them. */}
             <div className={editing ? 'pointer-events-none select-none' : undefined} inert={editing || undefined}>
-              {widgets[item.id]}
+              {widgets[item.id](heightOf(item), tier === 'phone' && clampSpan(item.span, tier) === 1)}
             </div>
           </div>
         ))}

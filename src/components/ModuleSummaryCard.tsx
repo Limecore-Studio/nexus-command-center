@@ -12,6 +12,8 @@ interface ModuleSummaryCardProps {
   /** v1.24 (E7): the status dot's tone; the word carries the meaning. */
   tone?: 'ok' | 'warn' | 'danger' | 'muted';
   to: string;
+  /** NCC#462: half width on a phone; the status word drops out. */
+  compact?: boolean;
   children: ReactNode;
 }
 
@@ -21,7 +23,7 @@ interface ModuleSummaryCardProps {
  * stroke icon that takes its colour from the row rather than from the
  * platform's emoji font.
  */
-export default function ModuleSummaryCard({ title, icon, tag, tone = 'muted', to, children }: ModuleSummaryCardProps) {
+export default function ModuleSummaryCard({ title, icon, tag, tone = 'muted', to, compact = false, children }: ModuleSummaryCardProps) {
   const navigate = useNavigate();
   return (
     <button
@@ -32,7 +34,7 @@ export default function ModuleSummaryCard({ title, icon, tag, tone = 'muted', to
         <span className="font-heading font-semibold text-sm flex items-center gap-2">
           <Glyph name={icon} size={15} className="text-text-muted" /> {title}
         </span>
-        {tag && (
+        {tag && !compact && (
           // v1.24 (E7): status as text (dot + word), not an outline chip
           // that looked tappable and did nothing.
           <span className="inline-flex items-center gap-1.5 text-xs text-text-muted whitespace-nowrap">

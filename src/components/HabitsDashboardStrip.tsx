@@ -16,7 +16,9 @@ import HabitRing from './HabitRing';
 import { useHabitsStore } from '../store/useHabitsStore';
 import { isEligibleOn, dateKey } from '../lib/habitStreaks';
 
-export default function HabitsDashboardStrip() {
+// `limit` (NCC#462, the widget's height): how many of today's habits show;
+// the header still counts them all.
+export default function HabitsDashboardStrip({ limit = Infinity }: { limit?: number }) {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const habits = useHabitsStore((s) => s.habits);
@@ -92,7 +94,7 @@ export default function HabitsDashboardStrip() {
         </div>
       </div>
       <div className="flex gap-3 overflow-x-auto no-scrollbar -mx-1 px-1 stagger-children">
-        {eligible.map((h) => {
+        {eligible.slice(0, limit).map((h) => {
           const c = completions.find((c) => c.habitId === h.id && c.date === todayKey);
           const amount = c?.amount ?? 0;
           const target =

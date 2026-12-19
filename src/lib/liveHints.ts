@@ -29,7 +29,7 @@ export const PULLED_TABLES: ReadonlySet<string> = new Set([
   'manual_assets', 'watchlist_items', 'subjects', 'grades', 'study_sessions',
   'workout_sessions', 'workout_sets', 'tasks', 'goals', 'habits', 'habit_completions',
   'body_metrics', 'stock_sales', 'portfolio_cash_entries', 'work_quality_logs',
-  'braindump_entries', 'recurring_rules',
+  'braindump_entries', 'recurring_rules', 'roadmaps',
 ]);
 
 /** Queue entity type → the table its push writes. App opens and feedback are
@@ -53,6 +53,7 @@ export const ENTITY_TABLES: Partial<Record<SyncQueueItem['entityType'], string>>
   habit_completion: 'habit_completions',
   work_quality_log: 'work_quality_logs',
   recurring_rule: 'recurring_rules',
+  roadmap: 'roadmaps',
   recurring_rule_progress: 'recurring_rules',
   holding_aggregates: 'portfolio_holdings',
 };

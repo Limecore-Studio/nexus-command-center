@@ -22,7 +22,10 @@ export type GoalType =
   | 'workout_count'  // log N workouts since start
   | 'study_hours'    // accumulate N hours of study sessions since start
   | 'lift_pr'        // reach Xkg on a specific exercise (max weightKg ever set)
-  | 'gpa';           // current GPA hits or exceeds a value
+  | 'gpa'            // current GPA hits or exceeds a value
+  // v2 (NCC#450, #131): done when every task linked to the goal is done. The
+  // target is the number of linked tasks, so it is derived, never typed.
+  | 'task_checklist';
 
 export const GOAL_TYPES: readonly GoalType[] = [
   'net_worth',
@@ -31,6 +34,7 @@ export const GOAL_TYPES: readonly GoalType[] = [
   'study_hours',
   'lift_pr',
   'gpa',
+  'task_checklist',
 ] as const;
 
 // Cumulative goal types accumulate events since startDate. Absolute goal
@@ -55,6 +59,12 @@ export interface Goal {
   // Type-specific
   exerciseName?: string;     // only for lift_pr — case-insensitive match against workoutSet.exercise
   currency?: string;         // only for net_worth — defaults to baseCurrency at creation
+  // v2 (NCC#450, #131): the roadmap this goal belongs to and its place in it.
+  // undefined = never set (the push leaves the columns out, so an unmigrated
+  // server still takes the row); null = taken out of its roadmap (pushed as
+  // null so other devices follow).
+  roadmapId?: string | null;
+  position?: number | null;
   // State
   completed: boolean;
   completedAt?: string;      // ISO timestamp when the user (or auto-detect) marked it done
@@ -72,4 +82,20 @@ export const GOAL_TYPE_LABELS: Record<GoalType, { label: string; unit: string; i
   study_hours: { label: 'Study Hours', unit: 'hours', icon: 'studies' },
   lift_pr: { label: 'Lift PR', unit: 'kg', icon: 'fitness' },
   gpa: { label: 'GPA', unit: '', icon: 'studies' },
+  task_checklist: { label: 'Checklist', unit: 'tasks', icon: 'tasks' },
 };
+
+/**
+ * v2 (NCC#450, #131): a roadmap is an ordered list of goals. Its progress is
+ * the share of those goals that are completed (lib/roadmaps.ts). It holds no
+ * tasks of its own: tasks hang off goals (Task.goalId).
+ */
+export interface Roadmap {
+  id: string;
+  title: string;
+  notes?: string;
+  syncStatus: SyncStatus;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt?: string;
+}

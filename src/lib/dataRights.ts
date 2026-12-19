@@ -163,6 +163,7 @@ export const SERVER_TABLES: readonly ServerTable[] = [
   { table: 'watchlist_items' },
   { table: 'recurring_rules' },
   { table: 'goals' },
+  { table: 'roadmaps' },
   { table: 'tasks' },
   { table: 'task_shares', orderBy: ['user_id'] },
   { table: 'habits' },

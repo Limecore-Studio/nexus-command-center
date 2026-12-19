@@ -63,8 +63,8 @@ describe('Dexie v23 upgrade from v1.15 data (issue #45)', () => {
   });
 
   // v1.19 (NCC#202): v24 adds recurringRules; the v23 index still applies.
-  it('upgrades to the latest schema version (24)', () => {
-    expect(db.verno).toBe(24);
+  it('upgrades to the latest schema version (25)', () => {
+    expect(db.verno).toBe(25);
   });
 
   it('declares categoryId as an index on transactions', () => {

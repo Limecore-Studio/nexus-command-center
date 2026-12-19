@@ -39,6 +39,9 @@ export interface DataSources {
 
 interface GoalProgress {
   currentValue: number;
+  /** What `currentValue` is measured against: the typed target, except on a
+   *  checklist goal, whose target is the number of tasks linked to it. */
+  targetValue: number;
   // % of target [0, 100+]. >100 means goal exceeded — UI still clamps the
   // bar but lets the number text say "118%".
   percent: number;
@@ -56,6 +59,16 @@ interface GoalProgress {
 // copy read accounts' opening balances and added liabilities.
 function netWorthBase(d: DataSources): number {
   return netWorthParts(d).total;
+}
+
+/** v2 (NCC#450, #129): the tasks linked to a goal. */
+export function linkedTasks(goalId: string, tasks: readonly Task[]): Task[] {
+  return tasks.filter((t) => t.goalId === goalId);
+}
+
+/** v2 (NCC#450): a checklist goal's target is how many tasks it has. */
+export function targetFor(goal: Goal, d: Pick<DataSources, 'tasks'>): number {
+  return goal.goalType === 'task_checklist' ? linkedTasks(goal.id, d.tasks).length : goal.targetValue;
 }
 
 function currentValueFor(goal: Goal, d: DataSources): number {
@@ -76,10 +89,19 @@ function currentValueFor(goal: Goal, d: DataSources): number {
       return convertSync(base, d.baseCurrency, cur, d.fxRates) ?? 0;
     }
 
-    case 'task_count':
+    case 'task_count': {
+      // v2 (NCC#450, #129): once tasks are linked to this goal only those
+      // count, whenever they were done (the link is the choice). A goal with
+      // no linked task keeps the old reading of every task done since start.
+      const linked = linkedTasks(goal.id, d.tasks);
+      if (linked.length > 0) return linked.filter((t) => t.completed).length;
       return d.tasks.filter(
         (t) => t.completed && new Date(t.updatedAt).getTime() >= start,
       ).length;
+    }
+
+    case 'task_checklist':
+      return linkedTasks(goal.id, d.tasks).filter((t) => t.completed).length;
 
     case 'workout_count':
       return d.workouts.filter((w) => parseDateLocal(w.date).getTime() >= start).length;
@@ -135,9 +157,11 @@ export function gpaProgress(current: number | null, target: number, scale?: Grad
 
 export function computeGoalProgress(goal: Goal, d: DataSources): GoalProgress {
   const currentValue = currentValueFor(goal, d);
+  const targetValue = targetFor(goal, d);
   const gpa = goal.goalType === 'gpa' ? gpaProgress(d.currentGpa, goal.targetValue, d.gradeScale) : null;
-  const percent = gpa ? gpa.percent : goal.targetValue > 0 ? (currentValue / goal.targetValue) * 100 : 0;
-  const reached = gpa ? gpa.reached : currentValue >= goal.targetValue;
+  const percent = gpa ? gpa.percent : targetValue > 0 ? (currentValue / targetValue) * 100 : 0;
+  // A checklist with no tasks is not done: nothing was ticked off.
+  const reached = gpa ? gpa.reached : targetValue > 0 && currentValue >= targetValue;
 
   let daysRemaining: number | null = null;
   let paceDelta: number | null = null;
@@ -159,7 +183,7 @@ export function computeGoalProgress(goal: Goal, d: DataSources): GoalProgress {
     }
   }
 
-  return { currentValue, percent, daysRemaining, paceDelta, reached };
+  return { currentValue, targetValue, percent, daysRemaining, paceDelta, reached };
 }
 
 /** Pretty-print the target value with its unit. */
@@ -209,6 +233,10 @@ export function defaultTargetValue(t: GoalType, scale?: GradeScale): number {
       return 100;
     case 'gpa':
       return defaultGpaTarget(scale);
+    case 'task_checklist':
+      // Never typed: the target is the number of linked tasks. The stored
+      // value only has to be a positive number for the server's check.
+      return 1;
     default:
       return 0;
   }

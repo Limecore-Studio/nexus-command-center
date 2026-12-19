@@ -6,7 +6,7 @@
 // on the row, so editing a workout / undoing a task / refreshing the
 // portfolio immediately moves every relevant bar.
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import AppHeader from '../components/AppHeader';
 import GoalPaceBar from '../components/GoalPaceBar';
@@ -30,6 +30,12 @@ import {
   type GoalType,
 } from '../types/goals';
 import Glyph from '../components/Glyph';
+import { PickerField } from '../components/kit/Pickers';
+import { useRoadmapsStore } from '../store/useRoadmapsStore';
+import { appendPosition, roadmapOptions } from '../lib/roadmaps';
+import { GoalTasks, RoadmapCard, RoadmapForm } from './goals/Roadmaps';
+import type { Roadmap } from '../types/goals';
+import '../i18n/lazy/roadmaps'; // roadmaps.*, goalTypes.task_checklist
 // v1.18.1 (NCC#144): typed amounts accept a decimal comma.
 import { numberInput } from '@/lib/numberInput';
 import { localDateKey, formatPercent } from '@/utils/formatters';
@@ -47,13 +53,47 @@ export default function Goals() {
   const dataSources = useGoalDataSources();
   const baseCurrency = dataSources.baseCurrency;
 
+  // v2 (NCC#450, #131): roadmaps group goals. A goal whose roadmap is gone
+  // (deleted on another device) reads as having none.
+  const roadmaps = useRoadmapsStore((s) => s.roadmaps);
+  const loadRoadmaps = useRoadmapsStore((s) => s.load);
+  useEffect(() => {
+    void loadRoadmaps();
+  }, [loadRoadmaps]);
+  const roadmapIds = useMemo(() => new Set(roadmaps.map((r) => r.id)), [roadmaps]);
+  const inRoadmap = (g: Goal) => g.roadmapId != null && roadmapIds.has(g.roadmapId);
+
   const [adding, setAdding] = useState(false);
+  /** The roadmap a goal being added goes into (from a roadmap's own button). */
+  const [addingTo, setAddingTo] = useState<string | null>(null);
   const [editing, setEditing] = useState<Goal | null>(null);
+  const [roadmapForm, setRoadmapForm] = useState<Roadmap | 'new' | null>(null);
 
-  const active = goals.filter((g) => !g.completed);
-  const completed = goals.filter((g) => g.completed);
+  const ungrouped = goals.filter((g) => !inRoadmap(g));
+  const active = ungrouped.filter((g) => !g.completed);
+  const completed = ungrouped.filter((g) => g.completed);
 
-  const editingNow = adding || editing != null;
+  const editingNow = adding || editing != null || roadmapForm != null;
+  const closeForms = () => {
+    setAdding(false);
+    setAddingTo(null);
+    setEditing(null);
+    setRoadmapForm(null);
+  };
+
+  const renderGoal = (g: Goal) => (
+    <GoalRow
+      goal={g}
+      data={dataSources}
+      baseCurrency={baseCurrency}
+      onEdit={() => setEditing(g)}
+      onComplete={() => {
+        if (!g.completed) haptic.success(); // v1.22 (limecore#130)
+        void markCompleted(g.id, !g.completed);
+      }}
+      onDelete={() => deleteGoal(g.id)}
+    />
+  );
 
   return (
     <>
@@ -64,37 +104,75 @@ export default function Goals() {
         showAvatar={false}
         action={
           !editingNow && (
-            <button
-              onClick={() => setAdding(true)}
-              className="chip press-spring"
-            >
-              + {t('goals.new')}
-            </button>
+            <div className="flex gap-1.5">
+              <button onClick={() => setRoadmapForm('new')} className="chip press-spring">
+                + {t('roadmaps.new')}
+              </button>
+              <button
+                onClick={() => setAdding(true)}
+                className="chip press-spring"
+              >
+                + {t('goals.new')}
+              </button>
+            </div>
           )
         }
       />
       <div className="space-y-3">
-        {editingNow && (
+        {roadmapForm != null && (
+          <RoadmapForm initial={roadmapForm === 'new' ? null : roadmapForm} onDone={closeForms} />
+        )}
+
+        {(adding || editing != null) && (
           <GoalForm
             initial={editing}
             baseCurrency={baseCurrency}
-            onCancel={() => {
-              setAdding(false);
-              setEditing(null);
-            }}
-            onSave={async (g) => {
+            roadmaps={roadmaps}
+            initialRoadmapId={addingTo}
+            onCancel={closeForms}
+            onSave={async ({ roadmapId, ...g }) => {
+              // The roadmap fields are only written when they change (or are
+              // set), so a goal that never had one keeps pushing without them.
+              const before = editing && inRoadmap(editing) ? editing.roadmapId! : null;
               if (editing) {
-                await updateGoal(editing.id, g);
+                await updateGoal(editing.id, {
+                  ...g,
+                  ...(roadmapId !== before
+                    ? roadmapId
+                      ? { roadmapId, position: appendPosition(roadmapId, goals) }
+                      : { roadmapId: null, position: null }
+                    : {}),
+                });
               } else {
-                await addGoal(g);
+                await addGoal({
+                  ...g,
+                  ...(roadmapId ? { roadmapId, position: appendPosition(roadmapId, goals) } : {}),
+                });
               }
-              setAdding(false);
-              setEditing(null);
+              closeForms();
             }}
           />
         )}
 
-        {goals.length === 0 && !editingNow && (
+        {!editingNow && roadmaps.length > 0 && (
+          <div className="space-y-3">
+            {roadmaps.map((r) => (
+              <RoadmapCard
+                key={r.id}
+                roadmap={r}
+                goals={goals}
+                renderGoal={renderGoal}
+                onEdit={() => setRoadmapForm(r)}
+                onAddGoal={() => {
+                  setAddingTo(r.id);
+                  setAdding(true);
+                }}
+              />
+            ))}
+          </div>
+        )}
+
+        {goals.length === 0 && roadmaps.length === 0 && !editingNow && (
           <div className="card text-center text-xs text-text-muted py-6">
             {t('goals.noGoalsTitle')}
             <div className="text-[0.625rem] mt-2">
@@ -105,7 +183,9 @@ export default function Goals() {
 
         {active.length > 0 && !editingNow && (
           <div className="card space-y-3">
-            <div className="text-[0.625rem] uppercase tracking-wider text-text-muted">{t('goals.active')}</div>
+            <div className="text-[0.625rem] uppercase tracking-wider text-text-muted">
+              {roadmaps.length > 0 ? t('roadmaps.otherGoals') : t('goals.active')}
+            </div>
             {active.map((g) => (
               <GoalRow
                 key={g.id}
@@ -165,6 +245,9 @@ function GoalRow({
 }) {
   const { t } = useTranslation();
   const progress = useMemo(() => computeGoalProgress(goal, data), [goal, data]);
+  // v2 (NCC#450): a checklist goal's target is its number of linked tasks.
+  const shown = useMemo(() => ({ ...goal, targetValue: progress.targetValue }), [goal, progress.targetValue]);
+  const hasTasks = goal.goalType === 'task_checklist' || goal.goalType === 'task_count';
   // Fallback guards against a stored goal whose type was retired (e.g. the
   // v1.4 `reading_count` removal) — the v17 migration deletes such rows, but
   // this keeps the row from crashing if one is mid-flight from a cloud pull.
@@ -177,8 +260,8 @@ function GoalRow({
   // trajectory pacing doesn't apply (and on a lower-is-better scale its
   // "done" would be the wrong way round): done when reached, else silent.
   const pacing = goal.goalType === 'gpa'
-    ? { ...pacingFor(progress.currentValue, goal), status: progress.reached ? ('done' as const) : ('unknown' as const) }
-    : pacingFor(progress.currentValue, goal);
+    ? { ...pacingFor(progress.currentValue, shown), status: progress.reached ? ('done' as const) : ('unknown' as const) }
+    : pacingFor(progress.currentValue, shown);
 
   // The sentence under the bar, and the bar's own accessible name.
   //
@@ -231,7 +314,7 @@ function GoalRow({
             <span>
               {formatGoalValue(goal, progress.currentValue, baseCurrency, data.gradeScale)}
               {' / '}
-              {formatGoalValue(goal, goal.targetValue, baseCurrency, data.gradeScale)}
+              {formatGoalValue(goal, progress.targetValue, baseCurrency, data.gradeScale)}
             </span>
             <span>
               {progress.daysRemaining != null
@@ -239,6 +322,10 @@ function GoalRow({
                 : t('goals.noDeadline')}
             </span>
           </div>
+          {goal.goalType === 'task_checklist' && progress.targetValue === 0 && (
+            <div className="text-[0.625rem] text-text-muted mt-1">{t('roadmaps.checklistHint')}</div>
+          )}
+          {hasTasks && <GoalTasks goal={goal} />}
           {progress.reached && !goal.completed && (
             <button
               onClick={onComplete}
@@ -265,16 +352,28 @@ function GoalRow({
 // Goal create/edit form
 // ───────────────────────────────────────────────────────────────────────────
 
+type GoalFormValues = Omit<
+  Goal,
+  'id' | 'createdAt' | 'updatedAt' | 'syncStatus' | 'completed' | 'completedAt' | 'deletedAt' | 'roadmapId' | 'position'
+> & {
+  /** The roadmap picked, null for none. */
+  roadmapId: string | null;
+};
+
 function GoalForm({
   initial,
   baseCurrency,
+  roadmaps,
+  initialRoadmapId,
   onCancel,
   onSave,
 }: {
   initial: Goal | null;
   baseCurrency: string;
+  roadmaps: Roadmap[];
+  initialRoadmapId: string | null;
   onCancel: () => void;
-  onSave: (g: Omit<Goal, 'id' | 'createdAt' | 'updatedAt' | 'syncStatus' | 'completed' | 'completedAt' | 'deletedAt'>) => Promise<void>;
+  onSave: (g: GoalFormValues) => Promise<void>;
 }) {
   const { t } = useTranslation();
   // v1.19 (NCC#197): a GPA target's default fits the account's scale.
@@ -289,6 +388,10 @@ function GoalForm({
     initial?.startDate ?? localDateKey(new Date()),
   );
   const [exerciseName, setExerciseName] = useState<string>(initial?.exerciseName ?? '');
+  // v2 (NCC#450): a goal whose roadmap is gone starts with none.
+  const [roadmapId, setRoadmapId] = useState<string>(
+    initial ? (initial.roadmapId && roadmaps.some((r) => r.id === initial.roadmapId) ? initial.roadmapId : '') : initialRoadmapId ?? '',
+  );
 
   const onPickType = (gt: GoalType) => {
     setGoalType(gt);
@@ -302,15 +405,18 @@ function GoalForm({
   const meta = GOAL_TYPE_LABELS[goalType];
   const needsExercise = goalType === 'lift_pr';
   const isCumulative = isCumulativeGoal(goalType);
+  // v2 (NCC#450): the target of a checklist goal is its linked tasks, not typed.
+  const isChecklist = goalType === 'task_checklist';
 
   const save = async () => {
-    const targetNum = numberInput(targetValue);
+    const targetNum = isChecklist ? defaultTargetValue('task_checklist') : numberInput(targetValue);
     if (!title.trim() || !Number.isFinite(targetNum) || targetNum <= 0) return;
     if (needsExercise && !exerciseName.trim()) return;
     await onSave({
       title: title.trim(),
       goalType,
       targetValue: targetNum,
+      roadmapId: roadmapId || null,
       targetDate: targetDate || undefined,
       startDate,
       exerciseName: needsExercise ? exerciseName.trim() : undefined,
@@ -354,18 +460,25 @@ function GoalForm({
         </div>
       </div>
 
-      <div>
-        <div className="text-[0.625rem] uppercase tracking-wider text-text-muted mb-1">
-          {t('goals.target')} {meta.unit ? `(${meta.unit})` : ''}
+      {isChecklist ? (
+        <div className="text-[0.625rem] text-text-muted">{t('roadmaps.checklistHint')}</div>
+      ) : (
+        <div>
+          <div className="text-[0.625rem] uppercase tracking-wider text-text-muted mb-1">
+            {t('goals.target')} {meta.unit ? `(${meta.unit})` : ''}
+          </div>
+          <input
+            className="input"
+            inputMode="decimal"
+            placeholder={String(defaultTargetValue(goalType, gradeScale))}
+            value={targetValue}
+            onChange={(e) => setTargetValue(e.target.value)}
+          />
+          {goalType === 'task_count' && (
+            <div className="text-[0.625rem] text-text-muted mt-1">{t('roadmaps.linkedHint')}</div>
+          )}
         </div>
-        <input
-          className="input"
-          inputMode="decimal"
-          placeholder={String(defaultTargetValue(goalType, gradeScale))}
-          value={targetValue}
-          onChange={(e) => setTargetValue(e.target.value)}
-        />
-      </div>
+      )}
 
       {needsExercise && (
         <div>
@@ -414,6 +527,15 @@ function GoalForm({
           />
         </div>
       </div>
+
+      {roadmaps.length > 0 && (
+        <PickerField
+          label={t('roadmaps.field')}
+          value={roadmapId}
+          options={[{ value: '', label: t('roadmaps.none') }, ...roadmapOptions(roadmaps)]}
+          onChange={setRoadmapId}
+        />
+      )}
 
       <div className="flex gap-2">
         <button className="btn flex-1" onClick={save}>

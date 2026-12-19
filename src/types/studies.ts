@@ -24,6 +24,12 @@ export interface Course {
    *  mirrored via subjects.archived_at column
    *  (pulled always; pushed only for an archive change made in NCC, NCC#180). */
   archivedAt?: string;
+  /** v2 (NCC#457) — `subjects.kind_weights`: the course's weights by kind of
+   *  grade (`{ exam: 60, test: 40 }`, only the ratios matter), or null/absent
+   *  for a plain weighted mean. READ-ONLY here: set in StudyDesk, never written
+   *  by NCC (its course upsert omits the column). Absent until StudyDesk's
+   *  grade-kinds migration is live. */
+  kindWeights?: Record<string, number> | null;
   createdAt: string;
 }
 
@@ -43,6 +49,10 @@ export interface Grade {
   grade: number;                // numeric value, scale depends on gradeMode
   weight: number;               // assessment weight inside the subject (e.g. final exam = 50)
   date?: string;                // YYYY-MM-DD, when the grade was earned
+  /** v2 (NCC#457) — `grades.kind` (exam, test, oral …), or null/absent. READ-ONLY
+   *  here, like Course.kindWeights: it only decides how the course average
+   *  weighs this grade. */
+  kind?: string | null;
   syncStatus: SyncStatus;
   createdAt: string;
   updatedAt: string;

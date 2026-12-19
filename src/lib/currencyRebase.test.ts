@@ -1,8 +1,6 @@
 // v1.21 (NCC#230): base-currency change converts what is stored in it.
 import 'fake-indexeddb/auto';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-// See database.test.ts for why this seam is stubbed.
-vi.mock('../lib/entitlement', () => ({ clearEntitlement: vi.fn() }));
+import { beforeEach, describe, expect, it } from 'vitest';
 import { db } from '../db/database';
 import { applyCurrencyRebase, planCurrencyRebase, planSize } from './currencyRebase';
 import type { BudgetCategory, Transaction } from '../types/finance';

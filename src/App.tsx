@@ -17,7 +17,6 @@ import { startLive, stopLive } from './lib/liveSync';
 // before it, so it loads on first use instead of in the startup bundle.
 const cloudSync = () => import('./lib/cloudSync');
 import { setConsentOwner } from './lib/consentOwner';
-import { isEntitled, refreshEntitlement } from './lib/entitlement';
 import { useStudiesStore } from './store/useStudiesStore';
 import { useBraindumpStore } from './store/useBraindumpStore';
 import { isGuestMode } from './lib/guestMode';
@@ -275,25 +274,6 @@ export default function App() {
   // v1.21.1 (limecore#87): opt-in answers are kept per owner (account or guest).
   const consentOwner = session?.user.id ?? null;
   useEffect(() => setConsentOwner(consentOwner), [consentOwner]);
-
-  // v1.12 Item 5 — supporter entitlement. Keyed on the user id rather than the
-  // session object so a token refresh does not re-ask; the module additionally
-  // serves from cache for six hours, so this is close to free on an ordinary
-  // launch. A network failure keeps the cached answer rather than stripping a
-  // supporter's perk.
-  useEffect(() => {
-    const uid = session?.user?.id;
-    if (!uid) return;
-    void refreshEntitlement(uid);
-    // v1.22 (NCC#263): Android keeps the process while the user pays on
-    // Ko-fi in the browser, so coming back is the moment to ask again. Only
-    // while the perk is locked: a supporter's answer keeps its 6-hour cache.
-    const onVisible = () => {
-      if (document.visibilityState === 'visible' && !isEntitled()) void refreshEntitlement(uid, { force: true });
-    };
-    document.addEventListener('visibilitychange', onVisible);
-    return () => document.removeEventListener('visibilitychange', onVisible);
-  }, [session?.user?.id]);
 
   useEffect(() => {
     // v1.18.1 — nothing is pulled, loaded or armed for this account before it

@@ -401,8 +401,6 @@
       "instrument": "Instrumentti",
       "rack": "Rack"
     },
-    "themeLockedAria": "{{name}} — tukijan teema, lukittu",
-    "themeSupporterNote": "Rack on tukijoiden teema. Se avautuu, kun tuet kehitystä Ko-fissa (alempana).",
     "fdroidCheck": "Tarkista päivitykset F-Droidista",
     "fdroidCheckNote": "Nexus Command Center kysyy kerran päivässä f-droid.orgilta uusinta versiota. Sinusta ei lähetetä mitään. Kun tämä on pois päältä, kyselyä ei tehdä lainkaan.",
     "signOutUnsynced_one": "{{count}} muutos ei ole vielä synkronoitu. ”Säilytä paikalliset tiedot” pitää sen tällä laitteella ja lähettää sen, kun kirjaudut tänne seuraavan kerran; tyhjennys poistaa sen. Siihen asti synkronoimattomat muutokset katoavat, jos tämän laitteen tiedot tyhjennetään.",

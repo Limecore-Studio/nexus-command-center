@@ -11,10 +11,6 @@
 // Only for accounts that sign in with email and password. A Google account's
 // address comes from Google; changing it here is untested and would not change
 // how they sign in.
-//
-// Release gate: supabase/migrations/20261005_kofi_match_follows_email_change.sql
-// must be live before this ships, or a supporter who changes their email loses
-// their Ko-fi renewals (and someone else could claim them).
 
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';

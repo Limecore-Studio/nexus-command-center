@@ -45,7 +45,7 @@ vi.mock('./nexusNotificationsPlugin', () => ({
     getPending: async () => ({ ids: plugin.pending }),
   },
 }));
-// db → entitlement → supabase. CI runs Node 20 without WebSocket, where the
+// db → supabase. CI runs Node 20 without WebSocket, where the
 // real client cannot be built.
 vi.mock('./supabase', () => ({ supabase: {} }));
 // readSettings applies the UI scale to <html>; there is no DOM under node.

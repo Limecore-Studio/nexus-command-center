@@ -1,9 +1,10 @@
 // v2 (NCC#449) — the Today timeline: tasks and habits from NCC, logged study
 // sessions and exam / assignment deadlines from StudyDesk, workouts from
 // LimeLog, in one list for the day. Read-only: it selects from stores the app
-// already fills and from the two StudyDesk reads that were granted (exams and
-// assignments, breaks). StudyDesk's planned sessions and timetable are not
-// granted and are not shown. See lib/todayTimeline.ts.
+// already fills and from the StudyDesk reads that were granted (exams and
+// assignments, breaks, and since 2026-12-19 planned sessions, lessons and the
+// terms they hang off). Planned blocks and lessons are shown here only: they
+// are not study and feed no study signal. See lib/todayTimeline.ts.
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -14,6 +15,7 @@ import { useStudiesStore } from '../store/useStudiesStore';
 import { useFitnessStore } from '../store/useFitnessStore';
 import { useSessionStore } from '../store/useSessionStore';
 import { fetchStudyDeadlines, type StudyDeadline } from '../lib/studyDeadlines';
+import { fetchStudySchedule, NO_SCHEDULE, type StudySchedule } from '../lib/studySchedule';
 import { fetchStudyBreaks, studyDeskBreakFor, type StudyDeskBreak } from '../lib/studyBreaks';
 import { buildToday, overdueCount, type TodayItem } from '../lib/todayTimeline';
 import { localDateKey } from '../utils/formatters';
@@ -23,6 +25,8 @@ const DOT: Record<TodayItem['source'], string> = {
   task: 'bg-primary',
   habit: 'bg-success',
   study: 'bg-warning',
+  planned: 'bg-warning/50',
+  lesson: 'bg-primary/60',
   deadline: 'bg-danger',
   workout: 'bg-text-muted',
 };
@@ -43,11 +47,13 @@ export default function TodayTimelineCard() {
   const today = localDateKey(new Date());
   const [deadlines, setDeadlines] = useState<StudyDeadline[]>([]);
   const [breaks, setBreaks] = useState<StudyDeskBreak[]>([]);
+  const [schedule, setSchedule] = useState<StudySchedule>(NO_SCHEDULE);
   useEffect(() => {
     if (!userId) return;
     let cancelled = false;
     void fetchStudyDeadlines(userId, today, today).then((d) => !cancelled && setDeadlines(d));
     void fetchStudyBreaks(userId).then((b) => !cancelled && setBreaks(b));
+    void fetchStudySchedule(userId, today).then((sc) => !cancelled && setSchedule(sc));
     return () => {
       cancelled = true;
     };
@@ -65,7 +71,10 @@ export default function TodayTimelineCard() {
         courses,
         workouts,
         deadlines: userId ? deadlines : [],
+        schedule: userId ? schedule : undefined,
         labels: {
+          planned: t('home.today.planned'),
+          lesson: t('home.today.lesson'),
           workout: t('home.today.workout'),
           study: t('home.today.study'),
           minutes: (n) => t('home.today.minutes', { count: n }),
@@ -74,7 +83,7 @@ export default function TodayTimelineCard() {
       }),
     // `today` re-runs it at midnight; the rest are the data.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [tasks, habits, completions, studySessions, courses, workouts, deadlines, userId, today, t],
+    [tasks, habits, completions, studySessions, courses, workouts, deadlines, schedule, userId, today, t],
   );
   const overdue = overdueCount(tasks, now);
   const brk = userId ? studyDeskBreakFor(breaks, today) : null;

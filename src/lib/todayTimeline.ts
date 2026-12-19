@@ -7,18 +7,21 @@
 //                and `exams` (read grant 2026-11-20, v1.22), `study_breaks`
 //                (read grant 2026-12-07, v1.24)
 //   LimeLog      `workout_sessions` (read, already)
-// NOT included, because they are not granted: StudyDesk's `planned_sessions`
-// and `timetable_entries`. Showing planned study blocks or lessons needs an
-// owner decision recorded in the registry first (limecore#… / NCC#449).
+//   StudyDesk    `planned_sessions`, `timetable_entries` and `academic_terms`
+//                (read grant 2026-12-19): planned study blocks and the day's
+//                lessons. Neither is study: they are shown here and counted
+//                nowhere (see lib/studyLessons.ts).
 import type { Task } from '../types/tasks';
 import type { Habit, HabitCompletion } from '../types/habits';
 import type { StudySession, Course } from '../types/studies';
 import type { WorkoutSession } from '../types/fitness';
 import type { StudyDeadline } from './studyDeadlines';
+import type { StudySchedule } from './studyLessons';
+import { lessonsOn, minutesToHHMM } from './studyLessons';
 import { isEligibleOn, dateKey } from './habitStreaks';
 import { dueInstant, dueLocalDate, isDateOnly } from './taskDue';
 
-export type TodaySource = 'task' | 'habit' | 'study' | 'deadline' | 'workout';
+export type TodaySource = 'task' | 'habit' | 'study' | 'planned' | 'lesson' | 'deadline' | 'workout';
 
 export interface TodayItem {
   id: string;
@@ -38,7 +41,7 @@ export interface TodayItem {
 
 const pad = (n: number) => String(n).padStart(2, '0');
 const hhmm = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
-const SOURCE_ORDER: Record<TodaySource, number> = { deadline: 0, task: 1, habit: 2, study: 3, workout: 4 };
+const SOURCE_ORDER: Record<TodaySource, number> = { deadline: 0, lesson: 1, task: 2, habit: 3, planned: 4, study: 5, workout: 6 };
 
 export interface TodayInput {
   now: Date;
@@ -50,9 +53,11 @@ export interface TodayInput {
   workouts: WorkoutSession[];
   /** Open exams and assignments due today (StudyDesk, read-only). */
   deadlines: StudyDeadline[];
+  /** StudyDesk's planned blocks and timetable (read-only); none when absent. */
+  schedule?: StudySchedule;
   /** Label for a workout with no type, and the unit words, so the maths stays
    *  free of i18n. */
-  labels: { workout: string; study: string; minutes: (n: number) => string; sets: (n: number) => string };
+  labels: { workout: string; study: string; planned: string; lesson: string; minutes: (n: number) => string; sets: (n: number) => string };
 }
 
 export function buildToday(input: TodayInput): TodayItem[] {
@@ -97,6 +102,31 @@ export function buildToday(input: TodayInput): TodayItem[] {
       detail: labels.minutes(s.durationMinutes),
       done: true,
     });
+  }
+
+  const sched = input.schedule;
+  if (sched) {
+    for (const p of sched.planned) {
+      if (p.date !== today) continue;
+      const subject = p.subjectId ? courseName.get(p.subjectId) : undefined;
+      out.push({
+        id: `planned:${p.id}`,
+        source: 'planned',
+        title: p.title || (subject ? `${labels.planned} · ${subject}` : labels.planned),
+        at: p.at,
+        detail: labels.minutes(p.durationMinutes),
+      });
+    }
+    for (const l of lessonsOn(sched, today)) {
+      const subject = l.subjectId ? courseName.get(l.subjectId) : undefined;
+      out.push({
+        id: `lesson:${l.id}`,
+        source: 'lesson',
+        title: l.title || subject || labels.lesson,
+        at: minutesToHHMM(l.startMin),
+        detail: [`${minutesToHHMM(l.startMin)}–${minutesToHHMM(l.endMin)}`, l.room].filter(Boolean).join(' · '),
+      });
+    }
   }
 
   for (const w of input.workouts) {

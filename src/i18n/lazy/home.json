@@ -39,7 +39,9 @@
         "sets_one": "{{count}} set",
         "sets_other": "{{count}} sets",
         "exam": "Exam",
-        "assignment": "Assignment due"
+        "assignment": "Assignment due",
+        "planned": "Planned study",
+        "lesson": "Lesson"
       }
     }
   },
@@ -83,7 +85,9 @@
         "sets_one": "{{count}} sarja",
         "sets_other": "{{count}} sarjaa",
         "exam": "Koe",
-        "assignment": "Palautus erääntyy"
+        "assignment": "Palautus erääntyy",
+        "planned": "Suunniteltu opiskelu",
+        "lesson": "Oppitunti"
       }
     }
   },
@@ -127,7 +131,9 @@
         "sets_one": "{{count}} Satz",
         "sets_other": "{{count}} Sätze",
         "exam": "Prüfung",
-        "assignment": "Abgabe fällig"
+        "assignment": "Abgabe fällig",
+        "planned": "Geplantes Lernen",
+        "lesson": "Unterricht"
       }
     }
   },
@@ -171,7 +177,9 @@
         "sets_one": "{{count}} serie",
         "sets_other": "{{count}} series",
         "exam": "Examen",
-        "assignment": "Entrega hoy"
+        "assignment": "Entrega hoy",
+        "planned": "Estudio planificado",
+        "lesson": "Clase"
       }
     }
   },
@@ -215,7 +223,9 @@
         "sets_one": "{{count}} série",
         "sets_other": "{{count}} séries",
         "exam": "Examen",
-        "assignment": "Devoir à rendre"
+        "assignment": "Devoir à rendre",
+        "planned": "Étude prévue",
+        "lesson": "Cours"
       }
     }
   },
@@ -259,7 +269,9 @@
         "sets_one": "{{count}} série",
         "sets_other": "{{count}} séries",
         "exam": "Exame",
-        "assignment": "Entrega hoje"
+        "assignment": "Entrega hoje",
+        "planned": "Estudo planeado",
+        "lesson": "Aula"
       }
     }
   },
@@ -303,7 +315,9 @@
         "sets_one": "{{count}} set",
         "sets_other": "{{count}} set",
         "exam": "Ujian",
-        "assignment": "Tugas jatuh tempo"
+        "assignment": "Tugas jatuh tempo",
+        "planned": "Belajar terjadwal",
+        "lesson": "Pelajaran"
       }
     }
   },
@@ -347,7 +361,9 @@
         "sets_one": "{{count}} सेट",
         "sets_other": "{{count}} सेट",
         "exam": "परीक्षा",
-        "assignment": "असाइनमेंट की अंतिम तिथि"
+        "assignment": "असाइनमेंट की अंतिम तिथि",
+        "planned": "नियोजित अध्ययन",
+        "lesson": "कक्षा"
       }
     }
   },
@@ -391,7 +407,9 @@
         "sets_one": "{{count}} 组",
         "sets_other": "{{count}} 组",
         "exam": "考试",
-        "assignment": "作业到期"
+        "assignment": "作业到期",
+        "planned": "计划学习",
+        "lesson": "课程"
       }
     }
   },
@@ -443,7 +461,9 @@
         "sets_two": "مجموعتان",
         "sets_few": "{{count}} مجموعات",
         "sets_many": "{{count}} مجموعة",
-        "sets_other": "{{count}} مجموعة"
+        "sets_other": "{{count}} مجموعة",
+        "planned": "دراسة مخطط لها",
+        "lesson": "درس"
       }
     }
   }

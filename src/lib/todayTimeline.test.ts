@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { buildToday, overdueCount } from './todayTimeline';
 
 const now = new Date(2026, 11, 18, 14, 0); // Fri 18 Dec 2026, 14:00 local
-const labels = { workout: 'Workout', study: 'Study', minutes: (n: number) => `${n} min`, sets: (n: number) => `${n} sets` };
+const labels = { workout: 'Workout', study: 'Study', planned: 'Planned study', lesson: 'Lesson', minutes: (n: number) => `${n} min`, sets: (n: number) => `${n} sets` };
 const base = { now, tasks: [], habits: [], completions: [], studySessions: [], courses: [], workouts: [], deadlines: [], labels };
 const task = (o: object) => ({ id: 't', title: 'Task', completed: false, priority: 'medium', syncStatus: 'synced', createdAt: '', updatedAt: '', ...o }) as any;
 const habit = (o: object) => ({ id: 'h', title: 'Read', type: 'binary', frequencyKind: 'daily', syncStatus: 'synced', createdAt: '', updatedAt: '', ...o }) as any;
@@ -49,5 +49,34 @@ describe('buildToday', () => {
 
   it('counts overdue open tasks separately', () => {
     expect(overdueCount([task({ dueDate: '2026-12-17' }), task({ dueDate: '2026-12-18' }), task({ dueDate: '2026-12-10', completed: true })], now)).toBe(1);
+  });
+});
+
+describe('buildToday: StudyDesk planned blocks and lessons (read grant 2026-12-19)', () => {
+  const schedule = {
+    planned: [
+      { id: 'p1', subjectId: 'c1', date: '2026-12-18', at: '16:00', durationMinutes: 50 },
+      { id: 'p2', date: '2026-12-19', at: '10:00', durationMinutes: 30 },
+    ],
+    terms: [{ id: 't1', level: 'semester' as const, name: 'Autumn', startsOn: '2026-08-10', endsOn: '2026-12-22' }],
+    // 2026-12-18 is a Friday (5).
+    entries: [{ id: 'l1', termId: 't1', subjectId: 'c1', weekday: 5, startMin: 495, endMin: 555, room: 'B12', weekParity: null as null }],
+  };
+
+  it("shows today's planned blocks and lessons in time order, with their times and room", () => {
+    const items = buildToday({ ...base, courses: [{ id: 'c1', name: 'Maths' } as any], schedule });
+    expect(items.map((i) => i.id)).toEqual(['lesson:l1', 'planned:p1']);
+    expect(items[0]).toMatchObject({ title: 'Maths', at: '08:15', detail: '08:15–09:15 · B12' });
+    expect(items[1]).toMatchObject({ title: 'Planned study · Maths', at: '16:00', detail: '50 min' });
+    expect(items.every((i) => !i.done)).toBe(true);
+  });
+
+  it('is exactly the old timeline when there is no schedule', () => {
+    expect(buildToday({ ...base })).toEqual(buildToday({ ...base, schedule: { planned: [], terms: [], entries: [] } }));
+  });
+
+  it('a lesson or plan adds nothing a study signal could read: it is never a study item', () => {
+    const items = buildToday({ ...base, schedule });
+    expect(items.some((i) => i.source === 'study')).toBe(false);
   });
 });

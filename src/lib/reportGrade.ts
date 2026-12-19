@@ -16,6 +16,8 @@
 // A subject exactly on x.5 is between two grades; it counts at x.5 and the
 // overall average is then a projection.
 
+import { averagePairs } from './courseAverage';
+
 export type ReportMethod = 'convertThenAverage' | 'averageThenConvert';
 
 export const REPORT_METHODS: ReportMethod[] = ['convertThenAverage', 'averageThenConvert'];
@@ -140,10 +142,15 @@ const EPS = 1e-9;
 export function subjectReport(
   grades: { grade: unknown; weight?: unknown; deletedAt?: unknown }[] | null | undefined,
   report: ReportRule | null,
+  kindWeights: unknown = null,
 ): SubjectReport | null {
   const live = (grades || []).filter((g) => !g.deletedAt && finite(g.grade) !== null);
   if (!live.length || !report) return null;
-  const pairs: [number, number][] = live.map((g) => [finite(g.grade) as number, finite(g.weight) ?? 0]);
+  // v2 (NCC#457, StudyDesk#412): grades with weight 0 do not count, and with kind
+  // weights there is one pair per kind (its mean, at the kind's weight) in place
+  // of one per grade row. Same pairs as StudyDesk's reportGrade.js.
+  const pairs = averagePairs(live, kindWeights);
+  if (!pairs) return null;
   const fine = weightedMean(pairs) as number;
 
   let value: number | null;

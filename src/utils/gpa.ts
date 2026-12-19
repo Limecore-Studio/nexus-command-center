@@ -1,6 +1,7 @@
 import { Course, Grade } from '../types/studies';
 import { overallReport, subjectReport } from '../lib/reportGrade';
 import type { GradeScale } from '../lib/gradeScale';
+import { courseAverage } from '../lib/courseAverage';
 
 // v1.18.1 (NCC#165): 'custom' is a points scale that is neither 1–7/0–10 nor
 // a percentage — in practice 0–20 (France, Belgium, Portugal …). StudyDesk has
@@ -11,20 +12,19 @@ import type { GradeScale } from '../lib/gradeScale';
 export type GradeMode = 'us' | 'ib' | 'custom';
 
 // ─── Per-subject score ──────────────────────────────────────────────────
-// Weighted average of a subject's grades, using each grade's `weight`
-// (assessment weight inside the subject — e.g. final exam = 50%).
-// Returns null when the subject has no grades, so callers can skip subjects
-// without grades instead of treating them as zero.
-function subjectScore(grades: Grade[]): number | null {
-  if (grades.length === 0) return null;
-  const totalWeight = grades.reduce((s, g) => s + (g.weight || 0), 0);
-  if (totalWeight === 0) {
-    // All zero-weight: fall back to a simple mean so the display is non-zero
-    // and the user notices the missing weights. This matches the StudyDesk
-    // behavior (which treats unweighted grades as equal-weight).
-    return grades.reduce((s, g) => s + g.grade, 0) / grades.length;
-  }
-  return grades.reduce((s, g) => s + g.grade * (g.weight || 0), 0) / totalWeight;
+// A course's average, by StudyDesk's rules (lib/courseAverage.ts, NCC#457):
+// each grade counts at its `weight` (0 = left out, missing = 1), and a course
+// that weighs by kind of grade (`kindWeights`) takes the kind-weighted mean of
+// the kinds' means. Returns null when nothing in the course counts (no grades,
+// or every grade has weight 0), so callers skip it instead of treating it as
+// zero.
+function subjectScore(grades: Grade[], kindWeights?: Course['kindWeights']): number | null {
+  return courseAverage(grades, kindWeights ?? null);
+}
+
+/** v2 (NCC#457): does this course have an average, i.e. does any grade count? */
+export function courseHasAverage(course: Course, grades: Grade[] | undefined): boolean {
+  return subjectScore(grades ?? [], course.kindWeights) !== null;
 }
 
 // ─── Overall GPA ────────────────────────────────────────────────────────
@@ -54,7 +54,7 @@ export function calculateGPA(
   const scored: { points: number; credits: number }[] = [];
   for (const c of courses) {
     const grades = gradesBySubject.get(c.id) ?? [];
-    const score = subjectScore(grades);
+    const score = subjectScore(grades, c.kindWeights);
     if (score == null) continue;
     scored.push({ points: mode === 'us' ? gradeToPoints(score) : score, credits: gpaCredits(c.credits) });
   }
@@ -80,7 +80,7 @@ export function calculateScaleGPA(
   const report = scale.mode === 'custom' ? scale.report ?? null : null;
   if (!report) return { gpa: calculateGPA(courses, gradesBySubject, scale.mode), projection: false };
   const { value, projection } = overallReport(courses.map((c) => ({
-    report: subjectReport(gradesBySubject.get(c.id) ?? [], report),
+    report: subjectReport(gradesBySubject.get(c.id) ?? [], report, c.kindWeights),
     credits: gpaCredits(c.credits),
   })));
   return { gpa: value, projection };

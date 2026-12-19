@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { Preferences } from '@capacitor/preferences';
 import { db } from '../db/database';
 import { Course, CoursePushPayload, Grade, GradeImport, StudySession } from '../types/studies';
-import { calculateScaleGPA, inferGradeMode, GradeMode } from '../utils/gpa';
+import { calculateScaleGPA, courseHasAverage, inferGradeMode, GradeMode } from '../utils/gpa';
 import { generateId } from '../utils/uuid';
 import { enqueue } from '../db/syncQueue';
 import { fetchAccountScale, inferredScale, readCachedAccountScale, type GradeScale } from '../lib/gradeScale';
@@ -43,7 +43,9 @@ function indexGradesBySubject(grades: Grade[]): Map<string, Grade[]> {
 function gpaOf(courses: Course[], idx: Map<string, Grade[]>, scale: GradeScale): Pick<GradeImport, 'calculatedGpa' | 'gpaProjection' | 'noGrades'> {
   const { gpa, projection } = calculateScaleGPA(courses, idx, scale);
   // v1.22 (NCC#262): see GradeImport.noGrades.
-  const noGrades = !courses.some((c) => (idx.get(c.id)?.length ?? 0) > 0);
+  // v2 (NCC#457): a course whose every grade has weight 0 has no average
+  // either, so it does not count as having grades.
+  const noGrades = !courses.some((c) => courseHasAverage(c, idx.get(c.id)));
   return { calculatedGpa: gpa, gpaProjection: projection, noGrades };
 }
 

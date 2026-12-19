@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import AppHeader from '../components/AppHeader';
 import StatCard from '../components/StatCard';
@@ -37,7 +37,18 @@ import { formatCurrency, isOverdue, isToday, localDateKey, parseDateLocal, forma
 import { postedToday } from '../lib/postedToday';
 import { formatQuotePrice } from '../lib/quoteDisplay';
 
+import { useShellTier } from '../lib/useShell';
+import {
+  addItem, clampSpan, columnsFor, loadLayout, moveItem, nextSpan, removeItem, resetLayout, saveLayout, setSpan,
+  type LayoutItem, type WidgetId,
+} from '../lib/homeLayout';
+
 const CrossDomainCard = lazy(() => import('../components/CrossDomainCard'));
+// v2 (NCC#449): the Today timeline and the arrange controls, with their strings.
+const TodayTimelineCard = lazy(() => import('../components/TodayTimelineCard'));
+const ArrangeToggle = lazy(() => import('../components/HomeArrange').then((m) => ({ default: m.ArrangeToggle })));
+const WidgetControls = lazy(() => import('../components/HomeArrange').then((m) => ({ default: m.WidgetControls })));
+const ArrangePanel = lazy(() => import('../components/HomeArrange').then((m) => ({ default: m.ArrangePanel })));
 // v1.22 (NCC#294): loaded only on a day something was posted.
 const PostedTodayCard = lazy(() => import('../components/PostedTodayCard'));
 
@@ -46,6 +57,15 @@ const PostedTodayCard = lazy(() => import('../components/PostedTodayCard'));
 const HQ_TITLE = 'Nexus HQ';
 export default function Dashboard() {
   const { t } = useTranslation();
+  // v2 (NCC#449): one saved arrangement per screen size.
+  const tier = useShellTier();
+  const [saved, setSaved] = useState<{ tier: typeof tier; items: LayoutItem[] }>(() => ({ tier, items: loadLayout(tier) }));
+  const items = saved.tier === tier ? saved.items : loadLayout(tier);
+  const [editing, setEditing] = useState(false);
+  const update = (next: LayoutItem[]) => {
+    saveLayout(tier, next);
+    setSaved({ tier, items: next });
+  };
   const transactions = useFinanceStore((s) => s.transactions);
   // v1.22 (NCC#294): what recurring rules posted today; dismissing hides it.
   const [postedDismissed, setPostedDismissed] = useState(false);
@@ -162,74 +182,26 @@ export default function Dashboard() {
   // v1.19 (NCC#213): ≈ when a subject is between two report grades, as StudyDesk.
   const gpaDisplay = studies && gpa != null ? (studies.gpaProjection ? '≈' : '') + formatNumber(gpa, 2) + scaleSuffix(gradeScale) : '—';
 
-  return (
-    // v1.24 (E7): capped at 1,200 px on desktop like the other dashboards.
-    <div className="desktop:max-w-[75rem] desktop:mx-auto">
-      {/* v1.15 Item 10 — Goals and Review used to be two small chips here, and
-          nowhere in persistent nav since the v1.3 scope reduction. They are
-          full module cards below now, Braindump's treatment, rather than a
-          fifth tab (no new bottom-nav tabs, owner call 2026-09-17). */}
-      <AppHeader title={HQ_TITLE} />
-      {/* v1.9 Item 14 — desktop arrangement, not a desktop redesign.
-          Every card below is the same component with the same styling it has
-          on the phone; only their arrangement changes. Below 1201px this is
-          exactly the old single `space-y-3` stack, in the same order, because
-          the three groups render in sequence and each carries its own
-          `space-y-3`. At `desktop:` they become columns, so the width the
-          shell now has gets used by *more cards side by side* rather than by
-          stretching each card — which is what made the wide layout read as a
-          blown-up phone screen. Three groups rather than a generic auto-flow
-          so related things stay together: live signals, then the numbers,
-          then the module entry points.
-          `items-start` matters — without it the grid stretches every column to
-          the tallest one and the short cards grow dead space inside. */}
-      <div className="space-y-3 desktop:space-y-0 desk-grid home-dash">
-        <div className="desk-stack">
-          {/* Rack: the inputs row — the suite made visible. Dashboard only. */}
-          {rack && <RoutingStrip />}
-
-          {/* v1.22 (StudyDesk#260): once, after the first week: NCC also runs
-              on a computer with this account. */}
-          {computerNote && user && (
-            <Suspense fallback={null}>
-              <ComputerAppsNote userId={user.id} onDone={() => setComputerNote(false)} />
-            </Suspense>
-          )}
-
-          {/* v1.2 — daily habits surface above the stat grid. The strip itself
-              handles all empty/eligible/all-rest-day states; we render it
-              unconditionally so the layout doesn't shift based on data. */}
-          {/* v1.22 (NCC#278): Sunday evening, once a week. */}
-          {reviewCard && (
-            <Suspense fallback={null}>
-              <WeeklyReviewCard onDone={() => setReviewCard(false)} />
-            </Suspense>
-          )}
-
-          {/* v1.22 (NCC#294): what recurring rules posted today. */}
-          {posted.length > 0 && (
-            <Suspense fallback={null}>
-              <PostedTodayCard items={posted} baseCurrency={baseCurrency} onDone={() => setPostedDismissed(true)} />
-            </Suspense>
-          )}
-
-          <HabitsDashboardStrip />
-
-          {/* v1.5 — Work domain daily self-assessment. Self-gates: renders only
-              when the active Life Profile includes Work, on weekday afternoons. */}
-          <WorkRatingCard />
-
-          {/* v1.2 — Cross-domain life-patterns rotator. Surfaces beneath the
-              habits strip; handles its own baseline/quiet/insight states. */}
-          {/* v1.24 (NCC#427): loaded on demand with its strings and the
-              pattern maths, off the startup bundle. The placeholder holds the
-              card's height so nothing below it jumps. */}
-          <Suspense fallback={<div aria-hidden="true" className="panel p-4 min-h-[4.75rem]" />}>
-            <CrossDomainCard />
-          </Suspense>
-        </div>
-
-        <div className="desk-stack">
+  const widgets: Record<WidgetId, ReactNode> = {
+    today: (
+      <Suspense fallback={<div aria-hidden="true" className="panel p-4 min-h-[8rem]" />}>
+        <TodayTimelineCard />
+      </Suspense>
+    ),
+    habits: <HabitsDashboardStrip />,
+    // v1.5 — Work domain daily self-assessment. Self-gates: renders only when
+    // the active Life Profile includes Work, on weekday afternoons.
+    work: <WorkRatingCard />,
+    // v1.2 — Cross-domain life-patterns rotator; handles its own baseline /
+    // quiet / insight states. v1.24 (NCC#427): loaded on demand; the
+    // placeholder holds the card's height so nothing below it jumps.
+    patterns: (
+      <Suspense fallback={<div aria-hidden="true" className="panel p-4 min-h-[4.75rem]" />}>
+        <CrossDomainCard />
+      </Suspense>
+    ),
+    overview: (
+      <div>
           <div className="sec mb-2">{t('dash.overview')}</div>
           {/* Rack: the budget read off a meter face with the limit printed on
               it. Only when there is a budget to read. */}
@@ -287,12 +259,10 @@ export default function Dashboard() {
             />
           </div>
           )}
-        </div>
-
-        <div className="desk-stack">
-        <div className="sec mb-2">{t('dash.modules')}</div>
-        <div className="grid grid-cols-1 gap-2">
-          <ModuleSummaryCard title={t('domains.finance')} icon="finance" tag={monthBudget > 0 ? t('dash.tagLive') : t('dash.tagIdle')} tone={monthBudget > 0 ? 'ok' : 'muted'} to="/finance">
+      </div>
+    ),
+    finance: (
+      <ModuleSummaryCard title={t('domains.finance')} icon="finance" tag={monthBudget > 0 ? t('dash.tagLive') : t('dash.tagIdle')} tone={monthBudget > 0 ? 'ok' : 'muted'} to="/finance">
             {monthBudget > 0 ? (
               <ProgressBar
                 label={t('dash.budgetUsed')}
@@ -312,7 +282,8 @@ export default function Dashboard() {
               <Empty msg={t('dash.noHoldings')} />
             )}
           </ModuleSummaryCard>
-
+    ),
+    tasks: (
           <ModuleSummaryCard title={t('nav.tasks')} icon="tasks" tag={tasksOverdue > 0 ? t('dash.tagOverdue') : tasksOpen.length > 0 ? t('dash.tagOpen') : t('dash.tagClear')} tone={tasksOverdue > 0 ? 'danger' : tasksOpen.length > 0 ? 'warn' : 'ok'} to="/tasks">
             {tasksOpen.length > 0 ? (
               tasksOpen.slice(0, 2).map((task) => (
@@ -331,11 +302,8 @@ export default function Dashboard() {
             )}
             {tasksOpen.length === 1 && <Empty msg=" " />}
           </ModuleSummaryCard>
-
-          {/* v1.12 Item 10 - Braindump. Surfaced on the dashboard rather than
-              buried behind a nav entry: the friction this feature exists to
-              kill is "I had an idea and getting it recorded cost too much", so
-              the entry point has to be on the first screen. */}
+    ),
+    braindump: (
           <ModuleSummaryCard
             title={t('domains.braindump')}
             icon="sparkle"
@@ -355,7 +323,8 @@ export default function Dashboard() {
             )}
             {braindumpEntries.length === 1 && <Empty msg=" " />}
           </ModuleSummaryCard>
-
+    ),
+    goals: (
           <ModuleSummaryCard
             title={t('dash.goals')}
             icon="goals"
@@ -375,14 +344,99 @@ export default function Dashboard() {
             )}
             {activeGoals.length === 1 && <Empty msg=" " />}
           </ModuleSummaryCard>
-
+    ),
+    review: (
           <ModuleSummaryCard title={t('dash.review')} icon="calendar" to="/review">
             <ListRow label={t('weeklyReview.tasks')} value={String(week.tasks.completed)} />
             <ListRow label={t('weeklyReview.workouts')} value={String(week.fitness.workoutCount)} />
           </ModuleSummaryCard>
-        </div>
-        </div>
+    ),
+  };
+
+  return (
+    // v1.24 (E7): capped at 1,200 px on desktop like the other dashboards.
+    <div className="desktop:max-w-[75rem] desktop:mx-auto">
+      {/* v1.15 Item 10 — Goals and Review used to be two small chips here, and
+          nowhere in persistent nav since the v1.3 scope reduction. They are
+          full module cards below now, Braindump's treatment, rather than a
+          fifth tab (no new bottom-nav tabs, owner call 2026-09-17). */}
+      <AppHeader
+        title={HQ_TITLE}
+        action={
+          <Suspense fallback={null}>
+            <ArrangeToggle editing={editing} onToggle={() => setEditing((e) => !e)} />
+          </Suspense>
+        }
+      />
+      {/* Notices that come and go (a rule posted something, a review is due)
+          stay above the arrangeable cards: they are not part of the layout. */}
+      <div className="space-y-3 mb-3 desktop:mb-[var(--desk-gap)]">
+        {/* Rack: the inputs row — the suite made visible. Dashboard only. */}
+        {rack && <RoutingStrip />}
+
+        {/* v1.22 (StudyDesk#260): once, after the first week: NCC also runs
+            on a computer with this account. */}
+        {computerNote && user && (
+          <Suspense fallback={null}>
+            <ComputerAppsNote userId={user.id} onDone={() => setComputerNote(false)} />
+          </Suspense>
+        )}
+
+        {/* v1.22 (NCC#278): Sunday evening, once a week. */}
+        {reviewCard && (
+          <Suspense fallback={null}>
+            <WeeklyReviewCard onDone={() => setReviewCard(false)} />
+          </Suspense>
+        )}
+
+        {/* v1.22 (NCC#294): what recurring rules posted today. */}
+        {posted.length > 0 && (
+          <Suspense fallback={null}>
+            <PostedTodayCard items={posted} baseCurrency={baseCurrency} onDone={() => setPostedDismissed(true)} />
+          </Suspense>
+        )}
       </div>
+
+      {/* v2 (NCC#449): the cards, in the order and sizes this device's screen
+          size has saved (lib/homeLayout). One column on the phone, two on a
+          tablet, three on a desktop; a card takes 1 to 3 of them. Every card
+          is the same component it was before; only where it sits is chosen. */}
+      <div
+        className="grid items-start gap-3 desktop:gap-[var(--desk-gap)]"
+        style={{ gridTemplateColumns: `repeat(${columnsFor(tier)}, minmax(0, 1fr))` }}
+      >
+        {items.map((item, i) => (
+          <div
+            key={item.id}
+            className={`relative min-w-0 ${editing ? 'rounded-md outline outline-1 outline-dashed outline-border pt-10' : ''}`}
+            style={{ gridColumn: `span ${clampSpan(item.span, tier)}` }}
+          >
+            {editing && (
+              <Suspense fallback={null}>
+                <WidgetControls
+                  id={item.id}
+                  span={clampSpan(item.span, tier)}
+                  tier={tier}
+                  first={i === 0}
+                  last={i === items.length - 1}
+                  onMove={(d) => update(moveItem(items, item.id, d))}
+                  onResize={() => update(setSpan(items, item.id, nextSpan(clampSpan(item.span, tier), tier), tier))}
+                  onRemove={() => update(removeItem(items, item.id))}
+                />
+              </Suspense>
+            )}
+            {/* While arranging, taps move cards instead of opening them. */}
+            <div className={editing ? 'pointer-events-none select-none' : undefined} inert={editing || undefined}>
+              {widgets[item.id]}
+            </div>
+          </div>
+        ))}
+      </div>
+      {editing && (
+        <Suspense fallback={null}>
+          <ArrangePanel items={items} onAdd={(id) => update(addItem(items, id))} onReset={() => setSaved({ tier, items: resetLayout(tier) })} />
+        </Suspense>
+      )}
     </div>
   );
 }

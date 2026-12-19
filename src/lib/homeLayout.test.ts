@@ -1,8 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import {
-  addItem, clampSpan, columnsFor, defaultLayout, hiddenWidgets, loadLayout, moveItem, nextSpan,
-  parseLayout, removeItem, resetLayout, saveLayout, setSpan, WIDGET_IDS,
-} from './homeLayout';
+import { clampSpan, columnsFor, defaultLayout, loadLayout, parseLayout, resetLayout, saveLayout, WIDGET_IDS } from './homeLayout';
+import { addItem, hiddenWidgets, moveItem, nextSpan, removeItem, setSpan } from './homeLayoutEdit';
 
 describe('home layout (NCC#449)', () => {
   beforeEach(() => localStorage.clear());

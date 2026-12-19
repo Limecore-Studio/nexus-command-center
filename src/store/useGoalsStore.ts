@@ -86,14 +86,8 @@ export const useGoalsStore = create<GoalsStore>((set, get) => ({
 
   async deleteGoal(id) {
     // v2 (NCC#450, #129): the tasks that counted towards it stay, unlinked.
-    // Read from Dexie, not the task store, so this works before that is loaded.
-    const linked = (await db.tasks.toArray()).filter((t) => t.goalId === id);
-    for (const t of linked) {
-      const updated = { ...t, goalId: null, updatedAt: new Date().toISOString(), syncStatus: 'pending' as const };
-      await db.tasks.put(updated);
-      await enqueue('task', t.id, 'update', updated);
-    }
-    if (linked.length > 0) void import('./useTaskStore').then((m) => m.useTaskStore.getState().load());
+    // Loaded on demand (lib/goalTasks.ts), so it is not in the startup chunk.
+    await (await import('../lib/goalTasks')).unlinkTasks(id);
     // Soft-delete via deletedAt so the row syncs as a tombstone and other
     // devices stop showing it. Local rows are filtered out in load().
     await get().updateGoal(id, { deletedAt: new Date().toISOString() });

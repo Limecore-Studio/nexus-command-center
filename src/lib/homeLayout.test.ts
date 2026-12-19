@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { clampSpan, columnsFor, defaultLayout, loadLayout, parseLayout, resetLayout, saveLayout, WIDGET_IDS } from './homeLayout';
-import { addItem, hiddenWidgets, moveItem, nextSpan, removeItem, setSpan } from './homeLayoutEdit';
+import { HEIGHT_ROWS, clampSpan, columnsFor, defaultLayout, heightOf, loadLayout, parseLayout, resetLayout, saveLayout, WIDGET_IDS } from './homeLayout';
+import { HEIGHTS_FOR, addItem, hiddenWidgets, moveItem, nextHeight, nextSpan, removeItem, setHeight, setSpan } from './homeLayoutEdit';
 
 describe('home layout (NCC#449)', () => {
   beforeEach(() => localStorage.clear());
@@ -12,7 +12,7 @@ describe('home layout (NCC#449)', () => {
   });
 
   it('columns and sizes follow the screen size', () => {
-    expect([columnsFor('phone'), columnsFor('tablet'), columnsFor('desktop')]).toEqual([1, 2, 3]);
+    expect([columnsFor('phone'), columnsFor('tablet'), columnsFor('desktop')]).toEqual([2, 2, 3]);
     expect(clampSpan(3, 'tablet')).toBe(2);
     expect(clampSpan(0, 'desktop')).toBe(1);
     expect(clampSpan(NaN, 'desktop')).toBe(1);
@@ -57,5 +57,43 @@ describe('home layout (NCC#449)', () => {
   it('corrupt storage falls back to the default', () => {
     localStorage.setItem('nexus.home.layout.phone', '{not json');
     expect(loadLayout('phone')).toEqual(defaultLayout('phone'));
+  });
+
+  // NCC#462: widths on a phone, and heights on every size.
+  it('the phone has two columns: half or full width, full by default', () => {
+    expect(clampSpan(3, 'phone')).toBe(2);
+    expect(nextSpan(1, 'phone')).toBe(2);
+    expect(nextSpan(2, 'phone')).toBe(1);
+    expect(defaultLayout('phone').every((i) => i.span === 2)).toBe(true);
+    expect(defaultLayout('tablet')[1].span).toBe(1);
+  });
+
+  it('a layout saved before heights existed loads unchanged, and a missing height is medium', () => {
+    saveLayout('desktop', [{ id: 'tasks', span: 2 }]);
+    const l = loadLayout('desktop');
+    expect(l).toEqual([{ id: 'tasks', span: 2 }]);
+    expect(heightOf(l[0])).toBe('m');
+    expect(parseLayout([{ id: 'tasks', span: 1, height: 'xl' }], 'desktop')).toEqual([{ id: 'tasks', span: 1 }]);
+    expect(parseLayout([{ id: 'tasks', span: 1, height: 'l' }], 'desktop')).toEqual([{ id: 'tasks', span: 1, height: 'l' }]);
+  });
+
+  it('a layout saved for the old one-column phone keeps looking the same: every card full width', () => {
+    localStorage.setItem('nexus.home.layout.phone', JSON.stringify([{ id: 'tasks', span: 1 }, { id: 'today', span: 1 }]));
+    expect(loadLayout('phone')).toEqual([{ id: 'tasks', span: 2 }, { id: 'today', span: 2 }]);
+    // Once saved under the phone's new key, that is what loads (halved cards stay halved).
+    saveLayout('phone', [{ id: 'tasks', span: 1 }]);
+    expect(loadLayout('phone')).toEqual([{ id: 'tasks', span: 1 }]);
+  });
+
+  it('heights cycle through what a widget offers, and are set per widget', () => {
+    expect([HEIGHT_ROWS.s, HEIGHT_ROWS.m, HEIGHT_ROWS.l]).toEqual([3, 5, 8]);
+    expect(nextHeight('tasks', 's')).toBe('m');
+    expect(nextHeight('tasks', 'l')).toBe('s');
+    expect(nextHeight('overview', 'm')).toBe('s'); // the overview has two sizes
+    expect(HEIGHTS_FOR.work).toEqual([]); // a single item: no height to choose
+    expect(Object.keys(HEIGHTS_FOR).sort()).toEqual([...WIDGET_IDS].sort());
+    const l = setHeight(defaultLayout('desktop'), 'tasks', 'l');
+    expect(l.find((i) => i.id === 'tasks')).toMatchObject({ height: 'l' });
+    expect(l.find((i) => i.id === 'goals')!.height).toBeUndefined();
   });
 });

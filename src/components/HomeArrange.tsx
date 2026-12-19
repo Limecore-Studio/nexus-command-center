@@ -3,8 +3,8 @@
 // home screen's arrange feature (strings: i18n/lazy/home).
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, ArrowRight, Columns2, Plus, X } from 'lucide-react';
-import { type LayoutItem, type Span, type WidgetId } from '../lib/homeLayout';
-import { hiddenWidgets } from '../lib/homeLayoutEdit';
+import { type Height, type LayoutItem, type Span, type WidgetId } from '../lib/homeLayout';
+import { HEIGHTS_FOR, hiddenWidgets } from '../lib/homeLayoutEdit';
 import type { ShellTier } from '../lib/useShell';
 import { columnsFor } from '../lib/homeLayout';
 import '../i18n/lazy/home';
@@ -23,20 +23,24 @@ const btn = 'inline-flex items-center justify-center w-8 h-8 rounded-sm text-tex
 export function WidgetControls({
   id,
   span,
+  height,
   tier,
   first,
   last,
   onMove,
   onResize,
+  onHeight,
   onRemove,
 }: {
   id: WidgetId;
   span: Span;
+  height: Height;
   tier: ShellTier;
   first: boolean;
   last: boolean;
   onMove: (delta: number) => void;
   onResize: () => void;
+  onHeight: () => void;
   onRemove: () => void;
 }) {
   const { t } = useTranslation();
@@ -50,8 +54,13 @@ export function WidgetControls({
         <ArrowRight size={16} className="rtl-mirror" aria-hidden="true" />
       </button>
       {columnsFor(tier) > 1 && (
-        <button type="button" className={btn} aria-label={t('home.size', { name, size: t(`home.size${span}`) })} onClick={onResize}>
+        <button type="button" className={btn} aria-label={t('home.size', { name, size: t(`home.size${span === columnsFor(tier) ? 3 : span}`) })} onClick={onResize}>
           <Columns2 size={16} aria-hidden="true" />
+        </button>
+      )}
+      {HEIGHTS_FOR[id].length > 0 && (
+        <button type="button" className={`${btn} text-xs font-semibold`} aria-label={t('home.height', { name, size: t(`home.height${height.toUpperCase()}`) })} onClick={onHeight}>
+          <span aria-hidden="true">{height.toUpperCase()}</span>
         </button>
       )}
       <button type="button" className={btn} aria-label={t('home.remove', { name })} onClick={onRemove}>

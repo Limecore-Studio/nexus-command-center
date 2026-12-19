@@ -42,7 +42,11 @@
         "assignment": "Assignment due",
         "planned": "Planned study",
         "lesson": "Lesson"
-      }
+      },
+      "height": "Height of {{name}}: {{size}}. Press to change.",
+      "heightS": "small",
+      "heightM": "medium",
+      "heightL": "large"
     }
   },
   "fi": {
@@ -88,7 +92,11 @@
         "assignment": "Palautus erääntyy",
         "planned": "Suunniteltu opiskelu",
         "lesson": "Oppitunti"
-      }
+      },
+      "height": "{{name}}: korkeus {{size}}. Vaihda painamalla.",
+      "heightS": "pieni",
+      "heightM": "keskikokoinen",
+      "heightL": "suuri"
     }
   },
   "de": {
@@ -134,7 +142,11 @@
         "assignment": "Abgabe fällig",
         "planned": "Geplantes Lernen",
         "lesson": "Unterricht"
-      }
+      },
+      "height": "Höhe von {{name}}: {{size}}. Zum Ändern drücken.",
+      "heightS": "klein",
+      "heightM": "mittel",
+      "heightL": "groß"
     }
   },
   "es": {
@@ -180,7 +192,11 @@
         "assignment": "Entrega hoy",
         "planned": "Estudio planificado",
         "lesson": "Clase"
-      }
+      },
+      "height": "Altura de {{name}}: {{size}}. Pulsa para cambiar.",
+      "heightS": "pequeña",
+      "heightM": "mediana",
+      "heightL": "grande"
     }
   },
   "fr": {
@@ -226,7 +242,11 @@
         "assignment": "Devoir à rendre",
         "planned": "Étude prévue",
         "lesson": "Cours"
-      }
+      },
+      "height": "Hauteur de {{name}} : {{size}}. Appuyez pour changer.",
+      "heightS": "petite",
+      "heightM": "moyenne",
+      "heightL": "grande"
     }
   },
   "pt": {
@@ -272,7 +292,11 @@
         "assignment": "Entrega hoje",
         "planned": "Estudo planeado",
         "lesson": "Aula"
-      }
+      },
+      "height": "Altura de {{name}}: {{size}}. Prima para alterar.",
+      "heightS": "pequena",
+      "heightM": "média",
+      "heightL": "grande"
     }
   },
   "id": {
@@ -318,7 +342,11 @@
         "assignment": "Tugas jatuh tempo",
         "planned": "Belajar terjadwal",
         "lesson": "Pelajaran"
-      }
+      },
+      "height": "Tinggi {{name}}: {{size}}. Tekan untuk mengubah.",
+      "heightS": "kecil",
+      "heightM": "sedang",
+      "heightL": "besar"
     }
   },
   "hi": {
@@ -364,7 +392,11 @@
         "assignment": "असाइनमेंट की अंतिम तिथि",
         "planned": "नियोजित अध्ययन",
         "lesson": "कक्षा"
-      }
+      },
+      "height": "{{name}} की ऊँचाई: {{size}}। बदलने के लिए दबाएँ।",
+      "heightS": "छोटी",
+      "heightM": "मध्यम",
+      "heightL": "बड़ी"
     }
   },
   "zh": {
@@ -410,7 +442,11 @@
         "assignment": "作业到期",
         "planned": "计划学习",
         "lesson": "课程"
-      }
+      },
+      "height": "{{name}}的高度：{{size}}。按下以更改。",
+      "heightS": "小",
+      "heightM": "中",
+      "heightL": "大"
     }
   },
   "ar": {
@@ -464,7 +500,11 @@
         "sets_other": "{{count}} مجموعة",
         "planned": "دراسة مخطط لها",
         "lesson": "درس"
-      }
+      },
+      "height": "ارتفاع {{name}}: {{size}}. اضغط للتغيير.",
+      "heightS": "صغير",
+      "heightM": "متوسط",
+      "heightL": "كبير"
     }
   }
 }

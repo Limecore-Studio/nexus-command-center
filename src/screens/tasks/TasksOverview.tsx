@@ -1,6 +1,6 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import AppHeader from '../../components/AppHeader';
 import StatCard from '../../components/StatCard';
 import RowActions from '../../components/RowActions';
@@ -137,6 +137,15 @@ export default function TasksOverview() {
             tone={overdueCount > 0 ? 'danger' : 'success'}
           />
         </div>
+
+        {/* v2 (NCC#463): the Braindump has no tab; it used to open only from its Home widget. */}
+        <nav className="panel desk-span">
+          <Link to="/braindump" className="flex items-center gap-3 px-4 py-3 press-spring">
+            <Glyph name="sparkle" size={15} className="text-text-muted" />
+            <span className="flex-1 text-sm font-heading font-semibold">{t('domains.braindump')}</span>
+            <span className="text-text-faint rtl:rotate-180" aria-hidden>›</span>
+          </Link>
+        </nav>
 
         {tasks.some((t) => t.completed) && (
           <div className="card desk-span">

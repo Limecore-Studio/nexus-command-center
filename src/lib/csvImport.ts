@@ -589,7 +589,11 @@ export function buildRows({
   const existingKeys = new Set<string>();
   for (const tx of existing) {
     if (tx.type === 'transfer') continue;
-    existingKeys.add(dedupKey(tx.date, Math.abs(tx.amount), tx.description ?? ''));
+    // A statement row is in the account's currency: match the original amount
+    // too (NCC#478), or a foreign-currency statement imports twice.
+    for (const amount of [tx.amount, tx.originalAmount]) {
+      if (amount != null) existingKeys.add(dedupKey(tx.date, Math.abs(amount), tx.description ?? ''));
+    }
   }
   const seenInFile = new Set<string>();
 
@@ -716,21 +720,24 @@ export function toCsv(
  * v1.22 (NCC#254) — a statement's amounts are in its account's currency, and
  * a transaction's are in the base currency (lib/accountBalance.ts converts
  * them back for the account at read time). Import into an account in another
- * currency converts each amount to the base. Null when any amount has no
- * rate: then nothing is imported, rather than some rows in the wrong currency.
+ * currency converts each amount to the base and keeps the statement's own
+ * amount and currency as the originals, as the form does (NCC#478): the
+ * account then moves by exactly what the statement says, whatever the rate
+ * does later. Null when any amount has no rate: then nothing is imported,
+ * rather than some rows in the wrong currency.
  */
 export function amountsInBase(
   amounts: number[],
   accountCurrency: string,
   baseCurrency: string,
   convert: (amount: number, from: string, to: string) => number | null,
-): number[] | null {
-  if (accountCurrency === baseCurrency) return amounts;
-  const out: number[] = [];
+): { amount: number; originalAmount?: number; originalCurrency?: string }[] | null {
+  if (accountCurrency === baseCurrency) return amounts.map((amount) => ({ amount }));
+  const out: { amount: number; originalAmount: number; originalCurrency: string }[] = [];
   for (const a of amounts) {
     const v = convert(a, accountCurrency, baseCurrency);
     if (v == null || !Number.isFinite(v)) return null;
-    out.push(Math.round(v * 100) / 100);
+    out.push({ amount: Math.round(v * 100) / 100, originalAmount: a, originalCurrency: accountCurrency });
   }
   return out;
 }

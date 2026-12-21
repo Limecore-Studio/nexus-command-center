@@ -8,11 +8,26 @@ const h = vi.hoisted(() => ({
   reqs: [] as Req[],
   rows: {} as Record<string, unknown[]>,
   failOn: new Set<string>(),
+  storageInit: [] as { url: string; headers: Record<string, string> }[],
   files: {} as Record<string, { name: string; id: string | null; metadata?: unknown; created_at?: string }[]>,
 }));
 
+// Storage loads with the export (not with supabase-js), signed as the user.
+vi.mock('@supabase/storage-js', () => ({
+  StorageClient: class {
+    constructor(url: string, headers: Record<string, string>) {
+      h.storageInit.push({ url, headers });
+    }
+    from(bucket: string) {
+      return { list: async (prefix: string) => ({ data: h.files[`${bucket}/${prefix}`] ?? [], error: null }) };
+    }
+  },
+}));
 vi.mock('./supabase', () => ({
   readStoredSession: async () => null,
+  SUPABASE_URL: 'https://project.test',
+  SUPABASE_PUBLISHABLE_KEY: 'publishable',
+  fetchWithTimeout: fetch,
   supabase: {
     from(table: string) {
       const req: Req = { table, columns: '*', eq: [], order: [] };
@@ -33,11 +48,7 @@ vi.mock('./supabase', () => ({
       };
       return q;
     },
-    storage: {
-      from(bucket: string) {
-        return { list: async (prefix: string) => ({ data: h.files[`${bucket}/${prefix}`] ?? [], error: null }) };
-      },
-    },
+    auth: { getSession: async () => ({ data: { session: { access_token: 'user-token' } } }) },
   },
 }));
 
@@ -88,6 +99,7 @@ describe('server export (limecore#88)', () => {
       'assignment-attachments/u1/a1': [{ name: 'essay.pdf', id: 'f2', metadata: { size: 99 } }],
     };
     const files = await serverFiles('u1');
+    expect(h.storageInit[0]).toEqual({ url: 'https://project.test/storage/v1', headers: { apikey: 'publishable', Authorization: 'Bearer user-token' } });
     expect(files.notebook).toEqual([{ path: 'u1/page.png', size: 12, createdAt: '2026-11-01', contentType: 'image/png' }]);
     expect(files['assignment-attachments']).toEqual([{ path: 'u1/a1/essay.pdf', size: 99, createdAt: null, contentType: null }]);
     expect(files.avatars).toEqual([]);

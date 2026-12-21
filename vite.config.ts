@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 
@@ -8,8 +8,21 @@ import path from 'path';
 // Vite/esbuild have known cross-origin read vulnerabilities on the dev port.
 const lanDev = process.env.LAN_DEV === '1';
 
+// Startup size: supabase-js imports Storage (about 27 KB with its dependency)
+// for `supabase.storage`, which only the data export needs. It gets a stub, and
+// the export loads the real client itself (src/lib/dataRights.ts).
+const storageOnDemand: Plugin = {
+  name: 'storage-on-demand',
+  enforce: 'pre',
+  resolveId(source, importer) {
+    if (source === '@supabase/storage-js' && importer?.includes('@supabase/supabase-js')) {
+      return path.resolve(__dirname, './src/lib/noStorage.ts');
+    }
+  },
+};
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), storageOnDemand],
   // See src/lib/webAnalytics.ts for why this is a build-time flag rather than
   // a runtime check. `VERCEL` is set by Vercel on every build it runs, and is
   // absent locally, in the Electron desktop build, and on F-Droid's builder —

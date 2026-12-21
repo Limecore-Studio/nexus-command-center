@@ -54,21 +54,28 @@ export function clampSpan(span: number, tier: ShellTier): Span {
   return Math.max(1, Math.min(max, Number.isFinite(s) ? s : 1)) as Span;
 }
 
+/** A widget's width before the user changes it: the phone's grid is two
+ *  columns, so a card there is full width (what the single column showed). */
+export const defaultSpan = (id: WidgetId, tier: ShellTier): Span =>
+  tier === 'phone' || (id === 'today' && tier === 'tablet') ? 2 : 1;
+
 /** What a device shows before the user changes anything. */
 export function defaultLayout(tier: ShellTier): LayoutItem[] {
   const order: WidgetId[] = ['today', 'habits', 'work', 'patterns', 'overview', 'finance', 'tasks', 'braindump', 'goals', 'review'];
-  // The phone's grid is two columns, so a card there is full width unless the
-  // user halves it (what the single column always showed).
-  return order.map((id) => ({ id, span: tier === 'phone' || (id === 'today' && tier === 'tablet') ? 2 : 1 }));
+  return order.map((id) => ({ id, span: defaultSpan(id, tier) }));
 }
 
 /** A stored value → a layout for `tier`, or null when it is unusable. Unknown
  *  ids and repeats are dropped (a widget appears once), spans are clamped. */
 export function parseLayout(raw: unknown, tier: ShellTier): LayoutItem[] | null {
-  if (!Array.isArray(raw)) return null;
+  // Saved as { items, known }, `known` being every widget that existed then: one
+  // added later is told apart from one the user removed (NCC#468). A bare array
+  // (development builds before this) counts as knowing them all.
+  const { items, known } = (Array.isArray(raw) ? { items: raw } : raw || {}) as { items?: unknown; known?: unknown };
+  if (!Array.isArray(items)) return null;
   const seen = new Set<string>();
   const out: LayoutItem[] = [];
-  for (const r of raw) {
+  for (const r of items) {
     if (!r || typeof r !== 'object') continue;
     const { id, span, height } = r as { id?: unknown; span?: unknown; height?: unknown };
     if (!isWidgetId(id) || seen.has(id)) continue;
@@ -77,6 +84,9 @@ export function parseLayout(raw: unknown, tier: ShellTier): LayoutItem[] | null 
     // layout is saved back exactly as it was loaded.
     const h = (HEIGHTS as readonly unknown[]).includes(height) ? (height as Height) : undefined;
     out.push({ id, span: clampSpan(Number(span), tier), ...(h && { height: h }) });
+  }
+  if (Array.isArray(known)) {
+    for (const id of WIDGET_IDS) if (!known.includes(id) && !seen.has(id)) out.push({ id, span: defaultSpan(id, tier) });
   }
   return out;
 }
@@ -105,7 +115,7 @@ export function loadLayout(tier: ShellTier): LayoutItem[] {
 
 export function saveLayout(tier: ShellTier, items: LayoutItem[]): void {
   try {
-    localStorage.setItem(key(tier), JSON.stringify(items));
+    localStorage.setItem(key(tier), JSON.stringify({ items, known: WIDGET_IDS }));
   } catch {
     /* storage unavailable: the arrangement just won't survive a relaunch */
   }
@@ -114,6 +124,8 @@ export function saveLayout(tier: ShellTier, items: LayoutItem[]): void {
 export function resetLayout(tier: ShellTier): LayoutItem[] {
   try {
     localStorage.removeItem(key(tier));
+    // Or the old arrangement would come back on the next load (NCC#467).
+    if (tier === 'phone') localStorage.removeItem(LEGACY_PHONE);
   } catch {
     /* nothing to remove */
   }

@@ -454,7 +454,7 @@ export default function Dashboard() {
       </div>
       {editing && (
         <Suspense fallback={null}>
-          <ArrangePanel items={items} onAdd={(id) => edit((m) => m.addItem(items, id))} onReset={() => setSaved({ tier, items: resetLayout(tier) })} />
+          <ArrangePanel items={items} onAdd={(id) => edit((m) => m.addItem(items, id, tier))} onReset={() => setSaved({ tier, items: resetLayout(tier) })} />
         </Suspense>
       )}
     </div>

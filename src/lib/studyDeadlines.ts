@@ -40,15 +40,27 @@ async function read(table: 'exams' | 'assignments', userId: string, from: string
   return (data ?? []) as Row[];
 }
 
+/** The user's deleted courses. StudyDesk's rows for one can still be live
+ *  (NCC does not write them, NCC#471), so they are left out on reading. */
+async function deletedSubjects(userId: string): Promise<Set<string>> {
+  const { data, error } = await supabase.from('subjects').select('id,deleted_at').eq('user_id', userId).limit(1000);
+  if (error) throw error;
+  return new Set(((data ?? []) as { id: string; deleted_at: string | null }[]).filter((s) => s.deleted_at).map((s) => s.id));
+}
+
 /** Open exams and assignments due from `from` through `to` (YYYY-MM-DD),
  *  soonest first. Offline or on any error: none, and the review still shows. */
 export async function fetchStudyDeadlines(userId: string, from: string, to: string): Promise<StudyDeadline[]> {
   try {
-    const [exams, assignments] = await Promise.all([read('exams', userId, from, to), read('assignments', userId, from, to)]);
+    const [exams, assignments, deleted] = await Promise.all([
+      read('exams', userId, from, to),
+      read('assignments', userId, from, to),
+      deletedSubjects(userId),
+    ]);
     const out: StudyDeadline[] = [];
     for (const r of exams) if (r.due_date) out.push({ id: r.id, kind: 'exam', title: r.title, dueDate: r.due_date, subjectId: r.subject_id });
     for (const r of assignments) if (r.due_date) out.push({ id: r.id, kind: 'assignment', title: r.title, dueDate: r.due_date, subjectId: r.subject_id });
-    return out.sort((a, b) => a.dueDate.localeCompare(b.dueDate) || (a.kind === b.kind ? 0 : a.kind === 'exam' ? -1 : 1));
+    return out.filter((d) => !deleted.has(d.subjectId)).sort((a, b) => a.dueDate.localeCompare(b.dueDate) || (a.kind === b.kind ? 0 : a.kind === 'exam' ? -1 : 1));
   } catch (e) {
     console.warn('[review] study deadlines unavailable:', (e as Error).message);
     return [];

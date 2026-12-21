@@ -436,19 +436,17 @@ async function pushCourse(item: SyncQueueItem, ctx: PushContext): Promise<void> 
   // Local Course = subject only. Grades live in their own table now (since
   // v1.0.3), pushed via pushGrade below.
   if (item.operation === 'delete') {
-    // NCC#57 — soft delete, exactly as StudyDesk's deleteSubject does. A hard
-    // DELETE cascaded server-side through assignments, exams and attachments
-    // with no tombstone, so StudyDesk never learned of it: its reconcile saw
-    // the course missing and re-uploaded it with its children, and the course
-    // came back here on the next pull. study_actions are left alone, as in
-    // StudyDesk (a to-do keeps a dangling course tag rather than vanishing).
+    // NCC#57 — a soft delete: a hard DELETE cascaded server-side through
+    // assignments, exams and attachments with no tombstone, so StudyDesk never
+    // learned of it, re-uploaded the course and it came back here.
+    // NCC#471 — only NCC's own rows (subjects, grades) are written. StudyDesk
+    // owns assignments and exams and cleans up after a deleted course itself;
+    // NCC skips them when it reads (lib/studyDeadlines.ts).
     const uuid = legacyIdToUuid(item.entityId);
     const stamp = new Date().toISOString();
     const tomb = { deleted_at: stamp, updated_at: stamp };
-    for (const table of ['grades', 'assignments', 'exams'] as const) {
-      const { error: childErr } = await supabase.from(table).update(tomb).eq('subject_id', uuid);
-      if (childErr) throw childErr;
-    }
+    const { error: gradesErr } = await supabase.from('grades').update(tomb).eq('subject_id', uuid);
+    if (gradesErr) throw gradesErr;
     const { error } = await supabase.from('subjects').update(tomb).eq('id', uuid);
     if (error) throw error;
     return;

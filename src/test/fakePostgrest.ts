@@ -11,7 +11,7 @@
 export interface FakeRequest {
   table: string;
   columns?: string;
-  filters: [op: 'eq' | 'is', col: string, val: unknown][];
+  filters: [op: 'eq' | 'is' | 'gte' | 'lte', col: string, val: unknown][];
   order: { col: string; ascending: boolean } | null;
   limit: number | null;
   gt: [string, string] | null;
@@ -147,6 +147,14 @@ export function fakeClient(tables: Record<string, any[]>, opts: FakeOptions = {}
         req.filters.push(['is', col, val]);
         return builder;
       },
+      gte(col: string, val: unknown) {
+        req.filters.push(['gte', col, val]);
+        return builder;
+      },
+      lte(col: string, val: unknown) {
+        req.filters.push(['lte', col, val]);
+        return builder;
+      },
       order(col: string, o?: { ascending?: boolean }) {
         req.order = { col, ascending: o?.ascending !== false };
         return builder;
@@ -169,6 +177,8 @@ export function fakeClient(tables: Record<string, any[]>, opts: FakeOptions = {}
   function matches(row: any, [op, col, val]: FakeRequest['filters'][number]) {
     // PostgREST `is.null` matches SQL NULL; an absent key reads as NULL too.
     if (op === 'is') return val === null ? row[col] == null : row[col] === val;
+    if (op === 'gte') return String(row[col]) >= String(val);
+    if (op === 'lte') return String(row[col]) <= String(val);
     return row[col] === val;
   }
 

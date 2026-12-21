@@ -85,7 +85,6 @@ export function GoalTasks({ goal }: { goal: Goal }) {
             }}
           >
             <input
-        maxLength={200}
               className="input flex-1 min-w-0"
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
@@ -130,6 +129,7 @@ export function RoadmapForm({ initial, onDone }: { initial: Roadmap | null; onDo
       <div className="font-heading font-semibold text-sm">{initial ? t('roadmaps.edit') : t('roadmaps.new')}</div>
       <input
         className="input"
+        maxLength={200}
         value={title}
         onChange={(e) => setTitle(e.target.value)}
         placeholder={t('roadmaps.namePlaceholder')}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildToday, overdueCount } from './todayTimeline';
-import { resolveWeekStart } from './studyLessons';
+import { parseEntryRows, resolveWeekStart, timeToMinutes } from './studyLessons';
 
 const now = new Date(2026, 11, 18, 14, 0); // Fri 18 Dec 2026, 14:00 local
 const labels = { workout: 'Workout', study: 'Study', planned: 'Planned study', lesson: 'Lesson', minutes: (n: number) => `${n} min`, sets: (n: number) => `${n} sets` };
@@ -108,5 +108,14 @@ describe('buildToday: lessons on breaks and alternating weeks', () => {
 
   it("takes the week start from the locale, as StudyDesk's automatic setting does", () => {
     expect([resolveWeekStart('en-US'), resolveWeekStart('en-GB'), resolveWeekStart('fi'), resolveWeekStart('ar-EG')]).toEqual([0, 1, 1, 6]);
+  });
+});
+
+// NCC#476 — StudyDesk reads no hour above 23, so it drops such a lesson.
+describe('lesson times, as StudyDesk reads them', () => {
+  it('a lesson ending at 24:00 is not shown', () => {
+    expect([timeToMinutes('23:59:00'), timeToMinutes('24:00:00')]).toEqual([1439, null]);
+    const rows = parseEntryRows([{ id: 'l', term_id: 't', weekday: 1, starts_at: '22:00:00', ends_at: '24:00:00' }]);
+    expect(rows).toEqual([]);
   });
 });

@@ -209,6 +209,25 @@ function covers(term: Term, byId: Map<string, Term>, iso: string): boolean {
   return !(to && iso > to);
 }
 
+// Regions that start the week on Sunday, for runtimes without Intl week data.
+const SUNDAY_FIRST_REGIONS = new Set(['US', 'CA', 'PT', 'BR', 'IN', 'ID']);
+
+/** The first day of the week (0 = Sunday .. 6) for a locale: StudyDesk's
+ *  `resolveWeekStart` without its user override, which lives only on the
+ *  device that set it (NCC#475). */
+export function resolveWeekStart(locale: string): number {
+  try {
+    const l = new Intl.Locale(locale) as Intl.Locale & { weekInfo?: { firstDay?: number }; getWeekInfo?: () => { firstDay?: number } };
+    // weekInfo is 1 = Monday .. 7 = Sunday.
+    const first = l.weekInfo?.firstDay ?? l.getWeekInfo?.().firstDay;
+    if (first) return first === 7 ? 0 : first;
+  } catch {
+    /* fall through to the table */
+  }
+  const region = String(locale || '').split('-')[1];
+  return region && SUNDAY_FIRST_REGIONS.has(region.toUpperCase()) ? 0 : 1;
+}
+
 /** 1 (odd) or 2 (even), counted in whole weeks from the term's start, aligned
  *  to `weekStart`; null when a date is unusable, which shows the lesson. */
 export function weekParityOf(iso: string, termStart: string | undefined, weekStart = 1): 1 | 2 | null {

@@ -55,6 +55,11 @@ export interface TodayInput {
   deadlines: StudyDeadline[];
   /** StudyDesk's planned blocks and timetable (read-only); none when absent. */
   schedule?: StudySchedule;
+  /** StudyDesk's breaks (first and last day included): no lessons on those
+   *  days, as in StudyDesk (NCC#474). */
+  breaks: readonly { from: string; to: string }[];
+  /** 0 = Sunday .. 6: where a week starts, for alternating-week lessons (NCC#475). */
+  weekStart: number;
   /** Label for a workout with no type, and the unit words, so the maths stays
    *  free of i18n. */
   labels: { workout: string; study: string; planned: string; lesson: string; minutes: (n: number) => string; sets: (n: number) => string };
@@ -117,7 +122,8 @@ export function buildToday(input: TodayInput): TodayItem[] {
         detail: labels.minutes(p.durationMinutes),
       });
     }
-    for (const l of lessonsOn(sched, today)) {
+    const holiday = input.breaks.some((b) => b.from <= today && today <= b.to);
+    for (const l of holiday ? [] : lessonsOn(sched, today, input.weekStart)) {
       const subject = l.subjectId ? courseName.get(l.subjectId) : undefined;
       out.push({
         id: `lesson:${l.id}`,

@@ -85,9 +85,9 @@ export const useGoalsStore = create<GoalsStore>((set, get) => ({
   },
 
   async deleteGoal(id) {
-    // v2 (NCC#450, #129): the tasks that counted towards it stay, unlinked.
-    // Loaded on demand (lib/goalTasks.ts), so it is not in the startup chunk.
-    await (await import('../lib/goalTasks')).unlinkTasks(id);
+    // The tasks that counted towards it stay, and are not written (NCC#481):
+    // `updatedAt` stands in for a task's completion date. A link to a goal
+    // that no longer exists counts for nothing.
     // Soft-delete via deletedAt so the row syncs as a tombstone and other
     // devices stop showing it. Local rows are filtered out in load().
     await get().updateGoal(id, { deletedAt: new Date().toISOString() });

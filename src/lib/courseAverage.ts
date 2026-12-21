@@ -20,21 +20,27 @@
 //  3. PLAIN AVERAGE: sum(value x weight) / sum(weight) over the usable grades
 //     with weight > 0. Nothing is rounded here. When no grade counts the average
 //     is null (no fallback to "everything equal").
-//  4. KIND WEIGHTS (the course has `kindWeights` with a weight above 0):
+//  4. KIND WEIGHTS (the course has `kindWeights`, rule 5). A kind is LISTED
+//     when `kindWeights` has an entry for it, whatever the number:
 //       a. only usable grades with weight > 0 take part;
-//       b. group them by kind; a grade counts only if its kind has a weight above
-//          0 in `kindWeights` (no kind, or an unlisted kind, is left out and
-//          reported as `noKind`);
-//       c. each kind's mean is the plain average (rule 3) of its grades;
-//       d. the course average is sum(kindMean x kindWeight) / sum(kindWeight)
+//       b. a grade whose kind is listed with weight 0 NEVER counts, in no step
+//          below: "tests do not count" stays true when tests are all there is;
+//       c. if any remaining grade has a kind listed above 0, only those grades
+//          count: group them by kind, take each kind's plain average (rule 3),
+//          and the course average is
+//          sum(kindMean x kindWeight) / sum(kindWeight)
 //          over the kinds that HAVE counted grades. A kind with no grades yet
-//          shares its weight out; it does not pull the course to zero;
-//       e. if NO grade has a counted kind, the course falls back to the plain
-//          average, so a course does not go blank because weights were set
-//          before grades were tagged.
+//          shares its weight out; it does not pull the course to zero. Grades
+//          with no kind, or a kind that is not listed, are left out;
+//       d. if NO remaining grade has a kind listed above 0, the course average
+//          is the plain average (rule 3) of the grades with no kind or a kind
+//          that is not listed, so a course does not go blank because weights
+//          were set before grades were tagged. With none of those either, the
+//          average is null.
 //  5. A kind id is lowercase `[a-z][a-z0-9_-]{0,23}`; kind weights are
-//     non-negative numbers, at most 1000, at most 24 entries; at least one must
-//     be above 0 or the course has no kind weights.
+//     non-negative numbers, at most 1000, at most 24 entries. Entries that are
+//     negative or not a number are dropped; 0 is kept (rule 4b), also when
+//     every entry is 0. A course with no valid entry has no kind weights.
 //
 // NCC only READS `grades.kind` and `subjects.kind_weights`. It never writes
 // them (its grade and course upserts send named columns and omit both).
@@ -96,18 +102,16 @@ export function countedGrades<G extends AverageGrade>(grades: G[] | null | undef
 }
 
 /** Stored kind weights as { kind: weight }, or null when none are worth keeping
- *  (rule 5). Bad entries are dropped one by one. */
+ *  (rule 5). Bad entries are dropped one by one; zeros are kept. */
 export function cleanKindWeights(raw: unknown): KindWeights | null {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
   const out: KindWeights = {};
-  let positive = false;
   for (const [k, v] of Object.entries(raw as Record<string, unknown>).slice(0, 24)) {
     const w = finite(v);
     if (!ID.test(k) || w === null || w < 0) continue;
     out[k] = Math.min(MAX_WEIGHT, Math.round(w * 100) / 100);
-    if (out[k] > 0) positive = true;
   }
-  return positive ? out : null;
+  return Object.keys(out).length ? out : null;
 }
 
 function mean(pairs: [number, number][]): number | null {
@@ -121,6 +125,13 @@ export function plainAverage(grades: AverageGrade[] | null | undefined): number 
   return mean(countedGrades(grades).map((c) => [c.value, c.weight]));
 }
 
+/** Rule 4b: the grades that may count at all under these weights, i.e. not of
+ *  a kind listed with weight 0. */
+function eligible(grades: AverageGrade[] | null | undefined, weights: KindWeights | null): AverageGrade[] {
+  const all = grades || [];
+  return weights ? all.filter((g) => g && weights[g.kind as string] !== 0) : all;
+}
+
 export interface KindRow {
   kind: string;
   mean: number;
@@ -132,13 +143,15 @@ export interface KindRow {
 export interface ByKind {
   value: number | null;
   used: boolean;
+  /** Grades with weight > 0 whose kind has no weight above 0. */
   noKind: number;
   zeroWeight: number;
   byKind: KindRow[];
 }
 
 /** Rule 4: the kind-weighted breakdown. `used` is false when the course has no
- *  kind weights or no grade has a counted kind (the caller uses the plain average). */
+ *  kind weights or no grade has a kind listed above 0 (rule 4d applies: use
+ *  courseAverage()). */
 export function gradeByKind(grades: AverageGrade[] | null | undefined, kindWeights: unknown): ByKind {
   const live = (grades || []).filter((g) => g && !g.deletedAt && valueOf(g) !== null);
   const zeroWeight = live.filter((g) => gradeWeight(g) === 0).length;
@@ -167,21 +180,19 @@ export function gradeByKind(grades: AverageGrade[] | null | undefined, kindWeigh
 
 /** THE COURSE AVERAGE (rules 1-5): a number, or null when nothing counts. */
 export function courseAverage(grades: AverageGrade[] | null | undefined, kindWeights: unknown = null): number | null {
-  if (kindWeights) {
-    const k = gradeByKind(grades, kindWeights);
-    if (k.used) return k.value;
-  }
-  return plainAverage(grades);
+  const weights = cleanKindWeights(kindWeights);
+  const k = weights && gradeByKind(grades, weights);
+  if (k && k.used) return k.value;
+  return plainAverage(eligible(grades, weights));
 }
 
 /** Pairs [value, weight] for the report-card method: one pair per kind when kind
  *  weights are in use (the kind's mean at the kind's weight), else one per counted
  *  grade. Null when nothing counts. */
 export function averagePairs(grades: AverageGrade[] | null | undefined, kindWeights: unknown = null): [number, number][] | null {
-  if (kindWeights) {
-    const k = gradeByKind(grades, kindWeights);
-    if (k.used) return k.byKind.map((r) => [r.mean, r.weight] as [number, number]);
-  }
-  const counted = countedGrades(grades);
+  const weights = cleanKindWeights(kindWeights);
+  const k = weights && gradeByKind(grades, weights);
+  if (k && k.used) return k.byKind.map((r) => [r.mean, r.weight] as [number, number]);
+  const counted = countedGrades(eligible(grades, weights));
   return counted.length ? counted.map((c) => [c.value, c.weight] as [number, number]) : null;
 }

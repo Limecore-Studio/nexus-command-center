@@ -31,9 +31,10 @@ describe('cleanKind / cleanKindWeights', () => {
     expect(cleanKind(5)).toBeNull();
     expect(KIND_IDS).toContain('other');
   });
-  it('drops bad entries one by one, and everything when none is positive', () => {
+  it('drops bad entries one by one, keeps zeros, and is null when nothing is left', () => {
     expect(cleanKindWeights({ exam: 60, test: '30', oral: -1, 'Bad Id': 5, x: 'abc' })).toEqual({ exam: 60, test: 30 });
-    expect(cleanKindWeights({ exam: 0 })).toBeNull();
+    expect(cleanKindWeights({ exam: 0 })).toEqual({ exam: 0 });
+    expect(cleanKindWeights({ exam: -1 })).toBeNull();
     expect(cleanKindWeights(null)).toBeNull();
     expect(cleanKindWeights([1, 2])).toBeNull();
     expect(cleanKindWeights({ exam: 99999 })!.exam).toBe(1000);
@@ -168,6 +169,36 @@ describe('the same rules reach the GPA', () => {
     const plain = calculateScaleGPA([course()], new Map([['c', grades]]), scale);
     const byKind = calculateScaleGPA([course({ kindWeights: { exam: 1, test: 1 } })], new Map([['c', grades]]), scale);
     expect(plain.gpa).toBeLessThan(byKind.gpa); // 2.33 -> 2 (better) vs 3
+  });
+});
+
+// StudyDesk#430 — the same cases as StudyDesk's courseAverage.test.js.
+describe('a kind listed with weight 0 never counts (StudyDesk#430)', () => {
+  const t = (grade: number, kind: string | null, weight = 1) => ({ id: `${grade}${kind}`, grade, kind, weight });
+  const W = { exam: 100, test: 0 };
+
+  it('a course with only such grades has no average', () => {
+    expect(courseAverage([t(4, 'test'), t(6, 'test')], W)).toBeNull();
+    expect(gradeByKind([t(4, 'test'), t(6, 'test')], W)).toMatchObject({ used: false, value: null, noKind: 2 });
+    expect(averagePairs([t(4, 'test'), t(6, 'test')], W)).toBeNull();
+  });
+  it('every kind set to 0 counts none of them', () => {
+    expect(courseAverage([t(2, 'exam'), t(6, 'test')], { exam: 0, test: 0 })).toBeNull();
+  });
+  it('the fallback keeps only grades with no kind or an unlisted kind', () => {
+    expect(courseAverage([t(4, 'test'), t(8, null)], W)).toBe(8);
+    expect(courseAverage([t(4, 'test'), t(8, 'oral'), t(6, null)], W)).toBe(7);
+  });
+  it('once a weighted kind has a grade, only weighted kinds count (unchanged)', () => {
+    expect(courseAverage([t(4, 'test'), t(8, null), t(9, 'oral'), t(6, 'exam')], W)).toBe(6);
+  });
+  it('a report grade follows the same rule', () => {
+    expect(subjectReport([t(4, 'test')], DE15_REPORT, W)).toBeNull();
+    expect(subjectReport([t(4, 'test'), t(12, null)], DE15_REPORT, W)!.fine).toBe(12);
+  });
+  it('the course has no average in the GPA either', () => {
+    const course = { id: 'c', importId: 'cloud', name: 'C', credits: 1, createdAt: '', kindWeights: W } as Course;
+    expect(courseHasAverage(course, [t(4, 'test') as unknown as Grade])).toBe(false);
   });
 });
 

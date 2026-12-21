@@ -85,6 +85,7 @@ export function GoalTasks({ goal }: { goal: Goal }) {
             }}
           >
             <input
+        maxLength={200}
               className="input flex-1 min-w-0"
               value={draft}
               onChange={(e) => setDraft(e.target.value)}

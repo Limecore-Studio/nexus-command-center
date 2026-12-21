@@ -236,8 +236,6 @@ export default function AppShell() {
       // included). After settings, for the base currency. Runs again after
       // every pull (useSyncStore) and when prices arrive (below).
       void recurringStore().then((s) => s.materialize());
-      // v2 (NCC#454): a guest has no pull to wait for; see orphanCashRepair.ts.
-      void import('../lib/orphanCashRepair').then((m) => m.repairForGuest()).catch(() => {});
       // v1.2 follow-up — BUG-5. Migrate the legacy savingsBufferAmount into
       // the unified Emergency Buffer goal. Reads the setting after settings +
       // savings goals both loaded. Idempotent across cold starts — the

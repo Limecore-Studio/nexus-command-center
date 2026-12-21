@@ -1,7 +1,11 @@
--- NCC#454: server-side twin of the in-app one-time repair (src/lib/orphanCashRepair.ts).
--- NOT a migration (no schema change) and NOT applied by NCC: the CTO runs it, once,
--- for accounts whose devices never open the app again. Apps repair their own device
--- on the next clean sync, so running this first or second gives the same result.
+-- !! ALREADY RUN, ONCE, ON 2026-12-19. DO NOT RUN IT AGAIN. !!
+-- NCC#477: its predicate deletes whatever has no owner *on the server right now*,
+-- which includes a cash entry another device uploaded before its transfer. Kept
+-- only as the record of what that run did.
+--
+-- NCC#454: server-side twin of the in-app one-time repair, which NCC#477 removed.
+-- NOT a migration (no schema change) and NOT applied by NCC: the CTO ran it, once,
+-- on 2026-12-19. Devices drop the removed entries on their next pull.
 --
 -- WHAT IT DELETES: live portfolio_cash_entries (soft delete: deleted_at = now(), the
 -- same tombstone the app writes, so every device drops them on its next pull) whose
@@ -30,7 +34,7 @@ with orphan as (
 )
 select kind, count(*) as entries, count(distinct user_id) as users from orphan where kind is not null group by kind order by kind;
 
--- Step 2: the repair (same predicate). Run only after Step 1 looks right.
+-- Step 2: the repair (same predicate). Run on 2026-12-19; do not run again (see the top).
 -- update portfolio_cash_entries e set deleted_at = now()
 -- where e.deleted_at is null and e.related_id is not null and (
 --   (e.type in ('deposit','withdrawal') and e.account_id is null

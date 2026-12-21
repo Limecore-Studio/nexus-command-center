@@ -311,7 +311,7 @@ export default function ImportTransactions() {
       }
       const n = await addBulk(
         selected.map((r, i) => ({
-          amount: amounts[i],
+          ...amounts[i],
           description: r.description,
           date: r.date as string,
           type: r.type,

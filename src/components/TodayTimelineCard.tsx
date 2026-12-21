@@ -15,10 +15,10 @@ import { useStudiesStore } from '../store/useStudiesStore';
 import { useFitnessStore } from '../store/useFitnessStore';
 import { useSessionStore } from '../store/useSessionStore';
 import { fetchStudyDeadlines, type StudyDeadline } from '../lib/studyDeadlines';
-import { fetchStudySchedule, NO_SCHEDULE, type StudySchedule } from '../lib/studySchedule';
+import { fetchStudySchedule, resolveWeekStart, NO_SCHEDULE, type StudySchedule } from '../lib/studySchedule';
 import { fetchStudyBreaks, studyDeskBreakFor, type StudyDeskBreak } from '../lib/studyBreaks';
 import { buildToday, overdueCount, type TodayItem } from '../lib/todayTimeline';
-import { localDateKey } from '../utils/formatters';
+import { formatLocale, localDateKey } from '../utils/formatters';
 import '../i18n/lazy/home';
 
 const DOT: Record<TodayItem['source'], string> = {
@@ -54,8 +54,12 @@ export default function TodayTimelineCard({ rows = Infinity, compact = false }: 
     if (!userId) return;
     let cancelled = false;
     void fetchStudyDeadlines(userId, today, today).then((d) => !cancelled && setDeadlines(d));
-    void fetchStudyBreaks(userId).then((b) => !cancelled && setBreaks(b));
-    void fetchStudySchedule(userId, today).then((sc) => !cancelled && setSchedule(sc));
+    // Together, so a break day's lessons never show while the breaks load.
+    void Promise.all([fetchStudyBreaks(userId), fetchStudySchedule(userId, today)]).then(([b, sc]) => {
+      if (cancelled) return;
+      setBreaks(b);
+      setSchedule(sc);
+    });
     return () => {
       cancelled = true;
     };
@@ -74,6 +78,8 @@ export default function TodayTimelineCard({ rows = Infinity, compact = false }: 
         workouts,
         deadlines: userId ? deadlines : [],
         schedule: userId ? schedule : undefined,
+        breaks: userId ? breaks : [],
+        weekStart: resolveWeekStart(formatLocale()),
         labels: {
           planned: t('home.today.planned'),
           lesson: t('home.today.lesson'),
@@ -85,7 +91,7 @@ export default function TodayTimelineCard({ rows = Infinity, compact = false }: 
       }),
     // `today` re-runs it at midnight; the rest are the data.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [tasks, habits, completions, studySessions, courses, workouts, deadlines, schedule, userId, today, t],
+    [tasks, habits, completions, studySessions, courses, workouts, deadlines, breaks, schedule, userId, today, t],
   );
   const overdue = overdueCount(tasks, now);
   const brk = userId ? studyDeskBreakFor(breaks, today) : null;

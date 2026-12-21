@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { buildToday, overdueCount } from './todayTimeline';
+import { resolveWeekStart } from './studyLessons';
 
 const now = new Date(2026, 11, 18, 14, 0); // Fri 18 Dec 2026, 14:00 local
 const labels = { workout: 'Workout', study: 'Study', planned: 'Planned study', lesson: 'Lesson', minutes: (n: number) => `${n} min`, sets: (n: number) => `${n} sets` };
-const base = { now, tasks: [], habits: [], completions: [], studySessions: [], courses: [], workouts: [], deadlines: [], labels };
+const base = { now, tasks: [], habits: [], completions: [], studySessions: [], courses: [], workouts: [], deadlines: [], labels, breaks: [], weekStart: 1 };
 const task = (o: object) => ({ id: 't', title: 'Task', completed: false, priority: 'medium', syncStatus: 'synced', createdAt: '', updatedAt: '', ...o }) as any;
 const habit = (o: object) => ({ id: 'h', title: 'Read', type: 'binary', frequencyKind: 'daily', syncStatus: 'synced', createdAt: '', updatedAt: '', ...o }) as any;
 
@@ -78,5 +79,34 @@ describe('buildToday: StudyDesk planned blocks and lessons (read grant 2026-12-1
   it('a lesson or plan adds nothing a study signal could read: it is never a study item', () => {
     const items = buildToday({ ...base, schedule });
     expect(items.some((i) => i.source === 'study')).toBe(false);
+  });
+});
+
+// NCC#474, #475: the lessons must be the ones StudyDesk shows.
+describe('buildToday: lessons on breaks and alternating weeks', () => {
+  const lesson = (o: object) => ({ id: 'l', termId: 't', title: 'Maths', weekday: 1, startMin: 480, endMin: 540, weekParity: null, ...o });
+  const terms = [{ id: 't', level: 'period' as const, name: 'P1', startsOn: '2026-08-09', endsOn: '2027-06-01' }];
+  const at = (y: number, m: number, d: number) => new Date(y, m - 1, d, 12);
+  const titles = (o: object) => buildToday({ ...base, ...o }).map((i) => i.title);
+
+  it('shows no lessons on a break day, first and last day included (NCC#474)', () => {
+    const schedule = { planned: [], terms, entries: [lesson({})] };
+    const breaks = [{ id: 'b', name: 'Christmas', from: '2026-12-21', to: '2026-12-28' }];
+    expect(titles({ now: at(2026, 12, 21), schedule, breaks })).toEqual([]);
+    expect(titles({ now: at(2026, 12, 28), schedule, breaks })).toEqual([]);
+    expect(titles({ now: at(2026, 12, 14), schedule, breaks })).toEqual(['Maths']);
+    expect(titles({ now: at(2027, 1, 4), schedule, breaks })).toEqual(['Maths']);
+  });
+
+  it('counts A/B weeks from the week start it is given (NCC#475)', () => {
+    // Term starts Sunday 9 Aug; Monday the 10th is in its first (odd) week
+    // when weeks start on Sunday, in its second when they start on Monday.
+    const schedule = { planned: [], terms, entries: [lesson({ weekParity: 1 })] };
+    expect(titles({ now: at(2026, 8, 10), schedule, weekStart: 0 })).toEqual(['Maths']);
+    expect(titles({ now: at(2026, 8, 10), schedule, weekStart: 1 })).toEqual([]);
+  });
+
+  it("takes the week start from the locale, as StudyDesk's automatic setting does", () => {
+    expect([resolveWeekStart('en-US'), resolveWeekStart('en-GB'), resolveWeekStart('fi'), resolveWeekStart('ar-EG')]).toEqual([0, 1, 1, 6]);
   });
 });

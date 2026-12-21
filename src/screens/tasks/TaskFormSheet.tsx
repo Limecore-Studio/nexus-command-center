@@ -163,7 +163,8 @@ export default function TaskFormSheet({ editId, onClose }: { editId: string | nu
         {goalOptions.length > 1 && (
           <PickerField
             label={t('roadmaps.goalField')}
-            value={form.goalId}
+            // A link to a deleted goal reads as none (NCC#481).
+            value={goalOptions.some((o) => o.value === form.goalId) ? form.goalId : ''}
             options={goalOptions}
             onChange={(v) => set('goalId', v)}
             helper={t('roadmaps.goalHelper')}

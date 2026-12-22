@@ -379,7 +379,9 @@ interface DateParts {
 
 function splitDate(raw: string): DateParts | null {
   const s = (raw ?? '').trim();
-  if (!s) return null;
+  // No date with a time is this long, and the time pattern below backtracks
+  // quadratically on a long run of spaces or `T`s.
+  if (!s || s.length > 64) return null;
   // Strip a trailing time component — plenty of exports carry `2026-08-01 14:32`
   // or a full ISO instant. Matched explicitly rather than by splitting on `T`,
   // which would also cut `Oct` in half.

@@ -13,6 +13,8 @@ import { useTaskStore } from '../store/useTaskStore';
 import { useHabitsStore } from '../store/useHabitsStore';
 import { useStudiesStore } from '../store/useStudiesStore';
 import { useFitnessStore } from '../store/useFitnessStore';
+import { db } from '../db/database';
+import type { Course } from '../types/studies';
 import { useSessionStore } from '../store/useSessionStore';
 import { fetchStudyDeadlines, type StudyDeadline } from '../lib/studyDeadlines';
 import { fetchStudySchedule, resolveWeekStart, NO_SCHEDULE, type StudySchedule } from '../lib/studySchedule';
@@ -46,6 +48,36 @@ export default function TodayTimelineCard({ rows = Infinity, compact = false }: 
 
   // StudyDesk's exams, assignments and breaks are read on demand and kept in
   // memory only. Offline or signed out: none, and the card still works.
+  // Read again on return to the app and when the network comes back: the rows
+  // may have changed in StudyDesk, or the first read failed offline.
+  const [returns, setReturns] = useState(0);
+  useEffect(() => {
+    // Not while offline: a failed read gives nothing and would drop the rows.
+    const again = () => {
+      if (navigator.onLine !== false) setReturns((n) => n + 1);
+    };
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') again();
+    };
+    window.addEventListener('online', again);
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      window.removeEventListener('online', again);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, []);
+
+  // Names also come from archived courses, which the store leaves out: their
+  // sessions and lessons are still shown.
+  const [allCourses, setAllCourses] = useState<Course[]>([]);
+  useEffect(() => {
+    let cancelled = false;
+    void db.courses.toArray().then((c) => !cancelled && setAllCourses(c)).catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [courses]);
+
   const today = localDateKey(new Date());
   const [deadlines, setDeadlines] = useState<StudyDeadline[]>([]);
   const [breaks, setBreaks] = useState<StudyDeskBreak[]>([]);
@@ -63,7 +95,7 @@ export default function TodayTimelineCard({ rows = Infinity, compact = false }: 
     return () => {
       cancelled = true;
     };
-  }, [userId, today]);
+  }, [userId, today, returns]);
 
   const now = new Date();
   const items = useMemo(
@@ -74,7 +106,7 @@ export default function TodayTimelineCard({ rows = Infinity, compact = false }: 
         habits,
         completions,
         studySessions,
-        courses,
+        courses: [...allCourses, ...courses],
         workouts,
         deadlines: userId ? deadlines : [],
         schedule: userId ? schedule : undefined,
@@ -91,7 +123,7 @@ export default function TodayTimelineCard({ rows = Infinity, compact = false }: 
       }),
     // `today` re-runs it at midnight; the rest are the data.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [tasks, habits, completions, studySessions, courses, workouts, deadlines, breaks, schedule, userId, today, t],
+    [tasks, habits, completions, studySessions, courses, allCourses, workouts, deadlines, breaks, schedule, userId, today, t],
   );
   const overdue = overdueCount(tasks, now);
   const brk = userId ? studyDeskBreakFor(breaks, today) : null;

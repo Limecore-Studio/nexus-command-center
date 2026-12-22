@@ -1,0 +1,382 @@
+{
+  "en": {
+    "notif": {
+      "habit": {
+        "repeating": {
+          "t1": "Time for {{habit}}",
+          "b1": "Small step now, big momentum later.",
+          "t2": "Quick win available",
+          "b2": "{{habit}}. Two minutes of effort, all-day pride.",
+          "t3": "Your move",
+          "b3": "{{habit}} is waiting. Make today count."
+        },
+        "evening": {
+          "t1": "Streak at risk",
+          "b1": "Your {{n}}-day run on {{habit}} isn't logged yet — still time.",
+          "t2": "Don't lose {{n}} days",
+          "b2": "{{habit}} before bed keeps the streak alive.",
+          "t3": "Last call for {{habit}}",
+          "b3": "{{n}}-day streak on the line. You've got this."
+        },
+        "morning": {
+          "t1": "Log last night?",
+          "b1": "Did you do {{habit}}? Tap to mark it.",
+          "t2": "Catch-up",
+          "b2": "{{habit}} yesterday — tap to log it if you did.",
+          "t3": "Morning check-in",
+          "b3": "Forgot to log {{habit}} last night? Tap to fix it."
+        },
+        "milestone": {
+          "year": "A full year",
+          "hundred": "Triple digits",
+          "month": "One month",
+          "other": "Milestone",
+          "title": "{{flair}} — {{n}}-day streak!",
+          "body": "{{n}} days of {{habit}}. That's a real habit now — keep going."
+        }
+      }
+    }
+  },
+  "fi": {
+    "notif": {
+      "habit": {
+        "repeating": {
+          "t1": "Aika: {{habit}}",
+          "b1": "Pieni askel nyt, iso vauhti myöhemmin.",
+          "t2": "Nopea onnistuminen tarjolla",
+          "b2": "{{habit}}. Kaksi minuuttia vaivaa, koko päivän hyvä mieli.",
+          "t3": "Sinun vuorosi",
+          "b3": "{{habit}} odottaa. Tee tästä päivästä merkityksellinen."
+        },
+        "evening": {
+          "t1": "Putki vaarassa",
+          "b1": "{{habit}}: putkea ({{n}} pv) ei ole vielä kirjattu tänään. Ehdit vielä.",
+          "t2": "Älä menetä putkea: {{n}} pv",
+          "b2": "{{habit}} ennen nukkumaanmenoa pitää putken hengissä.",
+          "t3": "Viimeinen mahdollisuus: {{habit}}",
+          "b3": "Panoksena putki: {{n}} pv. Sinä pystyt siihen."
+        },
+        "morning": {
+          "t1": "Kirjaatko eilisen?",
+          "b1": "Teitkö tämän: {{habit}}? Merkitse napauttamalla.",
+          "t2": "Täydennys",
+          "b2": "{{habit}} eilen: kirjaa napauttamalla, jos teit sen.",
+          "t3": "Aamun tarkistus",
+          "b3": "Unohditko eilen kirjata: {{habit}}? Korjaa napauttamalla."
+        },
+        "milestone": {
+          "year": "Kokonainen vuosi",
+          "hundred": "Kolminumeroinen",
+          "month": "Yksi kuukausi",
+          "other": "Virstanpylväs",
+          "title": "{{flair}} — putki: {{n}} pv!",
+          "body": "{{habit}}: {{n}} pv. Nyt se on oikea tapa. Jatka samaan malliin."
+        }
+      }
+    }
+  },
+  "de": {
+    "notif": {
+      "habit": {
+        "repeating": {
+          "t1": "Zeit für {{habit}}",
+          "b1": "Kleiner Schritt jetzt, großer Schwung später.",
+          "t2": "Schneller Erfolg wartet",
+          "b2": "{{habit}}. Zwei Minuten Einsatz, den ganzen Tag stolz.",
+          "t3": "Du bist dran",
+          "b3": "{{habit}} wartet. Mach den Tag zu etwas."
+        },
+        "evening": {
+          "t1": "Serie in Gefahr",
+          "b1": "{{habit}} ist noch nicht eingetragen (Serie: {{n}} Tg.). Noch ist Zeit.",
+          "t2": "Serie nicht verlieren: {{n}} Tg.",
+          "b2": "{{habit}} vor dem Schlafen hält die Serie am Leben.",
+          "t3": "Letzte Chance: {{habit}}",
+          "b3": "Es geht um deine Serie: {{n}} Tg. Du schaffst das."
+        },
+        "morning": {
+          "t1": "Gestern nachtragen?",
+          "b1": "{{habit}} erledigt? Zum Abhaken tippen.",
+          "t2": "Nachtragen",
+          "b2": "{{habit}} gestern: Tippe zum Eintragen, falls erledigt.",
+          "t3": "Morgen-Check",
+          "b3": "{{habit}} gestern Abend nicht eingetragen? Zum Korrigieren tippen."
+        },
+        "milestone": {
+          "year": "Ein ganzes Jahr",
+          "hundred": "Dreistellig",
+          "month": "Ein Monat",
+          "other": "Meilenstein",
+          "title": "{{flair}} — Serie: {{n}} Tg.!",
+          "body": "{{habit}}: {{n}} Tg. Das ist jetzt eine echte Gewohnheit. Weiter so."
+        }
+      }
+    }
+  },
+  "es": {
+    "notif": {
+      "habit": {
+        "repeating": {
+          "t1": "Hora de {{habit}}",
+          "b1": "Un paso pequeño ahora, gran impulso después.",
+          "t2": "Un logro rápido a la vista",
+          "b2": "{{habit}}. Dos minutos de esfuerzo, orgullo todo el día.",
+          "t3": "Te toca",
+          "b3": "{{habit}} te espera. Haz que hoy cuente."
+        },
+        "evening": {
+          "t1": "Racha en peligro",
+          "b1": "{{habit}} aún no está registrado (racha: {{n}} d). Todavía hay tiempo.",
+          "t2": "No pierdas la racha: {{n}} d",
+          "b2": "{{habit}} antes de dormir mantiene viva la racha.",
+          "t3": "Última llamada: {{habit}}",
+          "b3": "Está en juego tu racha: {{n}} d. Tú puedes."
+        },
+        "morning": {
+          "t1": "¿Registrar lo de anoche?",
+          "b1": "¿Hiciste {{habit}}? Toca para marcarlo.",
+          "t2": "Ponte al día",
+          "b2": "{{habit}} de ayer: toca para registrarlo si lo hiciste.",
+          "t3": "Repaso matutino",
+          "b3": "¿Olvidaste registrar {{habit}} anoche? Toca para corregirlo."
+        },
+        "milestone": {
+          "year": "Un año entero",
+          "hundred": "Tres cifras",
+          "month": "Un mes",
+          "other": "Hito",
+          "title": "{{flair}} — racha: {{n}} d",
+          "body": "{{habit}}: {{n}} d. Ya es un hábito de verdad. Sigue así."
+        }
+      }
+    }
+  },
+  "fr": {
+    "notif": {
+      "habit": {
+        "repeating": {
+          "t1": "C’est l’heure : {{habit}}",
+          "b1": "Un petit pas maintenant, un bel élan ensuite.",
+          "t2": "Une victoire rapide vous attend",
+          "b2": "{{habit}}. Deux minutes d’effort, fierté toute la journée.",
+          "t3": "À vous de jouer",
+          "b3": "{{habit}} vous attend. Faites compter cette journée."
+        },
+        "evening": {
+          "t1": "Série en danger",
+          "b1": "{{habit}} n’est pas encore noté (série : {{n}} j). Il est encore temps.",
+          "t2": "Ne perdez pas votre série : {{n}} j",
+          "b2": "{{habit}} avant de dormir garde la série en vie.",
+          "t3": "Dernier appel : {{habit}}",
+          "b3": "Votre série est en jeu : {{n}} j. Vous allez y arriver."
+        },
+        "morning": {
+          "t1": "Noter hier soir ?",
+          "b1": "Avez-vous fait {{habit}} ? Touchez pour le cocher.",
+          "t2": "Rattrapage",
+          "b2": "{{habit}} hier : touchez pour le noter si c’est fait.",
+          "t3": "Point du matin",
+          "b3": "Oublié de noter {{habit}} hier soir ? Touchez pour corriger."
+        },
+        "milestone": {
+          "year": "Une année entière",
+          "hundred": "Trois chiffres",
+          "month": "Un mois",
+          "other": "Cap franchi",
+          "title": "{{flair}} — série : {{n}} j !",
+          "body": "{{habit}} : {{n}} j. C’est désormais une vraie habitude. Continuez."
+        }
+      }
+    }
+  },
+  "pt": {
+    "notif": {
+      "habit": {
+        "repeating": {
+          "t1": "Hora de {{habit}}",
+          "b1": "Um pequeno passo agora, grande impulso depois.",
+          "t2": "Vitória rápida à vista",
+          "b2": "{{habit}}. Dois minutos de esforço, orgulho o dia todo.",
+          "t3": "Sua vez",
+          "b3": "{{habit}} está esperando. Faça o dia valer."
+        },
+        "evening": {
+          "t1": "Sequência em risco",
+          "b1": "{{habit}} ainda não foi registrado (sequência: {{n}} d). Ainda dá tempo.",
+          "t2": "Não perca a sequência: {{n}} d",
+          "b2": "{{habit}} antes de dormir mantém a sequência viva.",
+          "t3": "Última chamada: {{habit}}",
+          "b3": "Sua sequência está em jogo: {{n}} d. Você consegue."
+        },
+        "morning": {
+          "t1": "Registrar ontem à noite?",
+          "b1": "Você fez {{habit}}? Toque para marcar.",
+          "t2": "Colocar em dia",
+          "b2": "{{habit}} de ontem: toque para registrar se você fez.",
+          "t3": "Checagem da manhã",
+          "b3": "Esqueceu de registrar {{habit}} ontem à noite? Toque para corrigir."
+        },
+        "milestone": {
+          "year": "Um ano inteiro",
+          "hundred": "Três dígitos",
+          "month": "Um mês",
+          "other": "Marco",
+          "title": "{{flair}} — sequência: {{n}} d!",
+          "body": "{{habit}}: {{n}} d. Agora é um hábito de verdade. Continue assim."
+        }
+      }
+    }
+  },
+  "id": {
+    "notif": {
+      "habit": {
+        "repeating": {
+          "t1": "Waktunya {{habit}}",
+          "b1": "Langkah kecil sekarang, momentum besar nanti.",
+          "t2": "Kemenangan cepat menanti",
+          "b2": "{{habit}}. Dua menit usaha, bangga seharian.",
+          "t3": "Giliran Anda",
+          "b3": "{{habit}} menunggu. Jadikan hari ini berarti."
+        },
+        "evening": {
+          "t1": "Rentetan terancam",
+          "b1": "{{habit}} belum dicatat (rentetan: {{n}} hari). Masih sempat.",
+          "t2": "Jangan sampai hilang: {{n}} hari",
+          "b2": "{{habit}} sebelum tidur menjaga rentetan tetap hidup.",
+          "t3": "Panggilan terakhir: {{habit}}",
+          "b3": "Rentetan {{n}} hari dipertaruhkan. Anda pasti bisa."
+        },
+        "morning": {
+          "t1": "Catat yang semalam?",
+          "b1": "Sudah melakukan {{habit}}? Ketuk untuk menandai.",
+          "t2": "Susulan",
+          "b2": "{{habit}} kemarin: ketuk untuk mencatat jika sudah.",
+          "t3": "Cek pagi",
+          "b3": "Lupa mencatat {{habit}} semalam? Ketuk untuk memperbaiki."
+        },
+        "milestone": {
+          "year": "Setahun penuh",
+          "hundred": "Tiga digit",
+          "month": "Satu bulan",
+          "other": "Tonggak",
+          "title": "{{flair}} — rentetan {{n}} hari!",
+          "body": "{{n}} hari {{habit}}. Sekarang sudah jadi kebiasaan. Teruskan."
+        }
+      }
+    }
+  },
+  "hi": {
+    "notif": {
+      "habit": {
+        "repeating": {
+          "t1": "{{habit}} का समय",
+          "b1": "अभी छोटा कदम, आगे बड़ी रफ़्तार।",
+          "t2": "एक आसान जीत इंतज़ार में",
+          "b2": "{{habit}}। दो मिनट की मेहनत, दिन भर गर्व।",
+          "t3": "आपकी बारी",
+          "b3": "{{habit}} इंतज़ार में है। आज का दिन सार्थक बनाएँ।"
+        },
+        "evening": {
+          "t1": "सिलसिला ख़तरे में",
+          "b1": "{{habit}} अभी दर्ज नहीं हुआ (सिलसिला: {{n}} दिन)। अभी समय है।",
+          "t2": "सिलसिला न टूटे: {{n}} दिन",
+          "b2": "सोने से पहले {{habit}} सिलसिला बनाए रखता है।",
+          "t3": "आख़िरी मौका: {{habit}}",
+          "b3": "{{n}} दिन का सिलसिला दाँव पर है। आप कर सकते हैं।"
+        },
+        "morning": {
+          "t1": "कल रात का दर्ज करें?",
+          "b1": "क्या आपने {{habit}} किया? निशान लगाने के लिए टैप करें।",
+          "t2": "बाकी काम",
+          "b2": "कल का {{habit}}: किया हो तो दर्ज करने के लिए टैप करें।",
+          "t3": "सुबह की जाँच",
+          "b3": "कल रात {{habit}} दर्ज करना भूल गए? ठीक करने के लिए टैप करें।"
+        },
+        "milestone": {
+          "year": "पूरा एक साल",
+          "hundred": "तीन अंकों में",
+          "month": "एक महीना",
+          "other": "पड़ाव",
+          "title": "{{flair}} — {{n}} दिन का सिलसिला!",
+          "body": "{{habit}} के {{n}} दिन। अब यह पक्की आदत है। जारी रखें।"
+        }
+      }
+    }
+  },
+  "zh": {
+    "notif": {
+      "habit": {
+        "repeating": {
+          "t1": "该做“{{habit}}”了",
+          "b1": "现在迈一小步，以后更有动力。",
+          "t2": "一个小胜利在等你",
+          "b2": "{{habit}}。花两分钟，自豪一整天。",
+          "t3": "轮到你了",
+          "b3": "“{{habit}}”在等你。让今天有意义。"
+        },
+        "evening": {
+          "t1": "连续记录有中断风险",
+          "b1": "“{{habit}}”今天还没记录（已连续 {{n}} 天），还来得及。",
+          "t2": "别丢掉这 {{n}} 天",
+          "b2": "睡前完成“{{habit}}”，保住连续记录。",
+          "t3": "最后提醒：{{habit}}",
+          "b3": "{{n}} 天的连续记录就看现在了，你可以的。"
+        },
+        "morning": {
+          "t1": "要记录昨晚的吗？",
+          "b1": "“{{habit}}”做了吗？点按标记。",
+          "t2": "补记",
+          "b2": "昨天的“{{habit}}”：做了就点按记录。",
+          "t3": "早间检查",
+          "b3": "昨晚忘了记录“{{habit}}”？点按补上。"
+        },
+        "milestone": {
+          "year": "整整一年",
+          "hundred": "突破三位数",
+          "month": "一个月",
+          "other": "里程碑",
+          "title": "{{flair}} — 连续 {{n}} 天！",
+          "body": "“{{habit}}”已坚持 {{n}} 天。这已经是真正的习惯了，继续保持。"
+        }
+      }
+    }
+  },
+  "ar": {
+    "notif": {
+      "habit": {
+        "repeating": {
+          "t1": "حان وقت {{habit}}",
+          "b1": "خطوة صغيرة الآن، واندفاع كبير لاحقًا.",
+          "t2": "إنجاز سريع في متناولك",
+          "b2": "{{habit}}. دقيقتان من الجهد، وفخر طوال اليوم.",
+          "t3": "دورك الآن",
+          "b3": "{{habit}} بانتظارك. اجعل يومك ذا قيمة."
+        },
+        "evening": {
+          "t1": "السلسلة في خطر",
+          "b1": "لم يُسجَّل {{habit}} بعد (السلسلة: {{n}}). ما زال هناك وقت.",
+          "t2": "لا تخسر سلسلتك: {{n}}",
+          "b2": "{{habit}} قبل النوم يبقي السلسلة حية.",
+          "t3": "النداء الأخير: {{habit}}",
+          "b3": "سلسلتك على المحك: {{n}}. أنت قادر على ذلك."
+        },
+        "morning": {
+          "t1": "هل تسجّل ليلة أمس؟",
+          "b1": "هل أنجزت {{habit}}؟ انقر لوضع علامة.",
+          "t2": "استدراك",
+          "b2": "{{habit}} أمس: انقر لتسجيله إن كنت قد أنجزته.",
+          "t3": "مراجعة الصباح",
+          "b3": "نسيت تسجيل {{habit}} ليلة أمس؟ انقر للتصحيح."
+        },
+        "milestone": {
+          "year": "عام كامل",
+          "hundred": "ثلاثة أرقام",
+          "month": "شهر كامل",
+          "other": "محطة مهمة",
+          "title": "{{flair}} — السلسلة: {{n}}!",
+          "body": "{{habit}}، عدد الأيام: {{n}}. صارت عادة حقيقية. واصل."
+        }
+      }
+    }
+  }
+}

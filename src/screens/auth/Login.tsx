@@ -94,10 +94,12 @@ export default function Login() {
         email: email.trim(),
         password,
         options: { captchaToken },
-      }));
+      }))
+      // A captcha that fails or is closed rejects; the button must come back.
+      .catch(() => ({ error: {} as { message?: string } }));
     setBusy('');
     if (error) {
-      setError(translateAuthError(error, t));
+      setError(translateAuthError(error, t) ?? t('auth.errNetwork'));
     }
     // On success, the session store listener will pick up the new session and
     // App.tsx will re-render away from this screen.
@@ -119,7 +121,8 @@ export default function Login() {
     // The code works on every build.
     const redirectTo = desktop ? undefined : OAUTH_REDIRECT_URL;
     const { error } = await withCaptcha((captchaToken) =>
-      supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo, captchaToken }));
+      supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo, captchaToken }))
+      .catch(() => ({ error: {} as { message?: string } }));
     setBusy('');
     if (error) {
       setError(translateAuthError(error, t) ?? t('si.errReset'));

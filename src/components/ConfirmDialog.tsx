@@ -128,7 +128,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
       {children}
       {pending && (
         <div
-          className="fixed inset-0 bg-bg/90 z-[60] flex items-end sm:items-center justify-center p-4"
+          className="fixed inset-0 bg-bg/90 z-[60] flex items-end sm:items-center justify-center px-4 pt-4 pb-safe-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby={pending.title ? titleId : undefined}
@@ -150,7 +150,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
             <div className="flex gap-2 justify-end">
               {!pending.alert && (
                 <button
-                  className="btn-ghost px-4 py-2 text-sm"
+                  className="btn-ghost min-h-12 px-4 py-2 text-sm"
                   onClick={() => settle(false)}
                   // v1.24 polish (B4): focus starts on the safe answer, so a
                   // stray Enter never confirms a delete or a discard.
@@ -160,7 +160,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
                 </button>
               )}
               <button
-                className={`px-4 py-2 text-sm rounded-md font-medium ${
+                className={`min-h-12 px-4 py-2 text-sm rounded-md font-medium ${
                   pending.destructive === false
                     ? 'bg-primary text-bg'
                     : 'bg-danger-fill text-white'

@@ -46,7 +46,8 @@ export function WidgetControls({
   const { t } = useTranslation();
   const name = t(`home.widget.${id}`);
   return (
-    <div className="absolute top-1 end-1 z-10 flex items-center gap-0.5 rounded-sm border border-border bg-surface/95 p-0.5">
+    // Never wider than the card: on a half-width card the buttons wrap.
+    <div className="absolute top-1 end-1 z-10 max-w-[calc(100%-0.5rem)] flex flex-wrap items-center justify-end gap-0.5 rounded-sm border border-border bg-surface/95 p-0.5">
       <button type="button" className={btn} disabled={first} aria-label={t('home.moveEarlier', { name })} onClick={() => onMove(-1)}>
         <ArrowLeft size={16} className="rtl-mirror" aria-hidden="true" />
       </button>

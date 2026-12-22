@@ -44,8 +44,9 @@ export function parseStudyBreakRows(rows: unknown): StudyDeskBreak[] {
   return out.sort((a, b) => a.from.localeCompare(b.from));
 }
 
-/** This user's StudyDesk breaks. Never throws: on any failure, none. */
-export async function fetchStudyBreaks(userId: string): Promise<StudyDeskBreak[]> {
+/** This user's StudyDesk breaks. Never throws: on any failure, none, and
+ *  `onFail` says so (a missing table is not a failure). */
+export async function fetchStudyBreaks(userId: string, onFail?: () => void): Promise<StudyDeskBreak[]> {
   try {
     const { data, error } = await supabase
       .from('study_breaks')
@@ -58,12 +59,16 @@ export async function fetchStudyBreaks(userId: string): Promise<StudyDeskBreak[]
       // PGRST205 / 42P01: the table isn't on this server. Expected on an
       // older backend, so not worth a warning.
       const code = (error as { code?: string }).code;
-      if (code !== 'PGRST205' && code !== '42P01') console.warn('[life] StudyDesk breaks unavailable:', error.message);
+      if (code !== 'PGRST205' && code !== '42P01') {
+        console.warn('[life] StudyDesk breaks unavailable:', error.message);
+        onFail?.();
+      }
       return [];
     }
     return parseStudyBreakRows(data);
   } catch (e) {
     console.warn('[life] StudyDesk breaks unavailable:', (e as Error).message);
+    onFail?.();
     return [];
   }
 }

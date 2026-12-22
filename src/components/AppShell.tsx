@@ -71,7 +71,7 @@ export default function AppShell() {
   const [quickLogTab, setQuickLogTab] = useState<'expense' | 'task'>('expense');
   const [quickAddMounted, setQuickAddMounted] = useState(false);
   const [QuickLogBottomSheet, setQuickLogSheet] = useState(() => lazy(loadQuickLog));
-  const undoPending = useUndoStore((s) => s.pending !== null);
+  const barShown = useUndoStore((s) => s.pending !== null || s.notice !== null);
   // v1.24 (NCC#437): Android Back. Any listener replaces Capacitor's default,
   // so this one does it all: close the topmost kit overlay (the confirm dialog
   // first, a dirty form asks before it goes), else history back, else exit.
@@ -435,7 +435,7 @@ export default function AppShell() {
         {/* v1.21.1 (limecore#87) — the opt-in question, once per owner; keyed
             so signing in asks the account's own question. It decides itself. */}
         <Suspense fallback={null}><ConsentPromptCard key={signedIn ? 'account' : 'guest'} /></Suspense>
-        {undoPending && <Suspense fallback={null}><UndoBar /></Suspense>}
+        {barShown && <Suspense fallback={null}><UndoBar /></Suspense>}
         {/* pb-32 (128px) gives clear space below the last card so it isn't clipped
           * by the fixed BottomTabBar (which is ~80px + its own safe-bottom inset). */}
         {/* v1.2 follow-up — pb-32 → pb-44. The floating panel tab bar sits

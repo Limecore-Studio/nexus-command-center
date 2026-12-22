@@ -7,6 +7,10 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowDown, ArrowUp, X } from 'lucide-react';
 import RowActions from '../../components/RowActions';
+import { TextField } from '../../components/kit/Fields';
+import { FormSheet } from '../../components/kit/Overlay';
+import { useShellTier } from '../../lib/useShell';
+import { showNotice } from '../../store/useUndoStore';
 import { useRoadmapsStore } from '../../store/useRoadmapsStore';
 import { useTaskStore } from '../../store/useTaskStore';
 import { linkedTasks } from '../../lib/goals';
@@ -14,6 +18,7 @@ import { goalsInRoadmap, nextGoal, roadmapProgress } from '../../lib/roadmaps';
 import { formatPercent } from '../../utils/formatters';
 import type { Goal, Roadmap } from '../../types/goals';
 import '../../i18n/lazy/roadmaps'; // roadmaps.*
+import '../../i18n/lazy/goalForm'; // goalForm.errRoadmapName, goalForm.roadmapAdded
 
 const iconBtn =
   'w-8 h-8 inline-flex items-center justify-center rounded-sm border border-border text-text-muted active:bg-surface2 disabled:opacity-30';
@@ -107,44 +112,42 @@ export function GoalTasks({ goal }: { goal: Goal }) {
 
 export function RoadmapForm({ initial, onDone }: { initial: Roadmap | null; onDone: () => void }) {
   const { t } = useTranslation();
+  const tier = useShellTier();
   const addRoadmap = useRoadmapsStore((s) => s.addRoadmap);
   const updateRoadmap = useRoadmapsStore((s) => s.updateRoadmap);
   const [title, setTitle] = useState(initial?.title ?? '');
+  const [tried, setTried] = useState(false);
 
-  const save = async () => {
-    if (!title.trim()) return;
+  const submit = async () => {
+    setTried(true);
+    if (!title.trim()) return false;
     if (initial) await updateRoadmap(initial.id, { title });
-    else await addRoadmap({ title });
+    else {
+      await addRoadmap({ title });
+      showNotice(t('goalForm.roadmapAdded'));
+    }
     onDone();
   };
 
   return (
-    <form
-      className="card space-y-3"
-      onSubmit={(e) => {
-        e.preventDefault();
-        void save();
-      }}
+    <FormSheet
+      title={initial ? t('roadmaps.edit') : t('roadmaps.new')}
+      variant={tier === 'phone' ? 'full' : 'side'}
+      onClose={onDone}
+      onSubmit={submit}
+      submitLabel={initial ? t('common.save') : t('common.add')}
+      dirty={title !== (initial?.title ?? '')}
     >
-      <div className="font-heading font-semibold text-sm">{initial ? t('roadmaps.edit') : t('roadmaps.new')}</div>
-      <input
-        className="input"
+      <TextField
+        label={t('roadmaps.name')}
+        placeholder={t('roadmaps.namePlaceholder')}
         maxLength={200}
         value={title}
-        onChange={(e) => setTitle(e.target.value)}
-        placeholder={t('roadmaps.namePlaceholder')}
-        aria-label={t('roadmaps.name')}
-        autoFocus
+        onChange={setTitle}
+        error={tried && !title.trim() ? t('goalForm.errRoadmapName') : undefined}
+        data-autofocus
       />
-      <div className="flex gap-2">
-        <button type="submit" className="btn flex-1" disabled={!title.trim()}>
-          {initial ? t('common.save') : t('common.add')}
-        </button>
-        <button type="button" className="btn-ghost flex-1" onClick={onDone}>
-          {t('common.cancel')}
-        </button>
-      </div>
-    </form>
+    </FormSheet>
   );
 }
 

@@ -6,7 +6,7 @@
 // on the row, so editing a workout / undoing a task / refreshing the
 // portfolio immediately moves every relevant bar.
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import AppHeader from '../components/AppHeader';
 import GoalPaceBar from '../components/GoalPaceBar';
@@ -15,31 +15,22 @@ import RowActions from '../components/RowActions';
 import { useGoalDataSources } from '../lib/useGoalDataSources';
 import { useGoalsStore } from '../store/useGoalsStore';
 import { haptic } from '../lib/haptic';
-import { useStudiesStore } from '../store/useStudiesStore';
 import {
   computeGoalProgress,
   formatGoalValue,
-  defaultTargetValue,
   type DataSources,
 } from '../lib/goals';
-import {
-  GOAL_TYPES,
-  GOAL_TYPE_LABELS,
-  isCumulativeGoal,
-  type Goal,
-  type GoalType,
-} from '../types/goals';
+import { GOAL_TYPE_LABELS, type Goal } from '../types/goals';
 import Glyph from '../components/Glyph';
-import { PickerField } from '../components/kit/Pickers';
+import { showNotice } from '../store/useUndoStore';
+import GoalForm from './goals/GoalForm';
 import { useRoadmapsStore } from '../store/useRoadmapsStore';
-import { appendPosition, roadmapOptions } from '../lib/roadmaps';
+import { appendPosition } from '../lib/roadmaps';
 import { GoalTasks, RoadmapCard, RoadmapForm } from './goals/Roadmaps';
 import type { Roadmap } from '../types/goals';
 import '../i18n/lazy/roadmaps'; // roadmaps.*, goalTypes.task_checklist
-import '../i18n/lazy/forms'; // frm.*
-// v1.18.1 (NCC#144): typed amounts accept a decimal comma.
-import { numberInput } from '@/lib/numberInput';
-import { localDateKey, formatPercent } from '@/utils/formatters';
+import '../i18n/lazy/goalForm'; // goalForm.added
+import { formatPercent } from '@/utils/formatters';
 
 export default function Goals() {
   const { t } = useTranslation();
@@ -74,7 +65,6 @@ export default function Goals() {
   const active = ungrouped.filter((g) => !g.completed);
   const completed = ungrouped.filter((g) => g.completed);
 
-  const editingNow = adding || editing != null || roadmapForm != null;
   const closeForms = () => {
     setAdding(false);
     setAddingTo(null);
@@ -104,19 +94,14 @@ export default function Goals() {
         backLabel={t('nav.home')}
         showAvatar={false}
         action={
-          !editingNow && (
-            <div className="flex gap-1.5">
-              <button onClick={() => setRoadmapForm('new')} className="chip press-spring">
-                + {t('roadmaps.new')}
-              </button>
-              <button
-                onClick={() => setAdding(true)}
-                className="chip press-spring"
-              >
-                + {t('goals.new')}
-              </button>
-            </div>
-          )
+          <div className="flex gap-1.5">
+            <button onClick={() => setRoadmapForm('new')} className="chip press-spring">
+              + {t('roadmaps.new')}
+            </button>
+            <button onClick={() => setAdding(true)} className="chip press-spring">
+              + {t('goals.new')}
+            </button>
+          </div>
         }
       />
       <div className="space-y-3">
@@ -126,11 +111,13 @@ export default function Goals() {
 
         {(adding || editing != null) && (
           <GoalForm
+            key={editing?.id ?? 'new'}
             initial={editing}
             baseCurrency={baseCurrency}
             roadmaps={roadmaps}
             initialRoadmapId={addingTo}
-            onCancel={closeForms}
+            workouts={dataSources.workouts}
+            onClose={closeForms}
             onSave={async ({ roadmapId, ...g }) => {
               // The roadmap fields are only written when they change (or are
               // set), so a goal that never had one keeps pushing without them.
@@ -149,13 +136,14 @@ export default function Goals() {
                   ...g,
                   ...(roadmapId ? { roadmapId, position: appendPosition(roadmapId, goals) } : {}),
                 });
+                showNotice(t('goalForm.added'));
               }
               closeForms();
             }}
           />
         )}
 
-        {!editingNow && roadmaps.length > 0 && (
+        {roadmaps.length > 0 && (
           <div className="space-y-3">
             {roadmaps.map((r) => (
               <RoadmapCard
@@ -173,7 +161,7 @@ export default function Goals() {
           </div>
         )}
 
-        {goals.length === 0 && roadmaps.length === 0 && !editingNow && (
+        {goals.length === 0 && roadmaps.length === 0 && (
           <div className="card text-center text-xs text-text-muted py-6">
             {t('goals.noGoalsTitle')}
             <div className="text-[0.625rem] mt-2">
@@ -184,7 +172,7 @@ export default function Goals() {
           </div>
         )}
 
-        {active.length > 0 && !editingNow && (
+        {active.length > 0 && (
           <div className="card space-y-3">
             <div className="text-[0.625rem] uppercase tracking-wider text-text-muted">
               {roadmaps.length > 0 ? t('roadmaps.otherGoals') : t('goals.active')}
@@ -206,7 +194,7 @@ export default function Goals() {
           </div>
         )}
 
-        {completed.length > 0 && !editingNow && (
+        {completed.length > 0 && (
           <div className="card space-y-3 opacity-80">
             <div className="text-[0.625rem] uppercase tracking-wider text-success">{t('goals.completed')}</div>
             {completed.map((g) => (
@@ -346,237 +334,6 @@ function GoalRow({
             </button>
           )}
         </div>
-      </div>
-    </div>
-  );
-}
-
-// ───────────────────────────────────────────────────────────────────────────
-// Goal create/edit form
-// ───────────────────────────────────────────────────────────────────────────
-
-type GoalFormValues = Omit<
-  Goal,
-  'id' | 'createdAt' | 'updatedAt' | 'syncStatus' | 'completed' | 'completedAt' | 'deletedAt' | 'roadmapId' | 'position'
-> & {
-  /** The roadmap picked, null for none. */
-  roadmapId: string | null;
-};
-
-function GoalForm({
-  initial,
-  baseCurrency,
-  roadmaps,
-  initialRoadmapId,
-  onCancel,
-  onSave,
-}: {
-  initial: Goal | null;
-  baseCurrency: string;
-  roadmaps: Roadmap[];
-  initialRoadmapId: string | null;
-  onCancel: () => void;
-  onSave: (g: GoalFormValues) => Promise<void>;
-}) {
-  const { t } = useTranslation();
-  // v1.19 (NCC#197): a GPA target's default fits the account's scale.
-  const gradeScale = useStudiesStore((s) => s.gradeScale);
-  const [title, setTitle] = useState(initial?.title ?? '');
-  const [goalType, setGoalType] = useState<GoalType>(initial?.goalType ?? 'workout_count');
-  const [targetValue, setTargetValue] = useState<string>(
-    initial ? String(initial.targetValue) : String(defaultTargetValue('workout_count')),
-  );
-  const [targetDate, setTargetDate] = useState<string>(initial?.targetDate ?? '');
-  const [startDate, setStartDate] = useState<string>(
-    initial?.startDate ?? localDateKey(new Date()),
-  );
-  const [exerciseName, setExerciseName] = useState<string>(initial?.exerciseName ?? '');
-  // v2 (NCC#450): a goal whose roadmap is gone starts with none.
-  const [roadmapId, setRoadmapId] = useState<string>(
-    initial ? (initial.roadmapId && roadmaps.some((r) => r.id === initial.roadmapId) ? initial.roadmapId : '') : initialRoadmapId ?? '',
-  );
-
-  const onPickType = (gt: GoalType) => {
-    setGoalType(gt);
-    // Auto-suggest a sensible target when the user picks a new type — only
-    // if they haven't typed something custom yet.
-    if (!initial || targetValue === String(defaultTargetValue(initial.goalType, gradeScale))) {
-      setTargetValue(String(defaultTargetValue(gt, gradeScale)));
-    }
-  };
-
-  const meta = GOAL_TYPE_LABELS[goalType];
-  const needsExercise = goalType === 'lift_pr';
-  const isCumulative = isCumulativeGoal(goalType);
-  // v2 (NCC#450): the target of a checklist goal is its linked tasks, not typed.
-  const isChecklist = goalType === 'task_checklist';
-
-  // Save always works: a missing value shows at its field, which takes focus.
-  const [tried, setTried] = useState(false);
-  const form = useRef<HTMLDivElement>(null);
-  const targetNum = isChecklist ? defaultTargetValue('task_checklist') : numberInput(targetValue);
-  const errors = {
-    title: !title.trim() ? t('frm.enterTitle') : '',
-    target: !Number.isFinite(targetNum) || targetNum <= 0 ? t('frm.enterTarget') : '',
-    exercise: needsExercise && !exerciseName.trim() ? t('frm.enterExercise') : '',
-  };
-  const invalid = (key: keyof typeof errors) =>
-    tried && errors[key] ? { 'aria-invalid': true as const, 'aria-describedby': `goal-${key}-error` } : {};
-  const errorLine = (key: keyof typeof errors) =>
-    tried && errors[key] && (
-      <p className="kit-error mt-1" id={`goal-${key}-error`} role="alert">{errors[key]}</p>
-    );
-
-  const save = async () => {
-    const missing = (['title', 'target', 'exercise'] as const).find((k) => errors[k]);
-    if (missing) {
-      setTried(true);
-      form.current?.querySelector<HTMLInputElement>(`[data-field="${missing}"]`)?.focus();
-      return;
-    }
-    await onSave({
-      title: title.trim(),
-      goalType,
-      targetValue: targetNum,
-      roadmapId: roadmapId || null,
-      targetDate: targetDate || undefined,
-      startDate,
-      exerciseName: needsExercise ? exerciseName.trim() : undefined,
-      // v1.21.1 (NCC#255): editing keeps the currency the target is in.
-      currency: goalType === 'net_worth'
-        ? (initial?.goalType === 'net_worth' && initial.currency) || baseCurrency
-        : undefined,
-    });
-  };
-
-  return (
-    <div className="card space-y-3" ref={form}>
-      <div className="font-heading font-semibold text-sm">{initial ? t('goals.editGoal') : t('goals.newGoal')}</div>
-
-      <div>
-        <input
-          className="input"
-          data-field="title"
-          {...invalid('title')}
-          placeholder={t('goals.titlePlaceholder')}
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          autoFocus
-        />
-        {errorLine('title')}
-      </div>
-
-      <div>
-        <div className="text-[0.625rem] uppercase tracking-wider text-text-muted mb-1">{t('goals.type')}</div>
-        <div className="grid grid-cols-3 gap-1.5">
-          {GOAL_TYPES.map((gt) => {
-            const m = GOAL_TYPE_LABELS[gt];
-            return (
-              <button
-                key={gt}
-                type="button"
-                onClick={() => onPickType(gt)}
-                className={`chip text-[0.6875rem] ${goalType === gt ? 'chip-on' : ''}`}
-              >
-                {/* NCC#353: `icon` is a Glyph name, not a character to print. */}
-                <Glyph name={m.icon} size={12} className="inline-block shrink-0 align-[-2px] mr-1" />
-                {t(`goalTypes.${gt}`, { defaultValue: m.label })}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {isChecklist ? (
-        <div className="text-[0.625rem] text-text-muted">{t('roadmaps.checklistHint')}</div>
-      ) : (
-        <div>
-          <div className="text-[0.625rem] uppercase tracking-wider text-text-muted mb-1">
-            {t('goals.target')} {meta.unit ? `(${meta.unit})` : ''}
-          </div>
-          <input
-            className="input"
-            data-field="target"
-            {...invalid('target')}
-            inputMode="decimal"
-            placeholder={String(defaultTargetValue(goalType, gradeScale))}
-            value={targetValue}
-            onChange={(e) => setTargetValue(e.target.value)}
-          />
-          {errorLine('target')}
-          {goalType === 'task_count' && (
-            <div className="text-[0.625rem] text-text-muted mt-1">{t('roadmaps.linkedHint')}</div>
-          )}
-        </div>
-      )}
-
-      {needsExercise && (
-        <div>
-          <div className="text-[0.625rem] uppercase tracking-wider text-text-muted mb-1">
-            {t('goals.exerciseName')}
-          </div>
-          <input
-            className="input"
-            data-field="exercise"
-            {...invalid('exercise')}
-            placeholder={t('goals.exercisePlaceholder')}
-            value={exerciseName}
-            onChange={(e) => setExerciseName(e.target.value)}
-            autoCapitalize="words"
-          />
-          {errorLine('exercise')}
-          <div className="text-[0.625rem] text-text-muted mt-1">
-            {t('goals.exerciseHint')}
-          </div>
-        </div>
-      )}
-
-      <div className="grid grid-cols-2 gap-2">
-        <div>
-          <div className="text-[0.625rem] uppercase tracking-wider text-text-muted mb-1">
-            {t('goals.startDate')}
-          </div>
-          <input
-            type="date"
-            className="input"
-            value={startDate}
-            onChange={(e) => setStartDate(e.target.value)}
-          />
-          {isCumulative && (
-            <div className="text-[0.5625rem] text-text-muted mt-1">
-              {t('goals.startHint')}
-            </div>
-          )}
-        </div>
-        <div>
-          <div className="text-[0.625rem] uppercase tracking-wider text-text-muted mb-1">
-            {t('goals.targetDate')} {goalType === 'lift_pr' || goalType === 'gpa' ? t('goals.optional') : ''}
-          </div>
-          <input
-            type="date"
-            className="input"
-            value={targetDate}
-            onChange={(e) => setTargetDate(e.target.value)}
-          />
-        </div>
-      </div>
-
-      {roadmaps.length > 0 && (
-        <PickerField
-          label={t('roadmaps.field')}
-          value={roadmapId}
-          options={[{ value: '', label: t('roadmaps.none') }, ...roadmapOptions(roadmaps)]}
-          onChange={setRoadmapId}
-        />
-      )}
-
-      <div className="flex gap-2">
-        <button className="btn flex-1" onClick={save}>
-          {initial ? t('common.save') : t('common.add')}
-        </button>
-        <button className="btn-ghost flex-1" onClick={onCancel}>
-          {t('common.cancel')}
-        </button>
       </div>
     </div>
   );

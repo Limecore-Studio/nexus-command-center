@@ -14,9 +14,23 @@ import { IS_DESKTOP } from './isDesktop';
 
 const KEY = 'nexus.staleChunkReload';
 
+let quiet = 0;
+
+/** Run a load whose failure must not reload the page: a retry of a Home part,
+ *  possibly offline (NCC#510). */
+export async function quietly<T>(load: () => Promise<T>): Promise<T> {
+  quiet++;
+  try {
+    return await load();
+  } finally {
+    quiet--;
+  }
+}
+
 export function installStaleChunkReload(): void {
   if (Capacitor.isNativePlatform() || IS_DESKTOP) return;
   window.addEventListener('vite:preloadError', (event) => {
+    if (quiet) return;
     try {
       if (Date.now() - Number(sessionStorage.getItem(KEY) ?? 0) < 60_000) return;
       sessionStorage.setItem(KEY, String(Date.now()));

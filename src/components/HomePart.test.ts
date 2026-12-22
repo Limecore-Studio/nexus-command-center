@@ -3,7 +3,7 @@
 // The tests run without a DOM library, so this renders into just enough of one
 // for React's client renderer: error boundaries do not run on the server.
 import { describe, it, expect, vi, beforeAll, beforeEach } from 'vitest';
-import { act, createElement } from 'react';
+import { act, createElement, Suspense, useEffect } from 'react';
 
 const sent = vi.hoisted(() => [] as { error_name: string; message: string }[]);
 vi.mock('../lib/supabase', () => ({
@@ -38,7 +38,13 @@ class El {
 const doc: Record<string, unknown> = { nodeType: 9, addEventListener() {}, removeEventListener() {} };
 doc.createElement = (tag: string) => new El(tag.toUpperCase(), doc);
 doc.createTextNode = (text: string) => Object.assign(new El('#text', doc, 3), { text });
-const win = { document: doc, HTMLIFrameElement: class {}, addEventListener() {}, removeEventListener() {} };
+const listeners = new Map<string, Set<() => void>>();
+const win = {
+  document: doc,
+  HTMLIFrameElement: class {},
+  addEventListener(type: string, fn: () => void) { listeners.set(type, (listeners.get(type) ?? new Set()).add(fn)); },
+  removeEventListener(type: string, fn: () => void) { listeners.get(type)?.delete(fn); },
+};
 doc.defaultView = win;
 
 beforeAll(() => {
@@ -87,3 +93,57 @@ describe('a Home widget that throws', () => {
     expect(sent).toEqual([]);
   });
 });
+
+// NCC#510 — React keeps a rejected lazy() for good; Home's parts are tried
+// again when Home is opened again, and when the browser comes back online.
+describe('a Home part whose chunk failed to load', () => {
+  async function setup() {
+    const { createRoot } = await import('react-dom/client');
+    const { default: HomePart } = await import('./HomePart');
+    const { homeLazy } = await import('../lib/homeLazy');
+    const net = { up: false, neighbourMounts: 0 };
+    const Today = homeLazy(async () => {
+      if (!net.up) throw new TypeError('Failed to fetch dynamically imported module');
+      return { default: () => createElement('p', null, 'today') };
+    });
+    const Neighbour = () => {
+      useEffect(() => void net.neighbourMounts++, []);
+      return createElement('p', null, 'tasks');
+    };
+    const part = (child: ReturnType<typeof createElement>) =>
+      createElement(HomePart, { children: createElement(Suspense, { fallback: null }, child) });
+    const settle = () => act(() => new Promise((r) => setTimeout(r, 5)));
+    const openHome = async () => {
+      const box = new El('DIV', doc);
+      const root = createRoot(box as unknown as Element);
+      await act(async () => root.render(createElement('div', null, part(createElement(Today)), part(createElement(Neighbour)))));
+      await settle();
+      return { box, root, settle };
+    };
+    return { net, openHome };
+  }
+
+  it('is loaded again the next time Home opens', async () => {
+    const { net, openHome } = await setup();
+    const first = await openHome();
+    expect(first.box.textContent).toBe('tasks');
+    await act(async () => first.root.unmount());
+    net.up = true;
+    const second = await openHome();
+    expect(second.box.textContent).toBe('todaytasks');
+    await act(async () => second.root.unmount());
+  });
+
+  it('comes back when the browser is online again, without restarting the others', async () => {
+    const { net, openHome } = await setup();
+    const home = await openHome();
+    expect(home.box.textContent).toBe('tasks');
+    net.up = true;
+    await act(async () => listeners.get('online')?.forEach((fn) => fn()));
+    await home.settle();
+    expect(home.box.textContent).toBe('todaytasks');
+    expect(net.neighbourMounts).toBe(1);
+    await act(async () => home.root.unmount());
+  });
+});
+

@@ -1,4 +1,5 @@
-import { lazy, Suspense, useMemo, useState, type ReactNode } from 'react';
+import { Suspense, useMemo, useState, type ReactNode } from 'react';
+import { homeLazy } from '../lib/homeLazy';
 import { useTranslation } from 'react-i18next';
 import AppHeader from '../components/AppHeader';
 import StatCard from '../components/StatCard';
@@ -12,11 +13,11 @@ import Part from '../components/HomePart';
 import { computerNoteDue } from '../lib/computerApps';
 import { reviewCardDue } from '../lib/reviewCard';
 // v1.22 (NCC#278): loaded only on Sunday evening, once per week.
-const WeeklyReviewCard = lazy(() => import('../components/WeeklyReviewCard'));
+const WeeklyReviewCard = homeLazy(() => import('../components/WeeklyReviewCard'));
 import { useSessionStore } from '../store/useSessionStore';
 import { useSyncStore } from '../store/useSyncStore';
 // v1.22 (StudyDesk#260): loaded only when due, outside the startup bundle.
-const ComputerAppsNote = lazy(() => import('../components/ComputerAppsNote'));
+const ComputerAppsNote = homeLazy(() => import('../components/ComputerAppsNote'));
 import ListRow from '../components/ListRow';
 import ProgressBar from '../components/ProgressBar';
 import { useFinanceStore } from '../store/useFinanceStore';
@@ -43,17 +44,17 @@ import {
 } from '../lib/homeLayout';
 
 // The Rack theme's meters, loaded only when that theme is active.
-const RackBudgetMeter = lazy(() => import('../components/RackBudgetMeter'));
-const RackMeterBank = lazy(() => import('../components/RackDashboard').then((m) => ({ default: m.RackMeterBank })));
-const RackChannels = lazy(() => import('../components/RackDashboard').then((m) => ({ default: m.RackChannels })));
-const CrossDomainCard = lazy(() => import('../components/CrossDomainCard'));
+const RackBudgetMeter = homeLazy(() => import('../components/RackBudgetMeter'));
+const RackMeterBank = homeLazy(() => import('../components/RackDashboard').then((m) => ({ default: m.RackMeterBank })));
+const RackChannels = homeLazy(() => import('../components/RackDashboard').then((m) => ({ default: m.RackChannels })));
+const CrossDomainCard = homeLazy(() => import('../components/CrossDomainCard'));
 // v2 (NCC#449): the Today timeline and the arrange controls, with their strings.
-const TodayTimelineCard = lazy(() => import('../components/TodayTimelineCard'));
-const ArrangeToggle = lazy(() => import('../components/HomeArrange').then((m) => ({ default: m.ArrangeToggle })));
-const WidgetControls = lazy(() => import('../components/HomeArrange').then((m) => ({ default: m.WidgetControls })));
-const ArrangePanel = lazy(() => import('../components/HomeArrange').then((m) => ({ default: m.ArrangePanel })));
+const TodayTimelineCard = homeLazy(() => import('../components/TodayTimelineCard'));
+const ArrangeToggle = homeLazy(() => import('../components/HomeArrange').then((m) => ({ default: m.ArrangeToggle })));
+const WidgetControls = homeLazy(() => import('../components/HomeArrange').then((m) => ({ default: m.WidgetControls })));
+const ArrangePanel = homeLazy(() => import('../components/HomeArrange').then((m) => ({ default: m.ArrangePanel })));
 // v1.22 (NCC#294): loaded only on a day something was posted.
-const PostedTodayCard = lazy(() => import('../components/PostedTodayCard'));
+const PostedTodayCard = homeLazy(() => import('../components/PostedTodayCard'));
 
 
 // v1.24 (E7): the brand name, not translated; sentence case like every title.

@@ -22,7 +22,7 @@ import { isOnboarded } from '../../lib/onboarding';
 import { translateAuthError } from '../../lib/authErrors';
 import { withCaptcha } from '../../lib/captcha';
 import { beginRecovery, endRecovery } from '../../lib/passwordRecovery';
-import { takeLinkProblem } from '../../lib/linkProblem';
+import { hasLinkProblem, linkProblemShown } from '../../lib/linkProblem';
 import { AgeNote, Field, GuestRow, Head, LinkBtn, Msg, SignInPage, Submit, Swap, Way, WithEmail } from './SignInUI';
 import { focusProblem, looksLikeEmail } from './signInForm';
 import { OTP_MAX, OTP_MIN, useResendCountdown } from './otp';
@@ -70,11 +70,10 @@ export default function Login() {
 
   // NCC#525 (web): an expired or used reset link, or one opened in a browser
   // that did not ask for it, used to land here without a word.
-  useEffect(() => {
-    if (takeLinkProblem()) setError(t('si.errLink'));
-  }, [t]);
+  const [deadLink, setDeadLink] = useState(hasLinkProblem);
+  useEffect(linkProblemShown, []);
 
-  const clear = () => { setError(null); setNotice(null); setBad({}); };
+  const clear = () => { setDeadLink(false); setError(null); setNotice(null); setBad({}); };
   const go = (next: Screen) => { clear(); setOtpCode(''); setScreen(next); };
   const toSignup = () => navigate('/auth/signup', { replace: true, state: { email } });
   // Every press lands and says what is missing; the button is never disabled
@@ -241,7 +240,8 @@ export default function Login() {
   };
 
   const waiting = !!busy;
-  const messages = <>{error && <Msg kind="error">{error}</Msg>}{notice && !error && <Msg kind="info">{notice}</Msg>}</>;
+  const problem = error ?? (deadLink ? t('si.errLink') : null);
+  const messages = <>{problem && <Msg kind="error">{problem}</Msg>}{notice && !problem && <Msg kind="info">{notice}</Msg>}</>;
   const field = (name: keyof Problems, set: (v: string) => void) => ({
     disabled: busy === 'form',
     error: bad[name] ?? '',

@@ -8,7 +8,7 @@ vi.stubGlobal('window', {
   location: { href: 'https://ncc.example/?code=abc#/auth/login' },
   history: { state: null, replaceState: (_s: unknown, _t: string, url: string) => replaced.push(url) },
 });
-const { isLinkProblem, takeLinkProblem } = await import('./linkProblem');
+const { isLinkProblem, hasLinkProblem, linkProblemShown } = await import('./linkProblem');
 
 describe('a link that did not work', () => {
   it('is an expired one, or a code nothing redeemed', () => {
@@ -22,8 +22,10 @@ describe('a link that did not work', () => {
   });
 
   it('is said once, and leaves the address', () => {
-    expect(takeLinkProblem()).toBe(true);
+    expect(hasLinkProblem()).toBe(true);
+    linkProblemShown();
+    linkProblemShown();
     expect(replaced).toEqual(['/#/auth/login']);
-    expect(takeLinkProblem()).toBe(false);
+    expect(hasLinkProblem()).toBe(false);
   });
 });

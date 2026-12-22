@@ -29,13 +29,14 @@ supabase.auth.onAuthStateChange((_event, session) => {
   if (session) opened = false;
 });
 
-/** True once, for the sign-in screen: the link the app was opened with failed. */
-export function takeLinkProblem(): boolean {
-  if (!opened) return false;
+/** For the sign-in screen: the link the app was opened with failed. */
+export const hasLinkProblem = () => opened;
+
+/** It has been shown: once is enough, also after a reload. */
+export function linkProblemShown(): void {
+  if (!opened) return;
   opened = false;
-  // A reload must not say it again.
   const url = new URL(window.location.href);
   PARAMS.forEach((p) => url.searchParams.delete(p));
   window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
-  return true;
 }

@@ -31,7 +31,7 @@ import { useSettingsStore } from '../store/useSettingsStore';
 import { computeGoalProgress } from '../lib/goals';
 import { useGoalDataSources } from '../lib/useGoalDataSources';
 import { buildWeeklyReview } from '../lib/weeklyReview';
-import { formatCurrency, isOverdue, isToday, localDateKey, parseDateLocal, formatNumber, formatPercent } from '../utils/formatters';
+import { formatCurrency, isOverdue, isToday, localDateKey, parseDateLocal, formatNumber, formatPercent, formatMinutes } from '../utils/formatters';
 import { postedToday } from '../lib/postedToday';
 import { formatQuotePrice } from '../lib/quoteDisplay';
 
@@ -366,7 +366,7 @@ export default function Dashboard() {
           <ModuleSummaryCard title={t('dash.review')} icon="calendar" to="/review">
             <ListRow label={t('weeklyReview.tasks')} value={String(week.tasks.completed)} />
             {h !== 's' && <ListRow label={t('weeklyReview.workouts')} value={String(week.fitness.workoutCount)} />}
-            {h === 'l' && <ListRow label={t('weeklyReview.studied')} value={`${formatNumber(Math.round(week.studies.studyMinutes / 6) / 10, 1)} h`} />}
+            {h === 'l' && <ListRow label={t('weeklyReview.studied')} value={formatMinutes(week.studies.studyMinutes)} />}
           </ModuleSummaryCard>
     ),
   };

@@ -426,7 +426,9 @@ export default function Dashboard() {
         {items.map((item, i) => (
           <div
             key={item.id}
-            className={`relative min-w-0 ${editing ? 'rounded-md outline outline-1 outline-dashed outline-border pt-10' : ''}`}
+            // A widget with nothing to show (the work rating, most of the day)
+            // takes no cell (NCC#470).
+            className={`relative min-w-0 ${editing ? 'rounded-md outline outline-1 outline-dashed outline-border pt-10' : 'has-[>div:empty]:hidden'}`}
             style={{ gridColumn: `span ${clampSpan(item.span, tier)}` }}
           >
             {editing && (

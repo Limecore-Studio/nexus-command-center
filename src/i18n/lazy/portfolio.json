@@ -31,7 +31,8 @@
         "depositBtn": "Deposit",
         "history": "Cash entries",
         "deleteLinked": "Delete this entry and its linked transfer?",
-        "deleteOnly": "Delete this entry? The account balance is not changed."
+        "deleteOnly": "Delete this entry? The account balance is not changed.",
+        "soldNotReturned": "A purchase with sold shares is not refunded to portfolio cash."
       },
       "port": {
         "clsBonds": "Bonds",
@@ -148,7 +149,8 @@
         "depositBtn": "Talleta",
         "history": "Käteiskirjaukset",
         "deleteLinked": "Poistetaanko tämä kirjaus ja siihen liittyvä siirto?",
-        "deleteOnly": "Poistetaanko tämä kirjaus? Tilin saldo ei muutu."
+        "deleteOnly": "Poistetaanko tämä kirjaus? Tilin saldo ei muutu.",
+        "soldNotReturned": "Ostoa, jonka osakkeita on myyty, ei palauteta salkun käteiseen."
       },
       "port": {
         "clsBonds": "Joukkovelkakirjat",
@@ -265,7 +267,8 @@
         "depositBtn": "Einzahlen",
         "history": "Cash-Buchungen",
         "deleteLinked": "Diesen Eintrag und die verknüpfte Umbuchung löschen?",
-        "deleteOnly": "Diesen Eintrag löschen? Der Kontostand bleibt unverändert."
+        "deleteOnly": "Diesen Eintrag löschen? Der Kontostand bleibt unverändert.",
+        "soldNotReturned": "Ein Kauf mit verkauften Anteilen wird nicht in den Portfolio-Barbestand zurückgebucht."
       },
       "port": {
         "clsBonds": "Anleihen",
@@ -382,7 +385,8 @@
         "depositBtn": "Depositar",
         "history": "Movimientos de efectivo",
         "deleteLinked": "¿Eliminar este movimiento y su transferencia vinculada?",
-        "deleteOnly": "¿Eliminar este movimiento? El saldo de la cuenta no cambia."
+        "deleteOnly": "¿Eliminar este movimiento? El saldo de la cuenta no cambia.",
+        "soldNotReturned": "Una compra con acciones vendidas no se reembolsa al efectivo de la cartera."
       },
       "port": {
         "clsBonds": "Bonos",
@@ -499,7 +503,8 @@
         "depositBtn": "Déposer",
         "history": "Mouvements de liquidités",
         "deleteLinked": "Supprimer ce mouvement et le virement associé ?",
-        "deleteOnly": "Supprimer ce mouvement ? Le solde du compte ne change pas."
+        "deleteOnly": "Supprimer ce mouvement ? Le solde du compte ne change pas.",
+        "soldNotReturned": "Un achat dont des actions ont été vendues n’est pas recrédité aux liquidités du portefeuille."
       },
       "port": {
         "clsBonds": "Obligations",
@@ -616,7 +621,8 @@
         "depositBtn": "Depositar",
         "history": "Movimentos de caixa",
         "deleteLinked": "Eliminar este movimento e a transferência associada?",
-        "deleteOnly": "Eliminar este movimento? O saldo da conta não é alterado."
+        "deleteOnly": "Eliminar este movimento? O saldo da conta não é alterado.",
+        "soldNotReturned": "Uma compra com ações vendidas não é devolvida ao caixa da carteira."
       },
       "port": {
         "clsBonds": "Obrigações",
@@ -733,7 +739,8 @@
         "depositBtn": "Setor",
         "history": "Catatan kas",
         "deleteLinked": "Hapus catatan ini beserta transfer terkaitnya?",
-        "deleteOnly": "Hapus catatan ini? Saldo akun tidak berubah."
+        "deleteOnly": "Hapus catatan ini? Saldo akun tidak berubah.",
+        "soldNotReturned": "Pembelian yang sahamnya sudah dijual tidak dikembalikan ke kas portofolio."
       },
       "port": {
         "clsBonds": "Obligasi",
@@ -850,7 +857,8 @@
         "depositBtn": "जमा करें",
         "history": "नकद प्रविष्टियाँ",
         "deleteLinked": "यह प्रविष्टि और इससे जुड़ा ट्रांसफ़र हटाएँ?",
-        "deleteOnly": "यह प्रविष्टि हटाएँ? खाते की शेष राशि नहीं बदलेगी।"
+        "deleteOnly": "यह प्रविष्टि हटाएँ? खाते की शेष राशि नहीं बदलेगी।",
+        "soldNotReturned": "जिस ख़रीद के शेयर बिक चुके हैं, उसकी रकम पोर्टफ़ोलियो कैश में वापस नहीं आती।"
       },
       "port": {
         "clsBonds": "बॉन्ड",
@@ -967,7 +975,8 @@
         "depositBtn": "存入",
         "history": "现金记录",
         "deleteLinked": "删除这条记录及其关联的转账？",
-        "deleteOnly": "删除这条记录？账户余额不会改变。"
+        "deleteOnly": "删除这条记录？账户余额不会改变。",
+        "soldNotReturned": "已有股份卖出的买入记录，其款项不会退回投资组合现金。"
       },
       "port": {
         "clsBonds": "债券",
@@ -1084,7 +1093,8 @@
         "depositBtn": "إيداع",
         "history": "قيود النقد",
         "deleteLinked": "هل تريد حذف هذا القيد والتحويل المرتبط به؟",
-        "deleteOnly": "هل تريد حذف هذا القيد؟ لن يتغير رصيد الحساب."
+        "deleteOnly": "هل تريد حذف هذا القيد؟ لن يتغير رصيد الحساب.",
+        "soldNotReturned": "عملية الشراء التي بيعت منها أسهم لا تُعاد قيمتها إلى نقد المحفظة."
       },
       "port": {
         "clsBonds": "سندات",

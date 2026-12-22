@@ -193,10 +193,10 @@
   },
   "id": {
     "settings": {
-      "deleteNeedsSignIn": "Anda harus online dan masuk untuk menghapus akun. Tidak ada yang dihapus.",
+      "deleteNeedsSignIn": "Kamu harus online dan masuk untuk menghapus akun. Tidak ada yang dihapus.",
       "deleteGuestDone": "Data perangkat ini telah dihapus. Tidak ada akun untuk dihapus.",
       "deleteOk": "OK",
-      "yourData": "Data Anda",
+      "yourData": "Data kamu",
       "yourDataNote": "Ambil salinan semuanya, atau hapus. Satu akun mencakup Nexus Command Center, LimeLog, dan StudyDesk.",
       "exportData": "Ekspor data saya",
       "exporting": "Menyiapkan…",
@@ -204,12 +204,12 @@
       "exportFailed": "Ekspor gagal: {{msg}}",
       "deleteAccount": "Hapus akun saya",
       "deletingAccount": "Menghapus…",
-      "deleteAccountNote": "Menghapus akun Anda beserta seluruh datanya di ketiga aplikasi. Penghapusan dilakukan 7 hari setelah Anda memintanya, dan kami mengirimkan pemberitahuan lewat email. Untuk membatalkan, masuk ke aplikasi Limecore mana pun dalam 7 hari tersebut lalu ketuk Batalkan penghapusan.",
-      "deleteAccountConfirm1": "Hapus akun Anda beserta seluruh isinya? Setelah 7 hari, tindakan ini tidak dapat dibatalkan.",
-      "deleteAccountConfirm2": "Pemeriksaan terakhir — ini juga menghapus data LimeLog dan StudyDesk Anda. Lanjutkan?",
+      "deleteAccountNote": "Menghapus akun kamu beserta seluruh datanya di ketiga aplikasi. Penghapusan dilakukan 7 hari setelah kamu memintanya, dan kami mengirimkan pemberitahuan lewat email. Untuk membatalkan, masuk ke aplikasi Limecore mana pun dalam 7 hari tersebut lalu ketuk Batalkan penghapusan.",
+      "deleteAccountConfirm1": "Hapus akun kamu beserta seluruh isinya? Setelah 7 hari, tindakan ini tidak dapat dibatalkan.",
+      "deleteAccountConfirm2": "Pemeriksaan terakhir — ini juga menghapus data LimeLog dan StudyDesk kamu. Lanjutkan?",
       "deleteAccountFailed": "Penghapusan gagal: {{msg}}",
-      "deleteScheduledDone": "Penghapusan dijadwalkan pada {{date}}. Kami sudah mengirimi Anda email. Masuk dalam 7 hari untuk membatalkannya. Perangkat ini sudah dikosongkan dan keluar dari akun.",
-      "deleteScheduledDoneNoDate": "Penghapusan dijadwalkan 7 hari lagi. Kami sudah mengirimi Anda email. Masuk dalam 7 hari untuk membatalkannya. Perangkat ini sudah dikosongkan dan keluar dari akun."
+      "deleteScheduledDone": "Penghapusan dijadwalkan pada {{date}}. Kami sudah mengirimi kamu email. Masuk dalam 7 hari untuk membatalkannya. Perangkat ini sudah dikosongkan dan keluar dari akun.",
+      "deleteScheduledDoneNoDate": "Penghapusan dijadwalkan 7 hari lagi. Kami sudah mengirimi kamu email. Masuk dalam 7 hari untuk membatalkannya. Perangkat ini sudah dikosongkan dan keluar dari akun."
     },
     "crash": {
       "exportFailed": "Ekspor tidak dapat disimpan. Coba lagi"

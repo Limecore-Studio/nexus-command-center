@@ -645,8 +645,8 @@
         "noAccount": "Nenhuma conta líquida",
         "depositBtn": "Depositar",
         "history": "Movimentos de caixa",
-        "deleteLinked": "Eliminar este movimento e a transferência associada?",
-        "deleteOnly": "Eliminar este movimento? O saldo da conta não é alterado.",
+        "deleteLinked": "Excluir este movimento e a transferência associada?",
+        "deleteOnly": "Excluir este movimento? O saldo da conta não é alterado.",
         "soldNotReturned": "Uma compra com ações vendidas não é devolvida ao caixa da carteira."
       },
       "ticker": {

@@ -235,7 +235,7 @@
           "b1": "Langkah kecil sekarang, momentum besar nanti.",
           "t2": "Kemenangan cepat menanti",
           "b2": "{{habit}}. Dua menit usaha, bangga seharian.",
-          "t3": "Giliran Anda",
+          "t3": "Giliran kamu",
           "b3": "{{habit}} menunggu. Jadikan hari ini berarti."
         },
         "evening": {
@@ -244,7 +244,7 @@
           "t2": "Jangan sampai hilang: {{n}} hari",
           "b2": "{{habit}} sebelum tidur menjaga rentetan tetap hidup.",
           "t3": "Panggilan terakhir: {{habit}}",
-          "b3": "Rentetan {{n}} hari dipertaruhkan. Anda pasti bisa."
+          "b3": "Rentetan {{n}} hari dipertaruhkan. Kamu pasti bisa."
         },
         "morning": {
           "t1": "Catat yang semalam?",

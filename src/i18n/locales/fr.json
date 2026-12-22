@@ -112,7 +112,7 @@
     "bio": {
       "reason": "Déverrouiller Nexus Command Center",
       "title": "Nexus : déverrouillage biométrique",
-      "subtitle": "Utilise l'empreinte ou le visage pour déverrouiller",
+      "subtitle": "Utilisez l'empreinte ou le visage pour déverrouiller",
       "cancel": "Utiliser le PIN"
     },
     "google": "Continuer avec Google",
@@ -122,7 +122,7 @@
     "signUp": "S'inscrire",
     "guest": "Continuer en invité",
     "errGoogleStart": "Impossible de démarrer la connexion Google.",
-    "errGoogleFinish": "La connexion Google n'a pas abouti. Réessaie.",
+    "errGoogleFinish": "La connexion Google n'a pas abouti. Réessayez.",
     "desktopBrowser": "Terminez la connexion dans votre navigateur, puis revenez ici.",
     "errDesktopNoListener": "La connexion sur ordinateur est indisponible pour ce lancement. Redémarrez Nexus ou connectez-vous par e-mail ci-dessous.",
     "errInvalidCredentials": "E-mail ou mot de passe incorrect.",
@@ -176,8 +176,8 @@
     "setGoal": "Définir un objectif",
     "goalLater": "Configurer plus tard dans les paramètres",
     "skip": "Passer",
-    "languageTitle": "Choisis ta langue",
-    "languageBody": "Tu peux changer cela à tout moment dans les paramètres."
+    "languageTitle": "Choisissez votre langue",
+    "languageBody": "Vous pouvez changer cela à tout moment dans les paramètres."
   },
   "settings": {
     "computerTitle": "Utiliser NCC sur votre ordinateur",
@@ -1366,12 +1366,12 @@
     "thanks": "Merci, ça nous aide."
   },
   "braindump": {
-    "placeholder": "À quoi penses-tu ?",
+    "placeholder": "À quoi pensez-vous ?",
     "hint": "Ctrl / Cmd + Entrée pour enregistrer",
     "tooLong": "Trop long — {{max}} caractères maximum",
     "save": "Enregistrer",
     "emptyTitle": "Rien de capturé pour l’instant",
-    "emptyBody": "Écris une pensée ci-dessus. Pas de titre, pas de catégorie — juste l’idée.",
+    "emptyBody": "Écrivez une pensée ci-dessus. Pas de titre, pas de catégorie — juste l’idée.",
     "recent": "{{count}} capturées",
     "convert": "Convertir en tâche",
     "converted": "Convertie",
@@ -1554,14 +1554,14 @@
     },
     "eod": {
       "title": "Marchés fermés",
-      "body": "Ouvre Nexus pour le récap du jour.",
+      "body": "Ouvrez Nexus pour le récap du jour.",
       "recap": "Aujourd'hui {{pct}} · {{amount}}",
-      "backupWith": "{{recap}}. Touche pour les chiffres en direct.",
-      "backupGeneric": "Touche pour la clôture du jour."
+      "backupWith": "{{recap}}. Touchez pour les chiffres en direct.",
+      "backupGeneric": "Touchez pour la clôture du jour."
     },
     "weekly": {
-      "title": "Ta semaine est prête",
-      "body": "Touche pour revoir ta semaine : finances, études, sport et tâches."
+      "title": "Votre semaine est prête",
+      "body": "Touchez pour revoir votre semaine : finances, études, sport et tâches."
     },
     "task": {
       "leadLabel": "Me rappeler",

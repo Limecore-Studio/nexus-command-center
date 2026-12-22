@@ -122,16 +122,16 @@
   "id": {
     "consent": {
       "updateTitle": "Periksa pembaruan di F-Droid?",
-      "updateBody": "Sekali sehari, NCC dapat menanyakan ke f-droid.org apakah ada versi baru. Tidak ada data tentang Anda yang dikirim. Fitur ini nonaktif kecuali Anda setuju, dan bisa diubah di Pengaturan.",
-      "opensTitle": "Catat hari-hari Anda membuka NCC?",
-      "opensBody": "Sekali sehari, NCC dapat mencatat bahwa Anda membukanya: tanggal, versi aplikasi, dan platform, terhubung ke akun Anda. Ini membantu kami melihat apakah aplikasi cukup berguna untuk dibuka lagi. Fitur ini nonaktif kecuali Anda setuju, dan bisa diubah di Pengaturan.",
+      "updateBody": "Sekali sehari, NCC dapat menanyakan ke f-droid.org apakah ada versi baru. Tidak ada data tentang kamu yang dikirim. Fitur ini nonaktif kecuali kamu setuju, dan bisa diubah di Pengaturan.",
+      "opensTitle": "Catat hari-hari kamu membuka NCC?",
+      "opensBody": "Sekali sehari, NCC dapat mencatat bahwa kamu membukanya: tanggal, versi aplikasi, dan platform, terhubung ke akun kamu. Ini membantu kami melihat apakah aplikasi cukup berguna untuk dibuka lagi. Fitur ini nonaktif kecuali kamu setuju, dan bisa diubah di Pengaturan.",
       "yes": "Ya",
       "no": "Tidak, terima kasih",
       "step": "Opsional · {{n}} dari {{total}}"
     },
     "settings": {
       "appOpens": "Catat hari-hari saya membuka NCC",
-      "appOpensNote": "Sekali sehari: tanggal, versi aplikasi, dan platform, terhubung ke akun Anda. Tidak ada yang lain."
+      "appOpensNote": "Sekali sehari: tanggal, versi aplikasi, dan platform, terhubung ke akun kamu. Tidak ada yang lain."
     }
   },
   "ar": {

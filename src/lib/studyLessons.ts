@@ -89,7 +89,7 @@ export function timeToMinutes(t: unknown): number | null {
   if (!m) return null;
   const h = Number(m[1]);
   const min = Number(m[2]);
-  return h <= 24 && min < 60 ? h * 60 + min : null;
+  return h <= 23 && min < 60 ? h * 60 + min : null;
 }
 
 export const minutesToHHMM = (n: number) => `${pad(Math.floor(n / 60))}:${pad(n % 60)}`;

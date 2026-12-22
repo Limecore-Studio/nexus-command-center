@@ -48,6 +48,7 @@ const http = require('node:http');
 const { pathToFileURL } = require('node:url');
 const { setupUpdates } = require('./updater.cjs');
 const { createAuthState } = require('./authState.cjs');
+const { callbackPage, pageText } = require('./callbackPage.cjs');
 const { mapProxyRequest, upstreamHeaders, YAHOO_CONSENT_URL } = require('./marketProxy.cjs');
 
 const DIST_DIR = path.join(__dirname, '..', 'dist');
@@ -263,18 +264,8 @@ let authRedirectUri = null;
 // See authState.cjs.
 const authState = createAuthState();
 
-const CALLBACK_PAGE = (ok) => `<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nexus Command Center</title>
-<style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-       background:#0d1117;color:#e6edf3;font:16px/1.6 system-ui,sans-serif;text-align:center;padding:24px;}
-  h1{font-size:20px;margin:0 0 8px;} p{margin:0;color:#8b949e;font-size:14px;}
-</style></head><body><div>
-  <h1>${ok ? 'Signed in' : 'Sign-in failed'}</h1>
-  <p>${ok ? 'You can close this tab and go back to Nexus Command Center.' : 'Close this tab and try again from Nexus Command Center.'}</p>
-</div></body></html>`;
+// v2.0 (NCC#525) — the words the app sent with the sign-in it started.
+let callbackText = pageText();
 
 // The provider's error text is deliberately NOT echoed into the page — it is
 // attacker-influenceable and this response is HTML. It goes to the renderer,
@@ -307,12 +298,12 @@ function handleAuthCallback(req, res) {
     // Either way nothing reaches the renderer. The nonce is never logged.
     log(`discarded an auth callback: state ${verdict}`);
     res.writeHead(400, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
-    res.end(CALLBACK_PAGE(false));
+    res.end(callbackPage(false, callbackText));
     return;
   }
 
   res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
-  res.end(CALLBACK_PAGE(Boolean(code) && !error));
+  res.end(callbackPage(Boolean(code) && !error, callbackText));
 
   if (mainWindow && !mainWindow.isDestroyed()) {
     // The renderer holds the PKCE code verifier, so it — not this process —
@@ -403,12 +394,13 @@ function createWindow() {
 // is accepted. The renderer is untouched: it still asks Supabase for the bare
 // loopback URI, and the nonce is added on the way out. `arm` refuses anything
 // that is not https or does not redirect to this launch's own listener.
-ipcMain.handle('auth:begin', (_event, url) => {
+ipcMain.handle('auth:begin', (_event, url, page) => {
   const target = authState.arm(url, authRedirectUri);
   if (!target) {
     log('refused auth:begin: not an https URL redirecting to this listener');
     return false;
   }
+  callbackText = pageText(page);
   const opened = openExternally(target);
   if (!opened) authState.disarm();
   return opened;

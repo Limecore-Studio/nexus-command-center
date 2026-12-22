@@ -166,7 +166,7 @@
       "toAccount": "Ke akun",
       "date": "Tanggal",
       "notes": "Catatan",
-      "portfolioMove": "Ini adalah perpindahan dana ke atau dari portofolio Anda. Jumlah dan akunnya dikunci agar kas portofolio tetap cocok. Hapus untuk membatalkan seluruh perpindahan.",
+      "portfolioMove": "Ini adalah perpindahan dana ke atau dari portofolio kamu. Jumlah dan akunnya dikunci agar kas portofolio tetap cocok. Hapus untuk membatalkan seluruh perpindahan.",
       "currency": "Mata uang",
       "approxBase": "Sekitar {{amount}} dengan kurs hari ini. Anggaran dan kekayaan bersih memakai angka ini.",
       "noRate": "Kurs untuk {{currency}} belum dimuat. Periksa koneksi lalu coba lagi.",

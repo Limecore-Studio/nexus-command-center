@@ -45,7 +45,11 @@
       "hide": "Hide password",
       "errLink": "That link has expired or was already used. Ask for a new one.",
       "line": "Finances, fitness, studies and habits — one score.",
-      "addsLine": "Your data on all your devices, plus workouts from LimeLog and studies from StudyDesk."
+      "addsLine": "Your data on all your devices, plus workouts from LimeLog and studies from StudyDesk.",
+      "deskOk": "Signed in",
+      "deskOkBody": "You can close this tab and go back to Nexus Command Center.",
+      "deskFail": "Sign-in failed",
+      "deskFailBody": "Close this tab and try again from Nexus Command Center."
     }
   },
   "fi": {
@@ -94,7 +98,11 @@
       "hide": "Piilota salasana",
       "errLink": "Linkki on vanhentunut tai jo käytetty. Pyydä uusi.",
       "line": "Talous, kunto, opinnot ja tavat — yksi pistemäärä.",
-      "addsLine": "Tietosi kaikilla laitteillasi sekä treenit LimeLogista ja opinnot StudyDeskistä."
+      "addsLine": "Tietosi kaikilla laitteillasi sekä treenit LimeLogista ja opinnot StudyDeskistä.",
+      "deskOk": "Olet kirjautunut sisään",
+      "deskOkBody": "Voit sulkea tämän välilehden ja palata Nexus Command Centeriin.",
+      "deskFail": "Kirjautuminen epäonnistui",
+      "deskFailBody": "Sulje tämä välilehti ja yritä uudelleen Nexus Command Centerissä."
     }
   },
   "de": {
@@ -143,7 +151,11 @@
       "hide": "Passwort verbergen",
       "errLink": "Der Link ist abgelaufen oder wurde schon verwendet. Fordere einen neuen an.",
       "line": "Finanzen, Fitness, Studium und Gewohnheiten — ein Score.",
-      "addsLine": "Deine Daten auf allen deinen Geräten, dazu Workouts aus LimeLog und Lernzeiten aus StudyDesk."
+      "addsLine": "Deine Daten auf allen deinen Geräten, dazu Workouts aus LimeLog und Lernzeiten aus StudyDesk.",
+      "deskOk": "Angemeldet",
+      "deskOkBody": "Du kannst diesen Tab schließen und zu Nexus Command Center zurückkehren.",
+      "deskFail": "Anmeldung fehlgeschlagen",
+      "deskFailBody": "Schließe diesen Tab und versuche es in Nexus Command Center erneut."
     }
   },
   "es": {
@@ -192,7 +204,11 @@
       "hide": "Ocultar contraseña",
       "errLink": "Ese enlace caducó o ya se usó. Pide uno nuevo.",
       "line": "Finanzas, forma física, estudios y hábitos: una sola puntuación.",
-      "addsLine": "Tus datos en todos tus dispositivos, más los entrenamientos de LimeLog y los estudios de StudyDesk."
+      "addsLine": "Tus datos en todos tus dispositivos, más los entrenamientos de LimeLog y los estudios de StudyDesk.",
+      "deskOk": "Sesión iniciada",
+      "deskOkBody": "Puedes cerrar esta pestaña y volver a Nexus Command Center.",
+      "deskFail": "No se pudo iniciar sesión",
+      "deskFailBody": "Cierra esta pestaña y vuelve a intentarlo desde Nexus Command Center."
     }
   },
   "fr": {
@@ -241,7 +257,11 @@
       "hide": "Masquer le mot de passe",
       "errLink": "Ce lien a expiré ou a déjà été utilisé. Demandez-en un nouveau.",
       "line": "Finances, forme, études et habitudes — un seul score.",
-      "addsLine": "Vos données sur tous vos appareils, plus les séances de LimeLog et les études de StudyDesk."
+      "addsLine": "Vos données sur tous vos appareils, plus les séances de LimeLog et les études de StudyDesk.",
+      "deskOk": "Vous êtes connecté",
+      "deskOkBody": "Vous pouvez fermer cet onglet et revenir à Nexus Command Center.",
+      "deskFail": "La connexion a échoué",
+      "deskFailBody": "Fermez cet onglet et réessayez depuis Nexus Command Center."
     }
   },
   "pt": {
@@ -290,7 +310,11 @@
       "hide": "Ocultar senha",
       "errLink": "Esse link expirou ou já foi usado. Peça um novo.",
       "line": "Finanças, treino, estudos e hábitos — uma só pontuação.",
-      "addsLine": "Seus dados em todos os seus aparelhos, além dos treinos do LimeLog e dos estudos do StudyDesk."
+      "addsLine": "Seus dados em todos os seus aparelhos, além dos treinos do LimeLog e dos estudos do StudyDesk.",
+      "deskOk": "Você entrou",
+      "deskOkBody": "Você pode fechar esta aba e voltar ao Nexus Command Center.",
+      "deskFail": "Falha no login",
+      "deskFailBody": "Feche esta aba e tente novamente pelo Nexus Command Center."
     }
   },
   "id": {
@@ -339,7 +363,11 @@
       "hide": "Sembunyikan kata sandi",
       "errLink": "Tautan itu sudah kedaluwarsa atau sudah dipakai. Minta yang baru.",
       "line": "Keuangan, kebugaran, studi, dan kebiasaan — satu skor.",
-      "addsLine": "Datamu di semua perangkatmu, plus latihan dari LimeLog dan studi dari StudyDesk."
+      "addsLine": "Datamu di semua perangkatmu, plus latihan dari LimeLog dan studi dari StudyDesk.",
+      "deskOk": "Kamu sudah masuk",
+      "deskOkBody": "Kamu bisa menutup tab ini dan kembali ke Nexus Command Center.",
+      "deskFail": "Gagal masuk",
+      "deskFailBody": "Tutup tab ini dan coba lagi dari Nexus Command Center."
     }
   },
   "hi": {
@@ -388,7 +416,11 @@
       "hide": "पासवर्ड छिपाएँ",
       "errLink": "यह लिंक समाप्त हो गया है या पहले ही इस्तेमाल हो चुका है। नया लिंक मँगवाएँ।",
       "line": "पैसा, फ़िटनेस, पढ़ाई और आदतें — एक ही स्कोर।",
-      "addsLine": "आपका डेटा आपके सभी डिवाइसों पर, साथ में LimeLog के वर्कआउट और StudyDesk की पढ़ाई।"
+      "addsLine": "आपका डेटा आपके सभी डिवाइसों पर, साथ में LimeLog के वर्कआउट और StudyDesk की पढ़ाई।",
+      "deskOk": "साइन इन हो गया",
+      "deskOkBody": "आप यह टैब बंद करके Nexus Command Center पर लौट सकते हैं।",
+      "deskFail": "साइन इन नहीं हो सका",
+      "deskFailBody": "यह टैब बंद करें और Nexus Command Center से फिर कोशिश करें।"
     }
   },
   "zh": {
@@ -437,7 +469,11 @@
       "hide": "隐藏密码",
       "errLink": "该链接已过期或已被使用。请重新获取一个。",
       "line": "财务、健身、学习与习惯——汇成一个评分。",
-      "addsLine": "你的数据同步到所有设备，还有来自 LimeLog 的训练和来自 StudyDesk 的学习记录。"
+      "addsLine": "你的数据同步到所有设备，还有来自 LimeLog 的训练和来自 StudyDesk 的学习记录。",
+      "deskOk": "已登录",
+      "deskOkBody": "你可以关闭此标签页并返回 Nexus Command Center。",
+      "deskFail": "登录失败",
+      "deskFailBody": "请关闭此标签页，然后在 Nexus Command Center 中重试。"
     }
   },
   "ar": {
@@ -486,7 +522,11 @@
       "hide": "إخفاء كلمة المرور",
       "errLink": "انتهت صلاحية هذا الرابط أو سبق استخدامه. اطلب رابطًا جديدًا.",
       "line": "المال واللياقة والدراسة والعادات — في نتيجة واحدة.",
-      "addsLine": "بياناتك على كل أجهزتك، مع تمارين LimeLog ودراسة StudyDesk."
+      "addsLine": "بياناتك على كل أجهزتك، مع تمارين LimeLog ودراسة StudyDesk.",
+      "deskOk": "تم تسجيل الدخول",
+      "deskOkBody": "يمكنك إغلاق علامة التبويب هذه والعودة إلى Nexus Command Center.",
+      "deskFail": "تعذّر تسجيل الدخول",
+      "deskFailBody": "أغلق علامة التبويب هذه وحاول مرة أخرى من Nexus Command Center."
     }
   }
 }

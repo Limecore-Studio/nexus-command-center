@@ -76,6 +76,7 @@ vi.stubGlobal('document', doc);
 
 const rt = await import('./realtime');
 const { DEVICE_ID } = await import('./liveHints');
+const { noteOwnWrite, forgetOwnWrite } = await import('./ownWrites');
 const { getRealtimeState } = await import('./realtimeState');
 
 const changes = () => h.channels.filter((c) => c.name === 'nexus-sync');
@@ -242,3 +243,55 @@ describe('hints', () => {
     expect(getRealtimeState()).toBe('off');
   });
 });
+
+// NCC#525 — postgres_changes also reaches the writing device.
+describe('own edits (NCC#525)', () => {
+  const event = (id: string) => ({ eventType: 'UPDATE', new: { id }, old: {} });
+  const change = async (e: unknown) => {
+    lastChange().bindings[0].cb(e);
+    await vi.advanceTimersByTimeAsync(2000);
+  };
+
+  beforeEach(() => {
+    rt.startRealtime('u-1');
+  });
+  afterEach(() => rt.stopRealtime());
+
+  it('runs no sync for the echo of its own write, and one for anyone else\'s', async () => {
+    noteOwnWrite('row-1');
+    await change(event('row-1'));
+    expect(h.syncNow).toBe(0);
+    // A later change to the same row is somebody else's.
+    await change(event('row-1'));
+    expect(h.syncNow).toBe(1);
+    await change(event('row-2'));
+    expect(h.syncNow).toBe(2);
+  });
+
+  it('counts a deleted row, a send that failed and an old note rightly', async () => {
+    noteOwnWrite('gone');
+    await change({ eventType: 'DELETE', new: {}, old: { id: 'gone' } });
+    expect(h.syncNow).toBe(0);
+    noteOwnWrite('failed');
+    forgetOwnWrite('failed');
+    await change(event('failed'));
+    expect(h.syncNow).toBe(1);
+    noteOwnWrite('old');
+    await vi.advanceTimersByTimeAsync(31_000);
+    await change(event('old'));
+    expect(h.syncNow).toBe(2);
+  });
+
+  it('still syncs every ten minutes while on screen', async () => {
+    await vi.advanceTimersByTimeAsync(rt.TIMED_SYNC_MS);
+    expect(h.syncNow).toBe(1);
+    doc.visibilityState = 'hidden';
+    await vi.advanceTimersByTimeAsync(rt.TIMED_SYNC_MS);
+    expect(h.syncNow).toBe(1);
+    doc.visibilityState = 'visible';
+    rt.stopRealtime();
+    await vi.advanceTimersByTimeAsync(rt.TIMED_SYNC_MS);
+    expect(h.syncNow).toBe(1);
+  });
+});
+

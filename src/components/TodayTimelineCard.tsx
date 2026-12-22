@@ -33,6 +33,9 @@ const DOT: Record<TodayItem['source'], string> = {
   workout: 'bg-text-muted',
 };
 
+type Read<T> = { key: string; rows: T };
+const NONE: never[] = [];
+
 // `rows` (NCC#462, the widget's height): how many entries show, the rest as
 // "+N"; `compact`: half width on a phone, so the second line of each entry drops.
 export default function TodayTimelineCard({ rows = Infinity, compact = false }: { rows?: number; compact?: boolean }) {
@@ -79,18 +82,33 @@ export default function TodayTimelineCard({ rows = Infinity, compact = false }: 
   }, [courses]);
 
   const today = localDateKey(new Date());
-  const [deadlines, setDeadlines] = useState<StudyDeadline[]>([]);
-  const [breaks, setBreaks] = useState<StudyDeskBreak[]>([]);
-  const [schedule, setSchedule] = useState<StudySchedule>(NO_SCHEDULE);
+  // Each with the account and day it was read for, so a failed read keeps what
+  // is on screen (NCC#525) and never shows another account's or day's rows.
+  const key = `${userId}:${today}`;
+  const [deadlineRead, setDeadlines] = useState<Read<StudyDeadline[]>>({ key: '', rows: [] });
+  const [breakRead, setBreaks] = useState<Read<StudyDeskBreak[]>>({ key: '', rows: [] });
+  const [scheduleRead, setSchedule] = useState<Read<StudySchedule>>({ key: '', rows: NO_SCHEDULE });
+  const deadlines = deadlineRead.key === key ? deadlineRead.rows : NONE;
+  const breaks = breakRead.key === key ? breakRead.rows : NONE;
+  const schedule = scheduleRead.key === key ? scheduleRead.rows : NO_SCHEDULE;
   useEffect(() => {
     if (!userId) return;
     let cancelled = false;
-    void fetchStudyDeadlines(userId, today, today).then((d) => !cancelled && setDeadlines(d));
+    const readFor = `${userId}:${today}`;
+    const failed = { deadlines: false, breaks: false, schedule: false };
+    const take = <T,>(rows: T, bad: boolean) => (prev: Read<T>): Read<T> =>
+      bad && prev.key === readFor ? prev : { key: readFor, rows };
+    void fetchStudyDeadlines(userId, today, today, () => (failed.deadlines = true)).then(
+      (d) => !cancelled && setDeadlines(take(d, failed.deadlines)),
+    );
     // Together, so a break day's lessons never show while the breaks load.
-    void Promise.all([fetchStudyBreaks(userId), fetchStudySchedule(userId, today)]).then(([b, sc]) => {
+    void Promise.all([
+      fetchStudyBreaks(userId, () => (failed.breaks = true)),
+      fetchStudySchedule(userId, today, () => (failed.schedule = true)),
+    ]).then(([b, sc]) => {
       if (cancelled) return;
-      setBreaks(b);
-      setSchedule(sc);
+      setBreaks(take(b, failed.breaks));
+      setSchedule(take(sc, failed.schedule));
     });
     return () => {
       cancelled = true;

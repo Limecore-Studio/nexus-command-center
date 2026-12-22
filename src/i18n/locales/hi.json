@@ -542,7 +542,8 @@
     "noBudgets": "कोई बजट नहीं",
     "gpa": "GPA",
     "pts": "अंक",
-    "coursesCount": "{{count}} कोर्स",
+    "coursesCount_one": "{{count}} कोर्स",
+    "coursesCount_other": "{{count}} कोर्स",
     "noImports": "कोई आयात नहीं",
     "workoutsWk": "इस सप्ताह",
     "onTarget": "लक्ष्य पर",
@@ -820,7 +821,8 @@
       "positions_other": "{{count}} पोज़िशन",
       "aria": "होल्डिंग्स",
       "filterSector": "केवल {{sector}} दिखाएँ",
-      "ofCount": "{{count}} पोज़िशन"
+      "ofCount_one": "{{count}} पोज़िशन",
+      "ofCount_other": "{{count}} पोज़िशन"
     },
     "finance": "वित्त",
     "tx": {
@@ -1045,8 +1047,10 @@
       "viewClass": "श्रेणी",
       "viewSector": "सेक्टर",
       "viewCurrency": "मुद्रा",
-      "classesCount": "{{count}} श्रेणियाँ",
-      "sectorsCount": "{{count}} सेक्टर",
+      "classesCount_one": "{{count}} श्रेणी",
+      "classesCount_other": "{{count}} श्रेणियाँ",
+      "sectorsCount_one": "{{count}} सेक्टर",
+      "sectorsCount_other": "{{count}} सेक्टर",
       "currCount": "{{count}} मुद्राएँ",
       "clsStocks": "शेयर",
       "clsETFs": "ETF",
@@ -1215,8 +1219,10 @@
       "dropHint": "कॉमा, सेमीकोलन या टैब से अलग किया हुआ। पुष्टि करने तक कुछ सहेजा नहीं जाता।",
       "chooseFile": "फ़ाइल चुनें",
       "clear": "हटाएँ",
-      "exportAll": "{{count}} लेन-देन निर्यात करें",
-      "rowsFound": "{{count}} पंक्तियाँ मिलीं",
+      "exportAll_one": "{{count}} लेन-देन निर्यात करें",
+      "exportAll_other": "{{count}} लेन-देन निर्यात करें",
+      "rowsFound_one": "{{count}} पंक्ति मिली",
+      "rowsFound_other": "{{count}} पंक्तियाँ मिलीं",
       "tooBig": "यह फ़ाइल {{mb}} MB से बड़ी है — बैंक का विवरण आम तौर पर कुछ सौ किलोबाइट का होता है।",
       "unreadable": "यह फ़ाइल पाठ के रूप में पढ़ी नहीं जा सकी।",
       "emptyFile": "इस फ़ाइल में कोई पंक्ति नहीं है।",
@@ -1277,7 +1283,8 @@
       "importing": "आयात हो रहा है…",
       "cancel": "रद्द करें",
       "needAccount": "पहले एक खाता बनाएँ — हर लेन-देन को कहीं तो जाना है।",
-      "doneCount": "{{count}} लेन-देन आयात हुए।"
+      "doneCount_one": "{{count}} लेन-देन आयात हुआ।",
+      "doneCount_other": "{{count}} लेन-देन आयात हुए।"
     },
     "nwt": {
       "title": "समय के साथ कुल संपत्ति",
@@ -1316,7 +1323,8 @@
       "noData": "कोई डेटा नहीं",
       "weekOf": "{{date}} का सप्ताह",
       "scaleCaveat": "हर पंक्ति अपनी ही सीमा पर मापी गई है — ऊँचाइयाँ एक पंक्ति के भीतर तुलनीय हैं, पंक्तियों के बीच नहीं।",
-      "sessions": "{{count}} सत्र",
+      "sessions_one": "{{count}} सत्र",
+      "sessions_other": "{{count}} सत्र",
       "minutes": "{{count}} मि"
     },
     "qa": {

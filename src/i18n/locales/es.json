@@ -439,7 +439,9 @@
     "noBudgets": "Sin presupuestos",
     "gpa": "Promedio",
     "pts": "pts",
-    "coursesCount": "{{count}} cursos",
+    "coursesCount_one": "{{count}} curso",
+    "coursesCount_many": "{{count}} cursos",
+    "coursesCount_other": "{{count}} cursos",
     "noImports": "Sin importaciones",
     "workoutsWk": "Esta semana",
     "onTarget": "En objetivo",
@@ -684,7 +686,9 @@
       "positions_other": "{{count}} posiciones",
       "aria": "Cartera",
       "filterSector": "Mostrar solo {{sector}}",
-      "ofCount": "{{count}} posiciones"
+      "ofCount_one": "{{count}} posición",
+      "ofCount_many": "{{count}} posiciones",
+      "ofCount_other": "{{count}} posiciones"
     },
     "finance": "Finanzas",
     "tx": {
@@ -912,8 +916,12 @@
       "viewClass": "clase",
       "viewSector": "sector",
       "viewCurrency": "moneda",
-      "classesCount": "{{count}} clases",
-      "sectorsCount": "{{count}} sectores",
+      "classesCount_one": "{{count}} clase",
+      "classesCount_many": "{{count}} clases",
+      "classesCount_other": "{{count}} clases",
+      "sectorsCount_one": "{{count}} sector",
+      "sectorsCount_many": "{{count}} sectores",
+      "sectorsCount_other": "{{count}} sectores",
       "currCount": "{{count}} mon.",
       "clsStocks": "Acciones",
       "clsETFs": "ETF",
@@ -1085,8 +1093,12 @@
       "dropHint": "Separado por comas, punto y coma o tabulaciones. No se guarda nada hasta que confirmes.",
       "chooseFile": "Elegir archivo",
       "clear": "Quitar",
-      "exportAll": "Exportar {{count}} transacciones",
-      "rowsFound": "{{count}} filas encontradas",
+      "exportAll_one": "Exportar {{count}} transacción",
+      "exportAll_many": "Exportar {{count}} transacciones",
+      "exportAll_other": "Exportar {{count}} transacciones",
+      "rowsFound_one": "{{count}} fila encontrada",
+      "rowsFound_many": "{{count}} filas encontradas",
+      "rowsFound_other": "{{count}} filas encontradas",
       "tooBig": "El archivo supera {{mb}} MB — un extracto bancario suele ocupar unos cientos de kilobytes.",
       "unreadable": "No se pudo leer el archivo como texto.",
       "emptyFile": "El archivo no tiene filas.",
@@ -1147,7 +1159,9 @@
       "importing": "Importando…",
       "cancel": "Cancelar",
       "needAccount": "Crea primero una cuenta: cada transacción tiene que ir a alguna parte.",
-      "doneCount": "Se importaron {{count}} transacciones."
+      "doneCount_one": "Se importó {{count}} transacción.",
+      "doneCount_many": "Se importaron {{count}} transacciones.",
+      "doneCount_other": "Se importaron {{count}} transacciones."
     },
     "nwt": {
       "title": "Patrimonio a lo largo del tiempo",
@@ -1186,7 +1200,9 @@
       "noData": "sin datos",
       "weekOf": "Semana del {{date}}",
       "scaleCaveat": "Cada fila se escala a su propio rango: las alturas se comparan dentro de una fila, no entre filas.",
-      "sessions": "{{count}} sesiones",
+      "sessions_one": "{{count}} sesión",
+      "sessions_many": "{{count}} sesiones",
+      "sessions_other": "{{count}} sesiones",
       "minutes": "{{count}} min"
     },
     "qa": {

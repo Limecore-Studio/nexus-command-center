@@ -437,7 +437,7 @@
     "noBudgets": "暂无预算",
     "gpa": "平均绩点",
     "pts": "分",
-    "coursesCount": "{{count}} 门课程",
+    "coursesCount_other": "{{count}} 门课程",
     "noImports": "暂无导入",
     "workoutsWk": "本周",
     "onTarget": "达标",
@@ -682,7 +682,7 @@
       "positions_other": "{{count}} 个持仓",
       "aria": "持仓明细",
       "filterSector": "只显示{{sector}}",
-      "ofCount": "{{count}} 个持仓"
+      "ofCount_other": "{{count}} 个持仓"
     },
     "finance": "财务",
     "tx": {
@@ -907,8 +907,8 @@
       "viewClass": "类别",
       "viewSector": "行业",
       "viewCurrency": "货币",
-      "classesCount": "{{count}} 个类别",
-      "sectorsCount": "{{count}} 个行业",
+      "classesCount_other": "{{count}} 个类别",
+      "sectorsCount_other": "{{count}} 个行业",
       "currCount": "{{count}} 种货币",
       "clsStocks": "股票",
       "clsETFs": "ETF",
@@ -1077,8 +1077,8 @@
       "dropHint": "支持逗号、分号或制表符分隔。确认前不会保存任何内容。",
       "chooseFile": "选择文件",
       "clear": "清除",
-      "exportAll": "导出 {{count}} 笔交易",
-      "rowsFound": "找到 {{count}} 行",
+      "exportAll_other": "导出 {{count}} 笔交易",
+      "rowsFound_other": "找到 {{count}} 行",
       "tooBig": "文件超过 {{mb}} MB — 银行对账单通常只有几百 KB。",
       "unreadable": "无法按文本读取该文件。",
       "emptyFile": "该文件没有数据行。",
@@ -1139,7 +1139,7 @@
       "importing": "正在导入…",
       "cancel": "取消",
       "needAccount": "请先创建账户 — 每笔交易都得有归属。",
-      "doneCount": "已导入 {{count}} 笔交易。"
+      "doneCount_other": "已导入 {{count}} 笔交易。"
     },
     "nwt": {
       "title": "净资产走势",
@@ -1178,7 +1178,7 @@
       "noData": "无数据",
       "weekOf": "{{date}} 当周",
       "scaleCaveat": "每行按各自的范围缩放 — 高度只在行内可比，不能跨行比较。",
-      "sessions": "{{count}} 次",
+      "sessions_other": "{{count}} 次",
       "minutes": "{{count}} 分钟"
     },
     "qa": {

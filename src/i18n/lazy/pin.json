@@ -144,7 +144,7 @@
       "forgotTitle": "Esqueceu o PIN?",
       "forgotBioBody": "Confirme que é você com a impressão digital e escolha um novo PIN. Nada é apagado.",
       "forgotBio": "Usar impressão digital",
-      "forgotEraseBody": "Ou apague este dispositivo: tudo o que está guardado aqui é excluído, o PIN é removido e você sai da conta. Os dados sincronizados voltam quando você entrar de novo. Alterações não sincronizadas são perdidas.",
+      "forgotEraseBody": "Ou apague este dispositivo: tudo o que está salvo aqui é excluído, o PIN é removido e você sai da conta. Os dados sincronizados voltam quando você entrar de novo. Alterações não sincronizadas são perdidas.",
       "forgotErase": "Apagar este dispositivo",
       "forgotEraseConfirm": "Toque de novo para apagar. Não dá para desfazer.",
       "forgotErasing": "Apagando…"
@@ -162,21 +162,21 @@
   "id": {
     "lock": {
       "forgotTitle": "Lupa PIN?",
-      "forgotBioBody": "Konfirmasi bahwa ini Anda dengan sidik jari, lalu pilih PIN baru. Tidak ada yang dihapus.",
+      "forgotBioBody": "Konfirmasi bahwa ini kamu dengan sidik jari, lalu pilih PIN baru. Tidak ada yang dihapus.",
       "forgotBio": "Gunakan sidik jari",
-      "forgotEraseBody": "Atau hapus perangkat ini: semua yang tersimpan di sini dihapus, PIN dihapus, dan Anda keluar. Data yang tersinkron kembali saat Anda masuk lagi. Perubahan yang belum tersinkron akan hilang.",
+      "forgotEraseBody": "Atau hapus perangkat ini: semua yang tersimpan di sini dihapus, PIN dihapus, dan kamu keluar. Data yang tersinkron kembali saat kamu masuk lagi. Perubahan yang belum tersinkron akan hilang.",
       "forgotErase": "Hapus perangkat ini",
       "forgotEraseConfirm": "Ketuk lagi untuk menghapus. Tindakan ini tidak dapat dibatalkan.",
       "forgotErasing": "Menghapus…"
     },
     "settings": {
       "changePin": "Ubah PIN",
-      "changePinSub": "Masukkan PIN Anda saat ini atau gunakan sidik jari, lalu pilih yang baru.",
+      "changePinSub": "Masukkan PIN kamu saat ini atau gunakan sidik jari, lalu pilih yang baru.",
       "newPin": "PIN baru (6 digit)",
       "repeatPin": "Ulangi PIN baru",
       "pinChanged": "PIN diubah.",
       "pinsDiffer": "PIN baru tidak cocok.",
-      "currentPin": "Masukkan PIN Anda saat ini"
+      "currentPin": "Masukkan PIN kamu saat ini"
     }
   },
   "ar": {

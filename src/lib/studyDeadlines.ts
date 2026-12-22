@@ -49,8 +49,9 @@ async function deletedSubjects(userId: string): Promise<Set<string>> {
 }
 
 /** Open exams and assignments due from `from` through `to` (YYYY-MM-DD),
- *  soonest first. Offline or on any error: none, and the review still shows. */
-export async function fetchStudyDeadlines(userId: string, from: string, to: string): Promise<StudyDeadline[]> {
+ *  soonest first. Offline or on any error: none, and the review still shows.
+ *  `onFail` says that "none" was a failed read, not an empty one. */
+export async function fetchStudyDeadlines(userId: string, from: string, to: string, onFail?: () => void): Promise<StudyDeadline[]> {
   try {
     const [exams, assignments, deleted] = await Promise.all([
       read('exams', userId, from, to),
@@ -63,6 +64,7 @@ export async function fetchStudyDeadlines(userId: string, from: string, to: stri
     return out.filter((d) => !deleted.has(d.subjectId)).sort((a, b) => a.dueDate.localeCompare(b.dueDate) || (a.kind === b.kind ? 0 : a.kind === 'exam' ? -1 : 1));
   } catch (e) {
     console.warn('[review] study deadlines unavailable:', (e as Error).message);
+    onFail?.();
     return [];
   }
 }

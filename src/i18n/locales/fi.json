@@ -438,7 +438,8 @@
     "noBudgets": "Ei budjetteja",
     "gpa": "Keskiarvo",
     "pts": "pist.",
-    "coursesCount": "{{count}} kurssia",
+    "coursesCount_one": "{{count}} kurssi",
+    "coursesCount_other": "{{count}} kurssia",
     "noImports": "Ei tuonteja",
     "workoutsWk": "Tällä viikolla",
     "onTarget": "Tavoitteessa",
@@ -683,7 +684,8 @@
       "positions_other": "{{count}} positiota",
       "aria": "Omistukset",
       "filterSector": "Näytä vain {{sector}}",
-      "ofCount": "{{count}} positiota"
+      "ofCount_one": "{{count}} positio",
+      "ofCount_other": "{{count}} positiota"
     },
     "finance": "Talous",
     "tx": {
@@ -908,8 +910,10 @@
       "viewClass": "luokka",
       "viewSector": "sektori",
       "viewCurrency": "valuutta",
-      "classesCount": "{{count}} luokkaa",
-      "sectorsCount": "{{count}} sektoria",
+      "classesCount_one": "{{count}} luokka",
+      "classesCount_other": "{{count}} luokkaa",
+      "sectorsCount_one": "{{count}} sektori",
+      "sectorsCount_other": "{{count}} sektoria",
       "currCount": "{{count}} val.",
       "clsStocks": "Osakkeet",
       "clsETFs": "ETF:t",
@@ -1078,8 +1082,10 @@
       "dropHint": "Pilkulla, puolipisteellä tai sarkaimella eroteltu. Mitään ei tallenneta ennen vahvistusta.",
       "chooseFile": "Valitse tiedosto",
       "clear": "Tyhjennä",
-      "exportAll": "Vie {{count}} tapahtumaa",
-      "rowsFound": "{{count}} riviä löytyi",
+      "exportAll_one": "Vie {{count}} tapahtuma",
+      "exportAll_other": "Vie {{count}} tapahtumaa",
+      "rowsFound_one": "{{count}} rivi löytyi",
+      "rowsFound_other": "{{count}} riviä löytyi",
       "tooBig": "Tiedosto on yli {{mb}} Mt — pankin tiliote on yleensä muutama sata kilotavua.",
       "unreadable": "Tiedostoa ei voitu lukea tekstinä.",
       "emptyFile": "Tiedostossa ei ole rivejä.",
@@ -1140,7 +1146,8 @@
       "importing": "Tuodaan…",
       "cancel": "Peruuta",
       "needAccount": "Luo ensin tili — jokaisen tapahtuman on päädyttävä jonnekin.",
-      "doneCount": "Tuotiin {{count}} tapahtumaa."
+      "doneCount_one": "Tuotiin {{count}} tapahtuma.",
+      "doneCount_other": "Tuotiin {{count}} tapahtumaa."
     },
     "nwt": {
       "title": "Nettovarallisuus ajan mittaan",
@@ -1179,7 +1186,8 @@
       "noData": "ei tietoa",
       "weekOf": "Viikko {{date}}",
       "scaleCaveat": "Jokainen rivi skaalataan omaan vaihteluväliinsä — korkeuksia voi verrata rivin sisällä, ei rivien välillä.",
-      "sessions": "{{count}} kertaa",
+      "sessions_one": "{{count}} kerta",
+      "sessions_other": "{{count}} kertaa",
       "minutes": "{{count}} min"
     },
     "qa": {

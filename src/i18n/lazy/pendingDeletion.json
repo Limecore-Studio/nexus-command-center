@@ -81,11 +81,11 @@
   },
   "id": {
     "pendingDeletion": {
-      "title": "Akun Anda akan dihapus pada {{date}}.",
-      "body": "Pada tanggal itu, akun Anda dan datanya di ketiga aplikasi akan dihapus. Jika Anda tidak memintanya, atau berubah pikiran, batalkan sekarang.",
+      "title": "Akun kamu akan dihapus pada {{date}}.",
+      "body": "Pada tanggal itu, akun kamu dan datanya di ketiga aplikasi akan dihapus. Jika kamu tidak memintanya, atau berubah pikiran, batalkan sekarang.",
       "cancel": "Batalkan penghapusan",
       "cancelling": "Membatalkan…",
-      "cancelled": "Penghapusan dibatalkan. Akun Anda tetap ada.",
+      "cancelled": "Penghapusan dibatalkan. Akun kamu tetap ada.",
       "cancelFailed": "Penghapusan tidak dapat dibatalkan: {{msg}}"
     }
   },

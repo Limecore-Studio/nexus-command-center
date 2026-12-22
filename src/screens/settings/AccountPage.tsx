@@ -45,7 +45,6 @@ export default function AccountPage() {
   const hasPin = useAuthStore((s) => s.hasPin);
   const [changePinOpen, setChangePinOpen] = useState(false);
   const [bioAvailable, setBioAvailable] = useState(false);
-  const [bioReason, setBioReason] = useState('');
   const [pwMsg, setPwMsg] = useState<string | null>(null);
   // The code from the reset email is typed here (limecore#147).
   const [codeSent, setCodeSent] = useState(false);
@@ -61,10 +60,7 @@ export default function AccountPage() {
   const [signOutError, setSignOutError] = useState<string | null>(null);
 
   useEffect(() => {
-    void biometricCapability().then((c) => {
-      setBioAvailable(c.available);
-      setBioReason(c.reason);
-    });
+    void biometricCapability().then((c) => setBioAvailable(c.available));
   }, []);
 
   useEffect(() => {
@@ -128,7 +124,7 @@ export default function AccountPage() {
     // App.tsx now shows SetPasswordScreen. Raised after the check, not before
     // as at sign-in: this user already has a session, so a wrong code would
     // flash that screen.
-    beginRecovery();
+    beginRecovery(user!.id);
   };
 
   return (
@@ -186,7 +182,7 @@ export default function AccountPage() {
         <Group label={t('settings.security')}>
           <SwitchRow
             title={t('settings.biometricUnlock')}
-            sub={bioAvailable ? t('settings.biometricSub') : bioReason || t('settings.biometricUnavail')}
+            sub={bioAvailable ? t('settings.biometricSub') : t('settings.biometricUnavail')}
             checked={biometricEnabled && bioAvailable}
             onChange={setBiometric}
             disabled={!bioAvailable}

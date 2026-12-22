@@ -292,9 +292,16 @@ export default function App() {
       return;
     }
     const userId = session.user.id;
+    // NCC#525: what pulls cleanly below is left out of the sync at the end.
+    const pulled: string[] = [];
     (async () => {
+      // Listening first, so a change made while these pull is not missed.
+      // v1.2.1 — AUDIT-FSG-5: pass userId so per-table subscriptions can
+      // scope to `user_id=eq.<uid>` on tables without a sharing surface.
+      startLive(userId);
       try {
         const result = await (await cloudSync()).hydrateStudiesFromCloud(userId);
+        if (result.errors.length === 0) pulled.push('subjects', 'grades', 'study_sessions');
         console.log(
           `[app-init] studies hydrated: subjects=${result.subjects}, grades=${result.grades}, study_sessions=${result.studySessions}, errors=${result.errors.length}`,
         );
@@ -313,6 +320,7 @@ export default function App() {
       // failure here doesn't block the rest of app-init.
       try {
         const habitsResult = await (await cloudSync()).hydrateHabitsFromCloud(userId);
+        if (habitsResult.errors.length === 0) pulled.push('habits', 'habit_completions');
         console.log(
           `[app-init] habits hydrated: habits=${habitsResult.habits}, completions=${habitsResult.completions}, errors=${habitsResult.errors.length}`,
         );
@@ -332,6 +340,7 @@ export default function App() {
       // block app-init.
       try {
         const bodyResult = await (await cloudSync()).hydrateBodyMetricsFromCloud(userId);
+        if (bodyResult.errors.length === 0) pulled.push('body_metrics');
         console.log(
           `[app-init] body metrics hydrated: rows=${bodyResult.bodyMetrics}, errors=${bodyResult.errors.length}`,
         );
@@ -348,6 +357,7 @@ export default function App() {
       // shape; fire-and-forget so a failure doesn't block app-init.
       try {
         const workResult = await (await cloudSync()).hydrateWorkQualityFromCloud(userId);
+        if (workResult.errors.length === 0) pulled.push('work_quality_logs');
         console.log(
           `[app-init] work quality hydrated: rows=${workResult.workQualityLogs}, errors=${workResult.errors.length}`,
         );
@@ -364,6 +374,7 @@ export default function App() {
       // app-init.
       try {
         const bdResult = await (await cloudSync()).hydrateBraindumpFromCloud(userId);
+        if (bdResult.errors.length === 0) pulled.push('braindump_entries');
         console.log(
           `[app-init] braindump hydrated: rows=${bdResult.braindumpEntries}, errors=${bdResult.errors.length}`,
         );
@@ -397,12 +408,9 @@ export default function App() {
       } catch (e) {
         console.warn('[app-init] life profile load threw:', e);
       }
-      // Now open the realtime channel for future deltas.
-      // v1.2.1 — AUDIT-FSG-5: pass userId so per-table subscriptions can
-      // scope to `user_id=eq.<uid>` on tables without a sharing surface.
-      startLive(userId);
       // Fire-and-forget the full sync for everything else (push pending
       // queue + pull transactions/portfolio/tasks/etc.).
+      (await cloudSync()).notePulled(userId, pulled);
       void syncNow();
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- deliberately narrowed to the user id: the `session` object is recreated on every token refresh, and re-running this hydration+sync chain on that churn (rather than on an actual user change) is the bug this narrowing prevents. syncNow is a stable Zustand action.

@@ -184,10 +184,13 @@ export function bucketFinanceByWeek(
   // targets above, a budget is a CAP rather than a quota to hit. Spending
   // your month's allowance in week one is being on budget, not being ahead of
   // schedule, and prorating it would resurrect the very bug this replaces.
-  const expenses = txns.filter((t) => t.type === 'expense');
+  // NCC#525: each date is read once, not twice for every week.
+  const expenses = txns
+    .filter((t) => t.type === 'expense')
+    .map((t) => ({ amount: t.amount, categoryId: t.categoryId, date: parseDateLocal(t.date) }));
   return weeks.map((w) => {
     const expenseTotal = expenses
-      .filter((t) => inWeek(parseDateLocal(t.date), w))
+      .filter((t) => inWeek(t.date, w))
       .reduce((sum, t) => sum + t.amount, 0);
 
     // The month the scored week ENDS in, so a week straddling a month
@@ -199,11 +202,7 @@ export function bucketFinanceByWeek(
     const monthStart = new Date(weekEnd.getFullYear(), weekEnd.getMonth(), 1);
 
     const monthToDate = expenses
-      .filter((t) => {
-        if (!t.categoryId || !limitedIds.has(t.categoryId)) return false;
-        const d = parseDateLocal(t.date);
-        return d >= monthStart && d <= weekEnd;
-      })
+      .filter((t) => !!t.categoryId && limitedIds.has(t.categoryId) && t.date >= monthStart && t.date <= weekEnd)
       .reduce((sum, t) => sum + t.amount, 0);
 
     const budgetAdherence =

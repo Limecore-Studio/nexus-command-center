@@ -256,7 +256,7 @@
       "reset": "Repor disposição",
       "addHead": "Adicionar um cartão",
       "nothingToAdd": "Todos os cartões estão no seu início.",
-      "hint": "Mova, redimensione ou remova cartões. Fica guardado neste dispositivo, para este tamanho de ecrã.",
+      "hint": "Mova, redimensione ou remova cartões. Fica salvo neste dispositivo, para este tamanho de tela.",
       "moveEarlier": "Mover {{name}} para antes",
       "moveLater": "Mover {{name}} para depois",
       "remove": "Remover {{name}}",
@@ -279,7 +279,7 @@
       },
       "today": {
         "title": "Hoje",
-        "empty": "Nada planeado para hoje.",
+        "empty": "Nada planejado para hoje.",
         "overdue_one": "{{count}} tarefa atrasada",
         "overdue_other": "{{count}} tarefas atrasadas",
         "break": "Pausa: {{name}}",
@@ -290,10 +290,10 @@
         "sets_other": "{{count}} séries",
         "exam": "Exame",
         "assignment": "Entrega hoje",
-        "planned": "Estudo planeado",
+        "planned": "Estudo planejado",
         "lesson": "Aula"
       },
-      "height": "Altura de {{name}}: {{size}}. Prima para alterar.",
+      "height": "Altura de {{name}}: {{size}}. Pressione para alterar.",
       "heightS": "pequena",
       "heightM": "média",
       "heightL": "grande"

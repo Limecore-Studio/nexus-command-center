@@ -10,13 +10,15 @@
 // short timer.
 //
 // Why pull-everything: simpler than parsing each event's payload and
-// applying it surgically. Pull is cheap (the largest tables are filtered by
-// user_id at the server). If the row count ever grows large this is the
-// first thing to optimize.
+// applying it surgically.
 //
 // v1.20 (NCC#221): a postgres_changes event still runs the full sync. A
 // broadcast hint from another device (see the live sync section below) names
 // its tables, and only those are pulled.
+//
+// NCC#525: an event that is this device's own write coming back runs nothing
+// (ownWrites.ts). Tables that are not published send no events at all, so a
+// full sync also runs every few minutes while the app is on screen.
 //
 // v1.2.1 — AUDIT-FSG-5 hardening:
 //   1. Per-subscription `filter: user_id=eq.<uid>` on every table that does
@@ -39,6 +41,7 @@ import {
   HINT_APP, HINT_EVENT, DEVICE_ID, hintTopic, tablesFromHint, backoffMs, createTableBatcher,
 } from './liveHints';
 import { setRealtimeState } from './realtimeState';
+import { isOwnEcho } from './ownWrites';
 
 // limecore#24: every table in the two lists below must be in the
 // `supabase_realtime` publication, or the server rejects the whole channel.
@@ -104,6 +107,11 @@ let hintChannel: RealtimeChannel | null = null;
 let pullTimer: ReturnType<typeof setTimeout> | null = null;
 const COALESCE_MS = 1500;
 const HINT_COALESCE_MS = 300;
+export const TIMED_SYNC_MS = 10 * 60_000;
+
+function onChange(event: unknown) {
+  if (!isOwnEcho(event)) schedulePull();
+}
 
 function schedulePull() {
   if (pullTimer) return;
@@ -182,7 +190,11 @@ export function startRealtime(userId: string): void {
   window.addEventListener('online', revive);
   document.addEventListener('visibilitychange', onVisible);
   document.addEventListener('resume', revive);
+  const timed = setInterval(() => {
+    if (document.visibilityState === 'visible') void useSyncStore.getState().syncNow();
+  }, TIMED_SYNC_MS);
   session.detach = () => {
+    clearInterval(timed);
     window.removeEventListener('online', revive);
     document.removeEventListener('visibilitychange', onVisible);
     document.removeEventListener('resume', revive);
@@ -195,14 +207,14 @@ function joinChanges(session: LiveSession): void {
     c.on(
       'postgres_changes' as any,
       { event: '*', schema: 'public', table, filter: `user_id=eq.${session.userId}` },
-      () => schedulePull()
+      (event: unknown) => onChange(event)
     );
   }
   for (const table of SHARING_AWARE_TABLES) {
     c.on(
       'postgres_changes' as any,
       { event: '*', schema: 'public', table },
-      () => schedulePull()
+      (event: unknown) => onChange(event)
     );
   }
   // Limekana/limecore#24 — the server rejects the WHOLE channel for one table

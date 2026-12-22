@@ -4,8 +4,15 @@ import { describe, it, expect, vi, beforeAll, beforeEach } from 'vitest';
 import { createElement } from 'react';
 import { fire, installMiniDom, render, settle } from '../test/miniDom';
 
-const reads = vi.hoisted(() => ({ n: 0 }));
-vi.mock('../lib/studyDeadlines', () => ({ fetchStudyDeadlines: async () => (reads.n++, []) }));
+const reads = vi.hoisted(() => ({ n: 0, rows: [] as object[], fail: false }));
+vi.mock('../lib/studyDeadlines', () => ({
+  fetchStudyDeadlines: async (_u: string, _f: string, _t: string, onFail: () => void) => {
+    reads.n++;
+    if (!reads.fail) return reads.rows;
+    onFail();
+    return [];
+  },
+}));
 vi.mock('../lib/studyBreaks', () => ({ fetchStudyBreaks: async () => [], studyDeskBreakFor: () => null }));
 vi.mock('../lib/studySchedule', () => ({
   fetchStudySchedule: async () => ({ planned: [], terms: [], entries: [] }),
@@ -28,7 +35,7 @@ vi.mock('react-i18next', async (original) => ({
 
 beforeAll(installMiniDom);
 beforeEach(() => {
-  reads.n = 0;
+  Object.assign(reads, { n: 0, rows: [], fail: false });
 });
 
 async function card() {
@@ -52,6 +59,25 @@ describe('Today card', () => {
     expect(reads.n).toBe(3);
     vi.unstubAllGlobals();
     installMiniDom();
+    await view.unmount();
+  });
+
+  // NCC#525: a flaky read emptied StudyDesk's rows until the next one.
+  it('keeps its rows when a later read fails, and drops them when one finds none', async () => {
+    const { localDateKey } = await import('../utils/formatters');
+    reads.rows = [{ id: 'e', kind: 'exam', title: 'Physics final', dueDate: localDateKey(new Date()), subjectId: 'c' }];
+    const view = await card();
+    await settle();
+    expect(view.box.textContent).toContain('Physics final');
+    reads.fail = true;
+    fire('visibilitychange');
+    await settle();
+    expect(reads.n).toBe(2);
+    expect(view.box.textContent).toContain('Physics final');
+    Object.assign(reads, { fail: false, rows: [] });
+    fire('visibilitychange');
+    await settle();
+    expect(view.box.textContent).not.toContain('Physics final');
     await view.unmount();
   });
 

@@ -219,7 +219,7 @@
       "moveUp": "Subir",
       "moveDown": "Descer",
       "takeOut": "Retirar do roteiro",
-      "deleteConfirm": "Eliminar o roteiro “{{title}}”? As metas ficam, sem roteiro.",
+      "deleteConfirm": "Excluir o roteiro “{{title}}”? As metas ficam, sem roteiro.",
       "field": "Roteiro",
       "none": "Sem roteiro",
       "next": "A seguir: {{title}}",
@@ -278,7 +278,7 @@
       "goalHelper": "Dihitung untuk target ini saat selesai.",
       "tagsField": "Tag",
       "tagsPlaceholder": "mis. skripsi, urusan",
-      "tagsHelper": "Pisahkan dengan koma. Disimpan seperti yang Anda ketik.",
+      "tagsHelper": "Pisahkan dengan koma. Disimpan seperti yang kamu ketik.",
       "otherGoals": "Target lain",
       "allDone": "Semua target di peta jalan ini sudah tercapai."
     },

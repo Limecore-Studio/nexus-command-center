@@ -112,7 +112,7 @@
     "bio": {
       "reason": "Déverrouiller Nexus Command Center",
       "title": "Nexus : déverrouillage biométrique",
-      "subtitle": "Utilise l'empreinte ou le visage pour déverrouiller",
+      "subtitle": "Utilisez l'empreinte ou le visage pour déverrouiller",
       "cancel": "Utiliser le PIN"
     },
     "google": "Continuer avec Google",
@@ -122,7 +122,7 @@
     "signUp": "S'inscrire",
     "guest": "Continuer en invité",
     "errGoogleStart": "Impossible de démarrer la connexion Google.",
-    "errGoogleFinish": "La connexion Google n'a pas abouti. Réessaie.",
+    "errGoogleFinish": "La connexion Google n'a pas abouti. Réessayez.",
     "desktopBrowser": "Terminez la connexion dans votre navigateur, puis revenez ici.",
     "errDesktopNoListener": "La connexion sur ordinateur est indisponible pour ce lancement. Redémarrez Nexus ou connectez-vous par e-mail ci-dessous.",
     "errInvalidCredentials": "E-mail ou mot de passe incorrect.",
@@ -176,8 +176,8 @@
     "setGoal": "Définir un objectif",
     "goalLater": "Configurer plus tard dans les paramètres",
     "skip": "Passer",
-    "languageTitle": "Choisis ta langue",
-    "languageBody": "Tu peux changer cela à tout moment dans les paramètres."
+    "languageTitle": "Choisissez votre langue",
+    "languageBody": "Vous pouvez changer cela à tout moment dans les paramètres."
   },
   "settings": {
     "computerTitle": "Utiliser NCC sur votre ordinateur",
@@ -439,7 +439,9 @@
     "noBudgets": "Aucun budget",
     "gpa": "Moyenne",
     "pts": "pts",
-    "coursesCount": "{{count}} cours",
+    "coursesCount_one": "{{count}} cours",
+    "coursesCount_many": "{{count}} cours",
+    "coursesCount_other": "{{count}} cours",
     "noImports": "Aucun import",
     "workoutsWk": "Cette semaine",
     "onTarget": "Dans les temps",
@@ -684,7 +686,9 @@
       "positions_other": "{{count}} positions",
       "aria": "Portefeuille",
       "filterSector": "Afficher uniquement {{sector}}",
-      "ofCount": "{{count}} positions"
+      "ofCount_one": "{{count}} position",
+      "ofCount_many": "{{count}} positions",
+      "ofCount_other": "{{count}} positions"
     },
     "finance": "Finances",
     "tx": {
@@ -912,8 +916,12 @@
       "viewClass": "classe",
       "viewSector": "secteur",
       "viewCurrency": "devise",
-      "classesCount": "{{count}} classes",
-      "sectorsCount": "{{count}} secteurs",
+      "classesCount_one": "{{count}} classe",
+      "classesCount_many": "{{count}} classes",
+      "classesCount_other": "{{count}} classes",
+      "sectorsCount_one": "{{count}} secteur",
+      "sectorsCount_many": "{{count}} secteurs",
+      "sectorsCount_other": "{{count}} secteurs",
       "currCount": "{{count}} dev.",
       "clsStocks": "Actions",
       "clsETFs": "ETF",
@@ -1085,8 +1093,12 @@
       "dropHint": "Séparé par des virgules, des points-virgules ou des tabulations. Rien n'est enregistré avant votre confirmation.",
       "chooseFile": "Choisir un fichier",
       "clear": "Effacer",
-      "exportAll": "Exporter {{count}} transactions",
-      "rowsFound": "{{count}} lignes trouvées",
+      "exportAll_one": "Exporter {{count}} transaction",
+      "exportAll_many": "Exporter {{count}} transactions",
+      "exportAll_other": "Exporter {{count}} transactions",
+      "rowsFound_one": "{{count}} ligne trouvée",
+      "rowsFound_many": "{{count}} lignes trouvées",
+      "rowsFound_other": "{{count}} lignes trouvées",
       "tooBig": "Ce fichier dépasse {{mb}} Mo — un relevé bancaire fait normalement quelques centaines de kilo-octets.",
       "unreadable": "Impossible de lire ce fichier comme du texte.",
       "emptyFile": "Ce fichier ne contient aucune ligne.",
@@ -1147,7 +1159,9 @@
       "importing": "Import en cours…",
       "cancel": "Annuler",
       "needAccount": "Créez d'abord un compte : chaque transaction doit aller quelque part.",
-      "doneCount": "{{count}} transactions importées."
+      "doneCount_one": "{{count}} transaction importée.",
+      "doneCount_many": "{{count}} transactions importées.",
+      "doneCount_other": "{{count}} transactions importées."
     },
     "nwt": {
       "title": "Patrimoine net dans le temps",
@@ -1186,7 +1200,9 @@
       "noData": "aucune donnée",
       "weekOf": "Semaine du {{date}}",
       "scaleCaveat": "Chaque ligne est mise à l'échelle de sa propre plage : les hauteurs se comparent au sein d'une ligne, pas entre elles.",
-      "sessions": "{{count}} séances",
+      "sessions_one": "{{count}} séance",
+      "sessions_many": "{{count}} séances",
+      "sessions_other": "{{count}} séances",
       "minutes": "{{count}} min"
     },
     "qa": {
@@ -1350,12 +1366,12 @@
     "thanks": "Merci, ça nous aide."
   },
   "braindump": {
-    "placeholder": "À quoi penses-tu ?",
+    "placeholder": "À quoi pensez-vous ?",
     "hint": "Ctrl / Cmd + Entrée pour enregistrer",
     "tooLong": "Trop long — {{max}} caractères maximum",
     "save": "Enregistrer",
     "emptyTitle": "Rien de capturé pour l’instant",
-    "emptyBody": "Écris une pensée ci-dessus. Pas de titre, pas de catégorie — juste l’idée.",
+    "emptyBody": "Écrivez une pensée ci-dessus. Pas de titre, pas de catégorie — juste l’idée.",
     "recent": "{{count}} capturées",
     "convert": "Convertir en tâche",
     "converted": "Convertie",
@@ -1538,14 +1554,14 @@
     },
     "eod": {
       "title": "Marchés fermés",
-      "body": "Ouvre Nexus pour le récap du jour.",
+      "body": "Ouvrez Nexus pour le récap du jour.",
       "recap": "Aujourd'hui {{pct}} · {{amount}}",
-      "backupWith": "{{recap}}. Touche pour les chiffres en direct.",
-      "backupGeneric": "Touche pour la clôture du jour."
+      "backupWith": "{{recap}}. Touchez pour les chiffres en direct.",
+      "backupGeneric": "Touchez pour la clôture du jour."
     },
     "weekly": {
-      "title": "Ta semaine est prête",
-      "body": "Touche pour revoir ta semaine : finances, études, sport et tâches."
+      "title": "Votre semaine est prête",
+      "body": "Touchez pour revoir votre semaine : finances, études, sport et tâches."
     },
     "task": {
       "leadLabel": "Me rappeler",

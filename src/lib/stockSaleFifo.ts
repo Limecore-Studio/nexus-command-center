@@ -117,6 +117,13 @@ export function saleCostBasisInCurrency(
   return total;
 }
 
+/** The lots a sale drew from. Their purchase money does not go back to
+ *  portfolio cash: the sale's proceeds stay, so returning it would create money
+ *  (NCC#250, NCC#515). */
+export function soldLotIds(sales: { lotAllocations?: { lotId: string }[] }[]): Set<string> {
+  return new Set(sales.flatMap((s) => (s.lotAllocations ?? []).map((a) => a.lotId)));
+}
+
 /**
  * Rebuild each lot's `soldShares` from the sales' lotAllocations. Returns a new
  * lot array (does not mutate). The single place soldShares is computed, so the

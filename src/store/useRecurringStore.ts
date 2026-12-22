@@ -8,6 +8,7 @@ import i18n from '../i18n';
 import type { RecurringRule } from '../types/recurring';
 import { materializeDue } from '../lib/recurringMaterialize';
 import { holdingUnitPrice } from '../lib/positionValue';
+import { soldLotIds } from '../lib/stockSaleFifo';
 import { useFinanceStore } from './useFinanceStore';
 import { useSettingsStore } from './useSettingsStore';
 import { useSessionStore } from './useSessionStore';
@@ -170,7 +171,11 @@ export const useRecurringStore = create<RecurringStore>((set, get) => ({
       for (const l of lots) await fin.deleteLot(l.id);
       const txs = await db.transactions.filter((r) => r.recurringRuleId === id).toArray();
       for (const t of txs) await fin.deleteTransaction(t.id);
-      const cash = await db.portfolioCashEntries.filter((r) => r.recurringRuleId === id).toArray();
+      // A sold purchase keeps its buy entry, as deleteLot left it (NCC#515).
+      const sold = soldLotIds(useFinanceStore.getState().stockSales);
+      const cash = await db.portfolioCashEntries
+        .filter((r) => r.recurringRuleId === id && !(r.type === 'buy' && sold.has(r.relatedId ?? '')))
+        .toArray();
       for (const c of cash) {
         await db.portfolioCashEntries.delete(c.id);
         await enqueue('portfolio_cash_entry', c.id, 'delete', { id: c.id });

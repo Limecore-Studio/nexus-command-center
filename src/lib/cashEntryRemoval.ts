@@ -1,6 +1,7 @@
 // NCC#485 — which portfolio cash entries the user may delete by hand. Kept out
 // of lib/portfolioCash, which the startup chunk imports.
 import type { PortfolioCashEntry } from '../types/finance';
+import { soldLotIds } from './stockSaleFifo';
 
 /** Deposits and withdrawals, and a buy or sale entry whose lot or sale is gone,
  *  newest first. A live lot's or sale's entry goes with it, and a dividend
@@ -17,7 +18,7 @@ export function removableCashEntries(
   const lotIds = new Set(lots.map((l) => l.id));
   const saleIds = new Set(sales.map((s) => s.id));
   const held = new Set(holdings.map((h) => h.id));
-  const soldFrom = new Set(sales.flatMap((s) => (s.lotAllocations ?? []).map((a) => a.lotId)));
+  const soldFrom = soldLotIds(sales);
   const soldAndDeleted = sales.some((s) => !held.has(s.holdingId ?? ''));
   return entries
     .filter((e) => {

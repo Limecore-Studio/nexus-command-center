@@ -14,6 +14,8 @@ import { formatLocale, formatShortDate, localDateKey, parseDateLocal } from '../
 import { numberInput } from '@/lib/numberInput';
 import type { RecurringKind, RecurringRule, RecurringUnit } from '../../types/recurring';
 import type { TransactionType } from '../../types/finance';
+import { soldLotIds } from '../../lib/stockSaleFifo';
+import '../../i18n/lazy/portfolio'; // fin.pfCash.soldNotReturned
 
 // v1.19 — NCC#202: recurring rules. One list, one inline editor (the
 // ManageBudgets pattern). Rows a rule has already written are ordinary rows:
@@ -170,6 +172,7 @@ export default function Recurring() {
   const categories = useFinanceStore((s) => s.budgetCategories);
   const holdings = useFinanceStore((s) => s.holdings);
   const lots = useFinanceStore((s) => s.portfolioLots);
+  const stockSales = useFinanceStore((s) => s.stockSales);
   const rules = useRecurringStore((s) => s.rules);
   const { add, update, pause, resume, remove, countGenerated, load } = useRecurringStore();
 
@@ -214,6 +217,11 @@ export default function Recurring() {
     } finally {
       setBusy(false);
     }
+  };
+
+  const hasSoldPurchase = (ruleId: string) => {
+    const sold = soldLotIds(stockSales);
+    return lots.some((l) => l.recurringRuleId === ruleId && sold.has(l.id));
   };
 
   const askDelete = async (r: RecurringRule) => {
@@ -513,6 +521,9 @@ export default function Recurring() {
                   <div className="text-xs">{t('recurring.deleteTitle')}</div>
                   {deleting.count > 0 && (
                     <div className="text-[0.625rem] text-text-muted">{t('recurring.deleteBody', { count: deleting.count })}</div>
+                  )}
+                  {hasSoldPurchase(r.id) && (
+                    <div className="text-[0.625rem] text-text-muted">{t('fin.pfCash.soldNotReturned')}</div>
                   )}
                   <div className="flex flex-col gap-2">
                     <button className="btn w-full" disabled={busy}

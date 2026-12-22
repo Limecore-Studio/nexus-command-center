@@ -5,7 +5,7 @@ import { computeTotalBase } from '../lib/portfolioTotal';
 import { generateId } from '../utils/uuid';
 import { localDateKey } from '../utils/formatters';
 import { enqueue } from '../db/syncQueue';
-import { computeSale, applySoldShares, saleCostBasisInCurrency } from '../lib/stockSaleFifo';
+import { computeSale, applySoldShares, saleCostBasisInCurrency, soldLotIds } from '../lib/stockSaleFifo';
 import { getQuotes, QuoteResult } from '../api/finnhub';
 import { getCryptoPrices, CryptoResult } from '../api/coingecko';
 import { ensureFxRates, convertSync } from '../api/fxRates';
@@ -538,8 +538,9 @@ export const useFinanceStore = create<FinanceStore>((set, get) => ({
     await enqueue('portfolio_lot', id, 'delete', { id });
     const nextLots = get().portfolioLots.filter((l) => l.id !== id);
     set({ portfolioLots: nextLots });
-    // v1.3.2 — deleting the lot reverses its cash draw-down.
-    await removeCashEntriesFor(set, get, id);
+    // v1.3.2 — deleting the lot reverses its cash draw-down, unless a sale drew
+    // from it (NCC#515).
+    if (!soldLotIds(get().stockSales).has(id)) await removeCashEntriesFor(set, get, id);
     await recomputeHoldingAggregates(existing.holdingId, nextLots, set, get);
   },
 

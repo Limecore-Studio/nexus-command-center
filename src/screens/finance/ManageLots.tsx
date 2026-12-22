@@ -14,8 +14,9 @@ import { useNavigate, useParams } from 'react-router-dom';
 import AppHeader from '../../components/AppHeader';
 import RowActions from '../../components/RowActions';
 import { useFinanceStore } from '../../store/useFinanceStore';
-import { computeSale, totalRemainingShares, saleCostBasisInCurrency } from '../../lib/stockSaleFifo';
+import { computeSale, totalRemainingShares, saleCostBasisInCurrency, soldLotIds } from '../../lib/stockSaleFifo';
 import { convertSync } from '../../api/fxRates';
+import '../../i18n/lazy/portfolio'; // fin.pfCash.soldNotReturned
 import { isRewardLot } from '../../lib/recurringMaterialize';
 import type { PortfolioLot } from '../../types/finance';
 import Glyph from '../../components/Glyph';
@@ -38,6 +39,7 @@ export default function ManageLots() {
   const addLot = useFinanceStore((s) => s.addLot);
   const updateLot = useFinanceStore((s) => s.updateLot);
   const deleteLot = useFinanceStore((s) => s.deleteLot);
+  const stockSales = useFinanceStore((s) => s.stockSales);
   const addStockSale = useFinanceStore((s) => s.addStockSale);
   const refreshPortfolio = useFinanceStore((s) => s.refreshPortfolio);
   const fxRates = useFinanceStore((s) => s.fxRates);
@@ -55,6 +57,7 @@ export default function ManageLots() {
   // reward lot is one a rule wrote at cost 0; a recurring buy always has a
   // price, and this still holds after the yield rule itself is deleted.
   const isReward = isRewardLot;
+  const sold = useMemo(() => soldLotIds(stockSales), [stockSales]);
   const rewardUnits = useMemo(() => lots.filter(isRewardLot).reduce((s, l) => s + l.quantity, 0), [lots]);
 
   // Per-currency totals for the summary card. Hoisted above the `!holding`
@@ -466,7 +469,7 @@ export default function ManageLots() {
               <RowActions
                 onEdit={() => startEdit(lot)}
                 onDelete={() => onDelete(lot.id)}
-                confirmMsg={t('fin.ml.deletePurchase')}
+                confirmMsg={[t('fin.ml.deletePurchase'), sold.has(lot.id) && t('fin.pfCash.soldNotReturned')].filter(Boolean).join(' ')}
               />
             </div>
           ))}

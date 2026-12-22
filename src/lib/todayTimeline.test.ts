@@ -21,7 +21,7 @@ describe('buildToday', () => {
       deadlines: [{ id: 'e', kind: 'exam', title: 'Physics exam', dueDate: '2026-12-18', subjectId: 'c1' }],
     });
     expect(items.map((i) => i.id)).toEqual(['habit:h1', 'study:s', 'task:b', 'deadline:exam:e', 'task:a', 'workout:w']);
-    expect(items.find((i) => i.id === 'study:s')).toMatchObject({ title: 'Study · Maths', at: '09:00', detail: '45 min', done: true });
+    expect(items.find((i) => i.id === 'study:s')).toMatchObject({ title: 'Maths', at: '09:00', detail: '45 min', done: true });
     expect(items.find((i) => i.id === 'workout:w')).toMatchObject({ title: 'Push', detail: '3 sets' });
   });
 
@@ -67,8 +67,8 @@ describe('buildToday: StudyDesk planned blocks and lessons (read grant 2026-12-1
   it("shows today's planned blocks and lessons in time order, with their times and room", () => {
     const items = buildToday({ ...base, courses: [{ id: 'c1', name: 'Maths' } as any], schedule });
     expect(items.map((i) => i.id)).toEqual(['lesson:l1', 'planned:p1']);
-    expect(items[0]).toMatchObject({ title: 'Maths', at: '08:15', detail: '08:15–09:15 · B12' });
-    expect(items[1]).toMatchObject({ title: 'Planned study · Maths', at: '16:00', detail: '50 min' });
+    expect(items[0]).toMatchObject({ title: 'Maths', at: '08:15', until: '09:15', room: 'B12' });
+    expect(items[1]).toMatchObject({ title: 'Maths', at: '16:00', detail: '50 min' });
     expect(items.every((i) => !i.done)).toBe(true);
   });
 

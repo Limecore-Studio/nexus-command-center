@@ -48,6 +48,7 @@ const RackBudgetMeter = homeLazy(() => import('../components/RackBudgetMeter'));
 const RackMeterBank = homeLazy(() => import('../components/RackDashboard').then((m) => ({ default: m.RackMeterBank })));
 const RackChannels = homeLazy(() => import('../components/RackDashboard').then((m) => ({ default: m.RackChannels })));
 const CrossDomainCard = homeLazy(() => import('../components/CrossDomainCard'));
+const ShowMore = homeLazy(() => import('../components/ShowMore'));
 // v2 (NCC#449): the Today timeline and the arrange controls, with their strings.
 const TodayTimelineCard = homeLazy(() => import('../components/TodayTimelineCard'));
 const ArrangeToggle = homeLazy(() => import('../components/HomeArrange').then((m) => ({ default: m.ArrangeToggle })));
@@ -141,6 +142,15 @@ export default function Dashboard() {
       })
       .reduce((s, t) => s + t.amount, 0);
   }, [transactions]);
+
+  // v2 polish (NCC#526): a card past its height opens in place.
+  const [openCards, setOpenCards] = useState({ tasks: false, goals: false });
+  const moreRow = (card: 'tasks' | 'goals', over: number) =>
+    over > 0 ? (
+      <Suspense fallback={null}>
+        <ShowMore count={over} open={openCards[card]} onToggle={() => setOpenCards((o) => ({ ...o, [card]: !o[card] }))} />
+      </Suspense>
+    ) : undefined;
 
   const tasksToday = tasks.filter((t) => !t.completed && t.dueDate && isToday(t.dueDate)).length;
   const tasksOverdue = tasks.filter((t) => !t.completed && t.dueDate && isOverdue(t.dueDate)).length;
@@ -301,9 +311,9 @@ export default function Dashboard() {
           </ModuleSummaryCard>
     ),
     tasks: (h, compact) => (
-          <ModuleSummaryCard title={t('nav.tasks')} icon="tasks" tag={tasksOverdue > 0 ? t('dash.tagOverdue') : tasksOpen.length > 0 ? t('dash.tagOpen') : t('dash.tagClear')} tone={tasksOverdue > 0 ? 'danger' : tasksOpen.length > 0 ? 'warn' : 'ok'} to="/tasks" compact={compact}>
+          <ModuleSummaryCard more={moreRow('tasks', tasksOpen.length - HEIGHT_ROWS[h])} title={t('nav.tasks')} icon="tasks" tag={tasksOverdue > 0 ? t('dash.tagOverdue') : tasksOpen.length > 0 ? t('dash.tagOpen') : t('dash.tagClear')} tone={tasksOverdue > 0 ? 'danger' : tasksOpen.length > 0 ? 'warn' : 'ok'} to="/tasks" compact={compact}>
             {tasksOpen.length > 0 ? (
-              tasksOpen.slice(0, HEIGHT_ROWS[h]).map((task) => (
+              tasksOpen.slice(0, openCards.tasks ? undefined : HEIGHT_ROWS[h]).map((task) => (
                 <ListRow
                   key={task.id}
                   label={task.title}
@@ -344,6 +354,7 @@ export default function Dashboard() {
     ),
     goals: (h, compact) => (
           <ModuleSummaryCard
+            more={moreRow('goals', activeGoals.length - HEIGHT_ROWS[h])}
             title={t('dash.goals')}
             icon="goals"
             tag={activeGoals.length > 0 ? t('dash.tagOpen') : t('dash.tagClear')}
@@ -352,7 +363,7 @@ export default function Dashboard() {
             compact={compact}
           >
             {activeGoals.length > 0 ? (
-              activeGoals.slice(0, HEIGHT_ROWS[h]).map(({ goal, pct }) => (
+              activeGoals.slice(0, openCards.goals ? undefined : HEIGHT_ROWS[h]).map(({ goal, pct }) => (
                 <ListRow key={goal.id} label={goal.title} value={compact ? undefined : formatPercent(pct, 0)} />
               ))
             ) : (

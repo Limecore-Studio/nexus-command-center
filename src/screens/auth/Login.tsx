@@ -1,18 +1,17 @@
-// First-launch sign-in surface for NCC. Order of options reflects the
-// suite-wide auth UX model:
+// The signed-out screens: welcome, sign in with email, and the password reset
+// (limecore#147). Creating an account is Signup.tsx. The order of the ways in
+// is the suite's:
 //
-//   1. Continue with Google — primary path. NCC is the SSO source for the
-//      suite (LimeLog + StudyDesk inherit from NCC via SessionContentProvider),
-//      so the easier we make Google sign-in here, the smoother the
-//      cross-app experience is.
-//   2. Use email instead    — collapsed by default. Still fully supported,
-//      just not the lead affordance.
+//   1. Continue with Google — NCC is the SSO source for the suite (LimeLog and
+//      StudyDesk inherit from it via SessionContentProvider), so this is the
+//      lead affordance.
+//   2. Continue with email  — Create account on a first run, else Sign in.
 //   3. Continue as guest    — bypass auth entirely. Sets a Preferences flag
 //      so the next launch goes straight to the app. User can still sign in
 //      later from Settings to enable Supabase sync.
 
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Browser } from '@capacitor/browser';
 import { Capacitor } from '@capacitor/core';
@@ -22,6 +21,13 @@ import { setGuestMode } from '../../lib/guestMode';
 import { isOnboarded } from '../../lib/onboarding';
 import { translateAuthError } from '../../lib/authErrors';
 import { withCaptcha } from '../../lib/captcha';
+import { beginRecovery, endRecovery } from '../../lib/passwordRecovery';
+import { AgeNote, Field, GuestRow, Head, LinkBtn, Msg, SignInPage, Submit, Swap, Way, WithEmail } from './SignInUI';
+import { focusProblem, looksLikeEmail } from './signInForm';
+import { OTP_MAX, OTP_MIN, useResendCountdown } from './otp';
+
+type Screen = 'welcome' | 'signin' | 'reset' | 'resetcode';
+type Problems = Partial<Record<'email' | 'password' | 'code', string>>;
 
 export default function Login() {
   const { t } = useTranslation();
@@ -32,31 +38,55 @@ export default function Login() {
   // Read once on mount: the flag can't change while the gate is on screen, and
   // re-reading would let the copy shift under the user mid-session.
   const [firstRun] = useState(() => !isOnboarded());
-  const [email, setEmail] = useState('');
+  const navigate = useNavigate();
+  const from = useLocation().state as { email?: string; screen?: Screen } | null;
+  const [screen, setScreen] = useState<Screen>(from?.screen ?? 'welcome');
+  const [email, setEmail] = useState(from?.email ?? '');
   const [password, setPassword] = useState('');
+  const [otpCode, setOtpCode] = useState('');
+  const [resendIn, startResend] = useResendCountdown();
+  const [bad, setBad] = useState<Problems>({});
   const [error, setError] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
-  const [googleSubmitting, setGoogleSubmitting] = useState(false);
+  // What is running; its own button shows it, the others wait.
+  const [busy, setBusy] = useState<'' | 'google' | 'form' | 'resend'>('');
   // v1.12.1 — a non-error status line. Desktop sign-in now completes in the
   // system browser, and a window that visibly does nothing after the click is
   // indistinguishable from one that failed.
   const [notice, setNotice] = useState<string | null>(null);
-  // v1.22 (NCC#263): a Google sign-in that came back without a session.
+  const form = useRef<HTMLFormElement>(null);
+  const resetting = screen === 'reset' || screen === 'resetcode';
+  // v1.22 (NCC#263): a Google sign-in that came back without a session. The
+  // link in a reset email comes back the same way (limecore#147).
   useEffect(() => {
     const onFailed = () => {
       setNotice(null);
-      setGoogleSubmitting(false);
-      setError(t('auth.errGoogleFinish'));
+      setBusy('');
+      setError(t(resetting ? 'si.errLink' : 'auth.errGoogleFinish'));
     };
     window.addEventListener(OAUTH_FAILED_EVENT, onFailed);
     return () => window.removeEventListener(OAUTH_FAILED_EVENT, onFailed);
-  }, [t]);
-  const [showEmail, setShowEmail] = useState(false);
+  }, [t, resetting]);
 
-  const onSubmit = async (e: React.FormEvent) => {
+  const clear = () => { setError(null); setNotice(null); setBad({}); };
+  const go = (next: Screen) => { clear(); setOtpCode(''); setScreen(next); };
+  const toSignup = () => navigate('/auth/signup', { replace: true, state: { email } });
+  // Every press lands and says what is missing; the button is never disabled
+  // for an incomplete form.
+  const refuse = (problems: Problems): boolean => {
+    if (!Object.keys(problems).length) return false;
+    setBad(problems);
+    focusProblem(form.current);
+    return true;
+  };
+
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setError(null);
-    setSubmitting(true);
+    clear();
+    const problems: Problems = {};
+    if (!looksLikeEmail(email)) problems.email = t('si.errEmail');
+    if (!password) problems.password = t('si.errPassword');
+    if (refuse(problems)) return;
+    setBusy('form');
     // withCaptcha only involves hCaptcha if the server asks for it — see
     // lib/captcha.ts for why this is not a widget on the screen.
     const { error } = await withCaptcha((captchaToken) =>
@@ -65,7 +95,7 @@ export default function Login() {
         password,
         options: { captchaToken },
       }));
-    setSubmitting(false);
+    setBusy('');
     if (error) {
       setError(translateAuthError(error, t));
     }
@@ -73,9 +103,53 @@ export default function Login() {
     // App.tsx will re-render away from this screen.
   };
 
+  // ── Forgotten password (limecore#147) ──
+  // The email carries a code and a link off one token. On the phone and the web
+  // the link comes back through App.tsx; both end on SetPasswordScreen, because
+  // the recovery flag (lib/passwordRecovery.ts) is up when the session arrives.
+  const onResetRequest = async (e?: FormEvent) => {
+    e?.preventDefault();
+    const again = screen === 'resetcode';
+    if (busy || (again && resendIn > 0)) return;
+    clear();
+    if (!looksLikeEmail(email)) { refuse({ email: t('si.errEmail') }); return; }
+    setBusy(again ? 'resend' : 'form');
+    // Desktop sends no redirectTo: its loopback listener only accepts a callback
+    // while a sign-in it started is running, so the link would dead-end there.
+    // The code works on every build.
+    const redirectTo = desktop ? undefined : OAUTH_REDIRECT_URL;
+    const { error } = await withCaptcha((captchaToken) =>
+      supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo, captchaToken }));
+    setBusy('');
+    if (error) {
+      setError(translateAuthError(error, t) ?? t('si.errReset'));
+      if (again) startResend();
+      return;
+    }
+    go('resetcode');
+    if (again) setNotice(t('si.codeResent'));
+    startResend();
+  };
+
+  const onResetVerify = async (e: FormEvent) => {
+    e.preventDefault();
+    clear();
+    const token = otpCode.replace(/\D/g, '');
+    if (token.length < OTP_MIN) { refuse({ code: t('auth.errOtpLength') }); return; }
+    setBusy('form');
+    // Before the call: a verified code IS a sign-in, and App.tsx has replaced
+    // this screen by the time the call returns.
+    beginRecovery();
+    const { error } = await supabase.auth.verifyOtp({ email: email.trim(), token, type: 'recovery' });
+    setBusy('');
+    if (error) {
+      endRecovery();
+      refuse({ code: translateAuthError(error, t) ?? t('auth.errOtp') });
+    }
+  };
+
   const onGoogle = async () => {
-    setError(null);
-    setNotice(null);
+    clear();
     // Desktop with no loopback listener: every candidate port was taken, so
     // DESKTOP_REDIRECT_URL is null and OAUTH_REDIRECT_URL has fallen back to
     // `nexus://app/` — the exact value this whole change exists to stop being
@@ -89,7 +163,7 @@ export default function Login() {
       setError(t('auth.errDesktopNoListener'));
       return;
     }
-    setGoogleSubmitting(true);
+    setBusy('google');
     try {
       const { data, error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
@@ -100,7 +174,7 @@ export default function Login() {
       });
       if (error || !data?.url) {
         setError(translateAuthError(error, t) ?? t('auth.errGoogleStart'));
-        setGoogleSubmitting(false);
+        setBusy('');
         return;
       }
       if (Capacitor.isNativePlatform()) {
@@ -117,7 +191,7 @@ export default function Login() {
         const opened = await desktop.beginOAuth(data.url);
         if (!opened) {
           setError(t('auth.errGoogleStart'));
-          setGoogleSubmitting(false);
+          setBusy('');
           return;
         }
         setNotice(t('auth.desktopBrowser'));
@@ -128,7 +202,7 @@ export default function Login() {
     } catch (e) {
       setError(translateAuthError(e as Error, t));
     } finally {
-      setGoogleSubmitting(false);
+      setBusy('');
     }
   };
 
@@ -148,165 +222,81 @@ export default function Login() {
     window.dispatchEvent(new CustomEvent('nexus:guest-mode-changed'));
   };
 
-  return (
-    <div className="min-h-full bg-bg text-text flex flex-col">
-      {/* v1.9 Item 14 — Login renders outside AppShell (App.tsx returns it
-          instead of the shell when there is no session), so none of the
-          desktop shell work reached it and it stayed a 448px phone column.
-          Scales per tier now, same treatment as LockScreen. Stays centred
-          rather than going full-bleed: a sign-in form spread across 2560px
-          would be worse, not better — it needed presence, not width. */}
-      <div className="flex-1 flex flex-col justify-center px-6 max-w-md tablet:max-w-lg desktop:max-w-xl mx-auto w-full">
-        {/* "Nexus" is the product name — deliberately not a translation key. */}
-        <div className="mb-8 desktop:mb-12">
-          <h1 className="font-heading font-bold text-3xl desktop:text-5xl tracking-tight">Nexus</h1>
-          <p className="text-sm desktop:text-lg text-text-muted mt-1 desktop:mt-3">
-            {firstRun ? t('auth.firstRunSubtitle') : t('auth.signInSubtitle')}
-          </p>
-          {/* ACT-3: on first run, lead with the local-first promise rather than
-              an account pitch — this is the screen where "you don't need an
-              account" has to land, and the guest control itself is the last
-              thing on the page. */}
-          {firstRun && (
-            <p className="text-xs desktop:text-base text-text-muted mt-2">{t('auth.firstRunPromise')}</p>
-          )}
-        </div>
+  const waiting = !!busy;
+  const messages = <>{error && <Msg kind="error">{error}</Msg>}{notice && !error && <Msg kind="info">{notice}</Msg>}</>;
+  const field = (name: keyof Problems, set: (v: string) => void) => ({
+    disabled: busy === 'form',
+    error: bad[name] ?? '',
+    onChange: (v: string) => { set(v); setError(null); setBad((b) => ({ ...b, [name]: '' })); },
+  });
+  const emailField = <Field label={t('auth.emailLabel')} type="email" name="email" autoComplete="email" value={email} {...field('email', (v) => setEmail(v.trim()))} />;
 
-        {/* Primary affordance — Google. Suite-wide SSO source. */}
-        <button
-          type="button"
-          onClick={onGoogle}
-          disabled={googleSubmitting}
-          className="btn w-full flex items-center justify-center gap-2 desktop:py-4 desktop:text-base"
-        >
-          <GoogleG />
-          {googleSubmitting ? t('auth.googleOpening') : t('auth.google')}
-        </button>
-
-        {/* Email/password — secondary, collapsed by default.
-            v1.1 — UI/UX review #1: was a text-only button (~18px tall).
-            Now py-3 + w-full → 44px+ tap target while keeping the
-            secondary visual treatment. */}
-        {!showEmail ? (
-          <button
-            type="button"
-            onClick={() => setShowEmail(true)}
-            className="w-full text-center text-xs desktop:text-sm text-text-muted mt-3 py-3 underline-offset-2 hover:underline rounded-md"
-          >
-            {t('auth.useEmail')}
-          </button>
-        ) : (
-          <>
-            <div className="flex items-center gap-3 my-5">
-              <div className="flex-1 h-px bg-border" />
-              <span className="text-[0.625rem] uppercase tracking-wider text-text-muted">
-                {t('auth.orUseEmail')}
-              </span>
-              <div className="flex-1 h-px bg-border" />
+  if (screen === 'signin') {
+    return (
+      <SignInPage screen={screen} onBack={() => go('welcome')}>
+        <Head title={t('si.signinTitle')} />
+        <form className="si-form" ref={form} onSubmit={onSubmit} noValidate>
+          <div className="si-fields">
+            {emailField}
+            <div className="si-group si-group--tight">
+              <Field label={t('auth.passwordLabel')} type="password" name="password" autoComplete="current-password" value={password} {...field('password', setPassword)} />
+              <LinkBtn onClick={() => go('reset')} disabled={waiting}>{t('si.forgot')}</LinkBtn>
             </div>
-
-            <form onSubmit={onSubmit} className="space-y-3">
-              <div>
-                <label className="block text-[0.625rem] uppercase tracking-wider text-text-muted mb-1">
-                  {t('auth.emailLabel')}
-                </label>
-                <input
-                  type="email"
-                  autoComplete="email"
-                  required
-                  className="input w-full"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder={t('auth.emailPlaceholder')}
-                />
-              </div>
-              <div>
-                <label className="block text-[0.625rem] uppercase tracking-wider text-text-muted mb-1">
-                  {t('auth.passwordLabel')}
-                </label>
-                <input
-                  type="password"
-                  autoComplete="current-password"
-                  required
-                  className="input w-full"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••••"
-                />
-              </div>
-
-              <button type="submit" disabled={submitting} className="btn-ghost w-full">
-                {submitting ? t('auth.signingIn') : t('auth.signInEmail')}
-              </button>
-            </form>
-
-            <p className="text-center text-xs text-text-muted mt-4">
-              {t('auth.noAccount')}{' '}
-              <Link to="/auth/signup" className="text-primary">
-                {t('auth.signUp')}
-              </Link>
-            </p>
-          </>
-        )}
-
-        {error && (
-          <div className="alert alert-warn text-xs mt-4">
-            <span className="w-2 h-2 rounded-full bg-danger" />
-            <span>{error}</span>
           </div>
-        )}
-
-        {notice && !error && (
-          <div className="alert text-xs mt-4" role="status">
-            <span>{notice}</span>
+          <div className="si-group">
+            {messages}
+            <Submit label={t('si.signIn')} busyLabel={t('si.signingIn')} busy={busy === 'form'} disabled={waiting} />
+            <Swap question={t('si.newHere')} label={t('si.create')} onClick={toSignup} disabled={waiting} />
           </div>
-        )}
+        </form>
+      </SignInPage>
+    );
+  }
 
-        {/* Guest path — clearly last, but a real option. The line above it
-            is visually distinct so it doesn't look like a third sign-in
-            method. Caption explains the trade-off so the user knows what
-            they're opting out of.
-            v1.1 — UI/UX review #2: button was text-only (~20px tall).
-            Now full-width with py-3 + min-h-[44px] to meet WCAG 2.5.5
-            without losing the visually-tertiary treatment (no fill, no
-            border — opt-out path stays clearly de-emphasized vs the
-            sign-in CTAs above). #6: disclaimer bumped 10px → 11px. */}
-        <div className="mt-10 pt-6 border-t border-border/60 flex flex-col items-center">
-          <button
-            type="button"
-            onClick={onGuest}
-            className="w-full min-h-[44px] py-3 text-sm text-text-muted hover:text-text underline-offset-2 hover:underline rounded-md"
-          >
-            {t('auth.guest')}
-          </button>
-          <p className="text-[0.6875rem] text-text-muted mt-1.5 text-center px-4 leading-relaxed">
-            {t('auth.guestCaption')}
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
+  if (screen === 'reset') {
+    return (
+      <SignInPage screen={screen} onBack={() => go('signin')}>
+        <Head title={t('si.resetTitle')}>{t('si.resetLine')}</Head>
+        <form className="si-form" ref={form} onSubmit={onResetRequest} noValidate>
+          {emailField}
+          <div className="si-group">
+            {messages}
+            <Submit label={t('si.sendCode')} busy={busy === 'form'} disabled={waiting} />
+          </div>
+        </form>
+      </SignInPage>
+    );
+  }
 
-function GoogleG() {
+  if (screen === 'resetcode') {
+    return (
+      <SignInPage screen={screen} onBack={() => go('reset')}>
+        <Head title={t('si.codeTitle')}><WithEmail k="si.resetSent" email={email} /></Head>
+        <form className="si-form" ref={form} onSubmit={onResetVerify} noValidate>
+          <Field code label={t('si.codeLabel')} helper={desktop ? t('si.codeValid') : `${t('si.codeValid')} ${t('si.resetLink')}`}
+            inputMode="numeric" autoComplete="one-time-code" value={otpCode}
+            {...field('code', (v) => setOtpCode(v.replace(/\D/g, '').slice(0, OTP_MAX)))} />
+          <div className="si-group">
+            {messages}
+            <Submit label={t('si.continue')} busy={busy === 'form'} disabled={waiting} />
+            <LinkBtn onClick={() => void onResetRequest()} disabled={waiting || resendIn > 0}>
+              {resendIn > 0 ? t('si.resendIn', { secs: resendIn }) : t('si.resend')}
+            </LinkBtn>
+          </div>
+        </form>
+      </SignInPage>
+    );
+  }
+
   return (
-    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-      <path
-        fill="#4285F4"
-        d="M17.64 9.205c0-.639-.057-1.252-.164-1.841H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"
-      />
-      <path
-        fill="#34A853"
-        d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"
-      />
-      <path
-        fill="#FBBC05"
-        d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"
-      />
-      <path
-        fill="#EA4335"
-        d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"
-      />
-    </svg>
+    <SignInPage screen={screen} welcome returning={!firstRun}>
+      <div className="si-ways">
+        {messages}
+        <Way kind="google" label={t(busy === 'google' ? 'si.googleOpening' : 'auth.google')} onClick={onGoogle} busy={busy === 'google'} disabled={waiting} />
+        <Way kind="email" label={t('si.email')} onClick={() => (firstRun ? toSignup() : go('signin'))} disabled={waiting} />
+      </div>
+      <GuestRow label={t('auth.guest')} line={t('si.guestLine')} onClick={() => void onGuest()} disabled={waiting} />
+      <AgeNote />
+    </SignInPage>
   );
 }

@@ -1,5 +1,5 @@
 import { queueDeepLink } from './lib/deepLinks';
-import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode, useSyncExternalStore } from 'react';
 import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import { App as CapacitorApp } from '@capacitor/app';
 import { Browser } from '@capacitor/browser';
@@ -20,6 +20,7 @@ import { setConsentOwner } from './lib/consentOwner';
 import { useStudiesStore } from './store/useStudiesStore';
 import { useBraindumpStore } from './store/useBraindumpStore';
 import { isGuestMode } from './lib/guestMode';
+import { isRecoveryPending, subscribeRecovery } from './lib/passwordRecovery';
 import { GUEST_ID, setAdoptionStatus, useAdoptionGate } from './lib/adoptionGate';
 import { evaluateAdoption, evaluateGuestAdoption } from './lib/adoptionChoice';
 import LockScreen from './screens/LockScreen';
@@ -48,6 +49,7 @@ import { checkForDesktopUpdate } from './lib/desktopUpdate';
 // assets in a frame. So do the once-only prompts, which decide for themselves
 // whether to render and usually render nothing.
 const Login = lazy(() => import('./screens/auth/Login'));
+const SetPasswordScreen = lazy(() => import('./screens/auth/SetPasswordScreen').then((m) => ({ default: m.SetPasswordScreen })));
 const ReferralPrompt = lazy(() => import('./components/ReferralPrompt'));
 const NotificationsExplainerModal = lazy(() => import('./components/NotificationsExplainerModal'));
 const Signup = lazy(() => import('./screens/auth/Signup'));
@@ -91,7 +93,11 @@ export default function App() {
   const initAuth = useAuthStore((s) => s.init);
   const authReady = useAuthStore((s) => s.ready);
   const initSync = useSyncStore((s) => s.init);
-  const session = useSessionStore((s) => s.session);
+  // limecore#147 — signed in by a password reset, new password not set yet. The
+  // app treats that as signed out: nothing syncs or opens until it is.
+  const recovering = useSyncExternalStore(subscribeRecovery, isRecoveryPending);
+  const restored = useSessionStore((s) => s.session);
+  const session = recovering ? null : restored;
   const sessionLoading = useSessionStore((s) => s.loading);
   const initSession = useSessionStore((s) => s.init);
   const syncNow = useSyncStore((s) => s.syncNow);
@@ -479,6 +485,8 @@ export default function App() {
   );
   const splash = screen(<div className="text-text-muted text-xs uppercase tracking-wider">{t('common.loading')}</div>);
   if (sessionLoading || guestMode === null) return splash;
+
+  if (recovering && restored) return <Suspense fallback={splash}><SetPasswordScreen /></Suspense>;
 
   // 2. No Supabase session AND not in guest mode → show auth screens.
   // Guest-mode users skip this gate and land directly in the app; their

@@ -30,7 +30,7 @@ type Screen = 'welcome' | 'signin' | 'reset' | 'resetcode';
 type Problems = Partial<Record<'email' | 'password' | 'code', string>>;
 
 export default function Login() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   // v1.8 / ACT-3 — the gate used to greet everyone with "Sign in", which reads
   // as "welcome back" to someone who has never opened the app. `isOnboarded()`
   // is set at the end of onboarding, which lives *behind* this gate, so at gate
@@ -191,7 +191,13 @@ export default function Login() {
         // was gone. The system browser owns this leg; the loopback listener in
         // electron/main.cjs brings the code back and the handler in App.tsx
         // redeems it, where the PKCE verifier lives.
-        const opened = await desktop.beginOAuth(data.url);
+        const opened = await desktop.beginOAuth(data.url, {
+          lang: i18n.language,
+          okTitle: t('si.deskOk'),
+          okBody: t('si.deskOkBody'),
+          failTitle: t('si.deskFail'),
+          failBody: t('si.deskFailBody'),
+        });
         if (!opened) {
           setError(t('auth.errGoogleStart'));
           setBusy('');

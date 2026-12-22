@@ -30,9 +30,9 @@ describe('home layout (NCC#449)', () => {
     expect(l[0].span).toBe(3);
     l = removeItem(l, 'braindump');
     expect(hiddenWidgets(l)).toEqual(['braindump']);
-    l = addItem(l, 'braindump');
+    l = addItem(l, 'braindump', 'desktop');
     expect(l[l.length - 1]).toEqual({ id: 'braindump', span: 1 });
-    expect(addItem(l, 'braindump')).toBe(l);
+    expect(addItem(l, 'braindump', 'desktop')).toBe(l);
   });
 
   it('a stored layout is cleaned: unknown ids, repeats and oversize spans', () => {
@@ -95,5 +95,29 @@ describe('home layout (NCC#449)', () => {
     const l = setHeight(defaultLayout('desktop'), 'tasks', 'l');
     expect(l.find((i) => i.id === 'tasks')).toMatchObject({ height: 'l' });
     expect(l.find((i) => i.id === 'goals')!.height).toBeUndefined();
+  });
+
+  it('Reset on the phone holds after a reload, also with a pre-#462 layout around (NCC#467)', () => {
+    localStorage.setItem('nexus.home.layout.phone', JSON.stringify([{ id: 'tasks', span: 1 }, { id: 'goals', span: 1 }]));
+    expect(loadLayout('phone').map((i) => i.id)).toEqual(['tasks', 'goals']);
+    resetLayout('phone');
+    expect(loadLayout('phone')).toEqual(defaultLayout('phone'));
+  });
+
+  it('a widget added after the layout was saved shows up; a removed one stays removed (NCC#468)', () => {
+    saveLayout('desktop', [{ id: 'tasks', span: 2 }]);
+    expect(loadLayout('desktop')).toEqual([{ id: 'tasks', span: 2 }]);
+    // Saved by a version that did not have the Review widget yet.
+    const known = WIDGET_IDS.filter((id) => id !== 'review');
+    localStorage.setItem('nexus.home.layout.desktop', JSON.stringify({ items: [{ id: 'tasks', span: 2 }], known }));
+    expect(loadLayout('desktop')).toEqual([{ id: 'tasks', span: 2 }, { id: 'review', span: 1 }]);
+    localStorage.setItem('nexus.home.layout.phone2', JSON.stringify({ items: [], known }));
+    expect(loadLayout('phone')).toEqual([{ id: 'review', span: 2 }]);
+  });
+
+  it('a widget added back on the phone is full width again (NCC#469)', () => {
+    const without = removeItem(defaultLayout('phone'), 'tasks');
+    expect(addItem(without, 'tasks', 'phone').slice(-1)[0]).toEqual({ id: 'tasks', span: 2 });
+    expect(addItem(removeItem(defaultLayout('tablet'), 'today'), 'today', 'tablet').slice(-1)[0]).toEqual({ id: 'today', span: 2 });
   });
 });

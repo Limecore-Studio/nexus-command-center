@@ -16,6 +16,7 @@
 //                        401 when the caller is not a signed-in user (v1.18.1).
 
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { readJsonObject } from "./body.ts";
 
 const GEMINI_MODEL = Deno.env.get("GEMINI_MODEL") ?? "gemini-2.5-flash";
 
@@ -257,12 +258,8 @@ Deno.serve(async (req: Request) => {
   const rejectedWindowMs = await checkLimits(userId, now);
   if (rejectedWindowMs !== null) return rateLimited(rejectedWindowMs);
 
-  let body: Record<string, unknown>;
-  try {
-    body = await req.json();
-  } catch {
-    return json({ error: "invalid JSON body" }, 400);
-  }
+  const body = await readJsonObject(req);
+  if (!body) return json({ error: "invalid JSON body" }, 400);
 
   const prompt = typeof body.prompt === "string" ? body.prompt.trim() : "";
   if (!prompt) return json({ error: "prompt is required" }, 400);

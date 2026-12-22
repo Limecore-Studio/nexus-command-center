@@ -55,9 +55,15 @@ export function planCurrencyRebase(input: {
   const conv = (n: number) => round2(n * rate);
   const now = input.now ?? new Date().toISOString();
 
-  const transactions = input.transactions.map(
-    (t): Transaction => ({ ...t, amount: conv(t.amount), syncStatus: 'pending' }),
-  );
+  const transactions = input.transactions.map((t): Transaction => {
+    // NCC#479: typed in what becomes the base currency, so it is that amount
+    // again, with no foreign original.
+    if (t.originalCurrency === to && t.originalAmount != null) {
+      const { originalAmount, originalCurrency: _, ...rest } = t;
+      return { ...rest, amount: originalAmount, syncStatus: 'pending' };
+    }
+    return { ...t, amount: conv(t.amount), syncStatus: 'pending' };
+  });
 
   let sharedSkipped = 0;
   const budgets: BudgetCategory[] = [];

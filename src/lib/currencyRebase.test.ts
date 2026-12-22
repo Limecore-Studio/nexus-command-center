@@ -92,3 +92,20 @@ describe('applyCurrencyRebase', () => {
     expect(JSON.parse(q.find((i) => i.entityId === 't1')!.payload).amount).toBe(108000);
   });
 });
+
+// NCC#479 — a transaction typed in what becomes the base currency is that
+// amount again, not the old base figure converted back at another rate.
+describe('planCurrencyRebase: a transaction typed in the new base currency (NCC#479)', () => {
+  it('takes its own amount and drops the originals; another currency keeps them', () => {
+    const p = plan({
+      transactions: [
+        { ...tx('usd', 92), originalAmount: 100, originalCurrency: 'INR' },
+        { ...tx('other', 10), originalAmount: 12, originalCurrency: 'USD' },
+      ],
+    })!;
+    expect(p.transactions[0].amount).toBe(100);
+    expect(p.transactions[0].originalAmount).toBeUndefined();
+    expect(p.transactions[0].originalCurrency).toBeUndefined();
+    expect(p.transactions[1]).toMatchObject({ amount: 900, originalAmount: 12, originalCurrency: 'USD' });
+  });
+});

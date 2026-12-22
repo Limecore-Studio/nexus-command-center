@@ -129,6 +129,7 @@ export function RoadmapForm({ initial, onDone }: { initial: Roadmap | null; onDo
       <div className="font-heading font-semibold text-sm">{initial ? t('roadmaps.edit') : t('roadmaps.new')}</div>
       <input
         className="input"
+        maxLength={200}
         value={title}
         onChange={(e) => setTitle(e.target.value)}
         placeholder={t('roadmaps.namePlaceholder')}

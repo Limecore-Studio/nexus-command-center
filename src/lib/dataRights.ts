@@ -9,7 +9,7 @@
 // server-side account to delete.
 
 import { db } from '../db/database';
-import { readStoredSession, supabase } from './supabase';
+import { readStoredSession, supabase, fetchWithTimeout, SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from './supabase';
 import { selectAll } from './selectAll';
 import { exportAllowed, GUEST_ID } from './adoptionGate';
 import { readLastUserId } from './adoptionChoice';
@@ -190,8 +190,7 @@ export const SERVER_TABLES: readonly ServerTable[] = [
   { table: 'commitments' },
   { table: 'focus_timers', orderBy: ['user_id'] },
   // v1.24, applied 2026-12-09 (StudyDesk#365 / #352): breaks and the official
-  // report-card GPA. Not yet in the vendored supabase/user-tables.json; the
-  // coverage check notes them until StudyDesk regenerates it.
+  // report-card GPA.
   { table: 'study_breaks' },
   { table: 'gpa_official' },
   // LimeLog
@@ -239,15 +238,24 @@ export const STORAGE_BUCKETS = ['avatars', 'notebook', 'assignment-attachments']
 
 interface StorageEntry { path: string; size: number | null; createdAt: string | null; contentType: string | null }
 
-async function listFolder(bucket: string, prefix: string, out: StorageEntry[], depth = 0): Promise<void> {
+/** Storage is used by this export only, so its client loads with it instead of
+ *  at startup (vite.config.ts keeps it out of supabase-js). Signed as
+ *  supabase-js signs its own requests: the key, and the user's token. */
+async function storageClient() {
+  const [{ StorageClient }, { data }] = await Promise.all([import('@supabase/storage-js'), supabase.auth.getSession()]);
+  const headers = { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${data.session?.access_token ?? SUPABASE_PUBLISHABLE_KEY}` };
+  return new StorageClient(`${SUPABASE_URL}/storage/v1`, headers, fetchWithTimeout);
+}
+
+async function listFolder(storage: Awaited<ReturnType<typeof storageClient>>, bucket: string, prefix: string, out: StorageEntry[], depth = 0): Promise<void> {
   if (depth > 4) return;
   for (let offset = 0; ; offset += RANGE) {
-    const { data, error } = await supabase.storage.from(bucket).list(prefix, { limit: RANGE, offset });
+    const { data, error } = await storage.from(bucket).list(prefix, { limit: RANGE, offset });
     if (error) throw error;
     for (const o of data ?? []) {
       const path = `${prefix}/${o.name}`;
       // A folder has no id and no metadata; recurse into it.
-      if (!o.id) await listFolder(bucket, path, out, depth + 1);
+      if (!o.id) await listFolder(storage, bucket, path, out, depth + 1);
       else
         out.push({
           path,
@@ -265,7 +273,7 @@ export async function serverFiles(userId: string): Promise<Record<string, Storag
   for (const bucket of STORAGE_BUCKETS) {
     try {
       const entries: StorageEntry[] = [];
-      await listFolder(bucket, userId, entries);
+      await listFolder(await storageClient(), bucket, userId, entries);
       out[bucket] = entries;
     } catch (e) {
       out[bucket] = { error: (e as Error).message };

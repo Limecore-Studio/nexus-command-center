@@ -32,7 +32,7 @@ import { useSettingsStore } from '../store/useSettingsStore';
 import { computeGoalProgress } from '../lib/goals';
 import { useGoalDataSources } from '../lib/useGoalDataSources';
 import { buildWeeklyReview } from '../lib/weeklyReview';
-import { formatCurrency, isOverdue, isToday, localDateKey, parseDateLocal, formatNumber, formatPercent } from '../utils/formatters';
+import { formatCurrency, isOverdue, isToday, localDateKey, parseDateLocal, formatNumber, formatPercent, formatMinutes } from '../utils/formatters';
 import { postedToday } from '../lib/postedToday';
 import { formatQuotePrice } from '../lib/quoteDisplay';
 
@@ -371,7 +371,7 @@ export default function Dashboard() {
           <ModuleSummaryCard title={t('dash.review')} icon="calendar" to="/review">
             <ListRow label={t('weeklyReview.tasks')} value={String(week.tasks.completed)} />
             {h !== 's' && <ListRow label={t('weeklyReview.workouts')} value={String(week.fitness.workoutCount)} />}
-            {h === 'l' && <ListRow label={t('weeklyReview.studied')} value={`${formatNumber(Math.round(week.studies.studyMinutes / 6) / 10, 1)} h`} />}
+            {h === 'l' && <ListRow label={t('weeklyReview.studied')} value={formatMinutes(week.studies.studyMinutes)} />}
           </ModuleSummaryCard>
     ),
   };
@@ -439,7 +439,9 @@ export default function Dashboard() {
         {items.map((item, i) => (
           <div
             key={item.id}
-            className={`relative min-w-0 ${editing ? 'rounded-md outline outline-1 outline-dashed outline-border pt-10' : ''}`}
+            // A widget with nothing to show (the work rating, most of the day)
+            // takes no cell (NCC#470).
+            className={`relative min-w-0 ${editing ? 'rounded-md outline outline-1 outline-dashed outline-border pt-10' : 'has-[>div:empty]:hidden'}`}
             style={{ gridColumn: `span ${clampSpan(item.span, tier)}` }}
           >
             {editing && (
@@ -470,7 +472,7 @@ export default function Dashboard() {
       {editing && (
         <Part>
           <Suspense fallback={null}>
-            <ArrangePanel items={items} onAdd={(id) => edit((m) => m.addItem(items, id))} onReset={() => setSaved({ tier, items: resetLayout(tier) })} />
+            <ArrangePanel items={items} onAdd={(id) => edit((m) => m.addItem(items, id, tier))} onReset={() => setSaved({ tier, items: resetLayout(tier) })} />
           </Suspense>
         </Part>
       )}

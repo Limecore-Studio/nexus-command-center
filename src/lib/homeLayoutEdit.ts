@@ -1,7 +1,7 @@
 // v2 (NCC#449): the edits the Arrange panel makes to the home layout. Split
 // from homeLayout.ts, which a cold start needs to read the saved arrangement,
 // so this loads only when someone arranges the home screen.
-import { WIDGET_IDS, clampSpan, columnsFor, type Height, type LayoutItem, type Span, type WidgetId } from './homeLayout';
+import { WIDGET_IDS, clampSpan, columnsFor, defaultSpan, type Height, type LayoutItem, type Span, type WidgetId } from './homeLayout';
 import type { ShellTier } from './useShell';
 
 /** Move a widget `delta` places earlier (negative) or later (positive). */
@@ -24,9 +24,9 @@ export function removeItem(items: LayoutItem[], id: WidgetId): LayoutItem[] {
   return items.filter((i) => i.id !== id);
 }
 
-/** Add a widget at the end, one column wide. Already there: unchanged. */
-export function addItem(items: LayoutItem[], id: WidgetId): LayoutItem[] {
-  return items.some((i) => i.id === id) ? items : [...items, { id, span: 1 }];
+/** Add a widget at the end, at its default width (NCC#469). Already there: unchanged. */
+export function addItem(items: LayoutItem[], id: WidgetId, tier: ShellTier): LayoutItem[] {
+  return items.some((i) => i.id === id) ? items : [...items, { id, span: defaultSpan(id, tier) }];
 }
 
 /** The widgets that are not on the home screen, in catalogue order. */

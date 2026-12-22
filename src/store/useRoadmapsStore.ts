@@ -24,6 +24,10 @@ interface RoadmapsStore {
   moveGoal: (roadmapId: string, goalId: string, direction: -1 | 1) => Promise<void>;
 }
 
+/** The server's limits (a CHECK; a refused row is dropped for good, NCC#480),
+ *  counted by code point as Postgres does. */
+const clip = (text: string, max: number) => Array.from(text).slice(0, max).join('');
+
 async function currentGoals(): Promise<Goal[]> {
   return (await db.goals.toArray()).filter((g) => !g.deletedAt);
 }
@@ -42,8 +46,8 @@ export const useRoadmapsStore = create<RoadmapsStore>((set, get) => ({
     const now = new Date().toISOString();
     const roadmap: Roadmap = {
       id: generateId(),
-      title: title.trim(),
-      notes: notes?.trim() || undefined,
+      title: clip(title.trim(), 200),
+      notes: clip(notes?.trim() ?? '', 2000) || undefined,
       syncStatus: 'pending',
       createdAt: now,
       updatedAt: now,
@@ -59,8 +63,9 @@ export const useRoadmapsStore = create<RoadmapsStore>((set, get) => ({
     if (!existing) return;
     const updated: Roadmap = {
       ...existing,
-      ...(patch.title !== undefined ? { title: patch.title.trim() } : {}),
-      ...(patch.notes !== undefined ? { notes: patch.notes.trim() || undefined } : {}),
+      // Also an over-long title saved before this cap.
+      title: clip(patch.title?.trim() ?? existing.title, 200),
+      ...(patch.notes !== undefined ? { notes: clip(patch.notes.trim(), 2000) || undefined } : {}),
       updatedAt: new Date().toISOString(),
       syncStatus: 'pending',
     };

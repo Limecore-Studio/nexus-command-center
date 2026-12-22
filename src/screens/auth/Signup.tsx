@@ -1,106 +1,92 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Trans, useTranslation } from 'react-i18next';
+import { useRef, useState, type FormEvent } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '../../lib/supabase';
 import { translateAuthError } from '../../lib/authErrors';
 import { withCaptcha } from '../../lib/captcha';
-import { meetsPasswordRule, PASSWORD_MIN_LENGTH } from '../../lib/passwordPolicy';
+import { meetsPasswordRule } from '../../lib/passwordPolicy';
 import { PasswordChecklist } from '../../components/PasswordChecklist';
+import { AgeNote, Field, Head, LinkBtn, Msg, SignInPage, Submit, Swap, WithEmail } from './SignInUI';
+import { focusProblem, looksLikeEmail } from './signInForm';
+import { OTP_MAX, OTP_MIN, useResendCountdown } from './otp';
 
-// AUTH-2 — confirmation-code bounds, ported from StudyDesk's AuthGate.
-//
-// Supabase's Mailer OTP Length is a project setting with a documented range of
-// 6-10, and this project emits 8. The range is accepted on purpose: StudyDesk's
-// first version assumed 6, which left the input physically unable to hold a
-// valid code (fixed in 1.6.2), and pinning it to 8 would only defer the same
-// failure to the next time that setting changes.
-const OTP_MIN = 6;
-const OTP_MAX = 10;
-
-const RESEND_COOLDOWN_S = 60;
+type Problems = Partial<Record<'name' | 'email' | 'password' | 'code', string | true>>;
 
 export default function Signup() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState((useLocation().state as { email?: string } | null)?.email ?? '');
   const [password, setPassword] = useState('');
-  const [confirm, setConfirm] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [pwFlag, setPwFlag] = useState(false); // limecore#73: a submit failed on the rule
-  const [submitting, setSubmitting] = useState(false);
+  const [bad, setBad] = useState<Problems>({});
+  const [busy, setBusy] = useState<'' | 'form' | 'resend'>('');
   const [sent, setSent] = useState(false);
   const [otpCode, setOtpCode] = useState('');
   const [info, setInfo] = useState<string | null>(null);
-  const [resendIn, setResendIn] = useState(0);
+  const [resendIn, startResend] = useResendCountdown();
+  const form = useRef<HTMLFormElement>(null);
 
-  // Resend cooldown. Interval rather than a timeout chain so a re-render can't
-  // orphan a pending tick, and it clears itself the moment the count hits 0.
-  useEffect(() => {
-    if (resendIn <= 0) return;
-    const id = setInterval(() => setResendIn((s) => (s <= 1 ? 0 : s - 1)), 1000);
-    return () => clearInterval(id);
-  }, [resendIn]);
+  const clear = () => { setError(null); setInfo(null); setBad({}); };
+  // Every press lands and says what is missing; the button is never disabled
+  // for an incomplete form.
+  const refuse = (problems: Problems): boolean => {
+    if (!Object.keys(problems).length) return false;
+    setBad(problems);
+    focusProblem(form.current);
+    return true;
+  };
 
-  const onVerify = async (e: React.FormEvent) => {
+  const onVerify = async (e: FormEvent) => {
     e.preventDefault();
-    setError(null);
-    setInfo(null);
+    clear();
     const token = otpCode.replace(/\D/g, '');
     // Deliberately a lower bound, not an exact length — see OTP_MIN above. The
     // server is the authority on whether a plausible-looking code is correct.
     if (token.length < OTP_MIN) {
-      setError(t('auth.errOtpLength'));
+      refuse({ code: t('auth.errOtpLength') });
       return;
     }
-    setSubmitting(true);
+    setBusy('form');
     const { error: err } = await supabase.auth.verifyOtp({
       email: email.trim(),
       token,
       type: 'signup',
     });
-    setSubmitting(false);
+    setBusy('');
     // On success the auth state change propagates and the app swaps the gate
     // out, so there is nothing to navigate to here.
-    if (err) setError(translateAuthError(err, t) ?? t('auth.errOtp'));
+    if (err) refuse({ code: translateAuthError(err, t) ?? t('auth.errOtp') });
   };
 
   const onResend = async () => {
-    if (resendIn > 0 || submitting) return;
-    setError(null);
-    setInfo(null);
-    setSubmitting(true);
+    if (resendIn > 0 || busy) return;
+    clear();
+    setBusy('resend');
     const { error: err } = await withCaptcha((captchaToken) =>
       supabase.auth.resend({ type: 'signup', email: email.trim(), options: { captchaToken } }));
-    setSubmitting(false);
+    setBusy('');
     if (err) setError(translateAuthError(err, t) ?? t('auth.errOtpResend'));
-    else setInfo(t('auth.otpSent'));
+    else setInfo(t('si.codeResent'));
     // Cooldown starts either way. The usual cause of a failure here is having
     // hit the server-side send interval, and re-enabling the button at once
     // just invites the same error again.
-    setResendIn(RESEND_COOLDOWN_S);
+    startResend();
   };
 
-  const validate = (): string | null => {
-    if (!fullName.trim()) return t('auth.errNameRequired');
-    // v1.20 (limecore#73) — the server's rule, with its own symbol set: the
-    // old /[^A-Za-z0-9]/ ticked an `ä` or a space the server then refused.
-    if (!meetsPasswordRule(password)) {
-      setPwFlag(true);
-      return t('auth.pwNotYet');
-    }
-    if (password !== confirm) return t('auth.errPasswordMismatch');
-    return null;
-  };
-
-  const onSubmit = async (e: React.FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setError(null);
-    const v = validate();
-    if (v) {
-      setError(v);
-      return;
-    }
-    setSubmitting(true);
+    clear();
+    const problems: Problems = {};
+    if (!fullName.trim()) problems.name = t('si.errName');
+    if (!looksLikeEmail(email)) problems.email = t('si.errEmail');
+    // v1.20 (limecore#73) — the server's rule, with its own symbol set: the
+    // old /[^A-Za-z0-9]/ ticked an `ä` or a space the server then refused. The
+    // checklist marks what is still missing.
+    if (!meetsPasswordRule(password)) { setPwFlag(true); problems.password = true; }
+    if (refuse(problems)) return;
+    setBusy('form');
     const { error } = await withCaptcha((captchaToken) =>
       supabase.auth.signUp({
         email: email.trim(),
@@ -110,7 +96,7 @@ export default function Signup() {
           captchaToken,
         },
       }));
-    setSubmitting(false);
+    setBusy('');
     if (error) {
       setError(translateAuthError(error, t));
       return;
@@ -118,179 +104,62 @@ export default function Signup() {
     setSent(true);
   };
 
-  // AUTH-2 — the emailed link still works and is still described here; this
-  // screen adds the code as a second way through. The same token backs both,
-  // so there is no flag day and older emails keep working.
+  const messages = <>{error && <Msg kind="error">{error}</Msg>}{info && <Msg kind="info">{info}</Msg>}</>;
+  const field = (name: keyof Problems, set: (v: string) => void) => {
+    const problem = bad[name];
+    return {
+      disabled: busy === 'form',
+      error: typeof problem === 'string' ? problem : '',
+      onChange: (v: string) => { set(v); setError(null); setBad((b) => ({ ...b, [name]: '' })); },
+    };
+  };
+
+  // AUTH-2 — the emailed link still works; this screen adds the code as a
+  // second way through. The same token backs both, so there is no flag day and
+  // older emails keep working.
   if (sent) {
     return (
-      <div className="min-h-full bg-bg text-text flex flex-col">
-        <div className="flex-1 flex flex-col justify-center px-6 max-w-md mx-auto w-full">
-          <h1 className="font-heading font-bold text-2xl tracking-tight mb-2">
-            {t('auth.otpTitle')}
-          </h1>
-          <p className="text-sm text-text-muted mb-6">
-            <Trans
-              i18nKey="auth.checkEmailBody"
-              values={{ email }}
-              components={{ 1: <span className="text-text" /> }}
-            />
-          </p>
-
-          <form onSubmit={onVerify} className="space-y-3">
-            <div>
-              <label className="block text-[0.625rem] uppercase tracking-wider text-text-muted mb-1">
-                {t('auth.otpLabel')}
-              </label>
-              <input
-                type="text"
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                autoFocus
-                className="input w-full text-center text-lg tracking-[0.3em] tabular-nums"
-                /* Placeholder length tracks OTP_MAX rather than a literal, so
-                   the field never advertises a digit count that has gone stale. */
-                placeholder={'-'.repeat(OTP_MAX)}
-                maxLength={OTP_MAX}
-                value={otpCode}
-                onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, OTP_MAX))}
-              />
-            </div>
-
-            {error && <div className="text-xs text-danger">{error}</div>}
-            {info && <div className="text-xs text-success">{info}</div>}
-
-            <button type="submit" className="btn w-full" disabled={submitting}>
-              {submitting ? t('common.loading') : t('auth.otpSubmit')}
-            </button>
-          </form>
-
-          <p className="text-[0.625rem] text-text-muted mt-3">{t('auth.otpHint')}</p>
-
-          <button
-            type="button"
-            className="btn-ghost w-full mt-3"
-            onClick={onResend}
-            disabled={resendIn > 0 || submitting}
-          >
-            {resendIn > 0 ? `${t('auth.otpResendIn')} ${resendIn}s` : t('auth.otpResend')}
-          </button>
-
-          <Link to="/auth/login" className="btn-ghost w-full text-center mt-2">
-            {t('auth.backToSignIn')}
-          </Link>
-        </div>
-      </div>
+      <SignInPage screen="code" onBack={() => { clear(); setOtpCode(''); setSent(false); }}>
+        <Head title={t('si.codeTitle')}><WithEmail k="si.codeSent" email={email} /></Head>
+        <form className="si-form" ref={form} onSubmit={onVerify} noValidate>
+          <Field code label={t('si.codeLabel')} helper={t('si.codeValid')} inputMode="numeric" autoComplete="one-time-code" value={otpCode}
+            {...field('code', (v) => setOtpCode(v.replace(/\D/g, '').slice(0, OTP_MAX)))} />
+          <div className="si-group">
+            {messages}
+            <Submit label={t('si.confirm')} busy={busy === 'form'} disabled={!!busy} />
+            <LinkBtn onClick={() => void onResend()} disabled={!!busy || resendIn > 0}>
+              {resendIn > 0 ? t('si.resendIn', { secs: resendIn }) : t('si.resend')}
+            </LinkBtn>
+          </div>
+        </form>
+      </SignInPage>
     );
   }
 
+  // GDPR Art. 8 — consent for an information society service is only valid from
+  // 16 (13 in some member states). We cannot verify ages and are not expected
+  // to, but the policy states the limit, so this form does too (AgeNote). It
+  // also points at the option that needs no account at all.
   return (
-    <div className="min-h-full bg-bg text-text flex flex-col">
-      <div className="flex-1 flex flex-col justify-center px-6 max-w-md mx-auto w-full">
-        <div className="mb-8">
-          <h1 className="font-heading font-bold text-3xl tracking-tight">
-            {t('auth.createTitle')}
-          </h1>
-          {/* Product name — deliberately not a translation key. */}
-          <p className="text-sm text-text-muted mt-1">Nexus Command Center</p>
-        </div>
-
-        <form onSubmit={onSubmit} className="space-y-3">
-          <div>
-            <label className="block text-[0.625rem] uppercase tracking-wider text-text-muted mb-1">
-              {t('auth.fullNameLabel')}
-            </label>
-            <input
-              type="text"
-              autoComplete="name"
-              required
-              className="input w-full"
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
-              placeholder={t('auth.fullNamePlaceholder')}
-            />
-          </div>
-          <div>
-            <label className="block text-[0.625rem] uppercase tracking-wider text-text-muted mb-1">
-              {t('auth.emailLabel')}
-            </label>
-            <input
-              type="email"
-              autoComplete="email"
-              required
-              className="input w-full"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder={t('auth.emailPlaceholder')}
-            />
-          </div>
-          <div>
-            <label className="block text-[0.625rem] uppercase tracking-wider text-text-muted mb-1">
-              {t('auth.passwordLabel')}
-            </label>
-            <input
-              type="password"
-              autoComplete="new-password"
-              required
-              minLength={PASSWORD_MIN_LENGTH}
-              aria-describedby="signup-pw-rules"
-              className="input w-full"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder={t('auth.passwordPlaceholder')}
-            />
+    <SignInPage screen="create" onBack={() => navigate('/auth/login', { replace: true, state: { email } })}>
+      <Head title={t('si.create')} />
+      <form className="si-form" ref={form} onSubmit={onSubmit} noValidate>
+        <div className="si-fields">
+          <Field label={t('si.name')} type="text" name="name" autoComplete="name" value={fullName} {...field('name', setFullName)} />
+          <Field label={t('auth.emailLabel')} type="email" name="email" autoComplete="email" value={email} {...field('email', (v) => setEmail(v.trim()))} />
+          <div className="si-group">
+            <Field label={t('auth.passwordLabel')} type="password" name="password" autoComplete="new-password" value={password}
+              rules="signup-pw-rules" {...field('password', setPassword)} aria-invalid={bad.password ? true : undefined} />
             <PasswordChecklist id="signup-pw-rules" password={password} flagMissing={pwFlag} />
           </div>
-          <div>
-            <label className="block text-[0.625rem] uppercase tracking-wider text-text-muted mb-1">
-              {t('auth.confirmPasswordLabel')}
-            </label>
-            <input
-              type="password"
-              autoComplete="new-password"
-              required
-              minLength={PASSWORD_MIN_LENGTH}
-              className="input w-full"
-              value={confirm}
-              onChange={(e) => setConfirm(e.target.value)}
-            />
-          </div>
-
-          {error && (
-            <div className="alert alert-warn text-xs">
-              <span className="w-2 h-2 rounded-full bg-danger" />
-              <span>{error}</span>
-            </div>
-          )}
-
-          <button type="submit" disabled={submitting} className="btn w-full">
-            {submitting ? t('auth.creatingAccount') : t('auth.createAccount')}
-          </button>
-        </form>
-
-        {/* GDPR Art. 8 — consent for an information society service is only
-            valid from 16 (13 in some member states). We cannot verify ages and
-            are not expected to, but the policy states the limit, so the signup
-            form should too rather than leaving it somewhere nobody reads. It
-            also points at the option that needs no account at all. */}
-        <p className="text-[0.625rem] text-text-muted mt-6 leading-relaxed text-center">
-          {t('auth.ageNote')}{' '}
-          <a
-            href="https://limecore.dev/privacy"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary"
-          >
-            {t('auth.privacyLink')}
-          </a>
-        </p>
-
-        <p className="text-center text-xs text-text-muted mt-6">
-          {t('auth.haveAccount')}{' '}
-          <Link to="/auth/login" className="text-primary">
-            {t('auth.signIn')}
-          </Link>
-        </p>
-      </div>
-    </div>
+        </div>
+        <div className="si-group">
+          <AgeNote />
+          {messages}
+          <Submit label={t('si.create')} busyLabel={t('si.creating')} busy={busy === 'form'} disabled={!!busy} />
+          <Swap question={t('si.have')} label={t('si.signIn')} onClick={() => navigate('/auth/login', { replace: true, state: { email, screen: 'signin' } })} disabled={!!busy} />
+        </div>
+      </form>
+    </SignInPage>
   );
 }

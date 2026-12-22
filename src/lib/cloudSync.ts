@@ -23,6 +23,7 @@
 //
 // This is enough for our usage pattern (occasional cross-device edits, no
 // real concurrent collaboration). Full CRDT is overkill.
+import { forgetOwnWrite, noteOwnWrite } from './ownWrites';
 import { readBaseCurrency } from '../store/useSettingsStore';
 import { supabase } from './supabase';
 import { selectAll } from './selectAll';
@@ -201,6 +202,8 @@ export async function pushQueue(userId: string): Promise<PushResult> {
       result.failed++;
       continue;
     }
+    const rowId = legacyIdToUuid(item.entityId);
+    noteOwnWrite(rowId);
     try {
       await handler(item, { userId, baseCurrency });
       await db.syncQueue.update(item.id, { syncedAt: now, lastError: undefined });
@@ -208,6 +211,7 @@ export async function pushQueue(userId: string): Promise<PushResult> {
       const table = ENTITY_TABLES[item.entityType];
       if (table) pushedTables.add(table);
     } catch (e) {
+      forgetOwnWrite(rowId);
       const msg = (e as Error).message ?? String(e);
       const code = (e as { code?: string } | null)?.code;
       const priority = ENTITY_PRIORITY[item.entityType] ?? 99;

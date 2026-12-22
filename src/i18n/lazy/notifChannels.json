@@ -34,6 +34,12 @@
           "name": "Watchlist Targets",
           "desc": "When a watched ticker reaches a target price you set"
         }
+      },
+      "err": {
+        "unavailable": "Notifications are not available on this device.",
+        "denied": "Notification permission denied.",
+        "off": "Notifications are turned off in Settings.",
+        "notGranted": "Notification permission has not been granted."
       }
     }
   },
@@ -72,6 +78,12 @@
           "name": "Seurantalistan tavoitehinnat",
           "desc": "Kun seurattu osake saavuttaa asettamasi tavoitehinnan"
         }
+      },
+      "err": {
+        "unavailable": "Ilmoitukset eivät ole käytettävissä tällä laitteella.",
+        "denied": "Ilmoituslupa evättiin.",
+        "off": "Ilmoitukset on poistettu käytöstä asetuksissa.",
+        "notGranted": "Ilmoituslupaa ei ole myönnetty."
       }
     }
   },
@@ -110,6 +122,12 @@
           "name": "Kursziele der Beobachtungsliste",
           "desc": "Wenn ein beobachteter Titel deinen Zielkurs erreicht"
         }
+      },
+      "err": {
+        "unavailable": "Benachrichtigungen sind auf diesem Gerät nicht verfügbar.",
+        "denied": "Berechtigung für Benachrichtigungen abgelehnt.",
+        "off": "Benachrichtigungen sind in den Einstellungen ausgeschaltet.",
+        "notGranted": "Die Berechtigung für Benachrichtigungen wurde nicht erteilt."
       }
     }
   },
@@ -148,6 +166,12 @@
           "name": "Objetivos de la lista de seguimiento",
           "desc": "Cuando un valor seguido alcanza el precio objetivo que has fijado"
         }
+      },
+      "err": {
+        "unavailable": "Las notificaciones no están disponibles en este dispositivo.",
+        "denied": "Permiso de notificaciones denegado.",
+        "off": "Las notificaciones están desactivadas en Ajustes.",
+        "notGranted": "No se ha concedido el permiso de notificaciones."
       }
     }
   },
@@ -186,6 +210,12 @@
           "name": "Objectifs de la liste de suivi",
           "desc": "Quand un titre suivi atteint le cours cible que vous avez fixé"
         }
+      },
+      "err": {
+        "unavailable": "Les notifications ne sont pas disponibles sur cet appareil.",
+        "denied": "Autorisation de notification refusée.",
+        "off": "Les notifications sont désactivées dans les réglages.",
+        "notGranted": "L’autorisation de notification n’a pas été accordée."
       }
     }
   },
@@ -224,6 +254,12 @@
           "name": "Metas da lista de observação",
           "desc": "Quando um ativo observado atinge o preço-alvo que você definiu"
         }
+      },
+      "err": {
+        "unavailable": "As notificações não estão disponíveis neste dispositivo.",
+        "denied": "Permissão de notificação negada.",
+        "off": "As notificações estão desativadas nas Configurações.",
+        "notGranted": "A permissão de notificação não foi concedida."
       }
     }
   },
@@ -262,6 +298,12 @@
           "name": "Target daftar pantauan",
           "desc": "Saat saham yang dipantau mencapai harga target yang kamu tetapkan"
         }
+      },
+      "err": {
+        "unavailable": "Notifikasi tidak tersedia di perangkat ini.",
+        "denied": "Izin notifikasi ditolak.",
+        "off": "Notifikasi dimatikan di Pengaturan.",
+        "notGranted": "Izin notifikasi belum diberikan."
       }
     }
   },
@@ -300,6 +342,12 @@
           "name": "वॉचलिस्ट लक्ष्य",
           "desc": "जब कोई शेयर आपके तय लक्ष्य भाव पर पहुँचे"
         }
+      },
+      "err": {
+        "unavailable": "इस डिवाइस पर सूचनाएँ उपलब्ध नहीं हैं।",
+        "denied": "सूचना की अनुमति अस्वीकार की गई।",
+        "off": "सेटिंग्स में सूचनाएँ बंद हैं।",
+        "notGranted": "सूचना की अनुमति नहीं दी गई है।"
       }
     }
   },
@@ -338,6 +386,12 @@
           "name": "自选目标价",
           "desc": "关注的股票达到你设定的目标价时通知"
         }
+      },
+      "err": {
+        "unavailable": "此设备不支持通知。",
+        "denied": "通知权限被拒绝。",
+        "off": "通知已在设置中关闭。",
+        "notGranted": "尚未授予通知权限。"
       }
     }
   },
@@ -376,6 +430,12 @@
           "name": "أهداف قائمة المتابعة",
           "desc": "عندما يبلغ سهم متابَع السعر المستهدف الذي حددته"
         }
+      },
+      "err": {
+        "unavailable": "الإشعارات غير متاحة على هذا الجهاز.",
+        "denied": "تم رفض إذن الإشعارات.",
+        "off": "الإشعارات متوقفة في الإعدادات.",
+        "notGranted": "لم يُمنح إذن الإشعارات."
       }
     }
   }

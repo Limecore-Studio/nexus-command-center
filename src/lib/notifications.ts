@@ -60,7 +60,13 @@ export type NotificationCategory =
 
 export interface NotificationResult {
   ok: boolean;
+  /** Shown to the user, so in their language (NCC#525). */
   reason?: string;
+}
+
+export async function refusal(why: 'unavailable' | 'denied' | 'off' | 'notGranted'): Promise<NotificationResult> {
+  await import('../i18n/lazy/notifChannels');
+  return { ok: false, reason: i18n.t(`notif.err.${why}`) };
 }
 
 // Android's importance per category: 2 = LOW (silent, no peek), 3 = DEFAULT
@@ -129,16 +135,17 @@ export async function notificationsAvailable(): Promise<boolean> {
  *  doesn't support notifications. */
 export async function ensureNotificationPermission(): Promise<NotificationResult> {
   if (!Capacitor.isNativePlatform()) {
-    return { ok: false, reason: 'Notifications not available on this platform.' };
+    return refusal('unavailable');
   }
   try {
     const check = await NexusNotifications.checkPermission();
     if (check.granted) return { ok: true };
     const req = await NexusNotifications.requestPermission();
     if (req.granted) return { ok: true };
-    return { ok: false, reason: 'Notification permission denied.' };
+    return refusal('denied');
   } catch (e) {
-    return { ok: false, reason: (e as Error).message || String(e) };
+    console.warn('[notifications] permission:', (e as Error).message);
+    return { ok: false };
   }
 }
 
@@ -263,16 +270,16 @@ export async function scheduleNotification(opts: ScheduleOptions): Promise<Notif
     );
   }
   if (!Capacitor.isNativePlatform()) {
-    return { ok: false, reason: 'Notifications not available on this platform.' };
+    return refusal('unavailable');
   }
   // v1.18.1 (NCC#151): the master switch, checked here so no scheduler can
   // miss it. Habit reminders, habit milestones and insights tier alerts never
   // checked it, so they kept firing for users who had turned notifications off.
   if (!(await masterSwitchOn())) {
-    return { ok: false, reason: 'Notifications are turned off.' };
+    return refusal('off');
   }
   if (!(await hasNotificationPermission())) {
-    return { ok: false, reason: 'Notification permission not granted.' };
+    return refusal('notGranted');
   }
   await ensureChannel(opts.category);
   const atMillis = opts.at ? opts.at.getTime() : Date.now() + 1000;
@@ -301,7 +308,8 @@ export async function scheduleNotification(opts: ScheduleOptions): Promise<Notif
     });
     return { ok: true };
   } catch (e) {
-    return { ok: false, reason: (e as Error).message };
+    console.warn('[notifications] schedule:', (e as Error).message);
+    return { ok: false };
   }
 }
 

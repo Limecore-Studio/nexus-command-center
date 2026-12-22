@@ -34,6 +34,11 @@
         "deleteOnly": "Delete this entry? The account balance is not changed.",
         "soldNotReturned": "A purchase with sold shares is not refunded to portfolio cash."
       },
+      "ticker": {
+        "required": "Ticker is required.",
+        "tooLong": "Ticker is too long (max 20 chars).",
+        "chars": "Ticker can only contain letters, digits, and . ^ : = -"
+      },
       "port": {
         "clsBonds": "Bonds",
         "clsOther": "Other"
@@ -151,6 +156,11 @@
         "deleteLinked": "Poistetaanko tämä kirjaus ja siihen liittyvä siirto?",
         "deleteOnly": "Poistetaanko tämä kirjaus? Tilin saldo ei muutu.",
         "soldNotReturned": "Ostoa, jonka osakkeita on myyty, ei palauteta salkun käteiseen."
+      },
+      "ticker": {
+        "required": "Tunnus vaaditaan.",
+        "tooLong": "Tunnus on liian pitkä (enintään 20 merkkiä).",
+        "chars": "Tunnuksessa voi olla vain kirjaimia, numeroita ja merkkejä . ^ : = -"
       },
       "port": {
         "clsBonds": "Joukkovelkakirjat",
@@ -270,6 +280,11 @@
         "deleteOnly": "Diesen Eintrag löschen? Der Kontostand bleibt unverändert.",
         "soldNotReturned": "Ein Kauf mit verkauften Anteilen wird nicht in den Portfolio-Barbestand zurückgebucht."
       },
+      "ticker": {
+        "required": "Das Börsenkürzel ist erforderlich.",
+        "tooLong": "Das Börsenkürzel ist zu lang (höchstens 20 Zeichen).",
+        "chars": "Das Börsenkürzel darf nur Buchstaben, Ziffern und . ^ : = - enthalten"
+      },
       "port": {
         "clsBonds": "Anleihen",
         "clsOther": "Sonstiges"
@@ -387,6 +402,11 @@
         "deleteLinked": "¿Eliminar este movimiento y su transferencia vinculada?",
         "deleteOnly": "¿Eliminar este movimiento? El saldo de la cuenta no cambia.",
         "soldNotReturned": "Una compra con acciones vendidas no se reembolsa al efectivo de la cartera."
+      },
+      "ticker": {
+        "required": "Falta el símbolo.",
+        "tooLong": "El símbolo es demasiado largo (máx. 20 caracteres).",
+        "chars": "El símbolo solo puede contener letras, números y . ^ : = -"
       },
       "port": {
         "clsBonds": "Bonos",
@@ -506,6 +526,11 @@
         "deleteOnly": "Supprimer ce mouvement ? Le solde du compte ne change pas.",
         "soldNotReturned": "Un achat dont des actions ont été vendues n’est pas recrédité aux liquidités du portefeuille."
       },
+      "ticker": {
+        "required": "Le symbole est obligatoire.",
+        "tooLong": "Le symbole est trop long (20 caractères max.).",
+        "chars": "Le symbole ne peut contenir que des lettres, des chiffres et . ^ : = -"
+      },
       "port": {
         "clsBonds": "Obligations",
         "clsOther": "Autres"
@@ -623,6 +648,11 @@
         "deleteLinked": "Eliminar este movimento e a transferência associada?",
         "deleteOnly": "Eliminar este movimento? O saldo da conta não é alterado.",
         "soldNotReturned": "Uma compra com ações vendidas não é devolvida ao caixa da carteira."
+      },
+      "ticker": {
+        "required": "O código é obrigatório.",
+        "tooLong": "O código é muito longo (máx. 20 caracteres).",
+        "chars": "O código só pode conter letras, números e . ^ : = -"
       },
       "port": {
         "clsBonds": "Obrigações",
@@ -742,6 +772,11 @@
         "deleteOnly": "Hapus catatan ini? Saldo akun tidak berubah.",
         "soldNotReturned": "Pembelian yang sahamnya sudah dijual tidak dikembalikan ke kas portofolio."
       },
+      "ticker": {
+        "required": "Kode saham wajib diisi.",
+        "tooLong": "Kode saham terlalu panjang (maks. 20 karakter).",
+        "chars": "Kode saham hanya boleh berisi huruf, angka, dan . ^ : = -"
+      },
       "port": {
         "clsBonds": "Obligasi",
         "clsOther": "Lainnya"
@@ -859,6 +894,11 @@
         "deleteLinked": "यह प्रविष्टि और इससे जुड़ा ट्रांसफ़र हटाएँ?",
         "deleteOnly": "यह प्रविष्टि हटाएँ? खाते की शेष राशि नहीं बदलेगी।",
         "soldNotReturned": "जिस ख़रीद के शेयर बिक चुके हैं, उसकी रकम पोर्टफ़ोलियो कैश में वापस नहीं आती।"
+      },
+      "ticker": {
+        "required": "टिकर ज़रूरी है।",
+        "tooLong": "टिकर बहुत लंबा है (अधिकतम 20 अक्षर)।",
+        "chars": "टिकर में केवल अक्षर, अंक और . ^ : = - हो सकते हैं"
       },
       "port": {
         "clsBonds": "बॉन्ड",
@@ -978,6 +1018,11 @@
         "deleteOnly": "删除这条记录？账户余额不会改变。",
         "soldNotReturned": "已有股份卖出的买入记录，其款项不会退回投资组合现金。"
       },
+      "ticker": {
+        "required": "请输入代码。",
+        "tooLong": "代码过长（最多 20 个字符）。",
+        "chars": "代码只能包含字母、数字和 . ^ : = -"
+      },
       "port": {
         "clsBonds": "债券",
         "clsOther": "其他"
@@ -1095,6 +1140,11 @@
         "deleteLinked": "هل تريد حذف هذا القيد والتحويل المرتبط به؟",
         "deleteOnly": "هل تريد حذف هذا القيد؟ لن يتغير رصيد الحساب.",
         "soldNotReturned": "عملية الشراء التي بيعت منها أسهم لا تُعاد قيمتها إلى نقد المحفظة."
+      },
+      "ticker": {
+        "required": "رمز السهم مطلوب.",
+        "tooLong": "رمز السهم طويل جدًا (20 حرفًا كحد أقصى).",
+        "chars": "يمكن أن يحتوي الرمز على أحرف وأرقام و . ^ : = - فقط"
       },
       "port": {
         "clsBonds": "سندات",

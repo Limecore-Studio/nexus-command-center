@@ -124,7 +124,7 @@ export default function AccountPage() {
     // App.tsx now shows SetPasswordScreen. Raised after the check, not before
     // as at sign-in: this user already has a session, so a wrong code would
     // flash that screen.
-    beginRecovery();
+    beginRecovery(user!.id);
   };
 
   return (

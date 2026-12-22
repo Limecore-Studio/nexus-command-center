@@ -22,6 +22,7 @@ import { isOnboarded } from '../../lib/onboarding';
 import { translateAuthError } from '../../lib/authErrors';
 import { withCaptcha } from '../../lib/captcha';
 import { beginRecovery, endRecovery } from '../../lib/passwordRecovery';
+import { takeLinkProblem } from '../../lib/linkProblem';
 import { AgeNote, Field, GuestRow, Head, LinkBtn, Msg, SignInPage, Submit, Swap, Way, WithEmail } from './SignInUI';
 import { focusProblem, looksLikeEmail } from './signInForm';
 import { OTP_MAX, OTP_MIN, useResendCountdown } from './otp';
@@ -67,6 +68,12 @@ export default function Login() {
     return () => window.removeEventListener(OAUTH_FAILED_EVENT, onFailed);
   }, [t, resetting]);
 
+  // NCC#525 (web): an expired or used reset link, or one opened in a browser
+  // that did not ask for it, used to land here without a word.
+  useEffect(() => {
+    if (takeLinkProblem()) setError(t('si.errLink'));
+  }, [t]);
+
   const clear = () => { setError(null); setNotice(null); setBad({}); };
   const go = (next: Screen) => { clear(); setOtpCode(''); setScreen(next); };
   const toSignup = () => navigate('/auth/signup', { replace: true, state: { email } });
@@ -87,6 +94,8 @@ export default function Login() {
     if (!password) problems.password = t('si.errPassword');
     if (refuse(problems)) return;
     setBusy('form');
+    // Signing in with a password: an open reset on this device is over.
+    endRecovery();
     // withCaptcha only involves hCaptcha if the server asks for it — see
     // lib/captcha.ts for why this is not a widget on the screen.
     const { error } = await withCaptcha((captchaToken) =>

@@ -43,6 +43,7 @@ import {
   type QueuedAction,
   type QueuedTap,
 } from './nexusNotificationsPlugin';
+import i18n, { i18nReady } from '../i18n';
 import { useSettingsStore } from '../store/useSettingsStore';
 
 export type { NotificationAction };
@@ -62,78 +63,24 @@ export interface NotificationResult {
   reason?: string;
 }
 
-interface ChannelSpec {
-  id: string;
-  name: string;
-  description: string;
-  // Importance per Android NotificationManager constants:
-  //   2 = LOW (silent, no peek)
-  //   3 = DEFAULT (sound, no heads-up)
-  //   4 = HIGH (heads-up popup)
-  // News + EoD use LOW so we don't startle the user during work hours;
-  // tasks + budgets get DEFAULT (they're action items). Weekly review is
-  // a soft nudge so it also goes LOW.
-  importance: 2 | 3 | 4;
-}
-
-const CHANNEL_SPECS: Record<NotificationCategory, ChannelSpec> = {
-  'weekly-review': {
-    id: 'weekly-review',
-    name: 'Weekly Review',
-    description: 'Sunday evening summary across finance, study, fitness, tasks',
-    importance: 2,
-  },
-  tasks: {
-    id: 'tasks',
-    name: 'Task Reminders',
-    description: 'Pings when a task is due',
-    importance: 3,
-  },
-  budgets: {
-    id: 'budgets',
-    name: 'Budget Alerts',
-    description: 'Heads-up when a category approaches or exceeds its monthly cap',
-    importance: 3,
-  },
-  'portfolio-eod': {
-    id: 'portfolio-eod',
-    name: 'Portfolio End of Day',
-    description: "Recap of today's move on US market close",
-    importance: 2,
-  },
-  news: {
-    id: 'news',
-    name: 'Market News',
-    description: 'Stories about tickers you own plus major market moves',
-    importance: 2,
-  },
-  // v1.2 — Insights tier-change alerts. DEFAULT importance so the user notices
-  // when a holding flips from Buy → Sell territory. 48h-per-ticker cooldown
-  // prevents alert fatigue on volatile names.
-  insights: {
-    id: 'insights',
-    name: 'Insights Tier Changes',
-    description: 'Notifies when a holding crosses a Buy/Sell threshold',
-    importance: 3,
-  },
-  // v1.2 — daily habit reminders. DEFAULT importance — surfaces in the tray
-  // but doesn't peek, because we may schedule many of these per day and
-  // peeking would be obnoxious. The user explicitly opts in per-habit by
-  // setting a reminderTime; the absence of one means no notification.
-  habits: {
-    id: 'habits',
-    name: 'Habit Reminders',
-    description: 'Daily reminders for habits with a set time',
-    importance: 3,
-  },
-  // v1.15 — a price the user named in advance has been reached. DEFAULT
-  // importance like budgets: it is something they asked to act on, not news.
-  watchlist: {
-    id: 'watchlist',
-    name: 'Watchlist Targets',
-    description: 'When a watched ticker reaches a target price you set',
-    importance: 3,
-  },
+// Android's importance per category: 2 = LOW (silent, no peek), 3 = DEFAULT
+// (sound, no heads-up). Names and descriptions, which Android shows in its
+// settings, are in i18n/lazy/notifChannels.json (NCC#525).
+//
+// News and end-of-day are LOW so they don't startle during work hours, and the
+// weekly review is a soft nudge. Tasks, budgets and watchlist targets are
+// action items. Insights tier changes are DEFAULT so a Buy to Sell flip is
+// noticed (48h cooldown per ticker). Habit reminders are DEFAULT: there may be
+// many a day, and each one was opted into with a reminder time.
+const CHANNEL_IMPORTANCE: Record<NotificationCategory, 2 | 3> = {
+  'weekly-review': 2,
+  tasks: 3,
+  budgets: 3,
+  'portfolio-eod': 2,
+  news: 2,
+  insights: 3,
+  habits: 3,
+  watchlist: 3,
 };
 
 // ID range bases — see "ID allocation map" comment above.
@@ -223,19 +170,27 @@ const createdChannels = new Set<NotificationCategory>();
 async function ensureChannel(category: NotificationCategory): Promise<void> {
   if (!Capacitor.isNativePlatform()) return;
   if (createdChannels.has(category)) return;
-  const spec = CHANNEL_SPECS[category];
   try {
+    await import('../i18n/lazy/notifChannels');
+    await i18nReady;
     await NexusNotifications.createChannel({
-      id: spec.id,
-      name: spec.name,
-      description: spec.description,
-      importance: spec.importance,
+      id: category,
+      name: i18n.t(`notif.channel.${category}.name`),
+      description: i18n.t(`notif.channel.${category}.desc`),
+      importance: CHANNEL_IMPORTANCE[category],
     });
     createdChannels.add(category);
   } catch (e) {
     console.warn('[notifications] ensureChannel', category, (e as Error).message);
   }
 }
+
+// Creating a channel again renames it, so the names follow a language change.
+i18n.on('languageChanged', () => {
+  const again = [...createdChannels];
+  createdChannels.clear();
+  again.forEach((c) => void ensureChannel(c));
+});
 
 // ─── Schedule / cancel ──────────────────────────────────────────────────
 
@@ -337,7 +292,7 @@ export async function scheduleNotification(opts: ScheduleOptions): Promise<Notif
       id: opts.id,
       title: opts.title,
       body: opts.body,
-      channelId: CHANNEL_SPECS[opts.category].id,
+      channelId: opts.category,
       atMillis,
       extra: opts.extra,
       actions: opts.actions,

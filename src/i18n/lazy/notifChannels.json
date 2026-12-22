@@ -1,0 +1,382 @@
+{
+  "en": {
+    "notif": {
+      "channel": {
+        "weekly-review": {
+          "name": "Weekly Review",
+          "desc": "Sunday evening summary across finance, study, fitness, tasks"
+        },
+        "tasks": {
+          "name": "Task Reminders",
+          "desc": "Pings when a task is due"
+        },
+        "budgets": {
+          "name": "Budget Alerts",
+          "desc": "Heads-up when a category approaches or exceeds its monthly cap"
+        },
+        "portfolio-eod": {
+          "name": "Portfolio End of Day",
+          "desc": "Recap of today's move on US market close"
+        },
+        "news": {
+          "name": "Market News",
+          "desc": "Stories about tickers you own plus major market moves"
+        },
+        "insights": {
+          "name": "Insights Tier Changes",
+          "desc": "Notifies when a holding crosses a Buy/Sell threshold"
+        },
+        "habits": {
+          "name": "Habit Reminders",
+          "desc": "Daily reminders for habits with a set time"
+        },
+        "watchlist": {
+          "name": "Watchlist Targets",
+          "desc": "When a watched ticker reaches a target price you set"
+        }
+      }
+    }
+  },
+  "fi": {
+    "notif": {
+      "channel": {
+        "weekly-review": {
+          "name": "Viikkokatsaus",
+          "desc": "Sunnuntai-illan yhteenveto taloudesta, opinnoista, liikunnasta ja tehtävistä"
+        },
+        "tasks": {
+          "name": "Tehtävämuistutukset",
+          "desc": "Ilmoittaa, kun tehtävä erääntyy"
+        },
+        "budgets": {
+          "name": "Budjettihälytykset",
+          "desc": "Ilmoittaa, kun luokka lähestyy kuukausirajaansa tai ylittää sen"
+        },
+        "portfolio-eod": {
+          "name": "Salkun päivän päätös",
+          "desc": "Yhteenveto päivän liikkeestä Yhdysvaltain pörssin sulkeuduttua"
+        },
+        "news": {
+          "name": "Markkinauutiset",
+          "desc": "Uutiset omistamistasi osakkeista ja suurista markkinaliikkeistä"
+        },
+        "insights": {
+          "name": "Arvioluokan muutokset",
+          "desc": "Ilmoittaa, kun omistus ylittää osta- tai myy-rajan"
+        },
+        "habits": {
+          "name": "Tapamuistutukset",
+          "desc": "Päivittäiset muistutukset tavoista, joille on asetettu aika"
+        },
+        "watchlist": {
+          "name": "Seurantalistan tavoitehinnat",
+          "desc": "Kun seurattu osake saavuttaa asettamasi tavoitehinnan"
+        }
+      }
+    }
+  },
+  "de": {
+    "notif": {
+      "channel": {
+        "weekly-review": {
+          "name": "Wochenrückblick",
+          "desc": "Zusammenfassung am Sonntagabend zu Finanzen, Studium, Fitness und Aufgaben"
+        },
+        "tasks": {
+          "name": "Aufgabenerinnerungen",
+          "desc": "Meldet sich, wenn eine Aufgabe fällig ist"
+        },
+        "budgets": {
+          "name": "Budgetwarnungen",
+          "desc": "Hinweis, wenn eine Kategorie ihr Monatslimit fast erreicht oder überschreitet"
+        },
+        "portfolio-eod": {
+          "name": "Portfolio zum Tagesschluss",
+          "desc": "Rückblick auf die Tagesbewegung nach US-Börsenschluss"
+        },
+        "news": {
+          "name": "Marktnachrichten",
+          "desc": "Meldungen zu deinen Titeln und großen Marktbewegungen"
+        },
+        "insights": {
+          "name": "Änderungen der Einstufung",
+          "desc": "Meldet sich, wenn eine Position eine Kauf- oder Verkaufsschwelle überschreitet"
+        },
+        "habits": {
+          "name": "Gewohnheitserinnerungen",
+          "desc": "Tägliche Erinnerungen an Gewohnheiten mit fester Uhrzeit"
+        },
+        "watchlist": {
+          "name": "Kursziele der Beobachtungsliste",
+          "desc": "Wenn ein beobachteter Titel deinen Zielkurs erreicht"
+        }
+      }
+    }
+  },
+  "es": {
+    "notif": {
+      "channel": {
+        "weekly-review": {
+          "name": "Resumen semanal",
+          "desc": "Resumen del domingo por la tarde de finanzas, estudios, ejercicio y tareas"
+        },
+        "tasks": {
+          "name": "Recordatorios de tareas",
+          "desc": "Avisa cuando vence una tarea"
+        },
+        "budgets": {
+          "name": "Alertas de presupuesto",
+          "desc": "Aviso cuando una categoría se acerca a su límite mensual o lo supera"
+        },
+        "portfolio-eod": {
+          "name": "Cierre diario de la cartera",
+          "desc": "Resumen del movimiento del día al cierre del mercado de EE. UU."
+        },
+        "news": {
+          "name": "Noticias del mercado",
+          "desc": "Noticias sobre tus valores y los grandes movimientos del mercado"
+        },
+        "insights": {
+          "name": "Cambios de valoración",
+          "desc": "Avisa cuando una posición cruza un umbral de compra o venta"
+        },
+        "habits": {
+          "name": "Recordatorios de hábitos",
+          "desc": "Recordatorios diarios de los hábitos con hora fijada"
+        },
+        "watchlist": {
+          "name": "Objetivos de la lista de seguimiento",
+          "desc": "Cuando un valor seguido alcanza el precio objetivo que has fijado"
+        }
+      }
+    }
+  },
+  "fr": {
+    "notif": {
+      "channel": {
+        "weekly-review": {
+          "name": "Bilan hebdomadaire",
+          "desc": "Résumé du dimanche soir : finances, études, sport et tâches"
+        },
+        "tasks": {
+          "name": "Rappels de tâches",
+          "desc": "Vous prévient quand une tâche arrive à échéance"
+        },
+        "budgets": {
+          "name": "Alertes de budget",
+          "desc": "Vous prévient quand une catégorie approche ou dépasse son plafond mensuel"
+        },
+        "portfolio-eod": {
+          "name": "Clôture du portefeuille",
+          "desc": "Récapitulatif de la variation du jour à la clôture du marché américain"
+        },
+        "news": {
+          "name": "Actualités des marchés",
+          "desc": "Actualités sur vos titres et les grands mouvements du marché"
+        },
+        "insights": {
+          "name": "Changements d’évaluation",
+          "desc": "Vous prévient quand une position franchit un seuil d’achat ou de vente"
+        },
+        "habits": {
+          "name": "Rappels d’habitudes",
+          "desc": "Rappels quotidiens des habitudes ayant une heure définie"
+        },
+        "watchlist": {
+          "name": "Objectifs de la liste de suivi",
+          "desc": "Quand un titre suivi atteint le cours cible que vous avez fixé"
+        }
+      }
+    }
+  },
+  "pt": {
+    "notif": {
+      "channel": {
+        "weekly-review": {
+          "name": "Revisão semanal",
+          "desc": "Resumo de domingo à noite sobre finanças, estudos, exercícios e tarefas"
+        },
+        "tasks": {
+          "name": "Lembretes de tarefas",
+          "desc": "Avisa quando uma tarefa vence"
+        },
+        "budgets": {
+          "name": "Alertas de orçamento",
+          "desc": "Avisa quando uma categoria se aproxima do limite mensal ou o ultrapassa"
+        },
+        "portfolio-eod": {
+          "name": "Fechamento diário da carteira",
+          "desc": "Resumo da variação do dia no fechamento do mercado dos EUA"
+        },
+        "news": {
+          "name": "Notícias do mercado",
+          "desc": "Notícias sobre os seus ativos e os grandes movimentos do mercado"
+        },
+        "insights": {
+          "name": "Mudanças de classificação",
+          "desc": "Avisa quando uma posição cruza um limite de compra ou venda"
+        },
+        "habits": {
+          "name": "Lembretes de hábitos",
+          "desc": "Lembretes diários dos hábitos com horário definido"
+        },
+        "watchlist": {
+          "name": "Metas da lista de observação",
+          "desc": "Quando um ativo observado atinge o preço-alvo que você definiu"
+        }
+      }
+    }
+  },
+  "id": {
+    "notif": {
+      "channel": {
+        "weekly-review": {
+          "name": "Tinjauan mingguan",
+          "desc": "Ringkasan Minggu malam tentang keuangan, studi, kebugaran, dan tugas"
+        },
+        "tasks": {
+          "name": "Pengingat tugas",
+          "desc": "Memberi tahu saat tugas jatuh tempo"
+        },
+        "budgets": {
+          "name": "Peringatan anggaran",
+          "desc": "Memberi tahu saat kategori mendekati atau melewati batas bulanannya"
+        },
+        "portfolio-eod": {
+          "name": "Penutupan harian portofolio",
+          "desc": "Rangkuman pergerakan hari ini saat pasar AS tutup"
+        },
+        "news": {
+          "name": "Berita pasar",
+          "desc": "Berita tentang saham milikmu dan pergerakan besar pasar"
+        },
+        "insights": {
+          "name": "Perubahan peringkat",
+          "desc": "Memberi tahu saat kepemilikan melewati ambang beli atau jual"
+        },
+        "habits": {
+          "name": "Pengingat kebiasaan",
+          "desc": "Pengingat harian untuk kebiasaan yang punya jam"
+        },
+        "watchlist": {
+          "name": "Target daftar pantauan",
+          "desc": "Saat saham yang dipantau mencapai harga target yang kamu tetapkan"
+        }
+      }
+    }
+  },
+  "hi": {
+    "notif": {
+      "channel": {
+        "weekly-review": {
+          "name": "साप्ताहिक समीक्षा",
+          "desc": "रविवार शाम को वित्त, पढ़ाई, फ़िटनेस और कामों का सारांश"
+        },
+        "tasks": {
+          "name": "काम के रिमाइंडर",
+          "desc": "काम की नियत तारीख आने पर सूचना"
+        },
+        "budgets": {
+          "name": "बजट चेतावनियाँ",
+          "desc": "जब कोई श्रेणी अपनी मासिक सीमा के पास पहुँचे या उसे पार करे"
+        },
+        "portfolio-eod": {
+          "name": "पोर्टफ़ोलियो का दिन का अंत",
+          "desc": "अमेरिकी बाज़ार बंद होने पर दिन की हलचल का सार"
+        },
+        "news": {
+          "name": "बाज़ार समाचार",
+          "desc": "आपके शेयरों और बाज़ार की बड़ी हलचल की ख़बरें"
+        },
+        "insights": {
+          "name": "रेटिंग में बदलाव",
+          "desc": "जब कोई होल्डिंग ख़रीद या बिक्री की सीमा पार करे तब सूचना"
+        },
+        "habits": {
+          "name": "आदत रिमाइंडर",
+          "desc": "तय समय वाली आदतों के रोज़ के रिमाइंडर"
+        },
+        "watchlist": {
+          "name": "वॉचलिस्ट लक्ष्य",
+          "desc": "जब कोई शेयर आपके तय लक्ष्य भाव पर पहुँचे"
+        }
+      }
+    }
+  },
+  "zh": {
+    "notif": {
+      "channel": {
+        "weekly-review": {
+          "name": "每周回顾",
+          "desc": "周日晚上汇总财务、学习、健身和任务"
+        },
+        "tasks": {
+          "name": "任务提醒",
+          "desc": "任务到期时提醒"
+        },
+        "budgets": {
+          "name": "预算提醒",
+          "desc": "某类别接近或超过每月上限时提醒"
+        },
+        "portfolio-eod": {
+          "name": "投资组合收盘",
+          "desc": "美股收盘后回顾当日涨跌"
+        },
+        "news": {
+          "name": "市场新闻",
+          "desc": "与你持有的股票及市场重大变动相关的消息"
+        },
+        "insights": {
+          "name": "评级变化",
+          "desc": "持仓越过买入或卖出界限时通知"
+        },
+        "habits": {
+          "name": "习惯提醒",
+          "desc": "为设定了时间的习惯每天提醒"
+        },
+        "watchlist": {
+          "name": "自选目标价",
+          "desc": "关注的股票达到你设定的目标价时通知"
+        }
+      }
+    }
+  },
+  "ar": {
+    "notif": {
+      "channel": {
+        "weekly-review": {
+          "name": "المراجعة الأسبوعية",
+          "desc": "ملخص مساء الأحد للمالية والدراسة واللياقة والمهام"
+        },
+        "tasks": {
+          "name": "تذكيرات المهام",
+          "desc": "تنبيه عند حلول موعد مهمة"
+        },
+        "budgets": {
+          "name": "تنبيهات الميزانية",
+          "desc": "تنبيه عندما تقترب فئة من حدها الشهري أو تتجاوزه"
+        },
+        "portfolio-eod": {
+          "name": "إغلاق المحفظة اليومي",
+          "desc": "ملخص حركة اليوم عند إغلاق السوق الأمريكية"
+        },
+        "news": {
+          "name": "أخبار السوق",
+          "desc": "أخبار عن أسهمك وتحركات السوق الكبرى"
+        },
+        "insights": {
+          "name": "تغيّر التقييم",
+          "desc": "تنبيه عندما يتجاوز أحد الأصول حد الشراء أو البيع"
+        },
+        "habits": {
+          "name": "تذكيرات العادات",
+          "desc": "تذكيرات يومية للعادات المحددة بوقت"
+        },
+        "watchlist": {
+          "name": "أهداف قائمة المتابعة",
+          "desc": "عندما يبلغ سهم متابَع السعر المستهدف الذي حددته"
+        }
+      }
+    }
+  }
+}

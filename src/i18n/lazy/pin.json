@@ -11,7 +11,6 @@
     },
     "settings": {
       "changePin": "Change PIN",
-      "changePinSub": "Enter your current PIN or use your fingerprint, then choose a new one.",
       "newPin": "New PIN (6 digits)",
       "repeatPin": "Repeat the new PIN",
       "pinChanged": "PIN changed.",
@@ -31,7 +30,6 @@
     },
     "settings": {
       "changePin": "Vaihda PIN-koodi",
-      "changePinSub": "Anna nykyinen PIN-koodi tai käytä sormenjälkeä ja valitse sitten uusi.",
       "newPin": "Uusi PIN-koodi (6 numeroa)",
       "repeatPin": "Toista uusi PIN-koodi",
       "pinChanged": "PIN-koodi vaihdettu.",
@@ -51,7 +49,6 @@
     },
     "settings": {
       "changePin": "Changer le code PIN",
-      "changePinSub": "Saisissez votre code PIN actuel ou utilisez votre empreinte, puis choisissez-en un nouveau.",
       "newPin": "Nouveau code PIN (6 chiffres)",
       "repeatPin": "Répétez le nouveau code PIN",
       "pinChanged": "Code PIN modifié.",
@@ -71,7 +68,6 @@
     },
     "settings": {
       "changePin": "PIN ändern",
-      "changePinSub": "Gib deine aktuelle PIN ein oder nutze deinen Fingerabdruck und wähle dann eine neue.",
       "newPin": "Neue PIN (6 Ziffern)",
       "repeatPin": "Neue PIN wiederholen",
       "pinChanged": "PIN geändert.",
@@ -91,7 +87,6 @@
     },
     "settings": {
       "changePin": "Cambiar PIN",
-      "changePinSub": "Introduce tu PIN actual o usa tu huella y luego elige uno nuevo.",
       "newPin": "PIN nuevo (6 dígitos)",
       "repeatPin": "Repite el PIN nuevo",
       "pinChanged": "PIN cambiado.",
@@ -111,7 +106,6 @@
     },
     "settings": {
       "changePin": "更改 PIN 码",
-      "changePinSub": "输入当前 PIN 码或使用指纹，然后设置新的 PIN 码。",
       "newPin": "新 PIN 码（6 位数字）",
       "repeatPin": "再次输入新 PIN 码",
       "pinChanged": "PIN 码已更改。",
@@ -131,7 +125,6 @@
     },
     "settings": {
       "changePin": "PIN बदलें",
-      "changePinSub": "अपना मौजूदा PIN डालें या फ़िंगरप्रिंट इस्तेमाल करें, फिर नया चुनें।",
       "newPin": "नया PIN (6 अंक)",
       "repeatPin": "नया PIN दोबारा डालें",
       "pinChanged": "PIN बदल गया।",
@@ -151,7 +144,6 @@
     },
     "settings": {
       "changePin": "Alterar PIN",
-      "changePinSub": "Digite seu PIN atual ou use a impressão digital e escolha um novo.",
       "newPin": "Novo PIN (6 dígitos)",
       "repeatPin": "Repita o novo PIN",
       "pinChanged": "PIN alterado.",
@@ -171,7 +163,6 @@
     },
     "settings": {
       "changePin": "Ubah PIN",
-      "changePinSub": "Masukkan PIN kamu saat ini atau gunakan sidik jari, lalu pilih yang baru.",
       "newPin": "PIN baru (6 digit)",
       "repeatPin": "Ulangi PIN baru",
       "pinChanged": "PIN diubah.",
@@ -191,7 +182,6 @@
     },
     "settings": {
       "changePin": "تغيير رمز PIN",
-      "changePinSub": "أدخل رمز PIN الحالي أو استخدم البصمة، ثم اختر رمزًا جديدًا.",
       "newPin": "رمز PIN الجديد (6 أرقام)",
       "repeatPin": "أعد إدخال رمز PIN الجديد",
       "pinChanged": "تم تغيير رمز PIN.",

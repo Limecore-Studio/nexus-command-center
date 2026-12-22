@@ -100,12 +100,8 @@
     --panel-2:   #191C1F;
     --rule:      #23262A;
     --rule-soft: #1A1D20;
-    --ink:       #E8E6E1;
     --ink-dim:   #A9AEB4;
-    --ink-mute:  #7C828A;
     --signal:    #E8A33D;
-    --pos:       #4E9A6B;
-    --neg:       #C4544B;
 
     /* ─── v1.9 Item 14 — desktop layout rhythm ────────────────────────────
      * ONE rhythm for the whole app. Four screens had independently chosen
@@ -315,21 +311,6 @@
    */
   .desk-grid { display: block; }
 
-  /* A column of several cards used as ONE grid cell (Dashboard's three
-   * groups). It exists to fix a mismatch that read as sloppy: the cards
-   * inside a group were 12px apart while the gap between groups was 16px,
-   * so nothing lined up horizontally. One token drives both now.
-   * Phone keeps the 12px it has always had. */
-  .desk-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  @media (min-width: 1201px) {
-    .desk-stack { gap: var(--desk-gap); }
-  }
-
   @media (min-width: 1201px) {
     .desk-grid {
       display: grid;
@@ -346,8 +327,6 @@
        Recent transactions takes two of them. */
     .fin-dash { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .fin-dash > .fin-recent { grid-column: span 2; }
-    /* v1.24 (E7): Home's three groups, three columns inside the cap. */
-    .home-dash { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
     /* Opt-in, for a grid child that WRAPS a card rather than being one
      * (Life's sections are a heading plus a card). Stretching the wrapper
@@ -376,7 +355,7 @@
   /* ═══ v1.10 PRIMITIVES ═══════════════════════════════════════════════════
    *
    * The whole surface vocabulary is four classes now: a panel, a chip, a
-   * readout and a row list — plus two measurement devices (ticks, bar). If a
+   * readout and a row list — plus one measurement device (bar). If a
    * screen seems to need a fifth kind of surface, the answer is almost always
    * that the screen needs less, not that the vocabulary needs more.
    */
@@ -424,20 +403,6 @@
   }
   .num {
     @apply font-mono tabular-nums text-text;
-  }
-
-  /* ─── Ticks ──────────────────────────────────────────────────────────────
-   * The measurement device: minor marks every 12px, major every 60px. It is
-   * a scale, not an ornament — put it under a series, or along the edge of a
-   * panel that has a range, and nowhere else. */
-  .ticks {
-    height: 8px;
-    background-image:
-      linear-gradient(to right, var(--rule) 0 1px, transparent 1px),
-      linear-gradient(to right, var(--rule-soft) 0 1px, transparent 1px);
-    background-size: 60px 8px, 12px 4px;
-    background-position: 0 0, 0 100%;
-    background-repeat: repeat-x, repeat-x;
   }
 
   /* ─── Bar ────────────────────────────────────────────────────────────────

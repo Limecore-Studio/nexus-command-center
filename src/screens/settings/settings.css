@@ -18,8 +18,6 @@ html[lang='ar'] .set-group-label, html[lang='hi'] .set-group-label, html[lang='z
 .set-card { background: rgb(var(--c-surface)); border: 1px solid rgb(var(--c-border)); border-radius: 2px; }
 .set-card > * + * { border-top: 1px solid rgb(var(--c-border)); }
 .set-card--raised { background: rgb(var(--c-surface2)); }
-.set-card--pad { padding: 0.75rem 1rem; }
-.set-card--pad > * + * { border-top: none; }
 .set-foot { margin: 0.5rem 0 0; padding: 0 0.25rem; font-size: 0.8125rem; line-height: 1.45; color: rgb(var(--c-text-muted)); }
 
 /* One row: icon · text · value · trailing. min-height, never height. */
@@ -53,7 +51,6 @@ button.set-row:active, a.set-row:active, label.set-row:active { background: var(
 }
 .set-mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; unicode-bidi: isolate; direction: ltr; }
 .set-email { word-break: break-all; }
-.set-trail { flex: none; display: flex; align-items: center; color: rgb(var(--c-text-muted)); }
 .set-chev { flex: none; color: rgb(var(--c-text-muted)); }
 html[dir='rtl'] .set-chev { transform: scaleX(-1); }
 

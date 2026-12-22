@@ -25,11 +25,11 @@ export const PANEL = '#141618';
 export const RULE = '#23262A';
 /** Internal row divider, one step below a rule. --rule-soft. */
 export const RULE_SOFT = '#1A1D20';
-/** Primary text. tailwind colors.text.DEFAULT + --ink. */
+/** Primary text. tailwind colors.text.DEFAULT. */
 export const INK = '#E8E6E1';
 /** Secondary text. tailwind colors.text.muted + --ink-dim. */
 export const INK_DIM = '#A9AEB4';
-/** Micro-labels, units, axis. tailwind colors.text.faint + --ink-mute. */
+/** Micro-labels, units, axis. tailwind colors.text.faint. */
 export const INK_MUTE = '#7C828A';
 
 /** The signal amber — the LIVE reading, the current value, the emphasised
@@ -38,11 +38,11 @@ export const INK_MUTE = '#7C828A';
  *  that way; the meaning is the one described here, not "brand colour". */
 export const PRIMARY = '#E8A33D';
 
-/** Semantic positive. tailwind colors.success + --pos. Desaturated on
+/** Semantic positive. tailwind colors.success. Desaturated on
  *  purpose so it never fights the signal when both are on screen. */
 export const SUCCESS = '#4E9A6B';
 
-/** Semantic negative. tailwind colors.danger + --neg. */
+/** Semantic negative. tailwind colors.danger. */
 export const DANGER = '#C4544B';
 
 /** Advisory amber — the same family as the signal, visibly dimmer, so a

@@ -1,7 +1,6 @@
 {
   "en": {
     "roadmaps": {
-      "title": "Roadmaps",
       "new": "New roadmap",
       "edit": "Edit roadmap",
       "name": "Roadmap name",
@@ -18,7 +17,6 @@
       "field": "Roadmap",
       "none": "No roadmap",
       "next": "Next: {{title}}",
-      "tasks": "Tasks",
       "noTasks": "No tasks yet.",
       "addTaskPlaceholder": "Add a task…",
       "addTask": "Add",
@@ -42,7 +40,6 @@
   },
   "fi": {
     "roadmaps": {
-      "title": "Tiekartat",
       "new": "Uusi tiekartta",
       "edit": "Muokkaa tiekarttaa",
       "name": "Tiekartan nimi",
@@ -59,7 +56,6 @@
       "field": "Tiekartta",
       "none": "Ei tiekarttaa",
       "next": "Seuraava: {{title}}",
-      "tasks": "Tehtävät",
       "noTasks": "Ei vielä tehtäviä.",
       "addTaskPlaceholder": "Lisää tehtävä…",
       "addTask": "Lisää",
@@ -83,7 +79,6 @@
   },
   "de": {
     "roadmaps": {
-      "title": "Roadmaps",
       "new": "Neue Roadmap",
       "edit": "Roadmap bearbeiten",
       "name": "Name der Roadmap",
@@ -100,7 +95,6 @@
       "field": "Roadmap",
       "none": "Keine Roadmap",
       "next": "Als Nächstes: {{title}}",
-      "tasks": "Aufgaben",
       "noTasks": "Noch keine Aufgaben.",
       "addTaskPlaceholder": "Aufgabe hinzufügen …",
       "addTask": "Hinzufügen",
@@ -124,7 +118,6 @@
   },
   "es": {
     "roadmaps": {
-      "title": "Hojas de ruta",
       "new": "Nueva hoja de ruta",
       "edit": "Editar hoja de ruta",
       "name": "Nombre de la hoja de ruta",
@@ -141,7 +134,6 @@
       "field": "Hoja de ruta",
       "none": "Sin hoja de ruta",
       "next": "Siguiente: {{title}}",
-      "tasks": "Tareas",
       "noTasks": "Aún no hay tareas.",
       "addTaskPlaceholder": "Añadir una tarea…",
       "addTask": "Añadir",
@@ -165,7 +157,6 @@
   },
   "fr": {
     "roadmaps": {
-      "title": "Feuilles de route",
       "new": "Nouvelle feuille de route",
       "edit": "Modifier la feuille de route",
       "name": "Nom de la feuille de route",
@@ -182,7 +173,6 @@
       "field": "Feuille de route",
       "none": "Aucune feuille de route",
       "next": "Ensuite : {{title}}",
-      "tasks": "Tâches",
       "noTasks": "Aucune tâche pour l’instant.",
       "addTaskPlaceholder": "Ajouter une tâche…",
       "addTask": "Ajouter",
@@ -206,7 +196,6 @@
   },
   "pt": {
     "roadmaps": {
-      "title": "Roteiros",
       "new": "Novo roteiro",
       "edit": "Editar roteiro",
       "name": "Nome do roteiro",
@@ -223,7 +212,6 @@
       "field": "Roteiro",
       "none": "Sem roteiro",
       "next": "A seguir: {{title}}",
-      "tasks": "Tarefas",
       "noTasks": "Ainda não há tarefas.",
       "addTaskPlaceholder": "Adicionar uma tarefa…",
       "addTask": "Adicionar",
@@ -247,7 +235,6 @@
   },
   "id": {
     "roadmaps": {
-      "title": "Peta jalan",
       "new": "Peta jalan baru",
       "edit": "Ubah peta jalan",
       "name": "Nama peta jalan",
@@ -264,7 +251,6 @@
       "field": "Peta jalan",
       "none": "Tanpa peta jalan",
       "next": "Berikutnya: {{title}}",
-      "tasks": "Tugas",
       "noTasks": "Belum ada tugas.",
       "addTaskPlaceholder": "Tambah tugas…",
       "addTask": "Tambah",
@@ -288,7 +274,6 @@
   },
   "hi": {
     "roadmaps": {
-      "title": "रोडमैप",
       "new": "नया रोडमैप",
       "edit": "रोडमैप संपादित करें",
       "name": "रोडमैप का नाम",
@@ -305,7 +290,6 @@
       "field": "रोडमैप",
       "none": "कोई रोडमैप नहीं",
       "next": "अगला: {{title}}",
-      "tasks": "कार्य",
       "noTasks": "अभी कोई कार्य नहीं।",
       "addTaskPlaceholder": "कार्य जोड़ें…",
       "addTask": "जोड़ें",
@@ -329,7 +313,6 @@
   },
   "zh": {
     "roadmaps": {
-      "title": "路线图",
       "new": "新建路线图",
       "edit": "编辑路线图",
       "name": "路线图名称",
@@ -346,7 +329,6 @@
       "field": "路线图",
       "none": "无路线图",
       "next": "下一个：{{title}}",
-      "tasks": "任务",
       "noTasks": "还没有任务。",
       "addTaskPlaceholder": "添加任务…",
       "addTask": "添加",
@@ -370,7 +352,6 @@
   },
   "ar": {
     "roadmaps": {
-      "title": "خرائط الطريق",
       "new": "خريطة طريق جديدة",
       "edit": "تعديل خريطة الطريق",
       "name": "اسم خريطة الطريق",
@@ -387,7 +368,6 @@
       "field": "خريطة الطريق",
       "none": "بلا خريطة طريق",
       "next": "التالي: {{title}}",
-      "tasks": "المهام",
       "noTasks": "لا توجد مهام بعد.",
       "addTaskPlaceholder": "إضافة مهمة…",
       "addTask": "إضافة",

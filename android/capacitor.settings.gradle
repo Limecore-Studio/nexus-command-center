@@ -16,6 +16,3 @@ project(':capacitor-haptics').projectDir = new File('../node_modules/@capacitor/
 
 include ':capacitor-preferences'
 project(':capacitor-preferences').projectDir = new File('../node_modules/@capacitor/preferences/android')
-
-include ':devmaxime-capacitor-health-connect'
-project(':devmaxime-capacitor-health-connect').projectDir = new File('../node_modules/@devmaxime/capacitor-health-connect/android')

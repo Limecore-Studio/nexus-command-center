@@ -112,6 +112,9 @@ export interface SyncQueueItem {
   // v1.16 (limecore#27): the edit's `updated_at`, computed when the edit is
   // enqueued (src/lib/editStamp.ts). Absent on items queued by older builds.
   stamp?: string;
+  /** v2 (NCC#509): a transaction queued by a build that knows its original
+   *  amount. Without it (1.24) the push leaves the server's originals alone. */
+  originals?: boolean;
   /** v1.18.1 (limecore#59 §2, NCC#140): whose edit this is. The signed-in
    *  user's id, null for an edit made as a guest (no account), absent on
    *  items queued by older builds. Only the owner's items are pushed. */

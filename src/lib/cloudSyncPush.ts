@@ -76,14 +76,14 @@ async function softDeleteOrHard(table: string, entityId: string, stamped: boolea
     .update(stamped ? { deleted_at: stamp, updated_at: stamp } : { deleted_at: stamp })
     .eq('id', id);
   if (!error) return;
-  if (!missingDeletedAt(error)) throw error;
+  if (!missingColumn(error)) throw error;
   const hard = await supabase.from(table).delete().eq('id', id);
   if (hard.error) throw hard.error;
 }
 
-/** The column `deleted_at` does not exist yet: the v1.20 migration is not
- *  applied (PostgREST PGRST204, Postgres 42703). */
-const missingDeletedAt = (e: { code?: string } | null | undefined) => e?.code === 'PGRST204' || e?.code === '42703';
+/** A column the write names does not exist: its migration is not applied
+ *  (PostgREST PGRST204, Postgres 42703). */
+const missingColumn = (e: { code?: string } | null | undefined) => e?.code === 'PGRST204' || e?.code === '42703';
 
 /**
  * v1.20 (NCC#92) — a write to a one-row-per-day table (habit completions, work
@@ -95,7 +95,7 @@ async function reviving<R extends { error: { code?: string } | null }>(
   write: (revive: { deleted_at: null } | Record<string, never>) => PromiseLike<R>,
 ): Promise<R> {
   const res = await write({ deleted_at: null });
-  return missingDeletedAt(res.error) ? write({}) : res;
+  return missingColumn(res.error) ? write({}) : res;
 }
 
 /**
@@ -149,13 +149,21 @@ async function pushTransaction(item: SyncQueueItem, ctx: PushContext): Promise<v
     description,
     date: local.date,
     updated_at: stampOf(item),
-    // v2 (NCC#222): only for a foreign-currency transaction, so every other
-    // push is the row it always was (and works before the columns exist).
-    ...(local.originalCurrency && local.originalAmount != null
-      ? { original_amount: local.originalAmount, original_currency: local.originalCurrency }
-      : {}),
   };
-  await upsertMaybeGenerated('transactions', row, item, local.recurringRuleId);
+  // v2 (NCC#222, #472): the foreign amount, or null for both. An upsert changes
+  // only the columns it sends, so leaving them out kept stale originals.
+  const foreign = !!local.originalCurrency && local.originalAmount != null;
+  const originals = {
+    original_amount: foreign ? local.originalAmount : null,
+    original_currency: foreign ? local.originalCurrency : null,
+  };
+  try {
+    await upsertMaybeGenerated('transactions', { ...row, ...originals }, item, local.recurringRuleId);
+  } catch (e) {
+    // A server without the columns still takes a row with no foreign amount.
+    if (foreign || !missingColumn(e as { code?: string })) throw e;
+    await upsertMaybeGenerated('transactions', row, item, local.recurringRuleId);
+  }
 }
 
 async function pushBudgetCategory(item: SyncQueueItem, ctx: PushContext): Promise<void> {
@@ -692,7 +700,7 @@ async function pushHabit(item: SyncQueueItem, ctx: PushContext): Promise<void> {
     const stamp = new Date().toISOString();
     const days = await supabase.from('habit_completions').update({ deleted_at: stamp })
       .eq('habit_id', uuid).is('deleted_at', null);
-    if (missingDeletedAt(days.error)) {
+    if (missingColumn(days.error)) {
       await supabase.from('habit_completions').delete().eq('habit_id', uuid);
     } else if (days.error) {
       throw days.error;
@@ -762,7 +770,7 @@ async function pushHabitCompletion(item: SyncQueueItem, ctx: PushContext): Promi
     // devices clear it too. Re-marking it later revives the same row.
     const soft = await byKey(supabase.from('habit_completions').update({ deleted_at: new Date().toISOString() }));
     if (!soft.error) return;
-    if (!missingDeletedAt(soft.error)) throw soft.error;
+    if (!missingColumn(soft.error)) throw soft.error;
     const { error } = await byKey(supabase.from('habit_completions').delete());
     if (error) throw error;
     return;

@@ -9,6 +9,8 @@ import { APP_LOCK_APPLIES } from '../../lib/isDesktop';
 import { authenticateBiometric } from '../../utils/biometric';
 import { clearAllLocalData } from '../../db/database';
 import { downloadExport, deleteAccount } from '../../lib/dataRights';
+import { GUEST_ID } from '../../lib/adoptionGate';
+import { readLastUserId } from '../../lib/adoptionChoice';
 import { formatEraseDate } from '../../lib/pendingDeletion';
 import { formatLocale } from '../../utils/formatters';
 import { Group, Row } from './rows';
@@ -44,6 +46,10 @@ export default function YourDataSection() {
       setExporting(false);
     }
   };
+
+  // A guest has no account and no 7 days: deleteAccount (same test) erases
+  // this device at once, so the dialog must say that instead.
+  const guestOnly = !user && (readLastUserId() ?? GUEST_ID) === GUEST_ID;
 
   const onClearAll = async () => {
     if (!(await confirm({ message: t('settings.clearAllConfirm') }))) return;
@@ -155,7 +161,7 @@ export default function YourDataSection() {
       {askDelete && (
         <Sheet
           variant="dialog"
-          title={t('setx.deleteTitle')}
+          title={t(guestOnly ? 'settings.clearAllData' : 'setx.deleteTitle')}
           onClose={() => setAskDelete(false)}
           actions={
             <div className="set-del-bar">
@@ -174,13 +180,13 @@ export default function YourDataSection() {
               </button>
               <button type="button" className="kit-btn kit-btn--danger" onClick={() => void onDeleteAccount()}>
                 <Trash2 size={16} aria-hidden="true" />
-                {t('settings.deleteAccount')}
+                {t(guestOnly ? 'settings.clearAllData' : 'settings.deleteAccount')}
               </button>
             </div>
           }
         >
-          <span className="set-del-tag">{t('setx.deleteTag')}</span>
-          <p className="set-del-body">{t('setx.deleteBody')}</p>
+          {!guestOnly && <span className="set-del-tag">{t('setx.deleteTag')}</span>}
+          <p className="set-del-body">{t(guestOnly ? 'settings.clearAllConfirm' : 'setx.deleteBody')}</p>
         </Sheet>
       )}
     </>

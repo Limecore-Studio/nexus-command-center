@@ -488,3 +488,11 @@ describe('toCsv formula neutralisation (limecore#99)', () => {
     expect(toCsv([tx('Coffee')], () => 'Food').split('\n')[1]).toBe('2026-11-01,Coffee,-12.00,Food,');
   });
 });
+
+describe('a very long cell', () => {
+  it('does not stall the date detection', () => {
+    const started = Date.now();
+    detectDateOrder([`2026-01-01${'T'.repeat(100_000)}`]);
+    expect(Date.now() - started).toBeLessThan(1000);
+  });
+});

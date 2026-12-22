@@ -65,7 +65,9 @@ export default function Signup() {
     clear();
     setBusy('resend');
     const { error: err } = await withCaptcha((captchaToken) =>
-      supabase.auth.resend({ type: 'signup', email: email.trim(), options: { captchaToken } }));
+      supabase.auth.resend({ type: 'signup', email: email.trim(), options: { captchaToken } }))
+      // A captcha that fails or is closed rejects; the buttons must come back.
+      .catch(() => ({ error: {} as { message?: string } }));
     setBusy('');
     if (err) setError(translateAuthError(err, t) ?? t('auth.errOtpResend'));
     else setInfo(t('si.codeResent'));
@@ -95,10 +97,11 @@ export default function Signup() {
           data: { full_name: fullName.trim() },
           captchaToken,
         },
-      }));
+      }))
+      .catch(() => ({ error: {} as { message?: string } }));
     setBusy('');
     if (error) {
-      setError(translateAuthError(error, t));
+      setError(translateAuthError(error, t) ?? t('auth.errNetwork'));
       return;
     }
     setSent(true);

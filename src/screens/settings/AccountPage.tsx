@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { KeyRound, Lock, LogIn, LogOut } from 'lucide-react';
 import ChangeEmail from '../../components/ChangeEmail';
@@ -10,11 +10,17 @@ import { APP_LOCK_APPLIES } from '../../lib/isDesktop';
 import { listPending } from '../../db/syncQueue';
 import { clearAllLocalData } from '../../db/database';
 import { biometricCapability } from '../../utils/biometric';
-import { supabase } from '../../lib/supabase';
+import { supabase, OAUTH_REDIRECT_URL } from '../../lib/supabase';
+import { desktop } from '../../lib/desktop';
+import { beginRecovery } from '../../lib/passwordRecovery';
+import { translateAuthError } from '../../lib/authErrors';
+import { TextField } from '../../components/kit/Fields';
+import { OTP_MAX, OTP_MIN } from '../auth/otp';
 import { withCaptcha } from '../../lib/captcha';
 import { Group, PickerRow, Row, StatusRow, SwitchRow } from './rows';
 import { leaveGuestMode } from './status';
 import '../../i18n/lazy/pin'; // settings.changePin* (loaded with this screen)
+import '../../i18n/lazy/signin'; // si.* for the reset code
 
 // v1.21.1 (NCC#259) — Change PIN, loaded when opened.
 const ChangePinDialog = lazy(() => import('../../components/ChangePinDialog'));
@@ -41,6 +47,11 @@ export default function AccountPage() {
   const [bioAvailable, setBioAvailable] = useState(false);
   const [bioReason, setBioReason] = useState('');
   const [pwMsg, setPwMsg] = useState<string | null>(null);
+  // The code from the reset email is typed here (limecore#147).
+  const [codeSent, setCodeSent] = useState(false);
+  const [code, setCode] = useState('');
+  const [codeError, setCodeError] = useState('');
+  const [verifying, setVerifying] = useState(false);
   const [signOutOpen, setSignOutOpen] = useState(false);
   const [signOutBusy, setSignOutBusy] = useState(false);
   // v1.18.1 (NCC#140): what the sign-out choice decides about. This user's
@@ -92,8 +103,32 @@ export default function AccountPage() {
   const onChangePassword = async () => {
     if (!user?.email) return;
     setPwMsg(null);
-    const { error } = await withCaptcha((captchaToken) => supabase.auth.resetPasswordForEmail(user.email!, { captchaToken }));
-    setPwMsg(error ? t('settings.pwResetFail', { msg: error.message }) : t('settings.pwResetSent'));
+    // As on the sign-in screen: the link comes back to the app, except on
+    // desktop, where only the code works.
+    const redirectTo = desktop ? undefined : OAUTH_REDIRECT_URL;
+    try {
+      const { error } = await withCaptcha((captchaToken) => supabase.auth.resetPasswordForEmail(user.email!, { redirectTo, captchaToken }));
+      setPwMsg(error ? t('settings.pwResetFail', { msg: error.message }) : t('settings.pwResetSent'));
+      if (!error) setCodeSent(true);
+    } catch {
+      setPwMsg(t('si.errReset'));
+    }
+  };
+
+  const onVerifyCode = async (e: FormEvent) => {
+    e.preventDefault();
+    const token = code.replace(/\D/g, '');
+    if (token.length < OTP_MIN) { setCodeError(t('auth.errOtpLength')); return; }
+    setCodeError('');
+    setVerifying(true);
+    const { error } = await supabase.auth.verifyOtp({ email: user!.email!, token, type: 'recovery' })
+      .catch((e2: Error) => ({ error: e2 }));
+    setVerifying(false);
+    if (error) { setCodeError(translateAuthError(error, t) ?? t('auth.errOtp')); return; }
+    // App.tsx now shows SetPasswordScreen. Raised after the check, not before
+    // as at sign-in: this user already has a session, so a wrong code would
+    // flash that screen.
+    beginRecovery();
   };
 
   return (
@@ -112,6 +147,13 @@ export default function AccountPage() {
               <p className="set-msg" role="status">
                 {pwMsg}
               </p>
+            )}
+            {codeSent && (
+              <form className="set-pad flex flex-col gap-2" onSubmit={onVerifyCode} noValidate>
+                <TextField label={t('si.codeLabel')} value={code} error={codeError} inputMode="numeric" autoComplete="one-time-code" maxLength={OTP_MAX} dir="ltr"
+                  onChange={(v) => { setCode(v); setCodeError(''); }} />
+                <button type="submit" className="kit-btn" disabled={verifying}>{t('si.continue')}</button>
+              </form>
             )}
             {/* v1.17 (limecore#10): email/password accounts only. */}
             {usesPasswordSignIn(user) && (

@@ -19,7 +19,9 @@
       "portfolioMove": "This is a move to or from your portfolio. Its amount and account stay fixed so portfolio cash keeps matching. Delete it to undo the whole move.",
       "currency": "Currency",
       "approxBase": "About {{amount}} at today’s rate. Budgets and net worth use this figure.",
-      "noRate": "No exchange rate for {{currency}} is loaded yet. Check your connection and try again."
+      "noRate": "No exchange rate for {{currency}} is loaded yet. Check your connection and try again.",
+      "enterTarget": "Enter a target above 0.",
+      "enterExercise": "Enter the exercise name."
     }
   },
   "fi": {
@@ -42,7 +44,9 @@
       "portfolioMove": "Tämä on siirto salkkuun tai salkusta. Summa ja tili pysyvät lukittuina, jotta salkun käteinen täsmää. Poista siirto kumotaksesi sen kokonaan.",
       "currency": "Valuutta",
       "approxBase": "Noin {{amount}} tämän päivän kurssilla. Budjetit ja nettovarallisuus käyttävät tätä lukua.",
-      "noRate": "Valuutan {{currency}} kurssia ei ole vielä ladattu. Tarkista yhteys ja yritä uudelleen."
+      "noRate": "Valuutan {{currency}} kurssia ei ole vielä ladattu. Tarkista yhteys ja yritä uudelleen.",
+      "enterTarget": "Anna tavoite, joka on suurempi kuin 0.",
+      "enterExercise": "Anna liikkeen nimi."
     }
   },
   "de": {
@@ -65,7 +69,9 @@
       "portfolioMove": "Das ist eine Übertragung vom oder zum Portfolio. Betrag und Konto bleiben fest, damit das Portfolio-Guthaben stimmt. Lösche sie, um die ganze Übertragung rückgängig zu machen.",
       "currency": "Währung",
       "approxBase": "Etwa {{amount}} zum heutigen Kurs. Budgets und Vermögen verwenden diesen Wert.",
-      "noRate": "Für {{currency}} ist noch kein Wechselkurs geladen. Prüfe die Verbindung und versuche es erneut."
+      "noRate": "Für {{currency}} ist noch kein Wechselkurs geladen. Prüfe die Verbindung und versuche es erneut.",
+      "enterTarget": "Gib ein Ziel über 0 ein.",
+      "enterExercise": "Gib den Namen der Übung ein."
     }
   },
   "es": {
@@ -88,7 +94,9 @@
       "portfolioMove": "Es un movimiento desde o hacia tu cartera. El importe y la cuenta quedan fijos para que el efectivo de la cartera siga cuadrando. Bórralo para deshacer todo el movimiento.",
       "currency": "Moneda",
       "approxBase": "Unos {{amount}} al cambio de hoy. Los presupuestos y el patrimonio usan esta cifra.",
-      "noRate": "Aún no hay tipo de cambio cargado para {{currency}}. Revisa la conexión e inténtalo de nuevo."
+      "noRate": "Aún no hay tipo de cambio cargado para {{currency}}. Revisa la conexión e inténtalo de nuevo.",
+      "enterTarget": "Introduce un objetivo mayor que 0.",
+      "enterExercise": "Introduce el nombre del ejercicio."
     }
   },
   "fr": {
@@ -111,7 +119,9 @@
       "portfolioMove": "C'est un mouvement vers ou depuis votre portefeuille. Le montant et le compte restent figés pour que les liquidités du portefeuille restent justes. Supprimez-le pour annuler tout le mouvement.",
       "currency": "Devise",
       "approxBase": "Environ {{amount}} au taux du jour. Les budgets et le patrimoine utilisent ce montant.",
-      "noRate": "Aucun taux de change n’est encore chargé pour {{currency}}. Vérifiez la connexion et réessayez."
+      "noRate": "Aucun taux de change n’est encore chargé pour {{currency}}. Vérifiez la connexion et réessayez.",
+      "enterTarget": "Saisissez un objectif supérieur à 0.",
+      "enterExercise": "Saisissez le nom de l’exercice."
     }
   },
   "pt": {
@@ -134,7 +144,9 @@
       "portfolioMove": "Este é um movimento de ou para a sua carteira. O valor e a conta ficam fixos para que o saldo da carteira continue certo. Apague-o para desfazer o movimento inteiro.",
       "currency": "Moeda",
       "approxBase": "Cerca de {{amount}} à cotação de hoje. Orçamentos e patrimônio usam este valor.",
-      "noRate": "Ainda não há cotação carregada para {{currency}}. Verifique a conexão e tente de novo."
+      "noRate": "Ainda não há cotação carregada para {{currency}}. Verifique a conexão e tente de novo.",
+      "enterTarget": "Insira uma meta maior que 0.",
+      "enterExercise": "Insira o nome do exercício."
     }
   },
   "id": {
@@ -157,7 +169,9 @@
       "portfolioMove": "Ini adalah perpindahan dana ke atau dari portofolio Anda. Jumlah dan akunnya dikunci agar kas portofolio tetap cocok. Hapus untuk membatalkan seluruh perpindahan.",
       "currency": "Mata uang",
       "approxBase": "Sekitar {{amount}} dengan kurs hari ini. Anggaran dan kekayaan bersih memakai angka ini.",
-      "noRate": "Kurs untuk {{currency}} belum dimuat. Periksa koneksi lalu coba lagi."
+      "noRate": "Kurs untuk {{currency}} belum dimuat. Periksa koneksi lalu coba lagi.",
+      "enterTarget": "Masukkan target di atas 0.",
+      "enterExercise": "Masukkan nama latihan."
     }
   },
   "hi": {
@@ -180,7 +194,9 @@
       "portfolioMove": "यह आपके पोर्टफ़ोलियो में या उससे किया गया स्थानांतरण है। पोर्टफ़ोलियो का नकद मेल खाता रहे, इसलिए राशि और खाता बदले नहीं जा सकते। पूरे स्थानांतरण को पलटने के लिए इसे हटाएँ।",
       "currency": "मुद्रा",
       "approxBase": "आज की दर पर लगभग {{amount}}। बजट और नेट वर्थ इसी आँकड़े का उपयोग करते हैं।",
-      "noRate": "{{currency}} की विनिमय दर अभी लोड नहीं हुई है। कनेक्शन जाँचें और फिर कोशिश करें।"
+      "noRate": "{{currency}} की विनिमय दर अभी लोड नहीं हुई है। कनेक्शन जाँचें और फिर कोशिश करें।",
+      "enterTarget": "0 से बड़ा लक्ष्य डालें।",
+      "enterExercise": "व्यायाम का नाम डालें।"
     }
   },
   "zh": {
@@ -203,7 +219,9 @@
       "portfolioMove": "这是转入或转出投资组合的资金划转。金额和账户保持固定，以便投资组合现金保持一致。删除它即可撤销整笔划转。",
       "currency": "币种",
       "approxBase": "按今日汇率约 {{amount}}。预算和净资产使用这个数值。",
-      "noRate": "尚未加载 {{currency}} 的汇率。请检查网络后重试。"
+      "noRate": "尚未加载 {{currency}} 的汇率。请检查网络后重试。",
+      "enterTarget": "请输入大于 0 的目标值。",
+      "enterExercise": "请输入动作名称。"
     }
   },
   "ar": {
@@ -226,7 +244,9 @@
       "portfolioMove": "هذه حركة إلى المحفظة أو منها. يبقى المبلغ والحساب ثابتين حتى يظل نقد المحفظة متطابقًا. احذفها للتراجع عن الحركة بالكامل.",
       "currency": "العملة",
       "approxBase": "نحو {{amount}} بسعر اليوم. تستخدم الميزانيات وصافي الثروة هذا الرقم.",
-      "noRate": "لم يتم تحميل سعر صرف {{currency}} بعد. تحقق من الاتصال وحاول مرة أخرى."
+      "noRate": "لم يتم تحميل سعر صرف {{currency}} بعد. تحقق من الاتصال وحاول مرة أخرى.",
+      "enterTarget": "أدخل هدفًا أكبر من 0.",
+      "enterExercise": "أدخل اسم التمرين."
     }
   }
 }

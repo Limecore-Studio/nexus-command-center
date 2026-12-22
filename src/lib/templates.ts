@@ -266,6 +266,25 @@ async function detectTaskTemplates(): Promise<TaskTemplate[]> {
   return rankAndTake(templates, TASK_TOP_N);
 }
 
+// ── Applying a template ───────────────────────────────────────────────────
+
+/** Fills a transaction form from a template. The amount is a median of stored
+ *  amounts, which are in the base currency, so a picked currency is dropped
+ *  (`''` is the form's "base"). */
+export function applyTemplate<F extends { type: TransactionTemplate['type']; amount: string; description: string; categoryId: string; currency: string }>(
+  form: F,
+  tp: TransactionTemplate,
+): F {
+  return {
+    ...form,
+    type: tp.type,
+    amount: String(tp.amount),
+    description: tp.description,
+    categoryId: tp.categoryId ?? form.categoryId,
+    currency: '',
+  };
+}
+
 // ── Public entry point ────────────────────────────────────────────────────
 
 export async function detectAllTemplates(): Promise<QuickTemplates> {

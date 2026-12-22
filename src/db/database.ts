@@ -1000,7 +1000,12 @@ export async function clearAllLocalData(): Promise<void> {
 /** v1.18.1 — see clearAllLocalData. The fitness values live in Capacitor
  *  Preferences on native (localStorage on web), the rest in localStorage. */
 export const PERSONAL_LOCAL_KEYS = ['ncc.lifeProfile', 'ncc.lifeProfile.owner', 'ncc.onboarded', 'nexus.referralAsked'];
-export const PERSONAL_PREF_KEYS = ['fitness.manualWeightKg', 'fitness.manualSteps', 'fitness.stepHistory'];
+export const PERSONAL_PREF_KEYS = [
+  'fitness.manualWeightKg', 'fitness.manualSteps', 'fitness.stepHistory',
+  // The person's own API keys (api/keys.ts, lib/aiProvider.ts). On Android
+  // they are outside localStorage, so `localStorage.clear()` misses them.
+  'apikey_finnhub', 'apikey_finnhub2', 'apikey_gemini',
+];
 async function removePersonalKeys(): Promise<void> {
   for (const key of [...PERSONAL_LOCAL_KEYS, ...PERSONAL_PREF_KEYS]) {
     try {

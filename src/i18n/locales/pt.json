@@ -543,7 +543,9 @@
     "noBudgets": "Sem orçamentos",
     "gpa": "GPA",
     "pts": "pts",
-    "coursesCount": "{{count}} disciplinas",
+    "coursesCount_one": "{{count}} disciplina",
+    "coursesCount_many": "{{count}} disciplinas",
+    "coursesCount_other": "{{count}} disciplinas",
     "noImports": "Sem importações",
     "workoutsWk": "Esta semana",
     "onTarget": "No alvo",
@@ -821,7 +823,9 @@
       "positions_other": "{{count}} posições",
       "aria": "Carteira",
       "filterSector": "Mostrar apenas {{sector}}",
-      "ofCount": "{{count}} posições"
+      "ofCount_one": "{{count}} posição",
+      "ofCount_many": "{{count}} posições",
+      "ofCount_other": "{{count}} posições"
     },
     "finance": "Finanças",
     "tx": {
@@ -1050,8 +1054,12 @@
       "viewClass": "classe",
       "viewSector": "setor",
       "viewCurrency": "moeda",
-      "classesCount": "{{count}} classes",
-      "sectorsCount": "{{count}} setores",
+      "classesCount_one": "{{count}} classe",
+      "classesCount_many": "{{count}} classes",
+      "classesCount_other": "{{count}} classes",
+      "sectorsCount_one": "{{count}} setor",
+      "sectorsCount_many": "{{count}} setores",
+      "sectorsCount_other": "{{count}} setores",
       "currCount": "{{count}} moedas",
       "clsStocks": "Ações",
       "clsETFs": "ETFs",
@@ -1222,8 +1230,12 @@
       "dropHint": "Separado por vírgulas, pontos e vírgulas ou tabulações. Nada é guardado até confirmar.",
       "chooseFile": "Escolher ficheiro",
       "clear": "Limpar",
-      "exportAll": "Exportar {{count}} transações",
-      "rowsFound": "{{count}} linhas encontradas",
+      "exportAll_one": "Exportar {{count}} transação",
+      "exportAll_many": "Exportar {{count}} transações",
+      "exportAll_other": "Exportar {{count}} transações",
+      "rowsFound_one": "{{count}} linha encontrada",
+      "rowsFound_many": "{{count}} linhas encontradas",
+      "rowsFound_other": "{{count}} linhas encontradas",
       "tooBig": "O ficheiro tem mais de {{mb}} MB — um extrato bancário costuma ter algumas centenas de kilobytes.",
       "unreadable": "Não foi possível ler o ficheiro como texto.",
       "emptyFile": "O ficheiro não tem linhas.",
@@ -1284,7 +1296,9 @@
       "importing": "A importar…",
       "cancel": "Cancelar",
       "needAccount": "Crie primeiro uma conta — cada transação tem de ir para algum lado.",
-      "doneCount": "Importadas {{count}} transações."
+      "doneCount_one": "Importada {{count}} transação.",
+      "doneCount_many": "Importadas {{count}} transações.",
+      "doneCount_other": "Importadas {{count}} transações."
     },
     "nwt": {
       "title": "Património ao longo do tempo",
@@ -1323,7 +1337,9 @@
       "noData": "sem dados",
       "weekOf": "Semana de {{date}}",
       "scaleCaveat": "Cada linha é escalada ao seu próprio intervalo — as alturas comparam-se dentro de uma linha, não entre linhas.",
-      "sessions": "{{count}} sessões",
+      "sessions_one": "{{count}} sessão",
+      "sessions_many": "{{count}} sessões",
+      "sessions_other": "{{count}} sessões",
       "minutes": "{{count}} min"
     },
     "qa": {

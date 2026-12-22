@@ -541,7 +541,7 @@
     "noBudgets": "Tidak ada anggaran",
     "gpa": "GPA",
     "pts": "poin",
-    "coursesCount": "{{count}} mata pelajaran",
+    "coursesCount_other": "{{count}} mata pelajaran",
     "noImports": "Tidak ada impor",
     "workoutsWk": "Minggu ini",
     "onTarget": "Sesuai target",
@@ -819,7 +819,7 @@
       "positions_other": "{{count}} posisi",
       "aria": "Kepemilikan",
       "filterSector": "Tampilkan hanya {{sector}}",
-      "ofCount": "{{count}} posisi"
+      "ofCount_other": "{{count}} posisi"
     },
     "finance": "Keuangan",
     "tx": {
@@ -1040,8 +1040,8 @@
       "viewClass": "kelas",
       "viewSector": "sektor",
       "viewCurrency": "mata uang",
-      "classesCount": "{{count}} kelas",
-      "sectorsCount": "{{count}} sektor",
+      "classesCount_other": "{{count}} kelas",
+      "sectorsCount_other": "{{count}} sektor",
       "currCount": "{{count}} mata uang",
       "clsStocks": "Saham",
       "clsETFs": "ETF",
@@ -1208,8 +1208,8 @@
       "dropHint": "Dipisah koma, titik koma, atau tab. Tidak ada yang disimpan sampai kamu mengonfirmasi.",
       "chooseFile": "Pilih berkas",
       "clear": "Bersihkan",
-      "exportAll": "Ekspor {{count}} transaksi",
-      "rowsFound": "{{count}} baris ditemukan",
+      "exportAll_other": "Ekspor {{count}} transaksi",
+      "rowsFound_other": "{{count}} baris ditemukan",
       "tooBig": "Berkas lebih dari {{mb}} MB — ekspor bank biasanya beberapa ratus kilobita.",
       "unreadable": "Berkas tidak bisa dibaca sebagai teks.",
       "emptyFile": "Berkas tidak punya baris.",
@@ -1270,7 +1270,7 @@
       "importing": "Mengimpor…",
       "cancel": "Batal",
       "needAccount": "Buat akun dulu — setiap transaksi harus punya tempat.",
-      "doneCount": "{{count}} transaksi diimpor."
+      "doneCount_other": "{{count}} transaksi diimpor."
     },
     "nwt": {
       "title": "Kekayaan bersih dari waktu ke waktu",
@@ -1309,7 +1309,7 @@
       "noData": "tanpa data",
       "weekOf": "Minggu {{date}}",
       "scaleCaveat": "Tiap baris diskalakan ke rentangnya sendiri — tinggi dibandingkan dalam satu baris, bukan antarbaris.",
-      "sessions": "{{count}} sesi",
+      "sessions_other": "{{count}} sesi",
       "minutes": "{{count}} mnt"
     },
     "qa": {

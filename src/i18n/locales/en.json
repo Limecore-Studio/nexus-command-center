@@ -438,7 +438,8 @@
     "noBudgets": "No budgets",
     "gpa": "GPA",
     "pts": "pts",
-    "coursesCount": "{{count}} courses",
+    "coursesCount_one": "{{count}} course",
+    "coursesCount_other": "{{count}} courses",
     "noImports": "No imports",
     "workoutsWk": "This week",
     "onTarget": "On target",
@@ -683,7 +684,8 @@
       "positions_other": "{{count}} positions",
       "aria": "Holdings",
       "filterSector": "Show only {{sector}}",
-      "ofCount": "{{count}} positions"
+      "ofCount_one": "{{count}} position",
+      "ofCount_other": "{{count}} positions"
     },
     "finance": "Finance",
     "tx": {
@@ -908,8 +910,10 @@
       "viewClass": "class",
       "viewSector": "sector",
       "viewCurrency": "currency",
-      "classesCount": "{{count}} classes",
-      "sectorsCount": "{{count}} sectors",
+      "classesCount_one": "{{count}} class",
+      "classesCount_other": "{{count}} classes",
+      "sectorsCount_one": "{{count}} sector",
+      "sectorsCount_other": "{{count}} sectors",
       "currCount": "{{count}} curr.",
       "clsStocks": "Stocks",
       "clsETFs": "ETFs",
@@ -1078,8 +1082,10 @@
       "dropHint": "Comma, semicolon or tab separated. Nothing is saved until you confirm.",
       "chooseFile": "Choose file",
       "clear": "Clear",
-      "exportAll": "Export {{count}} transactions",
-      "rowsFound": "{{count}} rows found",
+      "exportAll_one": "Export {{count}} transaction",
+      "exportAll_other": "Export {{count}} transactions",
+      "rowsFound_one": "{{count}} row found",
+      "rowsFound_other": "{{count}} rows found",
       "tooBig": "That file is over {{mb}} MB — a bank export is normally a few hundred kilobytes.",
       "unreadable": "That file could not be read as text.",
       "emptyFile": "That file has no rows.",
@@ -1140,7 +1146,8 @@
       "importing": "Importing…",
       "cancel": "Cancel",
       "needAccount": "Create an account first — every transaction has to land somewhere.",
-      "doneCount": "Imported {{count}} transactions."
+      "doneCount_one": "Imported {{count}} transaction.",
+      "doneCount_other": "Imported {{count}} transactions."
     },
     "nwt": {
       "title": "Net worth over time",
@@ -1179,7 +1186,8 @@
       "noData": "no data",
       "weekOf": "Week of {{date}}",
       "scaleCaveat": "Each row is scaled to its own range — heights compare within a row, not across rows.",
-      "sessions": "{{count}} sessions",
+      "sessions_one": "{{count}} session",
+      "sessions_other": "{{count}} sessions",
       "minutes": "{{count}} min"
     },
     "qa": {

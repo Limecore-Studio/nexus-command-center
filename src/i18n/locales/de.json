@@ -438,7 +438,8 @@
     "noBudgets": "Keine Budgets",
     "gpa": "Notenschnitt",
     "pts": "Pkt.",
-    "coursesCount": "{{count}} Kurse",
+    "coursesCount_one": "{{count}} Kurs",
+    "coursesCount_other": "{{count}} Kurse",
     "noImports": "Keine Importe",
     "workoutsWk": "Diese Woche",
     "onTarget": "Im Plan",
@@ -683,7 +684,8 @@
       "positions_other": "{{count}} Positionen",
       "aria": "Bestände",
       "filterSector": "Nur {{sector}} zeigen",
-      "ofCount": "{{count}} Positionen"
+      "ofCount_one": "{{count}} Position",
+      "ofCount_other": "{{count}} Positionen"
     },
     "finance": "Finanzen",
     "tx": {
@@ -908,8 +910,10 @@
       "viewClass": "Klasse",
       "viewSector": "Sektor",
       "viewCurrency": "Währung",
-      "classesCount": "{{count}} Klassen",
-      "sectorsCount": "{{count}} Sektoren",
+      "classesCount_one": "{{count}} Klasse",
+      "classesCount_other": "{{count}} Klassen",
+      "sectorsCount_one": "{{count}} Sektor",
+      "sectorsCount_other": "{{count}} Sektoren",
       "currCount": "{{count}} Währ.",
       "clsStocks": "Aktien",
       "clsETFs": "ETFs",
@@ -1078,8 +1082,10 @@
       "dropHint": "Komma-, Semikolon- oder Tabulator-getrennt. Bis zur Bestätigung wird nichts gespeichert.",
       "chooseFile": "Datei wählen",
       "clear": "Verwerfen",
-      "exportAll": "{{count}} Transaktionen exportieren",
-      "rowsFound": "{{count}} Zeilen gefunden",
+      "exportAll_one": "{{count}} Transaktion exportieren",
+      "exportAll_other": "{{count}} Transaktionen exportieren",
+      "rowsFound_one": "{{count}} Zeile gefunden",
+      "rowsFound_other": "{{count}} Zeilen gefunden",
       "tooBig": "Die Datei ist über {{mb}} MB groß — ein Bankauszug hat normalerweise ein paar hundert Kilobyte.",
       "unreadable": "Die Datei konnte nicht als Text gelesen werden.",
       "emptyFile": "Die Datei enthält keine Zeilen.",
@@ -1140,7 +1146,8 @@
       "importing": "Wird importiert…",
       "cancel": "Abbrechen",
       "needAccount": "Lege zuerst ein Konto an — jede Transaktion muss irgendwo landen.",
-      "doneCount": "{{count}} Transaktionen importiert."
+      "doneCount_one": "{{count}} Transaktion importiert.",
+      "doneCount_other": "{{count}} Transaktionen importiert."
     },
     "nwt": {
       "title": "Nettovermögen im Zeitverlauf",
@@ -1179,7 +1186,8 @@
       "noData": "keine Daten",
       "weekOf": "Woche vom {{date}}",
       "scaleCaveat": "Jede Zeile ist auf ihren eigenen Bereich skaliert — Höhen vergleichen sich innerhalb einer Zeile, nicht zwischen Zeilen.",
-      "sessions": "{{count}} Einheiten",
+      "sessions_one": "{{count}} Einheit",
+      "sessions_other": "{{count}} Einheiten",
       "minutes": "{{count}} Min"
     },
     "qa": {

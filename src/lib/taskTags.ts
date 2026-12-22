@@ -12,7 +12,8 @@ export function parseTags(text: string): string[] {
   const seen = new Set<string>();
   const out: string[] = [];
   for (const raw of text.split(/[,;\n]/)) {
-    const tag = raw.trim().replace(/^#+\s*/, '').slice(0, MAX_TAG_LENGTH).trim();
+    // By code point, as Postgres counts, so an emoji is never halved (NCC#482).
+    const tag = Array.from(raw.trim().replace(/^#+\s*/, '')).slice(0, MAX_TAG_LENGTH).join('').trim();
     if (!tag) continue;
     const key = tag.toLocaleLowerCase();
     if (seen.has(key)) continue;

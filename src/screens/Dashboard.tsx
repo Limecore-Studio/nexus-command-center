@@ -8,6 +8,7 @@ import { useActiveTheme } from '../lib/theme';
 import ModuleSummaryCard from '../components/ModuleSummaryCard';
 import HabitsDashboardStrip from '../components/HabitsDashboardStrip';
 import WorkRatingCard from '../components/WorkRatingCard';
+import { SheetBoundary } from '../components/AppShell';
 import { computerNoteDue } from '../lib/computerApps';
 import { reviewCardDue } from '../lib/reviewCard';
 // v1.22 (NCC#278): loaded only on Sunday evening, once per week.
@@ -54,6 +55,10 @@ const ArrangePanel = lazy(() => import('../components/HomeArrange').then((m) => 
 // v1.22 (NCC#294): loaded only on a day something was posted.
 const PostedTodayCard = lazy(() => import('../components/PostedTodayCard'));
 
+
+// NCC#484: a part whose chunk fails to load (or that throws) is left out, and
+// the rest of Home stays.
+const Part = ({ children }: { children: ReactNode }) => <SheetBoundary onFail={() => {}}>{children}</SheetBoundary>;
 
 // v1.24 (E7): the brand name, not translated; sentence case like every title.
 const HQ_TITLE = 'Nexus HQ';
@@ -381,9 +386,11 @@ export default function Dashboard() {
       <AppHeader
         title={HQ_TITLE}
         action={
-          <Suspense fallback={null}>
-            <ArrangeToggle editing={editing} onToggle={() => setEditing((e) => !e)} />
-          </Suspense>
+          <Part>
+            <Suspense fallback={null}>
+              <ArrangeToggle editing={editing} onToggle={() => setEditing((e) => !e)} />
+            </Suspense>
+          </Part>
         }
       />
       {/* Notices that come and go (a rule posted something, a review is due)
@@ -395,23 +402,29 @@ export default function Dashboard() {
         {/* v1.22 (StudyDesk#260): once, after the first week: NCC also runs
             on a computer with this account. */}
         {computerNote && user && (
-          <Suspense fallback={null}>
-            <ComputerAppsNote userId={user.id} onDone={() => setComputerNote(false)} />
-          </Suspense>
+          <Part>
+            <Suspense fallback={null}>
+              <ComputerAppsNote userId={user.id} onDone={() => setComputerNote(false)} />
+            </Suspense>
+          </Part>
         )}
 
         {/* v1.22 (NCC#278): Sunday evening, once a week. */}
         {reviewCard && (
-          <Suspense fallback={null}>
-            <WeeklyReviewCard onDone={() => setReviewCard(false)} />
-          </Suspense>
+          <Part>
+            <Suspense fallback={null}>
+              <WeeklyReviewCard onDone={() => setReviewCard(false)} />
+            </Suspense>
+          </Part>
         )}
 
         {/* v1.22 (NCC#294): what recurring rules posted today. */}
         {posted.length > 0 && (
-          <Suspense fallback={null}>
-            <PostedTodayCard items={posted} baseCurrency={baseCurrency} onDone={() => setPostedDismissed(true)} />
-          </Suspense>
+          <Part>
+            <Suspense fallback={null}>
+              <PostedTodayCard items={posted} baseCurrency={baseCurrency} onDone={() => setPostedDismissed(true)} />
+            </Suspense>
+          </Part>
         )}
       </div>
 
@@ -430,32 +443,36 @@ export default function Dashboard() {
             style={{ gridColumn: `span ${clampSpan(item.span, tier)}` }}
           >
             {editing && (
-              <Suspense fallback={null}>
-                <WidgetControls
-                  id={item.id}
-                  span={clampSpan(item.span, tier)}
-                  height={heightOf(item)}
-                  tier={tier}
-                  first={i === 0}
-                  last={i === items.length - 1}
-                  onMove={(d) => edit((m) => m.moveItem(items, item.id, d))}
-                  onResize={() => edit((m) => m.setSpan(items, item.id, m.nextSpan(clampSpan(item.span, tier), tier), tier))}
-                  onHeight={() => edit((m) => m.setHeight(items, item.id, m.nextHeight(item.id, heightOf(item))))}
-                  onRemove={() => edit((m) => m.removeItem(items, item.id))}
-                />
-              </Suspense>
+              <Part>
+                <Suspense fallback={null}>
+                  <WidgetControls
+                    id={item.id}
+                    span={clampSpan(item.span, tier)}
+                    height={heightOf(item)}
+                    tier={tier}
+                    first={i === 0}
+                    last={i === items.length - 1}
+                    onMove={(d) => edit((m) => m.moveItem(items, item.id, d))}
+                    onResize={() => edit((m) => m.setSpan(items, item.id, m.nextSpan(clampSpan(item.span, tier), tier), tier))}
+                    onHeight={() => edit((m) => m.setHeight(items, item.id, m.nextHeight(item.id, heightOf(item))))}
+                    onRemove={() => edit((m) => m.removeItem(items, item.id))}
+                  />
+                </Suspense>
+              </Part>
             )}
             {/* While arranging, taps move cards instead of opening them. */}
             <div className={editing ? 'pointer-events-none select-none' : undefined} inert={editing || undefined}>
-              {widgets[item.id](heightOf(item), tier === 'phone' && clampSpan(item.span, tier) === 1)}
+              <Part>{widgets[item.id](heightOf(item), tier === 'phone' && clampSpan(item.span, tier) === 1)}</Part>
             </div>
           </div>
         ))}
       </div>
       {editing && (
-        <Suspense fallback={null}>
-          <ArrangePanel items={items} onAdd={(id) => edit((m) => m.addItem(items, id))} onReset={() => setSaved({ tier, items: resetLayout(tier) })} />
-        </Suspense>
+        <Part>
+          <Suspense fallback={null}>
+            <ArrangePanel items={items} onAdd={(id) => edit((m) => m.addItem(items, id))} onReset={() => setSaved({ tier, items: resetLayout(tier) })} />
+          </Suspense>
+        </Part>
       )}
     </div>
   );

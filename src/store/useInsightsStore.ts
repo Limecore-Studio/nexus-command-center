@@ -76,19 +76,9 @@ interface InsightsStore {
    *  Gated by `shouldRunDailyTechnicalSweep` — pass `{ force: true }` for
    *  a user-triggered manual refresh that bypasses the daily window. */
   recomputeAll: (opts?: { force?: boolean }) => Promise<void>;
-  /** Recompute one ticker's technical signals. Used by manual refresh on a
-   *  holding detail sheet. Not tier-gated — the user explicitly asked. */
-  recomputeOne: (ticker: string) => Promise<void>;
 
   /** Recompute fundamentals for the full universe. Gated weekly. */
   recomputeFundamentalsAll: (opts?: { force?: boolean }) => Promise<void>;
-  /** Recompute one ticker's fundamentals. Not tier-gated. */
-  recomputeFundamentalOne: (ticker: string) => Promise<void>;
-
-  /** Look up a technical rating by ticker (case-insensitive). */
-  getRating: (ticker: string) => CompositeRating | null;
-  /** Look up a fundamental rating by ticker (case-insensitive). */
-  getFundamental: (ticker: string) => FundamentalRating | null;
 
   /** BUG-9 — pull persisted ratings + fundamentals from the
    *  `insightsScores` Dexie table into in-memory maps. Called once from
@@ -194,26 +184,6 @@ export const useInsightsStore = create<InsightsStore>((set, get) => ({
     }
   },
 
-  async recomputeOne(ticker) {
-    const upper = ticker.toUpperCase();
-    try {
-      const rating = await computeInsightForTicker(upper);
-      if (rating) {
-        const prev = get().ratings[upper] ?? null;
-        set({ ratings: { ...get().ratings, [upper]: rating } });
-        if (ratingObserver) {
-          try { ratingObserver(rating, prev); } catch (e) {
-            console.warn('[insights] observer threw for', upper, e);
-          }
-        }
-        // BUG-9 — persist on the single-ticker manual refresh path too.
-        await saveInsightScore('technical', rating);
-      }
-    } catch (e) {
-      console.warn('[insights] recomputeOne failed for', upper, e);
-    }
-  },
-
   async recomputeFundamentalsAll(opts) {
     if (recomputingFundamental) return;
     if (!shouldRunWeeklyFundamentalSweep(opts?.force ?? false)) return;
@@ -257,28 +227,6 @@ export const useInsightsStore = create<InsightsStore>((set, get) => ({
     } finally {
       recomputingFundamental = false;
     }
-  },
-
-  async recomputeFundamentalOne(ticker) {
-    const upper = ticker.toUpperCase();
-    try {
-      const rating = await computeFundamentalForTicker(upper);
-      if (rating) {
-        set({ fundamentals: { ...get().fundamentals, [upper]: rating } });
-        // BUG-9 — persist on the single-ticker manual refresh path too.
-        await saveInsightScore('fundamental', rating);
-      }
-    } catch (e) {
-      console.warn('[insights] fundamental recomputeOne failed for', upper, e);
-    }
-  },
-
-  getRating(ticker) {
-    return get().ratings[ticker.toUpperCase()] ?? null;
-  },
-
-  getFundamental(ticker) {
-    return get().fundamentals[ticker.toUpperCase()] ?? null;
   },
 
   async hydrate() {

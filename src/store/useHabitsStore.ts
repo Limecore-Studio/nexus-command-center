@@ -95,8 +95,6 @@ interface HabitsStore {
 
   // ─── Selectors (no React hooks; pure derivations from current slice) ───
   streakFor: (habitId: string) => StreakResult;
-  completionsFor: (habitId: string) => HabitCompletion[];
-  completionForDate: (habitId: string, date: string) => HabitCompletion | undefined;
 }
 
 function sortHabits(habits: Habit[]): Habit[] {
@@ -328,13 +326,6 @@ export const useHabitsStore = create<HabitsStore>((set, get) => ({
     return computeStreak(habit, rows);
   },
 
-  completionsFor(habitId) {
-    return get().completions.filter((c) => c.habitId === habitId);
-  },
-
-  completionForDate(habitId, date) {
-    return get().completions.find((c) => c.habitId === habitId && c.date === date);
-  },
 }));
 
 /** v1.18.1 (NCC#151) — re-arm every habit's reminders once notifications can

@@ -36,8 +36,6 @@ interface WorkQualityStore {
   /** Update only the note for an already-rated date (note saves on blur). */
   setNote: (note: string | null, date?: string) => Promise<void>;
 
-  // ─── Selectors ───
-  logForDate: (date: string) => WorkQualityLog | undefined;
   todayLog: () => WorkQualityLog | undefined;
 }
 
@@ -117,10 +115,6 @@ export const useWorkQualityStore = create<WorkQualityStore>((set, get) => ({
     await db.workQualityLogs.put(merged);
     await enqueue('work_quality_log', merged.id, 'update', merged);
     set({ logs: get().logs.map((l) => (l.id === merged.id ? merged : l)) });
-  },
-
-  logForDate(date) {
-    return get().logs.find((l) => l.date === date);
   },
 
   todayLog() {

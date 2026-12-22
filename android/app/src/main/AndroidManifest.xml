@@ -62,11 +62,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- Health Connect privacy policy intent (required by Health Connect) -->
-            <intent-filter>
-                <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
-            </intent-filter>
-
             <!-- OAuth callback deep link (Supabase → Google → back into app) -->
             <intent-filter android:autoVerify="false">
                 <action android:name="android.intent.action.VIEW" />
@@ -81,18 +76,6 @@
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />
         </activity>
-
-        <!-- Alias activity used by Health Connect on Android < 14 to show permissions UI -->
-        <activity-alias
-            android:name="ViewPermissionUsageActivity"
-            android:exported="true"
-            android:targetActivity=".MainActivity"
-            android:permission="android.permission.START_VIEW_PERMISSION_USAGE">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
-                <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
-            </intent-filter>
-        </activity-alias>
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -177,21 +160,4 @@
          AlarmRearmReceiver re-arms them from the specs the plugin stores.
          Before, they stayed gone until the next launch's reconcile. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-
-
-    <!-- Health Connect permissions removed in v1.9: the Fitness view that used
-         them went away with BUG-15, and connectHealthConnect() has had no
-         caller since. Declaring health permissions for an unreachable feature
-         meant Android listed them on the app's permission screen with nothing
-         to justify them, which is exactly the sort of thing a user is right to
-         be suspicious about. The store's HC helpers are kept — reinstate these
-         two lines if the Fitness view ever returns. -->
-
-    <!-- Health Connect package query (Android 11+ requires explicit queries) -->
-    <queries>
-        <package android:name="com.google.android.apps.healthdata" />
-        <intent>
-            <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
-        </intent>
-    </queries>
 </manifest>

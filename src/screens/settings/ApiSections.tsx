@@ -11,7 +11,6 @@ import { Row } from './rows';
 const SOURCES: [name: string, tag: string][] = [
   ['CoinGecko', 'settings.tagFree'],
   ['Yahoo Finance', 'settings.tagFreeFallback'],
-  ['Health Connect', 'settings.tagSamsung'],
 ];
 
 // Settings > API keys and Settings > API usage today. Split out of

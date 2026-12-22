@@ -32,7 +32,7 @@ import { fileURLToPath } from 'node:url';
 // alert ticks moved out of the startup chunk, 983.1 -> 959.7 KiB. The budget
 // is set at the measured size so that headroom is not spent by default.
 // v1.21 (NCC#248): the account-currency check added 0.7 KiB to startup, paid for
-// by loading Health Connect on first use (-2.5 KiB).
+// by loading a reader (removed in 2.0.0) on first use (-2.5 KiB).
 // v1.21 (NCC#266): the conversion rollback added 0.5 KiB, paid for by loading
 // the crash screen's data export on demand (-1.9 KiB).
 // v1.22 (limecore#126): the sync engine (cloudSync with its push handlers and

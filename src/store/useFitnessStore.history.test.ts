@@ -8,14 +8,6 @@ vi.mock('@capacitor/preferences', () => ({
   Preferences: { get: async () => ({ value: null }), set: async () => {}, remove: async () => {} },
 }));
 vi.mock('../lib/supabase', () => ({ supabase: {} }));
-vi.mock('../utils/healthConnect', () => ({
-  healthCapability: async () => ({ available: false, reason: '' }),
-  hasHealthPermissions: async () => false,
-  requestHealthPermissions: async () => false,
-  readTodaySteps: async () => null,
-  readWeeklySteps: async () => null,
-  readLatestWeightKg: async () => null,
-}));
 
 const { db } = await import('../db/database');
 const { useFitnessStore } = await import('./useFitnessStore');

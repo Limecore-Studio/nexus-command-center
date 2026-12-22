@@ -41,7 +41,7 @@ const INTL_FORMATTERS = new Set([
 // Text that is the same in every language. Match is on the trimmed text.
 export const ALLOW = new Set([
   'NCC', 'Nexus', 'Nexus Command Center', 'Command Center', 'NEXUS HQ', 'LimeLog', 'StudyDesk', 'Limecore', 'Apex',
-  'Supabase', 'Google', 'GitHub', 'CoinGecko', 'Yahoo Finance', 'F-Droid', 'Finnhub', 'Alpha Vantage', 'Health Connect',
+  'Supabase', 'Google', 'GitHub', 'CoinGecko', 'Yahoo Finance', 'F-Droid', 'Finnhub', 'Alpha Vantage',
   'EUR', 'USD', 'GBP', 'SEK', 'BTC', 'ETH', 'ISIN', 'ETF', 'P/E', 'EPS', 'API', 'PIN',
   'OK', 'CSV', 'JSON', 'PDF', 'URL', 'ID', 'Euribor', 'ECB', 'Fed', 'GDP', 'CPI', 'S&P 500',
   'Aa', 'kcal', 'kg', 'km', 'ms', 'px', '—', '–', '·', '…', '%', '€', '$',

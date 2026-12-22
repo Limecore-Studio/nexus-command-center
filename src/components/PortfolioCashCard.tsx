@@ -42,10 +42,14 @@ export default function PortfolioCashCard() {
   // NCC#485: the moves (and leftovers of older builds) can be deleted one by one.
   const lots = useFinanceStore((s) => s.portfolioLots);
   const sales = useFinanceStore((s) => s.stockSales);
+  const holdings = useFinanceStore((s) => s.holdings);
   const transactions = useFinanceStore((s) => s.transactions);
   const deleteEntry = useFinanceStore((s) => s.deletePortfolioMove);
   const [showEntries, setShowEntries] = useState(false);
-  const removable = useMemo(() => removableCashEntries(cashEntries, lots, sales), [cashEntries, lots, sales]);
+  const removable = useMemo(
+    () => removableCashEntries(cashEntries, lots, sales, holdings),
+    [cashEntries, lots, sales, holdings],
+  );
 
   const cash = useMemo(
     () => portfolioCashBalance(cashEntries, baseCurrency, fxRates),

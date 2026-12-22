@@ -8,7 +8,7 @@ import { useActiveTheme } from '../lib/theme';
 import ModuleSummaryCard from '../components/ModuleSummaryCard';
 import HabitsDashboardStrip from '../components/HabitsDashboardStrip';
 import WorkRatingCard from '../components/WorkRatingCard';
-import { SheetBoundary } from '../components/AppShell';
+import Part from '../components/HomePart';
 import { computerNoteDue } from '../lib/computerApps';
 import { reviewCardDue } from '../lib/reviewCard';
 // v1.22 (NCC#278): loaded only on Sunday evening, once per week.
@@ -55,10 +55,6 @@ const ArrangePanel = lazy(() => import('../components/HomeArrange').then((m) => 
 // v1.22 (NCC#294): loaded only on a day something was posted.
 const PostedTodayCard = lazy(() => import('../components/PostedTodayCard'));
 
-
-// NCC#484: a part whose chunk fails to load (or that throws) is left out, and
-// the rest of Home stays.
-const Part = ({ children }: { children: ReactNode }) => <SheetBoundary onFail={() => {}}>{children}</SheetBoundary>;
 
 // v1.24 (E7): the brand name, not translated; sentence case like every title.
 const HQ_TITLE = 'Nexus HQ';

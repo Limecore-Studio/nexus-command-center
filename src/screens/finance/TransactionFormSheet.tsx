@@ -8,6 +8,7 @@ import { TextField, Segmented } from '../../components/kit/Fields';
 import { PickerField, DateField } from '../../components/kit/Pickers';
 import { useFinanceStore } from '../../store/useFinanceStore';
 import { useTemplatesStore } from '../../store/useTemplatesStore';
+import { applyTemplate } from '../../lib/templates';
 import { useSettingsStore } from '../../store/useSettingsStore';
 import { useShellTier } from '../../lib/useShell';
 import type { TransactionType } from '../../types/finance';
@@ -164,13 +165,7 @@ export default function TransactionFormSheet({ editId, onClose }: { editId: stri
           <TemplateChips
             templates={templates}
             onPick={(tp) =>
-              setForm((f) => ({
-                ...f,
-                type: tp.type,
-                amount: String(tp.amount),
-                description: tp.description,
-                categoryId: tp.categoryId ?? f.categoryId,
-              }))
+              setForm((f) => applyTemplate(f, tp))
             }
             label={(tp) => (
               <>

@@ -6,7 +6,7 @@
 // on the row, so editing a workout / undoing a task / refreshing the
 // portfolio immediately moves every relevant bar.
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import AppHeader from '../components/AppHeader';
 import GoalPaceBar from '../components/GoalPaceBar';
@@ -36,6 +36,7 @@ import { appendPosition, roadmapOptions } from '../lib/roadmaps';
 import { GoalTasks, RoadmapCard, RoadmapForm } from './goals/Roadmaps';
 import type { Roadmap } from '../types/goals';
 import '../i18n/lazy/roadmaps'; // roadmaps.*, goalTypes.task_checklist
+import '../i18n/lazy/forms'; // frm.*
 // v1.18.1 (NCC#144): typed amounts accept a decimal comma.
 import { numberInput } from '@/lib/numberInput';
 import { localDateKey, formatPercent } from '@/utils/formatters';
@@ -178,6 +179,8 @@ export default function Goals() {
             <div className="text-[0.625rem] mt-2">
               {t('goals.noGoalsBody')}
             </div>
+            <div className="mt-4">{t('roadmaps.empty')}</div>
+            <div className="text-[0.625rem] mt-2">{t('roadmaps.emptyBody')}</div>
           </div>
         )}
 
@@ -408,10 +411,29 @@ function GoalForm({
   // v2 (NCC#450): the target of a checklist goal is its linked tasks, not typed.
   const isChecklist = goalType === 'task_checklist';
 
+  // Save always works: a missing value shows at its field, which takes focus.
+  const [tried, setTried] = useState(false);
+  const form = useRef<HTMLDivElement>(null);
+  const targetNum = isChecklist ? defaultTargetValue('task_checklist') : numberInput(targetValue);
+  const errors = {
+    title: !title.trim() ? t('frm.enterTitle') : '',
+    target: !Number.isFinite(targetNum) || targetNum <= 0 ? t('frm.enterTarget') : '',
+    exercise: needsExercise && !exerciseName.trim() ? t('frm.enterExercise') : '',
+  };
+  const invalid = (key: keyof typeof errors) =>
+    tried && errors[key] ? { 'aria-invalid': true as const, 'aria-describedby': `goal-${key}-error` } : {};
+  const errorLine = (key: keyof typeof errors) =>
+    tried && errors[key] && (
+      <p className="kit-error mt-1" id={`goal-${key}-error`} role="alert">{errors[key]}</p>
+    );
+
   const save = async () => {
-    const targetNum = isChecklist ? defaultTargetValue('task_checklist') : numberInput(targetValue);
-    if (!title.trim() || !Number.isFinite(targetNum) || targetNum <= 0) return;
-    if (needsExercise && !exerciseName.trim()) return;
+    const missing = (['title', 'target', 'exercise'] as const).find((k) => errors[k]);
+    if (missing) {
+      setTried(true);
+      form.current?.querySelector<HTMLInputElement>(`[data-field="${missing}"]`)?.focus();
+      return;
+    }
     await onSave({
       title: title.trim(),
       goalType,
@@ -428,16 +450,21 @@ function GoalForm({
   };
 
   return (
-    <div className="card space-y-3">
+    <div className="card space-y-3" ref={form}>
       <div className="font-heading font-semibold text-sm">{initial ? t('goals.editGoal') : t('goals.newGoal')}</div>
 
-      <input
-        className="input"
-        placeholder={t('goals.titlePlaceholder')}
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-        autoFocus
-      />
+      <div>
+        <input
+          className="input"
+          data-field="title"
+          {...invalid('title')}
+          placeholder={t('goals.titlePlaceholder')}
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          autoFocus
+        />
+        {errorLine('title')}
+      </div>
 
       <div>
         <div className="text-[0.625rem] uppercase tracking-wider text-text-muted mb-1">{t('goals.type')}</div>
@@ -469,11 +496,14 @@ function GoalForm({
           </div>
           <input
             className="input"
+            data-field="target"
+            {...invalid('target')}
             inputMode="decimal"
             placeholder={String(defaultTargetValue(goalType, gradeScale))}
             value={targetValue}
             onChange={(e) => setTargetValue(e.target.value)}
           />
+          {errorLine('target')}
           {goalType === 'task_count' && (
             <div className="text-[0.625rem] text-text-muted mt-1">{t('roadmaps.linkedHint')}</div>
           )}
@@ -487,11 +517,14 @@ function GoalForm({
           </div>
           <input
             className="input"
+            data-field="exercise"
+            {...invalid('exercise')}
             placeholder={t('goals.exercisePlaceholder')}
             value={exerciseName}
             onChange={(e) => setExerciseName(e.target.value)}
             autoCapitalize="words"
           />
+          {errorLine('exercise')}
           <div className="text-[0.625rem] text-text-muted mt-1">
             {t('goals.exerciseHint')}
           </div>

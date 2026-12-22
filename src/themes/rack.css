@@ -56,8 +56,10 @@
   --c-primary: 228 85 58;       /* #E4553A — the needle, the lit LED, a new peak */
   --c-primary-dim: 166 60 39;   /* #A63C27 */
   --c-text: 217 212 199;        /* #D9D4C7 — silkscreen ink printed on metal */
-  --c-text-muted: 154 149 138;  /* #9A958A */
-  --c-text-faint: 126 121 111;  /* #7E796F */
+  /* Both are small text (labels, placeholders), so both hold 4.5:1 on the
+     faceplate and on surface2. */
+  --c-text-muted: 160 155 144;  /* #A09B90 */
+  --c-text-faint: 160 155 144;  /* #A09B90 */
   --c-danger: 140 46 51;        /* #8C2E33 — red zone / over limit */
   --c-success: 126 140 70;      /* #7E8C46 — in-range hold */
   /* Advisory takes the dim needle rather than a new hue: same family as the
@@ -100,6 +102,12 @@
   /* Ballistic, like a moving-coil needle. */
   --rack-rise: 90ms linear;
   --rack-settle: 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* --c-danger is for meters and fills; as text it takes the ink (see above). */
+[data-theme='rack'] .text-danger,
+[data-theme='rack'] .text-danger\/80 {
+  color: rgb(var(--c-danger-ink));
 }
 
 /* Silkscreen: condensed is what lets 0.16em tracking survive the ten locales

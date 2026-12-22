@@ -9,7 +9,9 @@
       execute and connect to, so an XSS or compromised CDN can't exfiltrate the
       user's Supabase session, Finnhub key, or stored PIN hash.
 
-      script-src 'self' only — no inline scripts, no external script CDNs.
+      script-src: no inline scripts, no external script CDNs. The one exception
+      is hCaptcha (lib/captcha.ts), loaded only when the server asks for a
+      captcha at sign-in; its hosts are the ones StudyDesk allows.
       style-src includes 'unsafe-inline' because Tailwind / Vite emit inline
       <style> blocks during HMR and for keyframes; this is the standard
       compromise for SPAs without a separate build step.
@@ -22,17 +24,18 @@
     -->
     <meta http-equiv="Content-Security-Policy" content="
       default-src 'self';
-      script-src 'self';
-      style-src 'self' 'unsafe-inline';
+      script-src 'self' https://js.hcaptcha.com https://*.hcaptcha.com;
+      style-src 'self' 'unsafe-inline' https://*.hcaptcha.com;
+      frame-src https://hcaptcha.com https://*.hcaptcha.com;
       font-src 'self' data:;
       img-src 'self' data: blob: https:;
-      connect-src 'self' https://*.supabase.co wss://*.supabase.co https://generativelanguage.googleapis.com https://finnhub.io https://api.coingecko.com https://query1.finance.yahoo.com https://query2.finance.yahoo.com https://open.er-api.com;
+      connect-src 'self' https://*.supabase.co wss://*.supabase.co https://generativelanguage.googleapis.com https://finnhub.io https://api.coingecko.com https://query1.finance.yahoo.com https://query2.finance.yahoo.com https://open.er-api.com https://hcaptcha.com https://*.hcaptcha.com;
       object-src 'none';
       base-uri 'self';
       form-action 'self';
     " />
     <!-- v1.15 (Item 13) — applies a paid theme before first paint. A classic
-         same-origin script, so the strict script-src 'self' CSP holds. -->
+         same-origin script, so the script-src CSP allows it. -->
     <script src="/theme-boot.js"></script>
     <title>Nexus Command Center — a live dashboard for your other apps</title>
     <meta name="description" content="Reads live from StudyDesk and LimeLog. Study hours next to training volume next to spending, in about 1.5 seconds. Local-first, no subscription, no trackers." />

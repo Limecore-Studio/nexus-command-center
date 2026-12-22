@@ -106,6 +106,14 @@ describe('CSP connect-src covers every host the WebView reaches', () => {
     expect([...outside].sort()).toEqual(Object.keys(PLUGIN_ROUTED).sort());
   });
 
+  // lib/captcha.ts loads a script when the server asks for a captcha.
+  it('lets the hCaptcha script and frame load', () => {
+    const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
+    expect(html).toMatch(/\n\s*script-src [^;]*https:\/\/js\.hcaptcha\.com/);
+    expect(html).toMatch(/\n\s*frame-src [^;]*https:\/\/\*\.hcaptcha\.com/);
+    expect(allowed('hcaptcha.com', csp)).toBe(true);
+  });
+
   it('the scan finds the known sources (guards against a broken regex)', () => {
     const all = new Set(scanned.flatMap((f) => [...f.hosts]));
     for (const h of ['api.coingecko.com', 'open.er-api.com', 'finnhub.io', 'data-api.ecb.europa.eu']) {

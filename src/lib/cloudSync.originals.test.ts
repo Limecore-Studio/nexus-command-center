@@ -40,3 +40,27 @@ describe('pushing a transaction with no foreign amount (NCC#472)', () => {
     expect(tables.transactions).toHaveLength(1);
   });
 });
+
+// NCC#509 — an edit still queued from 1.24 knows nothing of the two columns, so
+// it must leave them alone. Such an item has no `originals` mark.
+describe('pushing an edit queued by 1.24 (NCC#509)', () => {
+  const server = () => ({ transactions: [{ id: ID, user_id: 'u-1', amount: 46, original_amount: 50, original_currency: 'USD' }] as any[] });
+  const queued = (payload: object) => ({
+    id: 'q-124', entityType: 'transaction' as const, entityId: ID, operation: 'update' as const,
+    payload: JSON.stringify(payload), createdAt: new Date().toISOString(), owner: 'u-1',
+  });
+
+  it('keeps the originals on the server', async () => {
+    const tables = server();
+    holder.client = fakeClient(tables);
+    await db.syncQueue.add(queued({ ...tx, description: 'Shop renamed' }));
+    expect((await pushQueue('u-1')).errors).toEqual([]);
+    expect(tables.transactions[0]).toMatchObject({ description: 'Shop renamed', original_amount: 50, original_currency: 'USD' });
+  });
+
+  it('is told apart by the mark this build puts on what it queues', async () => {
+    await enqueue('transaction', ID, 'update', tx);
+    expect((await db.syncQueue.toArray())[0].originals).toBe(true);
+  });
+});
+

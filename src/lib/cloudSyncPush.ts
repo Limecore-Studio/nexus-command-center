@@ -151,12 +151,12 @@ async function pushTransaction(item: SyncQueueItem, ctx: PushContext): Promise<v
     updated_at: stampOf(item),
   };
   // v2 (NCC#222, #472): the foreign amount, or null for both. An upsert changes
-  // only the columns it sends, so leaving them out kept stale originals.
+  // only the columns it sends, so leaving them out kept stale originals. But an
+  // edit queued by 1.24 knows nothing of them and must leave them (NCC#509).
   const foreign = !!local.originalCurrency && local.originalAmount != null;
-  const originals = {
-    original_amount: foreign ? local.originalAmount : null,
-    original_currency: foreign ? local.originalCurrency : null,
-  };
+  const originals = foreign
+    ? { original_amount: local.originalAmount, original_currency: local.originalCurrency }
+    : item.originals ? { original_amount: null, original_currency: null } : {};
   try {
     await upsertMaybeGenerated('transactions', { ...row, ...originals }, item, local.recurringRuleId);
   } catch (e) {

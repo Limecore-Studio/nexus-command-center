@@ -288,8 +288,13 @@ export interface PullResult {
  * their completions) runs when any of them is named. Counts for skipped tables
  * stay 0.
  */
-export async function pullAll(_userId: string, only?: ReadonlySet<string>): Promise<PullResult> {
-  const want = (...tables: string[]) => !only || tables.some((t) => only.has(t));
+export async function pullAll(
+  _userId: string,
+  only?: ReadonlySet<string>,
+  skip?: ReadonlySet<string>,
+): Promise<PullResult> {
+  const want = (...tables: string[]) =>
+    only ? tables.some((t) => only.has(t)) : !skip || tables.some((t) => !skip.has(t));
   const errors: string[] = [];
   const result: PullResult = {
     transactions: 0,
@@ -910,9 +915,20 @@ export async function dropSyncedRows(): Promise<void> {
 // ============================================================================
 // Full sync: push then pull. Returns combined stats.
 // ============================================================================
+// NCC#525: what the cold start has just pulled cleanly, so the sync that follows
+// does not download it a second time. Used once, and only while fresh.
+let justPulled: { userId: string; tables: string[]; at: number } | null = null;
+export function notePulled(userId: string, tables: string[]): void {
+  justPulled = { userId, tables, at: Date.now() };
+}
+
 export async function fullSync(userId: string): Promise<{ push: PushResult; pull: PullResult }> {
   const push = await pushQueue(userId);
-  const pull = await pullAll(userId);
+  const fresh = justPulled;
+  justPulled = null;
+  // After a push the server may hold something else than what was pulled.
+  const skip = push.attempted === 0 && fresh?.userId === userId && Date.now() - fresh.at < 60_000;
+  const pull = await pullAll(userId, undefined, skip ? new Set(fresh.tables) : undefined);
   return { push, pull };
 }
 

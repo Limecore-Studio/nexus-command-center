@@ -26,7 +26,7 @@ const rules: RecurringRule[] = [
 
 const plan = (over: Partial<Parameters<typeof planCurrencyRebase>[0]> = {}) =>
   planCurrencyRebase({
-    from: 'EUR', to: 'INR', rates: RATES,
+    from: 'EUR', to: 'INR', rates: RATES, accounts: [],
     transactions: [tx('t1', 1200), tx('t2', 0.333)],
     budgets: [budget('b-mine', 300), budget('b-own-pulled', 50, 'me'), budget('b-shared', 400, 'someone-else')],
     rules, userId: 'me', now: NOW, ...over,

@@ -1,4 +1,5 @@
-import { lazy, Suspense, useMemo, useState, type ReactNode } from 'react';
+import { Suspense, useMemo, useState, type ReactNode } from 'react';
+import { homeLazy } from '../lib/homeLazy';
 import { useTranslation } from 'react-i18next';
 import AppHeader from '../components/AppHeader';
 import StatCard from '../components/StatCard';
@@ -8,14 +9,15 @@ import { useActiveTheme } from '../lib/theme';
 import ModuleSummaryCard from '../components/ModuleSummaryCard';
 import HabitsDashboardStrip from '../components/HabitsDashboardStrip';
 import WorkRatingCard from '../components/WorkRatingCard';
+import Part from '../components/HomePart';
 import { computerNoteDue } from '../lib/computerApps';
 import { reviewCardDue } from '../lib/reviewCard';
 // v1.22 (NCC#278): loaded only on Sunday evening, once per week.
-const WeeklyReviewCard = lazy(() => import('../components/WeeklyReviewCard'));
+const WeeklyReviewCard = homeLazy(() => import('../components/WeeklyReviewCard'));
 import { useSessionStore } from '../store/useSessionStore';
 import { useSyncStore } from '../store/useSyncStore';
 // v1.22 (StudyDesk#260): loaded only when due, outside the startup bundle.
-const ComputerAppsNote = lazy(() => import('../components/ComputerAppsNote'));
+const ComputerAppsNote = homeLazy(() => import('../components/ComputerAppsNote'));
 import ListRow from '../components/ListRow';
 import ProgressBar from '../components/ProgressBar';
 import { useFinanceStore } from '../store/useFinanceStore';
@@ -42,17 +44,17 @@ import {
 } from '../lib/homeLayout';
 
 // The Rack theme's meters, loaded only when that theme is active.
-const RackBudgetMeter = lazy(() => import('../components/RackBudgetMeter'));
-const RackMeterBank = lazy(() => import('../components/RackDashboard').then((m) => ({ default: m.RackMeterBank })));
-const RackChannels = lazy(() => import('../components/RackDashboard').then((m) => ({ default: m.RackChannels })));
-const CrossDomainCard = lazy(() => import('../components/CrossDomainCard'));
+const RackBudgetMeter = homeLazy(() => import('../components/RackBudgetMeter'));
+const RackMeterBank = homeLazy(() => import('../components/RackDashboard').then((m) => ({ default: m.RackMeterBank })));
+const RackChannels = homeLazy(() => import('../components/RackDashboard').then((m) => ({ default: m.RackChannels })));
+const CrossDomainCard = homeLazy(() => import('../components/CrossDomainCard'));
 // v2 (NCC#449): the Today timeline and the arrange controls, with their strings.
-const TodayTimelineCard = lazy(() => import('../components/TodayTimelineCard'));
-const ArrangeToggle = lazy(() => import('../components/HomeArrange').then((m) => ({ default: m.ArrangeToggle })));
-const WidgetControls = lazy(() => import('../components/HomeArrange').then((m) => ({ default: m.WidgetControls })));
-const ArrangePanel = lazy(() => import('../components/HomeArrange').then((m) => ({ default: m.ArrangePanel })));
+const TodayTimelineCard = homeLazy(() => import('../components/TodayTimelineCard'));
+const ArrangeToggle = homeLazy(() => import('../components/HomeArrange').then((m) => ({ default: m.ArrangeToggle })));
+const WidgetControls = homeLazy(() => import('../components/HomeArrange').then((m) => ({ default: m.WidgetControls })));
+const ArrangePanel = homeLazy(() => import('../components/HomeArrange').then((m) => ({ default: m.ArrangePanel })));
 // v1.22 (NCC#294): loaded only on a day something was posted.
-const PostedTodayCard = lazy(() => import('../components/PostedTodayCard'));
+const PostedTodayCard = homeLazy(() => import('../components/PostedTodayCard'));
 
 
 // v1.24 (E7): the brand name, not translated; sentence case like every title.
@@ -381,9 +383,11 @@ export default function Dashboard() {
       <AppHeader
         title={HQ_TITLE}
         action={
-          <Suspense fallback={null}>
-            <ArrangeToggle editing={editing} onToggle={() => setEditing((e) => !e)} />
-          </Suspense>
+          <Part>
+            <Suspense fallback={null}>
+              <ArrangeToggle editing={editing} onToggle={() => setEditing((e) => !e)} />
+            </Suspense>
+          </Part>
         }
       />
       {/* Notices that come and go (a rule posted something, a review is due)
@@ -395,23 +399,29 @@ export default function Dashboard() {
         {/* v1.22 (StudyDesk#260): once, after the first week: NCC also runs
             on a computer with this account. */}
         {computerNote && user && (
-          <Suspense fallback={null}>
-            <ComputerAppsNote userId={user.id} onDone={() => setComputerNote(false)} />
-          </Suspense>
+          <Part>
+            <Suspense fallback={null}>
+              <ComputerAppsNote userId={user.id} onDone={() => setComputerNote(false)} />
+            </Suspense>
+          </Part>
         )}
 
         {/* v1.22 (NCC#278): Sunday evening, once a week. */}
         {reviewCard && (
-          <Suspense fallback={null}>
-            <WeeklyReviewCard onDone={() => setReviewCard(false)} />
-          </Suspense>
+          <Part>
+            <Suspense fallback={null}>
+              <WeeklyReviewCard onDone={() => setReviewCard(false)} />
+            </Suspense>
+          </Part>
         )}
 
         {/* v1.22 (NCC#294): what recurring rules posted today. */}
         {posted.length > 0 && (
-          <Suspense fallback={null}>
-            <PostedTodayCard items={posted} baseCurrency={baseCurrency} onDone={() => setPostedDismissed(true)} />
-          </Suspense>
+          <Part>
+            <Suspense fallback={null}>
+              <PostedTodayCard items={posted} baseCurrency={baseCurrency} onDone={() => setPostedDismissed(true)} />
+            </Suspense>
+          </Part>
         )}
       </div>
 
@@ -432,32 +442,36 @@ export default function Dashboard() {
             style={{ gridColumn: `span ${clampSpan(item.span, tier)}` }}
           >
             {editing && (
-              <Suspense fallback={null}>
-                <WidgetControls
-                  id={item.id}
-                  span={clampSpan(item.span, tier)}
-                  height={heightOf(item)}
-                  tier={tier}
-                  first={i === 0}
-                  last={i === items.length - 1}
-                  onMove={(d) => edit((m) => m.moveItem(items, item.id, d))}
-                  onResize={() => edit((m) => m.setSpan(items, item.id, m.nextSpan(clampSpan(item.span, tier), tier), tier))}
-                  onHeight={() => edit((m) => m.setHeight(items, item.id, m.nextHeight(item.id, heightOf(item))))}
-                  onRemove={() => edit((m) => m.removeItem(items, item.id))}
-                />
-              </Suspense>
+              <Part>
+                <Suspense fallback={null}>
+                  <WidgetControls
+                    id={item.id}
+                    span={clampSpan(item.span, tier)}
+                    height={heightOf(item)}
+                    tier={tier}
+                    first={i === 0}
+                    last={i === items.length - 1}
+                    onMove={(d) => edit((m) => m.moveItem(items, item.id, d))}
+                    onResize={() => edit((m) => m.setSpan(items, item.id, m.nextSpan(clampSpan(item.span, tier), tier), tier))}
+                    onHeight={() => edit((m) => m.setHeight(items, item.id, m.nextHeight(item.id, heightOf(item))))}
+                    onRemove={() => edit((m) => m.removeItem(items, item.id))}
+                  />
+                </Suspense>
+              </Part>
             )}
             {/* While arranging, taps move cards instead of opening them. */}
             <div className={editing ? 'pointer-events-none select-none' : undefined} inert={editing || undefined}>
-              {widgets[item.id](heightOf(item), tier === 'phone' && clampSpan(item.span, tier) === 1)}
+              <Part>{widgets[item.id](heightOf(item), tier === 'phone' && clampSpan(item.span, tier) === 1)}</Part>
             </div>
           </div>
         ))}
       </div>
       {editing && (
-        <Suspense fallback={null}>
-          <ArrangePanel items={items} onAdd={(id) => edit((m) => m.addItem(items, id, tier))} onReset={() => setSaved({ tier, items: resetLayout(tier) })} />
-        </Suspense>
+        <Part>
+          <Suspense fallback={null}>
+            <ArrangePanel items={items} onAdd={(id) => edit((m) => m.addItem(items, id, tier))} onReset={() => setSaved({ tier, items: resetLayout(tier) })} />
+          </Suspense>
+        </Part>
       )}
     </div>
   );

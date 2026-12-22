@@ -2,12 +2,13 @@ import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useUndoStore } from '../store/useUndoStore';
 import { DEEP_LINK_EVENT, takeDeepLink } from '../lib/deepLinks';
 import { useSessionStore } from '../store/useSessionStore';
-import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { App as CapacitorApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import BottomTabBar from './BottomTabBar';
 import SideNav from './SideNav';
 import OfflineBanner from './OfflineBanner';
+import { SheetBoundary } from './SheetBoundary';
 import { useShellTier, useSidebarRail } from '../lib/useShell';
 import QuickLogFAB from './QuickLogFAB';
 import PageTransition from './ui/PageTransition';
@@ -48,24 +49,6 @@ import { handleBack, useOverlayOpen } from './kit/overlayStore';
 // desktop-only, so it is fetched only there.
 const loadQuickLog = () => import('./QuickLogBottomSheet');
 const loadQuickAdd = () => import('./QuickAddOverlay');
-
-/** A sheet whose chunk failed to load (web, network gone) renders nothing and
- *  reports it, instead of reaching the app-wide error screen; the parent then
- *  unmounts it and makes a fresh lazy() so the next open tries again (React
- *  caches a rejected lazy import). v1.18.1 — App.tsx wraps the adoption
- *  prompt in it the same way. */
-export class SheetBoundary extends Component<{ onFail: () => void; children: ReactNode }, { failed: boolean }> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  componentDidCatch() {
-    this.props.onFail();
-  }
-  render() {
-    return this.state.failed ? null : this.props.children;
-  }
-}
 
 // How long the app needs to have been backgrounded before a foreground
 // transition counts as a "resume" worth re-fetching live data for. 20 min

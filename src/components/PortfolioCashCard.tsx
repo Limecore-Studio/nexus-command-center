@@ -8,6 +8,7 @@
 
 import { useMemo, useState } from 'react';
 import { PickerField } from './kit/Pickers';
+import RowActions from './RowActions';
 import '../i18n/lazy/forms'; // frm.account
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -17,7 +18,8 @@ import { formatLocale } from '../utils/formatters';
 import { useFinanceStore } from '../store/useFinanceStore';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { portfolioCashBalance } from '../lib/portfolioCash';
-import type { ManualAssetType } from '../types/finance';
+import { removableCashEntries } from '../lib/cashEntryRemoval';
+import type { ManualAssetType, PortfolioCashEntry } from '../types/finance';
 // v1.18.1 (NCC#144): typed amounts accept a decimal comma.
 import { numberInput } from '@/lib/numberInput';
 
@@ -37,6 +39,17 @@ export default function PortfolioCashCard() {
   const baseCurrency = useSettingsStore((s) => s.baseCurrency);
   const navigate = useNavigate();
   const { t } = useTranslation();
+  // NCC#485: the moves (and leftovers of older builds) can be deleted one by one.
+  const lots = useFinanceStore((s) => s.portfolioLots);
+  const sales = useFinanceStore((s) => s.stockSales);
+  const holdings = useFinanceStore((s) => s.holdings);
+  const transactions = useFinanceStore((s) => s.transactions);
+  const deleteEntry = useFinanceStore((s) => s.deletePortfolioMove);
+  const [showEntries, setShowEntries] = useState(false);
+  const removable = useMemo(
+    () => removableCashEntries(cashEntries, lots, sales, holdings),
+    [cashEntries, lots, sales, holdings],
+  );
 
   const cash = useMemo(
     () => portfolioCashBalance(cashEntries, baseCurrency, fxRates),
@@ -78,6 +91,20 @@ export default function PortfolioCashCard() {
   if (cashEntries.length === 0 && liquidAccounts.length === 0) return null;
 
   const negative = cash < -1e-9;
+
+  const entryLabel: Record<PortfolioCashEntry['type'], string> = {
+    deposit: t('fin.pfCash.depositBtn'),
+    withdrawal: t('fin.pfCash.withdraw'),
+    buy: t('fin.pfDetail.buy'),
+    sell: t('fin.pfDetail.sell'),
+    adjust: t('fin.pfCash.title'),
+    dividend: t('fin.pfCash.title'),
+  };
+  // What else the delete touches, said before it happens.
+  const confirmFor = (e: PortfolioCashEntry) => {
+    if (e.accountId) return t('fin.pfCash.deleteOnly');
+    return transactions.some((x) => x.id === e.relatedId) ? t('fin.pfCash.deleteLinked') : undefined;
+  };
 
   return (
     <div className="card">
@@ -162,6 +189,34 @@ export default function PortfolioCashCard() {
             >
               {t('recurring.addRecurring')}
             </button>
+          )}
+        </div>
+      )}
+
+      {removable.length > 0 && (
+        <div className="mt-3">
+          <button
+            type="button"
+            className="text-[0.6875rem] text-text-muted active:text-text"
+            aria-expanded={showEntries}
+            onClick={() => setShowEntries((v) => !v)}
+          >
+            {t('fin.pfCash.history')} ({removable.length})
+          </button>
+          {showEntries && (
+            <ul className="mt-1 max-h-60 overflow-y-auto divide-y divide-border">
+              {removable.map((e) => (
+                <li key={e.id} className="flex items-center justify-between gap-2 py-1.5 text-xs">
+                  <span className="min-w-0 truncate text-text-muted">
+                    {new Date(e.createdAt).toLocaleDateString(formatLocale())} · {entryLabel[e.type]}
+                  </span>
+                  <span className="flex items-center gap-2 flex-shrink-0">
+                    {fmt(e.amount, e.currency)}
+                    <RowActions onDelete={() => void deleteEntry(e.id)} confirmMsg={confirmFor(e)} />
+                  </span>
+                </li>
+              ))}
+            </ul>
           )}
         </div>
       )}

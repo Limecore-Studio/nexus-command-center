@@ -28,7 +28,11 @@
         "withdrawHead": "Withdraw portfolio → account",
         "amount": "Amount ({{currency}})",
         "noAccount": "No liquid account",
-        "depositBtn": "Deposit"
+        "depositBtn": "Deposit",
+        "history": "Cash entries",
+        "deleteLinked": "Delete this entry and its linked transfer?",
+        "deleteOnly": "Delete this entry? The account balance is not changed.",
+        "soldNotReturned": "A purchase with sold shares is not refunded to portfolio cash."
       },
       "port": {
         "clsBonds": "Bonds",
@@ -142,7 +146,11 @@
         "withdrawHead": "Nosto salkusta → tilille",
         "amount": "Summa ({{currency}})",
         "noAccount": "Ei käteistiliä",
-        "depositBtn": "Talleta"
+        "depositBtn": "Talleta",
+        "history": "Käteiskirjaukset",
+        "deleteLinked": "Poistetaanko tämä kirjaus ja siihen liittyvä siirto?",
+        "deleteOnly": "Poistetaanko tämä kirjaus? Tilin saldo ei muutu.",
+        "soldNotReturned": "Ostoa, jonka osakkeita on myyty, ei palauteta salkun käteiseen."
       },
       "port": {
         "clsBonds": "Joukkovelkakirjat",
@@ -256,7 +264,11 @@
         "withdrawHead": "Auszahlung vom Depot → Konto",
         "amount": "Betrag ({{currency}})",
         "noAccount": "Kein liquides Konto",
-        "depositBtn": "Einzahlen"
+        "depositBtn": "Einzahlen",
+        "history": "Cash-Buchungen",
+        "deleteLinked": "Diesen Eintrag und die verknüpfte Umbuchung löschen?",
+        "deleteOnly": "Diesen Eintrag löschen? Der Kontostand bleibt unverändert.",
+        "soldNotReturned": "Ein Kauf mit verkauften Anteilen wird nicht in den Portfolio-Barbestand zurückgebucht."
       },
       "port": {
         "clsBonds": "Anleihen",
@@ -370,7 +382,11 @@
         "withdrawHead": "Retiro de cartera → cuenta",
         "amount": "Importe ({{currency}})",
         "noAccount": "Sin cuenta líquida",
-        "depositBtn": "Depositar"
+        "depositBtn": "Depositar",
+        "history": "Movimientos de efectivo",
+        "deleteLinked": "¿Eliminar este movimiento y su transferencia vinculada?",
+        "deleteOnly": "¿Eliminar este movimiento? El saldo de la cuenta no cambia.",
+        "soldNotReturned": "Una compra con acciones vendidas no se reembolsa al efectivo de la cartera."
       },
       "port": {
         "clsBonds": "Bonos",
@@ -484,7 +500,11 @@
         "withdrawHead": "Retrait du portefeuille → compte",
         "amount": "Montant ({{currency}})",
         "noAccount": "Aucun compte liquide",
-        "depositBtn": "Déposer"
+        "depositBtn": "Déposer",
+        "history": "Mouvements de liquidités",
+        "deleteLinked": "Supprimer ce mouvement et le virement associé ?",
+        "deleteOnly": "Supprimer ce mouvement ? Le solde du compte ne change pas.",
+        "soldNotReturned": "Un achat dont des actions ont été vendues n’est pas recrédité aux liquidités du portefeuille."
       },
       "port": {
         "clsBonds": "Obligations",
@@ -598,7 +618,11 @@
         "withdrawHead": "Saque da carteira → conta",
         "amount": "Valor ({{currency}})",
         "noAccount": "Nenhuma conta líquida",
-        "depositBtn": "Depositar"
+        "depositBtn": "Depositar",
+        "history": "Movimentos de caixa",
+        "deleteLinked": "Eliminar este movimento e a transferência associada?",
+        "deleteOnly": "Eliminar este movimento? O saldo da conta não é alterado.",
+        "soldNotReturned": "Uma compra com ações vendidas não é devolvida ao caixa da carteira."
       },
       "port": {
         "clsBonds": "Obrigações",
@@ -712,7 +736,11 @@
         "withdrawHead": "Tarik dari portofolio → akun",
         "amount": "Jumlah ({{currency}})",
         "noAccount": "Tidak ada akun likuid",
-        "depositBtn": "Setor"
+        "depositBtn": "Setor",
+        "history": "Catatan kas",
+        "deleteLinked": "Hapus catatan ini beserta transfer terkaitnya?",
+        "deleteOnly": "Hapus catatan ini? Saldo akun tidak berubah.",
+        "soldNotReturned": "Pembelian yang sahamnya sudah dijual tidak dikembalikan ke kas portofolio."
       },
       "port": {
         "clsBonds": "Obligasi",
@@ -826,7 +854,11 @@
         "withdrawHead": "पोर्टफ़ोलियो से निकासी → खाता",
         "amount": "राशि ({{currency}})",
         "noAccount": "कोई तरल खाता नहीं",
-        "depositBtn": "जमा करें"
+        "depositBtn": "जमा करें",
+        "history": "नकद प्रविष्टियाँ",
+        "deleteLinked": "यह प्रविष्टि और इससे जुड़ा ट्रांसफ़र हटाएँ?",
+        "deleteOnly": "यह प्रविष्टि हटाएँ? खाते की शेष राशि नहीं बदलेगी।",
+        "soldNotReturned": "जिस ख़रीद के शेयर बिक चुके हैं, उसकी रकम पोर्टफ़ोलियो कैश में वापस नहीं आती।"
       },
       "port": {
         "clsBonds": "बॉन्ड",
@@ -940,7 +972,11 @@
         "withdrawHead": "从投资组合取出 → 账户",
         "amount": "金额（{{currency}}）",
         "noAccount": "没有流动账户",
-        "depositBtn": "存入"
+        "depositBtn": "存入",
+        "history": "现金记录",
+        "deleteLinked": "删除这条记录及其关联的转账？",
+        "deleteOnly": "删除这条记录？账户余额不会改变。",
+        "soldNotReturned": "已有股份卖出的买入记录，其款项不会退回投资组合现金。"
       },
       "port": {
         "clsBonds": "债券",
@@ -1054,7 +1090,11 @@
         "withdrawHead": "سحب من المحفظة ← الحساب",
         "amount": "المبلغ ({{currency}})",
         "noAccount": "لا يوجد حساب سائل",
-        "depositBtn": "إيداع"
+        "depositBtn": "إيداع",
+        "history": "قيود النقد",
+        "deleteLinked": "هل تريد حذف هذا القيد والتحويل المرتبط به؟",
+        "deleteOnly": "هل تريد حذف هذا القيد؟ لن يتغير رصيد الحساب.",
+        "soldNotReturned": "عملية الشراء التي بيعت منها أسهم لا تُعاد قيمتها إلى نقد المحفظة."
       },
       "port": {
         "clsBonds": "سندات",

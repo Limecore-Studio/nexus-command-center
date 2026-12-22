@@ -49,7 +49,8 @@ export default function MarketsPage() {
         // from a stale one: stop, and let the user pick again from the new one.
         if (useSettingsStore.getState().baseCurrency !== from) return;
       }
-      const [transactions, budgets, rules] = await Promise.all([
+      const [accounts, transactions, budgets, rules] = await Promise.all([
+        db.manualAssets.toArray(),
         db.transactions.toArray(),
         db.budgetCategories.toArray(),
         db.recurringRules.toArray(),
@@ -66,7 +67,7 @@ export default function MarketsPage() {
         setCurrencyError(t('settings.currencyChangedElsewhere', { to: read.code }));
         return;
       }
-      const probe = planCurrencyRebase({ from, to, rates: { [from]: 1, [to]: 1 }, transactions, budgets, rules, userId });
+      const probe = planCurrencyRebase({ from, to, rates: { [from]: 1, [to]: 1 }, accounts, transactions, budgets, rules, userId });
       if (!probe || planSize(probe) === 0) {
         // Nothing to convert. If the account already has a currency, move it
         // too, or the next sync would switch this device straight back.
@@ -81,7 +82,7 @@ export default function MarketsPage() {
         return;
       }
       const fx = await ensureFxRates();
-      const plan = planCurrencyRebase({ from, to, rates: fx?.rates ?? null, transactions, budgets, rules, userId });
+      const plan = planCurrencyRebase({ from, to, rates: fx?.rates ?? null, accounts, transactions, budgets, rules, userId });
       if (!plan) {
         setCurrencyError(t('settings.currencyRateMissing', { from, to }));
         return;
@@ -111,7 +112,8 @@ export default function MarketsPage() {
       // v1.21 (NCC#266): rows edited or synced in while the dialog was open
       // must convert too, so the plan is built again from what is stored now,
       // at the rate the user just confirmed.
-      const [txNow, budgetsNow, rulesNow] = await Promise.all([
+      const [accountsNow, txNow, budgetsNow, rulesNow] = await Promise.all([
+        db.manualAssets.toArray(),
         db.transactions.toArray(),
         db.budgetCategories.toArray(),
         db.recurringRules.toArray(),
@@ -120,6 +122,7 @@ export default function MarketsPage() {
         from,
         to,
         rates: fx?.rates ?? null,
+        accounts: accountsNow,
         transactions: txNow,
         budgets: budgetsNow,
         rules: rulesNow,

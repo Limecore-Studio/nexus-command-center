@@ -302,6 +302,8 @@ export const useFinanceStore = create<FinanceStore>((set, get) => ({
     const safePatch = { ...patch };
     if (isPortfolioTransfer(existing)) {
       delete safePatch.amount;
+      delete safePatch.originalAmount;
+      delete safePatch.originalCurrency;
       delete safePatch.type;
       delete safePatch.accountId;
       delete safePatch.destinationAccountId;

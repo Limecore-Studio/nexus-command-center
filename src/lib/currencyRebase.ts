@@ -2,7 +2,8 @@
 // stored in it, at today's rate, after the user confirms (Settings).
 //
 // What is in the base currency, with no currency of its own: every
-// transaction's `amount`, every budget's `monthlyLimit`, and the amount of a
+// transaction's `amount` (kept as its original from then on, NCC#507), every
+// budget's `monthlyLimit`, and the amount of a
 // recurring `transaction` or `cash_deposit` rule (it generates transactions /
 // cash deposits in the base currency). Everything else (accounts, holdings,
 // lots, portfolio cash, savings goals) carries its own currency and is left
@@ -56,13 +57,18 @@ export function planCurrencyRebase(input: {
   const now = input.now ?? new Date().toISOString();
 
   const transactions = input.transactions.map((t): Transaction => {
+    const { originalAmount, originalCurrency, ...rest } = t;
+    const foreign = !!originalCurrency && originalAmount != null;
     // NCC#479: typed in what becomes the base currency, so it is that amount
     // again, with no foreign original.
-    if (t.originalCurrency === to && t.originalAmount != null) {
-      const { originalAmount, originalCurrency: _, ...rest } = t;
-      return { ...rest, amount: originalAmount, syncStatus: 'pending' };
-    }
-    return { ...t, amount: conv(t.amount), syncStatus: 'pending' };
+    if (foreign && originalCurrency === to) return { ...rest, amount: originalAmount, syncStatus: 'pending' };
+    // NCC#507: an amount with no original is in `from`. Keep it as one, so an
+    // account in `from` moves by exactly that and a change back restores it.
+    // (The server takes no negative original; nothing should be negative.)
+    const original = foreign
+      ? { originalAmount, originalCurrency }
+      : t.amount >= 0 ? { originalAmount: t.amount, originalCurrency: from } : {};
+    return { ...rest, ...original, amount: conv(t.amount), syncStatus: 'pending' };
   });
 
   let sharedSkipped = 0;

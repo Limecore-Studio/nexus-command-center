@@ -13,8 +13,8 @@ import { App as CapacitorApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { DESKTOP_REDIRECT_URL } from './desktop';
 
-const SUPABASE_URL = 'https://hkktorzhaqnfqsnlstda.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_ykHLJ4QuFm2HKXACygwezw_c_cvR_yf';
+export const SUPABASE_URL = 'https://hkktorzhaqnfqsnlstda.supabase.co';
+export const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_ykHLJ4QuFm2HKXACygwezw_c_cvR_yf';
 
 const capacitorStorage: SupportedStorage = {
   async getItem(key) {

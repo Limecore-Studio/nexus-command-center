@@ -105,7 +105,7 @@ beforeEach(async () => {
   h.row = null; h.missingColumn = false; h.failRead = false; h.calls = [];
   h.failApply = false; h.offlineOnApply = false;
   localStorage.removeItem('ncc.currencyConversion');
-  await Promise.all([db.transactions.clear(), db.budgetCategories.clear(), db.recurringRules.clear(), db.syncQueue.clear()]);
+  await Promise.all([db.transactions.clear(), db.budgetCategories.clear(), db.recurringRules.clear(), db.syncQueue.clear(), db.manualAssets.clear()]);
   useSettingsStore.setState({ baseCurrency: 'EUR' });
 });
 
@@ -180,6 +180,18 @@ describe('adoptCloudBaseCurrency', () => {
     expect(JSON.parse(q[q.length - 1].payload).amount).toBe(900);
   });
 
+  it('keeps what an unsynced row moved its account by (NCC#518)', async () => {
+    h.row = { user_id: U, ncc_base_currency: 'INR' };
+    await db.manualAssets.add({ id: 'acc', name: 'A', accountType: 'checking', currency: 'EUR', startingBalance: 0 } as never);
+    await db.transactions.add({
+      id: 'local', accountId: 'acc', amount: 46, originalAmount: 50, originalCurrency: 'USD',
+      description: 'l', date: '2026-11-02', type: 'expense', syncStatus: 'pending', createdAt: NOW,
+    } as never);
+    await enqueue('transaction', 'local', 'update', { id: 'local' });
+    await adoptCloudBaseCurrency(U);
+    expect(await db.transactions.get('local')).toMatchObject({ amount: 4140, originalAmount: 46, originalCurrency: 'EUR' });
+  });
+
   it('is a no-op when the device already uses the account currency', async () => {
     h.row = { user_id: U, ncc_base_currency: 'EUR' };
     expect(await adoptCloudBaseCurrency(U)).toBeNull();
@@ -192,7 +204,7 @@ describe('convertBaseCurrency (NCC#266)', () => {
     const tx = [{ id: 't1', amount: 10, description: 'x', date: '2026-11-01', type: 'expense', syncStatus: 'synced', createdAt: NOW }];
     await db.transactions.bulkPut(tx as never);
     const originals = { transactions: await db.transactions.toArray(), budgets: [], rules: [] };
-    const plan = planCurrencyRebase({ from: 'EUR', to: 'INR', rates: RATES, ...originals, userId: U })!;
+    const plan = planCurrencyRebase({ from: 'EUR', to: 'INR', rates: RATES, accounts: [], ...originals, userId: U })!;
     return { plan, probe: conversionProbe(plan, originals) };
   }
 

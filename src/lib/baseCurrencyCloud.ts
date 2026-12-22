@@ -138,13 +138,14 @@ export async function adoptCloudBaseCurrency(userId: string): Promise<string | n
       .map((q) => q.entityId),
   );
   if (pendingIds.size > 0) {
-    const [transactions, budgets, rules] = await Promise.all([
+    const [accounts, transactions, budgets, rules] = await Promise.all([
+      db.manualAssets.toArray(),
       db.transactions.filter((t) => pendingIds.has(t.id)).toArray(),
       db.budgetCategories.filter((b) => pendingIds.has(b.id)).toArray(),
       db.recurringRules.filter((r) => pendingIds.has(r.id)).toArray(),
     ]);
     const fx = await ensureFxRates();
-    const plan = planCurrencyRebase({ from, to, rates: fx?.rates ?? null, transactions, budgets, rules, userId });
+    const plan = planCurrencyRebase({ from, to, rates: fx?.rates ?? null, accounts, transactions, budgets, rules, userId });
     // No rate offline: adopt anyway (the label must follow the account), and
     // leave these few rows as they are rather than block every sync. Logged so
     // it can be traced.

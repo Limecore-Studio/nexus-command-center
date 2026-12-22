@@ -1,5 +1,5 @@
 -- v2 (NCC#222): choose the currency of a transaction.
--- DRAFT: NOT APPLIED. The owner approves before this runs (CLAUDE.md §2).
+-- Applied 2026-12-19, with the owner's approval (CLAUDE.md §2).
 --
 -- `transactions.amount` stays in the user's base currency, as today
 -- (`transactions.currency` labels it). A transaction entered in another

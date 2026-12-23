@@ -1,0 +1,3 @@
+Petites corrections.
+
+Supprimer une position rend maintenant à tes liquidités de portefeuille l’argent des achats dont tu n’as rien vendu. Sur les petits écrans et avec un grand texte, les titres des pages et les noms des onglets ne sont plus coupés ni serrés.

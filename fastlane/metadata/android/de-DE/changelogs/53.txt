@@ -1,0 +1,3 @@
+Kleine Korrekturen.
+
+Löschst du eine Position, geht das Geld der Käufe, aus denen du nie verkauft hast, zurück in dein Depotguthaben. Auf kleinen Bildschirmen und bei großer Schrift werden Seitentitel und Tab-Namen nicht mehr abgeschnitten oder zusammengedrückt.

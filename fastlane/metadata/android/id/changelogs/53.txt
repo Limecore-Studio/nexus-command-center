@@ -1,0 +1,3 @@
+Perbaikan kecil.
+
+Menghapus kepemilikan kini mengembalikan uang dari pembelian yang belum pernah kamu jual ke kas portofolio. Di layar kecil dan dengan teks besar, judul halaman dan nama tab tidak lagi terpotong atau berdesakan.

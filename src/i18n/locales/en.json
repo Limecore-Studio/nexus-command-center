@@ -1378,6 +1378,7 @@
     "paused": "Paused",
     "waiting": "Waiting for a price",
     "waitingTitle": "The buy due {{date}} waits until a price has loaded.",
+    "waitingAccount": "Account missing",
     "next": "next {{date}}",
     "pausedSince": "paused {{date}}",
     "ended": "ended",

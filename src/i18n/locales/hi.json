@@ -1378,6 +1378,7 @@
     "paused": "रुका हुआ",
     "waiting": "भाव का इंतज़ार",
     "waitingTitle": "{{date}} की ख़रीद भाव लोड होने तक इंतज़ार करती है।",
+    "waitingAccount": "खाता नहीं मिला",
     "next": "अगली {{date}}",
     "pausedSince": "{{date}} से रुका",
     "ended": "समाप्त",

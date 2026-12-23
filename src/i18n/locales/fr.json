@@ -1399,6 +1399,7 @@
     "paused": "En pause",
     "waiting": "En attente d’un cours",
     "waitingTitle": "L’achat du {{date}} attend qu’un cours soit chargé.",
+    "waitingAccount": "Compte manquant",
     "next": "prochaine {{date}}",
     "pausedSince": "en pause depuis le {{date}}",
     "ended": "terminée",

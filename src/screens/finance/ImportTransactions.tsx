@@ -26,7 +26,8 @@ import { useFinanceStore } from '../../store/useFinanceStore';
 import { useSettingsStore } from '../../store/useSettingsStore';
 import { convertSync, ensureFxRates } from '../../api/fxRates';
 import { formatMoney } from '../../lib/currencies';
-import { formatLocale } from '../../utils/formatters';
+import { formatLocale, localDateKey } from '../../utils/formatters';
+import { saveTextFile } from '../../lib/saveFile';
 import {
   amountsInBase,
   buildRows,
@@ -329,18 +330,18 @@ export default function ImportTransactions() {
     }
   };
 
-  const doExport = () => {
+  // Transfers move money between the user's own accounts. A signed amount
+  // cannot say that, so in a file they read (and import) as income.
+  const exportable = useMemo(() => transactions.filter((x) => x.type !== 'transfer'), [transactions]);
+  const doExport = async () => {
     const nameOf = (id: string | undefined) => categories.find((c) => c.id === id)?.name ?? '';
-    const ordered = [...transactions].sort((a, b) => a.date.localeCompare(b.date));
-    const blob = new Blob([toCsv(ordered, nameOf)], { type: 'text/csv;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `nexus-transactions-${new Date().toISOString().slice(0, 10)}.csv`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    const ordered = [...exportable].sort((a, b) => a.date.localeCompare(b.date));
+    setError(null);
+    try {
+      await saveTextFile(`nexus-transactions-${localDateKey(new Date())}.csv`, toCsv(ordered, nameOf), 'text/csv;charset=utf-8');
+    } catch (e) {
+      setError((e as Error).message);
+    }
   };
 
   const money = (v: number) => formatMoney(v, baseCurrency, { locale });
@@ -401,8 +402,8 @@ export default function ImportTransactions() {
                   {t('fin.imp.clear')}
                 </button>
               )}
-              <button type="button" className="btn-ghost btn-sm" onClick={doExport} disabled={transactions.length === 0}>
-                {t('fin.imp.exportAll', { count: transactions.length })}
+              <button type="button" className="btn-ghost btn-sm" onClick={() => void doExport()} disabled={exportable.length === 0}>
+                {t('fin.imp.exportAll', { count: exportable.length })}
               </button>
             </div>
             <input

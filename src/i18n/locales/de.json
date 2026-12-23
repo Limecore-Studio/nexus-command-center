@@ -1378,6 +1378,7 @@
     "paused": "Pausiert",
     "waiting": "Wartet auf Kurs",
     "waitingTitle": "Der Kauf vom {{date}} wartet, bis ein Kurs geladen ist.",
+    "waitingAccount": "Konto fehlt",
     "next": "nächster {{date}}",
     "pausedSince": "pausiert {{date}}",
     "ended": "beendet",

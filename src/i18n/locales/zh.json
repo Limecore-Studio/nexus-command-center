@@ -1363,6 +1363,7 @@
     "paused": "已暂停",
     "waiting": "等待价格",
     "waitingTitle": "{{date}} 的买入会等到价格加载后再进行。",
+    "waitingAccount": "账户不存在",
     "next": "下次 {{date}}",
     "pausedSince": "自 {{date}} 暂停",
     "ended": "已结束",

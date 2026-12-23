@@ -1378,6 +1378,7 @@
     "paused": "Tauolla",
     "waiting": "Odottaa hintaa",
     "waitingTitle": "{{date}} erääntyvä osto odottaa, kunnes hinta on ladattu.",
+    "waitingAccount": "Tili puuttuu",
     "next": "seuraava {{date}}",
     "pausedSince": "tauolla {{date}} alkaen",
     "ended": "päättynyt",

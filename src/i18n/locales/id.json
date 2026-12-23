@@ -1357,6 +1357,7 @@
     "paused": "Dijeda",
     "waiting": "Menunggu harga",
     "waitingTitle": "Pembelian tanggal {{date}} menunggu sampai harga dimuat.",
+    "waitingAccount": "Akun tidak ada",
     "next": "berikutnya {{date}}",
     "pausedSince": "dijeda sejak {{date}}",
     "ended": "berakhir",

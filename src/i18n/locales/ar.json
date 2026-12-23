@@ -1470,6 +1470,7 @@
     "paused": "متوقف مؤقتًا",
     "waiting": "بانتظار السعر",
     "waitingTitle": "ينتظر شراء {{date}} حتى يُحمَّل سعر.",
+    "waitingAccount": "الحساب غير موجود",
     "next": "التالي {{date}}",
     "pausedSince": "متوقف منذ {{date}}",
     "ended": "انتهى",

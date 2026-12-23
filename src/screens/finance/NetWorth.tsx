@@ -312,7 +312,7 @@ export default function NetWorth() {
       // the account. This way the user's input matches the row display
       // afterwards; the opening figure quietly absorbs the difference.
       const balanceResult = computeAccountBalance(
-        editing,
+        { ...editing, currency }, // the one it is saved with
         transactions,
         fxRates,
         baseCurrency,
@@ -607,11 +607,8 @@ export default function NetWorth() {
           const items = assetGroups[type] ?? [];
           if (items.length === 0) return null;
           const meta = ASSET_META[type];
-          const isLiability = LIABILITY_TYPES.includes(type);
-          const groupTotal = items.reduce(
-            (acc, a) => acc + Math.abs(a.base ?? 0),
-            0,
-          );
+          // Signed, so an overdrawn account or an overpaid card counts as such.
+          const groupTotal = items.reduce((acc, a) => acc + (a.base ?? 0), 0);
           return (
             <div key={type} className="card">
               <div className="flex items-center justify-between mb-2">
@@ -619,8 +616,8 @@ export default function NetWorth() {
                   <Glyph name={meta.icon} size={14} className="text-text-muted inline-block align-[-2px] me-1.5" />
                   {t(`fin.acctType.${type}`)}
                 </span>
-                <span className={`text-xs ${isLiability ? 'text-danger' : 'text-text-muted'}`}>
-                  {isLiability ? '−' : ''}{fmt(groupTotal, baseCurrency)}
+                <span className={`text-xs ${groupTotal < 0 ? 'text-danger' : 'text-text-muted'}`}>
+                  {fmt(groupTotal, baseCurrency)}
                 </span>
               </div>
               {items.map((a) => (

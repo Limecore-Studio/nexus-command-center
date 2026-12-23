@@ -31,6 +31,8 @@ import type { PortfolioCashEntry, PortfolioHolding, PortfolioLot, StockSale, Tra
 import type { RecurringRule } from '../types/recurring';
 import { occurrenceId, occurrencesBetween } from './recurring';
 import { localDateKey } from '@/utils/formatters';
+import { legacyIdToUuid } from '../utils/uuid';
+import { occurredAt } from './portfolioCash';
 import { reconcileCouponRules } from './bondCoupons';
 import { couponPerUnit, unitsHeldOn } from './manualValuation';
 import { applySoldShares, computeSale, saleCostBasisInCurrency, totalRemainingShares } from './stockSaleFifo';
@@ -56,18 +58,6 @@ export interface MaterializeResult {
 
 const now = () => new Date().toISOString();
 
-/**
- * v1.22 (NCC#256): when a generated portfolio cash entry happened. A cash
- * entry has no date of its own, so its `createdAt` is what the net-worth trend
- * and the statement date it by; a catch-up writing three months at once used
- * to put all three deposits on today, while their account transfers carried
- * their own dates. Noon of the occurrence day (local), never later than now.
- */
-export function occurredAt(date: string, nowMs: number = Date.now()): string {
-  const [y, m, d] = date.split('-').map(Number);
-  return new Date(Math.min(new Date(y, m - 1, d, 12).getTime(), nowMs)).toISOString();
-}
-
 async function put<T extends { id: string }>(
   table: { get(id: string): Promise<T | undefined>; add(row: T): Promise<unknown> },
   entityType: SyncQueueItem['entityType'],
@@ -79,11 +69,20 @@ async function put<T extends { id: string }>(
   return true;
 }
 
-/** Writes one occurrence. false = it must wait (no price, no holding). */
+/** Money may only move from or to an account that is here. Without this a
+ *  monthly deposit from a deleted account kept adding portfolio cash that came
+ *  from nowhere; on a new device the account may just not be pulled yet. */
+async function accountMissing(id: string | undefined): Promise<boolean> {
+  if (!id) return false;
+  return !(await db.manualAssets.get(id)) && !(await db.manualAssets.get(legacyIdToUuid(id)));
+}
+
+/** Writes one occurrence. false = it must wait (no price, holding or account). */
 async function writeOccurrence(rule: RecurringRule, date: string, deps: MaterializeDeps, out: MaterializeResult): Promise<boolean> {
   const createdAt = now();
   if (rule.kind === 'transaction') {
     const t = rule.template;
+    if (t.type === 'transfer' && ((await accountMissing(t.accountId)) || (await accountMissing(t.destinationAccountId)))) return false;
     const tx: Transaction = {
       id: await occurrenceId(rule.id, date, 'tx'),
       type: t.type,
@@ -103,6 +102,7 @@ async function writeOccurrence(rule: RecurringRule, date: string, deps: Material
 
   if (rule.kind === 'cash_deposit') {
     const t = rule.template;
+    if (await accountMissing(t.accountId)) return false;
     const txId = await occurrenceId(rule.id, date, 'tx');
     const tx: Transaction = {
       id: txId,

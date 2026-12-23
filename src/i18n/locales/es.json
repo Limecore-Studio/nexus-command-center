@@ -1399,6 +1399,7 @@
     "paused": "En pausa",
     "waiting": "Esperando precio",
     "waitingTitle": "La compra del {{date}} espera hasta que se cargue un precio.",
+    "waitingAccount": "Falta la cuenta",
     "next": "próxima {{date}}",
     "pausedSince": "en pausa desde {{date}}",
     "ended": "terminada",

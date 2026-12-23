@@ -553,8 +553,7 @@
   "goals": {
     "title": "Goals",
     "new": "Goal",
-    "noGoalsTitle": "No goals yet. Tap + Goal to set one.",
-    "noGoalsBody": "Goals are derived from data you already track — net worth, tasks, workouts, study hours, lifts, GPA.",
+    "noGoalsTitle": "No goals yet.",
     "active": "Active",
     "completed": "Completed",
     "daysLeft": "{{days}}d left",
@@ -565,7 +564,7 @@
     "target": "Target",
     "paceAhead": "ahead of pace",
     "paceOn": "on pace",
-    "paceBehind": "{{amount}} a week from here closes the gap",
+    "paceBehind": "{{amount}} a week to finish on time",
     "paceBehindNoTime": "{{amount}} left",
     "paceDone": "target reached"
   },

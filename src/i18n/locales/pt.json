@@ -610,8 +610,7 @@
   "goals": {
     "title": "Metas",
     "new": "Meta",
-    "noGoalsTitle": "Nenhuma meta ainda. Toque em + Meta para definir uma.",
-    "noGoalsBody": "As metas vêm dos dados que você já acompanha — patrimônio líquido, tarefas, treinos, horas de estudo, cargas, GPA.",
+    "noGoalsTitle": "Ainda não há metas.",
     "active": "Ativas",
     "completed": "Concluídas",
     "daysLeft": "faltam {{days}}d",
@@ -622,7 +621,7 @@
     "target": "Alvo",
     "paceAhead": "à frente do ritmo",
     "paceOn": "no ritmo",
-    "paceBehind": "{{amount}} por semana a partir daqui fecha a diferença",
+    "paceBehind": "{{amount}} por semana para terminar no prazo",
     "paceBehindNoTime": "faltam {{amount}}",
     "paceDone": "objetivo alcançado"
   },

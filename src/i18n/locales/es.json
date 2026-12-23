@@ -555,8 +555,7 @@
   "goals": {
     "title": "Objetivos",
     "new": "Objetivo",
-    "noGoalsTitle": "Sin objetivos. Toca + Objetivo para definir uno.",
-    "noGoalsBody": "Los objetivos se derivan de datos que ya registras — patrimonio, tareas, entrenos, horas de estudio, levantamientos, promedio.",
+    "noGoalsTitle": "Aún no hay objetivos.",
     "active": "Activos",
     "completed": "Completados",
     "daysLeft": "{{days}} d restantes",
@@ -567,7 +566,7 @@
     "target": "Objetivo",
     "paceAhead": "por delante del ritmo",
     "paceOn": "al ritmo",
-    "paceBehind": "{{amount}} por semana desde aquí cierra la diferencia",
+    "paceBehind": "{{amount}} por semana para terminar a tiempo",
     "paceBehindNoTime": "quedan {{amount}}",
     "paceDone": "objetivo alcanzado"
   },

@@ -551,8 +551,7 @@
   "goals": {
     "title": "目标",
     "new": "目标",
-    "noGoalsTitle": "还没有目标。点按 + 目标来设定一个。",
-    "noGoalsBody": "目标来自你已经追踪的数据 — 净资产、任务、训练、学习时长、举重、绩点。",
+    "noGoalsTitle": "还没有目标。",
     "active": "进行中",
     "completed": "已完成",
     "daysLeft": "还剩 {{days}} 天",
@@ -563,7 +562,7 @@
     "target": "目标",
     "paceAhead": "进度超前",
     "paceOn": "进度正常",
-    "paceBehind": "从现在起每周 {{amount}} 即可补上差距",
+    "paceBehind": "每周 {{amount}} 即可按时完成",
     "paceBehindNoTime": "还差 {{amount}}",
     "paceDone": "已达成目标"
   },

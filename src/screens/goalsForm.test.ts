@@ -17,6 +17,10 @@ beforeAll(() => {
   installMiniDom();
   vi.stubGlobal('requestAnimationFrame', (fn: () => void) => { fn(); return 0; });
   Object.assign(document, { documentElement: {} });
+  // The New menu places itself against its button.
+  Object.assign((document.body as unknown as object).constructor.prototype, {
+    getBoundingClientRect: () => ({ left: 0, right: 0, top: 0, bottom: 0, width: 0, height: 0 }),
+  });
 });
 
 /** The sheets are portals: they render into the page's body, not the screen's box. */
@@ -26,6 +30,12 @@ const field = (label: string) => {
   const id = find(body(), (e) => e.tagName === 'LABEL' && e.textContent === label).attributes.for;
   return find(body(), (e) => e.attributes.id === id);
 };
+
+/** New, then what kind (NCC-5). */
+async function addNew(box: El, kind: 'goals.new' | 'roadmaps.field') {
+  await press(button(box, '+ tasks.new'), 'onClick');
+  await press(button(body(), kind), 'onClick');
+}
 
 async function mount() {
   const { default: Goals } = await import('./Goals');
@@ -41,7 +51,7 @@ describe('Goals', () => {
     const { box, unmount } = await mount();
     expect(box.textContent).toContain('roadmaps.empty');
 
-    await press(button(box, '+ goals.new'), 'onClick');
+    await addNew(box, 'goals.new');
     expect(box.textContent).toContain('roadmaps.empty');
     const form = find(body(), (e) => e.tagName === 'FORM');
     await press(form, 'onSubmit');
@@ -63,7 +73,7 @@ describe('Goals', () => {
 
   it('offers the types as one radio group that the arrow keys move', async () => {
     const { box, unmount } = await mount();
-    await press(button(box, '+ goals.new'), 'onClick');
+    await addNew(box, 'goals.new');
     const radios = () => body().all().filter((e) => e.attributes.role === 'radio' && e.attributes.class === 'type-opt');
     expect(radios()).toHaveLength(7);
     expect(radios().filter((r) => r.attributes['aria-checked'] === 'true')).toHaveLength(1);
@@ -79,7 +89,7 @@ describe('Goals', () => {
 
   it('asks for a roadmap name at its field', async () => {
     const { box, unmount } = await mount();
-    await press(button(box, '+ roadmaps.new'), 'onClick');
+    await addNew(box, 'roadmaps.field');
     await press(find(body(), (e) => e.tagName === 'FORM'), 'onSubmit');
     expect(body().textContent).toContain('goalForm.errRoadmapName');
     expect(field('roadmaps.name').attributes['aria-invalid']).toBe('true');

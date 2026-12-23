@@ -553,8 +553,7 @@
   "goals": {
     "title": "Tavoitteet",
     "new": "Tavoite",
-    "noGoalsTitle": "Ei tavoitteita. Aseta yksi napauttamalla + Tavoite.",
-    "noGoalsBody": "Tavoitteet johdetaan jo seuraamastasi datasta — nettovarallisuus, tehtävät, treenit, opiskelutunnit, nostot, keskiarvo.",
+    "noGoalsTitle": "Ei vielä tavoitteita.",
     "active": "Aktiiviset",
     "completed": "Valmiit",
     "daysLeft": "{{days}} pv jäljellä",
@@ -565,7 +564,7 @@
     "target": "Tavoite",
     "paceAhead": "edellä tahtia",
     "paceOn": "tahdissa",
-    "paceBehind": "{{amount}} viikossa tästä eteenpäin kuroo eron umpeen",
+    "paceBehind": "{{amount}} viikossa, niin valmista ajoissa",
     "paceBehindNoTime": "{{amount}} jäljellä",
     "paceDone": "tavoite saavutettu"
   },

@@ -446,6 +446,9 @@
   .tick::after { content: ''; position: absolute; inset: -14.5px; }
   .tick[aria-checked='true'] { background: rgb(var(--c-primary)); border-color: rgb(var(--c-primary)); color: rgb(var(--c-bg)); }
 
+  .goal-bar { height: 8px; background: rgb(var(--c-surface2)); border: 1px solid rgb(var(--c-field-border)); border-radius: 2px; overflow: hidden; }
+  .goal-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin-top: 6px; font-size: 0.75rem; color: rgb(var(--c-text-muted)); }
+
   .chip {
     @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border border-border bg-surface text-xs text-text-muted transition-colors;
   }

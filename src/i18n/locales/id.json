@@ -606,8 +606,7 @@
   "goals": {
     "title": "Target",
     "new": "Target",
-    "noGoalsTitle": "Belum ada target. Ketuk + Target untuk membuatnya.",
-    "noGoalsBody": "Target diambil dari data yang sudah kamu lacak — kekayaan bersih, tugas, latihan, jam belajar, angkatan, GPA.",
+    "noGoalsTitle": "Belum ada target.",
     "active": "Aktif",
     "completed": "Selesai",
     "daysLeft": "sisa {{days}} hr",
@@ -618,7 +617,7 @@
     "target": "Target",
     "paceAhead": "lebih cepat dari target",
     "paceOn": "sesuai target",
-    "paceBehind": "{{amount}} per minggu mulai sekarang menutup selisihnya",
+    "paceBehind": "{{amount}} per minggu agar selesai tepat waktu",
     "paceBehindNoTime": "sisa {{amount}}",
     "paceDone": "target tercapai"
   },

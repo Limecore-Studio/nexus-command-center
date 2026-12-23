@@ -553,8 +553,7 @@
   "goals": {
     "title": "Ziele",
     "new": "Ziel",
-    "noGoalsTitle": "Noch keine Ziele. Tippe + Ziel, um eines festzulegen.",
-    "noGoalsBody": "Ziele werden aus Daten abgeleitet, die du bereits erfasst — Nettovermögen, Aufgaben, Workouts, Lernstunden, Lifts, Notenschnitt.",
+    "noGoalsTitle": "Noch keine Ziele.",
     "active": "Aktiv",
     "completed": "Abgeschlossen",
     "daysLeft": "{{days}} Tage übrig",
@@ -565,7 +564,7 @@
     "target": "Ziel",
     "paceAhead": "vor dem Plan",
     "paceOn": "im Plan",
-    "paceBehind": "{{amount}} pro Woche ab jetzt schließt die Lücke",
+    "paceBehind": "{{amount}} pro Woche, um rechtzeitig fertig zu werden",
     "paceBehindNoTime": "{{amount}} übrig",
     "paceDone": "Ziel erreicht"
   },

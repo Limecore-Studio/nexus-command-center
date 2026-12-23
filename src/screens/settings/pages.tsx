@@ -278,6 +278,13 @@ export function HelpPage() {
 
 // ── About ───────────────────────────────────────────────────────────────────
 
+/** Which build this is, by the platform's own name. */
+function buildName(): string {
+  if (Capacitor.getPlatform() === 'android') return 'Android';
+  if (!IS_DESKTOP) return 'Web';
+  return navigator.userAgent.includes('Windows') ? 'Windows' : 'Linux';
+}
+
 export function AboutPage() {
   const { t } = useTranslation();
   return (
@@ -289,7 +296,7 @@ export function AboutPage() {
       </Group>
       {Capacitor.getPlatform() === 'android' && <FdroidUpdateGroup />}
       <Group label={t('setx.grpDiagnostics')}>
-        <Row title={t('settings.build')} value={t('settings.buildValue')} mono />
+        <Row title={t('settings.build')} value={buildName()} mono />
       </Group>
     </>
   );

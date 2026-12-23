@@ -22,6 +22,7 @@ import { numberInput } from '@/lib/numberInput';
 import { formatCurrency, localDateKey } from '@/utils/formatters';
 import '../../i18n/lazy/forms'; // frm.*
 import '../../i18n/lazy/del'; // del.*
+import { useQueuesNow } from '../../lib/useQueuesNow';
 import { deleteWithUndo, showNotice } from '../../store/useUndoStore';
 
 /**
@@ -31,6 +32,7 @@ import { deleteWithUndo, showNotice } from '../../store/useUndoStore';
  */
 export default function TransactionFormSheet({ editId, onClose }: { editId: string | null; onClose: () => void }) {
   const { t } = useTranslation();
+  const queuesNow = useQueuesNow();
   const navigate = useNavigate();
   const tier = useShellTier();
   const tx = useFinanceStore((s) => (editId ? s.transactions.find((x) => x.id === editId) : undefined));
@@ -299,7 +301,7 @@ export default function TransactionFormSheet({ editId, onClose }: { editId: stri
             {t('recurring.addRecurring')}
           </button>
         )}
-        <p className="text-xs text-text-muted">{t('fin.tx.queued')}</p>
+        {queuesNow && <p className="text-xs text-text-muted">{t('fin.tx.queued')}</p>}
       </div>
     </FormSheet>
   );

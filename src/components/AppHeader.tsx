@@ -40,8 +40,10 @@ export default function AppHeader({ title, back, backLabel, action, showAvatar =
     // its natural width and stops claiming title space.
     // v1.9 — the gap below the header matches the desktop grid gap, so the
     // first row of cards sits on the same rhythm as every row beneath it.
-    <header className="flex items-center justify-between py-3 mb-3 desktop:mb-4 gap-2 border-b border-border-soft">
-      <div className="flex items-center gap-3 min-w-0 flex-1">
+    // NCC#530: on a subpage the back chip takes width too, so there the actions
+    // move to a second line rather than cutting the title ("V…").
+    <header className={`flex ${back && action ? 'flex-wrap' : ''} items-center justify-between py-3 mb-3 desktop:mb-4 gap-2 border-b border-border-soft`}>
+      <div className={`flex items-center gap-3 min-w-0 ${back && action ? 'flex-auto' : 'flex-1'}`}>
         {back && (
           <button
             onClick={() => navigate(back)}
@@ -53,7 +55,7 @@ export default function AppHeader({ title, back, backLabel, action, showAvatar =
         )}
         <h1 className="font-heading font-bold text-xl tracking-tight truncate">{title}</h1>
       </div>
-      <div className="flex items-center gap-1.5 flex-shrink-0">
+      <div className="flex items-center gap-1.5 flex-shrink-0 ms-auto">
         {action}
         {showLog && (
           <button type="button" className="kit-btn kit-btn--primary" onClick={() => openQuickLog()}>

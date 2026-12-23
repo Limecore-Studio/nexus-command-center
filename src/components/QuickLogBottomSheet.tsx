@@ -179,7 +179,7 @@ function QuickExpense({ onDone }: { onDone: () => void }) {
           }}
           label={(t) => (
             <>
-              <span className="truncate max-w-[110px]">{t.description}</span>
+              <span dir="auto" className="user-text truncate max-w-[110px]">{t.description}</span>
               <span className="opacity-60">·</span>
               <span className="font-medium">{formatCurrency(t.amount, baseCurrency)}</span>
             </>
@@ -338,7 +338,7 @@ function QuickTask({ onDone }: { onDone: () => void }) {
             setPriority(t.priority);
             if (t.category) setCategory(t.category);
           }}
-          label={(t) => <span className="truncate max-w-[160px]">{t.title}</span>}
+          label={(t) => <span dir="auto" className="user-text truncate max-w-[160px]">{t.title}</span>}
         />
       )}
       <TextField

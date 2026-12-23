@@ -593,6 +593,12 @@
   .stagger-children > *:nth-child(7) { animation-delay: 320ms; }
   .stagger-children > *:nth-child(n+8) { animation-delay: 360ms; }
 
+  /* NCC#530: a title the user typed, with dir="auto", so an English title in
+     the Arabic app is cut at its end and not at its start. The page still
+     decides the side it stands on. */
+  .user-text { text-align: left; }
+  [dir='rtl'] .user-text { text-align: right; }
+
   /* Press feedback. The old version overshot on release, which read as the
      surface flexing — right for glass, wrong for a panel that is meant to be
      rigid. It dims instead, with no scale.

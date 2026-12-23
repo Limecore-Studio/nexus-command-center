@@ -316,7 +316,7 @@ export default function AccountDetail() {
                     {glyph}
                   </span>
                   <div className="flex-1 min-w-0">
-                    <div className="text-sm font-medium truncate">
+                    <div dir="auto" className="user-text text-sm font-medium truncate">
                       {r.txn
                         ? r.txn.description
                         : t(r.kind === 'to_portfolio' ? 'fin.ad.toPortfolio' : 'fin.ad.fromPortfolio')}

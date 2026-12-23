@@ -493,7 +493,7 @@ export default function Recurring() {
                 <span className="w-7 flex justify-center text-text-muted"><Glyph name={icon} size={15} /></span>
                 <div className="flex-1 min-w-0">
                   <div className="text-sm flex items-center gap-1.5">
-                    <span className="truncate">{title}</span>
+                    <span dir="auto" className="user-text truncate">{title}</span>
                     {r.pausedAt && (
                       <span className="text-[0.5625rem] px-1.5 py-0.5 rounded-sm border border-border text-text-muted whitespace-nowrap">
                         {t('recurring.paused')}

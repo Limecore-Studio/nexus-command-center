@@ -38,7 +38,7 @@ export default function PostedTodayCard({ items, baseCurrency, onDone }: { items
                 navigate(`/finance/add?id=${tx.id}`);
               }}
             >
-              <span className="text-sm truncate">{tx.description}</span>
+              <span dir="auto" className="user-text text-sm truncate">{tx.description}</span>
               <span className={`text-sm whitespace-nowrap ${tx.type === 'income' ? 'text-success' : 'text-text-muted'}`}>
                 {tx.type === 'income' ? '+' : '−'}
                 {formatCurrency(tx.amount, baseCurrency)}

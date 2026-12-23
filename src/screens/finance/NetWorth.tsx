@@ -630,7 +630,7 @@ export default function NetWorth() {
                     onClick={() => navigate(`/finance/account/${a.id}`)}
                     className="flex-1 min-w-0 text-start press-spring"
                   >
-                    <div className="text-sm font-medium truncate">{a.name}</div>
+                    <div dir="auto" className="user-text text-sm font-medium truncate">{a.name}</div>
                     <div className="text-[0.625rem] text-text-muted truncate">
                       {fmt(a.balanceNative, a.currency)} · {t('fin.ad.opened').toLowerCase()} {fmt(a.startingBalance, a.currency)}
                       {a.notes && ` · ${a.notes}`}

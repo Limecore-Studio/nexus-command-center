@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Plus } from 'lucide-react';
+import { Plus, User } from 'lucide-react';
 import { hasQuickLog, openQuickLog } from '../lib/quickLogTab';
 import { useShellTier } from '../lib/useShell';
 import { useTranslation } from 'react-i18next';
@@ -69,7 +69,7 @@ export default function AppHeader({ title, back, backLabel, action, showAvatar =
             className="w-9 h-9 rounded-full bg-surface2 border border-border flex items-center justify-center font-mono text-[0.625rem] font-medium tracking-wider text-text-muted press-spring flex-shrink-0"
             aria-label={t('settings.account')}
           >
-            {initials}
+            {user ? initials : <User size={18} aria-hidden="true" />}
           </button>
         )}
       </div>

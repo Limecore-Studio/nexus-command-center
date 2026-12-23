@@ -321,6 +321,7 @@ export default function SavingsGoals() {
                   void (async () => {
                     const ok = await confirm({
                       message: t('fin.sg.deleteConfirm', { title: g.title, amount: fmtCompact(g.allocatedAmount, g.currency) }),
+                      confirmLabel: t('common.delete'),
                     });
                     if (ok) await deleteGoal(g.id);
                   })();

@@ -18,13 +18,6 @@ async function getPref(key: string): Promise<string | null> {
     return localStorage.getItem(key);
   }
 }
-async function setPref(key: string, value: string): Promise<void> {
-  try {
-    await Preferences.set({ key, value });
-  } catch {
-    localStorage.setItem(key, value);
-  }
-}
 
 // Build a Map<subjectId, Grade[]> from a flat grades array. Used by the GPA
 // aggregator and by the StudiesOverview UI to show per-subject grade lists.
@@ -68,25 +61,13 @@ interface StudiesStore {
   studySessions: StudySession[];
 
   load: () => Promise<void>;
-  setGradeMode: (mode: GradeMode) => Promise<void>;
   /** v1.18.2 — re-read StudyDesk's scale from the account; recompute on change. */
   refreshGradeScale: () => Promise<void>;
 
   addCourse: (c: Omit<Course, 'id' | 'createdAt' | 'importId'>) => Promise<void>;
   updateCourse: (id: string, patch: Partial<Course>) => Promise<void>;
-  deleteCourse: (id: string) => Promise<void>;
 
-  // Grades (per-subject assessments) — added v1.0.3
-  addGrade: (g: Omit<Grade, 'id' | 'createdAt' | 'updatedAt' | 'syncStatus'>) => Promise<void>;
-  updateGrade: (id: string, patch: Partial<Grade>) => Promise<void>;
-  deleteGrade: (id: string) => Promise<void>;
 
-  // Study Sessions
-  addStudySession: (
-    s: Omit<StudySession, 'id' | 'createdAt' | 'updatedAt' | 'syncStatus'>,
-  ) => Promise<void>;
-  updateStudySession: (id: string, patch: Partial<StudySession>) => Promise<void>;
-  deleteStudySession: (id: string) => Promise<void>;
 }
 
 async function ensureManualImport(): Promise<GradeImport> {
@@ -208,19 +189,6 @@ export const useStudiesStore = create<StudiesStore>((set, get) => ({
     }
   },
 
-  async setGradeMode(mode) {
-    await setPref(GRADE_MODE_KEY, mode);
-    set({ gradeMode: mode, gradeScale: inferredScale(mode) });
-    // Recompute the synthetic currentImport's GPA under the new scale. Not
-    // persisted — currentImport is derived state.
-    const imp = get().currentImport;
-    if (imp) {
-      const idx = indexGradesBySubject(get().grades);
-      const updated = { ...imp, ...gpaOf(get().courses, idx, get().gradeScale) };
-      set({ currentImport: updated });
-    }
-  },
-
   async addCourse(c) {
     const imp = await ensureManualImport();
     const course: Course = {
@@ -259,139 +227,6 @@ export const useStudiesStore = create<StudiesStore>((set, get) => ({
     });
   },
 
-  async deleteCourse(id) {
-    const existing = await db.courses.get(id);
-    if (!existing) return;
-    // Cascade: delete the subject's grades locally + enqueue grade deletes so
-    // the cloud follows. StudyDesk does the same cascade server-side, but we
-    // can't rely on that for offline use.
-    const childGrades = await db.grades.where('subjectId').equals(id).toArray();
-    for (const g of childGrades) {
-      await db.grades.delete(g.id);
-      await enqueue('grade', g.id, 'delete', { id: g.id });
-    }
-    await db.courses.delete(id);
-    await enqueue('course', id, 'delete', { id });
-    const nextCourses = get().courses.filter((c) => c.id !== id);
-    const nextGrades = get().grades.filter((g) => g.subjectId !== id);
-    const idx = indexGradesBySubject(nextGrades);
-    const cur = get().currentImport;
-    set({
-      courses: nextCourses,
-      grades: nextGrades,
-      currentImport: cur
-        ? { ...cur, courses: nextCourses, ...gpaOf(nextCourses, idx, get().gradeScale) }
-        : cur,
-    });
-  },
-
-  // ── Grades (per-subject assessments) ──────────────────────────────────
-  async addGrade(input) {
-    const now = new Date().toISOString();
-    const grade: Grade = {
-      ...input,
-      id: generateId(),
-      syncStatus: 'pending',
-      createdAt: now,
-      updatedAt: now,
-    };
-    await db.grades.add(grade);
-    await enqueue('grade', grade.id, 'insert', grade);
-    const nextGrades = [...get().grades, grade];
-    set({ grades: nextGrades });
-    const imp = get().currentImport;
-    if (imp) {
-      const idx = indexGradesBySubject(nextGrades);
-      const updated = {
-        ...imp,
-        ...gpaOf(get().courses, idx, get().gradeScale),
-      };
-      set({ currentImport: updated });
-    }
-  },
-
-  async updateGrade(id, patch) {
-    const existing = await db.grades.get(id);
-    if (!existing) return;
-    const updated: Grade = {
-      ...existing,
-      ...patch,
-      id,
-      updatedAt: new Date().toISOString(),
-      syncStatus: 'pending',
-    };
-    await db.grades.put(updated);
-    await enqueue('grade', id, 'update', updated);
-    const nextGrades = get().grades.map((g) => (g.id === id ? updated : g));
-    set({ grades: nextGrades });
-    const imp = get().currentImport;
-    if (imp) {
-      const idx = indexGradesBySubject(nextGrades);
-      const recomputed = {
-        ...imp,
-        ...gpaOf(get().courses, idx, get().gradeScale),
-      };
-      set({ currentImport: recomputed });
-    }
-  },
-
-  async deleteGrade(id) {
-    await db.grades.delete(id);
-    await enqueue('grade', id, 'delete', { id });
-    const nextGrades = get().grades.filter((g) => g.id !== id);
-    set({ grades: nextGrades });
-    const imp = get().currentImport;
-    if (imp) {
-      const idx = indexGradesBySubject(nextGrades);
-      const recomputed = {
-        ...imp,
-        ...gpaOf(get().courses, idx, get().gradeScale),
-      };
-      set({ currentImport: recomputed });
-    }
-  },
-
-  // ── Study Sessions ─────────────────────────────────────────────────────
-  async addStudySession(s) {
-    const now = new Date().toISOString();
-    const session: StudySession = {
-      ...s,
-      id: generateId(),
-      syncStatus: 'pending',
-      createdAt: now,
-      updatedAt: now,
-    };
-    await db.studySessions.add(session);
-    // Newest-first by startedAt.
-    set({
-      studySessions: [session, ...get().studySessions].sort((a, b) =>
-        b.startedAt.localeCompare(a.startedAt),
-      ),
-    });
-  },
-
-  async updateStudySession(id, patch) {
-    const existing = await db.studySessions.get(id);
-    if (!existing) return;
-    const updated: StudySession = {
-      ...existing,
-      ...patch,
-      id,
-      updatedAt: new Date().toISOString(),
-      syncStatus: 'pending',
-    };
-    await db.studySessions.put(updated);
-    set({
-      studySessions: get()
-        .studySessions.map((s) => (s.id === id ? updated : s))
-        .sort((a, b) => b.startedAt.localeCompare(a.startedAt)),
-    });
-  },
-
-  async deleteStudySession(id) {
-    await db.studySessions.delete(id);
-    set({ studySessions: get().studySessions.filter((s) => s.id !== id) });
-  },
 }));
 
 // Re-export the indexing helper so UI screens can build per-subject views

@@ -1,7 +1,6 @@
 {
   "en": {
     "roadmaps": {
-      "title": "Roadmaps",
       "new": "New roadmap",
       "edit": "Edit roadmap",
       "name": "Roadmap name",
@@ -14,11 +13,9 @@
       "moveUp": "Move up",
       "moveDown": "Move down",
       "takeOut": "Take out of roadmap",
-      "deleteConfirm": "Delete the roadmap “{{title}}”? Its goals stay, without a roadmap.",
       "field": "Roadmap",
       "none": "No roadmap",
       "next": "Next: {{title}}",
-      "tasks": "Tasks",
       "noTasks": "No tasks yet.",
       "addTaskPlaceholder": "Add a task…",
       "addTask": "Add",
@@ -34,7 +31,9 @@
       "tagsPlaceholder": "e.g. thesis, errands",
       "tagsHelper": "Separate with commas. Kept as you type them.",
       "otherGoals": "Other goals",
-      "allDone": "Every goal in this roadmap is done."
+      "allDone": "Every goal in this roadmap is done.",
+      "showCount_one": "Show {{count}} task",
+      "showCount_other": "Show {{count}} tasks"
     },
     "goalTypes": {
       "task_checklist": "Checklist"
@@ -42,7 +41,6 @@
   },
   "fi": {
     "roadmaps": {
-      "title": "Tiekartat",
       "new": "Uusi tiekartta",
       "edit": "Muokkaa tiekarttaa",
       "name": "Tiekartan nimi",
@@ -55,11 +53,9 @@
       "moveUp": "Siirrä ylös",
       "moveDown": "Siirrä alas",
       "takeOut": "Poista tiekartasta",
-      "deleteConfirm": "Poistetaanko tiekartta “{{title}}”? Sen tavoitteet säilyvät ilman tiekarttaa.",
       "field": "Tiekartta",
       "none": "Ei tiekarttaa",
       "next": "Seuraava: {{title}}",
-      "tasks": "Tehtävät",
       "noTasks": "Ei vielä tehtäviä.",
       "addTaskPlaceholder": "Lisää tehtävä…",
       "addTask": "Lisää",
@@ -75,7 +71,9 @@
       "tagsPlaceholder": "esim. gradu, asioinnit",
       "tagsHelper": "Erota pilkuilla. Säilyvät kirjoittamasi mukaisina.",
       "otherGoals": "Muut tavoitteet",
-      "allDone": "Kaikki tämän tiekartan tavoitteet on saavutettu."
+      "allDone": "Kaikki tämän tiekartan tavoitteet on saavutettu.",
+      "showCount_one": "Näytä {{count}} tehtävä",
+      "showCount_other": "Näytä {{count}} tehtävää"
     },
     "goalTypes": {
       "task_checklist": "Tarkistuslista"
@@ -83,7 +81,6 @@
   },
   "de": {
     "roadmaps": {
-      "title": "Roadmaps",
       "new": "Neue Roadmap",
       "edit": "Roadmap bearbeiten",
       "name": "Name der Roadmap",
@@ -96,11 +93,9 @@
       "moveUp": "Nach oben",
       "moveDown": "Nach unten",
       "takeOut": "Aus der Roadmap nehmen",
-      "deleteConfirm": "Roadmap „{{title}}“ löschen? Ihre Ziele bleiben ohne Roadmap erhalten.",
       "field": "Roadmap",
       "none": "Keine Roadmap",
       "next": "Als Nächstes: {{title}}",
-      "tasks": "Aufgaben",
       "noTasks": "Noch keine Aufgaben.",
       "addTaskPlaceholder": "Aufgabe hinzufügen …",
       "addTask": "Hinzufügen",
@@ -116,7 +111,9 @@
       "tagsPlaceholder": "z. B. Abschlussarbeit, Erledigungen",
       "tagsHelper": "Mit Kommas trennen. Bleiben so, wie du sie schreibst.",
       "otherGoals": "Weitere Ziele",
-      "allDone": "Alle Ziele dieser Roadmap sind erreicht."
+      "allDone": "Alle Ziele dieser Roadmap sind erreicht.",
+      "showCount_one": "{{count}} Aufgabe anzeigen",
+      "showCount_other": "{{count}} Aufgaben anzeigen"
     },
     "goalTypes": {
       "task_checklist": "Checkliste"
@@ -124,7 +121,6 @@
   },
   "es": {
     "roadmaps": {
-      "title": "Hojas de ruta",
       "new": "Nueva hoja de ruta",
       "edit": "Editar hoja de ruta",
       "name": "Nombre de la hoja de ruta",
@@ -137,11 +133,9 @@
       "moveUp": "Subir",
       "moveDown": "Bajar",
       "takeOut": "Quitar de la hoja de ruta",
-      "deleteConfirm": "¿Eliminar la hoja de ruta «{{title}}»? Sus metas se conservan, sin hoja de ruta.",
       "field": "Hoja de ruta",
       "none": "Sin hoja de ruta",
       "next": "Siguiente: {{title}}",
-      "tasks": "Tareas",
       "noTasks": "Aún no hay tareas.",
       "addTaskPlaceholder": "Añadir una tarea…",
       "addTask": "Añadir",
@@ -157,7 +151,9 @@
       "tagsPlaceholder": "p. ej. tesis, recados",
       "tagsHelper": "Sepáralas con comas. Se guardan tal como las escribes.",
       "otherGoals": "Otras metas",
-      "allDone": "Todas las metas de esta hoja de ruta están cumplidas."
+      "allDone": "Todas las metas de esta hoja de ruta están cumplidas.",
+      "showCount_one": "Mostrar {{count}} tarea",
+      "showCount_other": "Mostrar {{count}} tareas"
     },
     "goalTypes": {
       "task_checklist": "Lista de tareas"
@@ -165,7 +161,6 @@
   },
   "fr": {
     "roadmaps": {
-      "title": "Feuilles de route",
       "new": "Nouvelle feuille de route",
       "edit": "Modifier la feuille de route",
       "name": "Nom de la feuille de route",
@@ -178,11 +173,9 @@
       "moveUp": "Monter",
       "moveDown": "Descendre",
       "takeOut": "Retirer de la feuille de route",
-      "deleteConfirm": "Supprimer la feuille de route « {{title}} » ? Ses objectifs sont conservés, sans feuille de route.",
       "field": "Feuille de route",
       "none": "Aucune feuille de route",
       "next": "Ensuite : {{title}}",
-      "tasks": "Tâches",
       "noTasks": "Aucune tâche pour l’instant.",
       "addTaskPlaceholder": "Ajouter une tâche…",
       "addTask": "Ajouter",
@@ -198,7 +191,9 @@
       "tagsPlaceholder": "p. ex. mémoire, courses",
       "tagsHelper": "Séparez-les par des virgules. Conservées telles que vous les saisissez.",
       "otherGoals": "Autres objectifs",
-      "allDone": "Tous les objectifs de cette feuille de route sont atteints."
+      "allDone": "Tous les objectifs de cette feuille de route sont atteints.",
+      "showCount_one": "Afficher {{count}} tâche",
+      "showCount_other": "Afficher {{count}} tâches"
     },
     "goalTypes": {
       "task_checklist": "Liste de contrôle"
@@ -206,7 +201,6 @@
   },
   "pt": {
     "roadmaps": {
-      "title": "Roteiros",
       "new": "Novo roteiro",
       "edit": "Editar roteiro",
       "name": "Nome do roteiro",
@@ -219,11 +213,9 @@
       "moveUp": "Subir",
       "moveDown": "Descer",
       "takeOut": "Retirar do roteiro",
-      "deleteConfirm": "Eliminar o roteiro “{{title}}”? As metas ficam, sem roteiro.",
       "field": "Roteiro",
       "none": "Sem roteiro",
       "next": "A seguir: {{title}}",
-      "tasks": "Tarefas",
       "noTasks": "Ainda não há tarefas.",
       "addTaskPlaceholder": "Adicionar uma tarefa…",
       "addTask": "Adicionar",
@@ -239,7 +231,9 @@
       "tagsPlaceholder": "ex.: tese, recados",
       "tagsHelper": "Separe com vírgulas. Ficam como as escreve.",
       "otherGoals": "Outras metas",
-      "allDone": "Todas as metas deste roteiro estão cumpridas."
+      "allDone": "Todas as metas deste roteiro estão cumpridas.",
+      "showCount_one": "Mostrar {{count}} tarefa",
+      "showCount_other": "Mostrar {{count}} tarefas"
     },
     "goalTypes": {
       "task_checklist": "Lista de verificação"
@@ -247,7 +241,6 @@
   },
   "id": {
     "roadmaps": {
-      "title": "Peta jalan",
       "new": "Peta jalan baru",
       "edit": "Ubah peta jalan",
       "name": "Nama peta jalan",
@@ -260,11 +253,9 @@
       "moveUp": "Naikkan",
       "moveDown": "Turunkan",
       "takeOut": "Keluarkan dari peta jalan",
-      "deleteConfirm": "Hapus peta jalan “{{title}}”? Target di dalamnya tetap ada, tanpa peta jalan.",
       "field": "Peta jalan",
       "none": "Tanpa peta jalan",
       "next": "Berikutnya: {{title}}",
-      "tasks": "Tugas",
       "noTasks": "Belum ada tugas.",
       "addTaskPlaceholder": "Tambah tugas…",
       "addTask": "Tambah",
@@ -278,9 +269,10 @@
       "goalHelper": "Dihitung untuk target ini saat selesai.",
       "tagsField": "Tag",
       "tagsPlaceholder": "mis. skripsi, urusan",
-      "tagsHelper": "Pisahkan dengan koma. Disimpan seperti yang Anda ketik.",
+      "tagsHelper": "Pisahkan dengan koma. Disimpan seperti yang kamu ketik.",
       "otherGoals": "Target lain",
-      "allDone": "Semua target di peta jalan ini sudah tercapai."
+      "allDone": "Semua target di peta jalan ini sudah tercapai.",
+      "showCount_other": "Tampilkan {{count}} tugas"
     },
     "goalTypes": {
       "task_checklist": "Daftar periksa"
@@ -288,7 +280,6 @@
   },
   "hi": {
     "roadmaps": {
-      "title": "रोडमैप",
       "new": "नया रोडमैप",
       "edit": "रोडमैप संपादित करें",
       "name": "रोडमैप का नाम",
@@ -301,11 +292,9 @@
       "moveUp": "ऊपर ले जाएँ",
       "moveDown": "नीचे ले जाएँ",
       "takeOut": "रोडमैप से हटाएँ",
-      "deleteConfirm": "रोडमैप “{{title}}” हटाएँ? उसके लक्ष्य बिना रोडमैप के बने रहेंगे।",
       "field": "रोडमैप",
       "none": "कोई रोडमैप नहीं",
       "next": "अगला: {{title}}",
-      "tasks": "कार्य",
       "noTasks": "अभी कोई कार्य नहीं।",
       "addTaskPlaceholder": "कार्य जोड़ें…",
       "addTask": "जोड़ें",
@@ -321,7 +310,9 @@
       "tagsPlaceholder": "जैसे: थीसिस, काम-काज",
       "tagsHelper": "अल्पविराम से अलग करें। जैसा लिखें वैसा ही रहेगा।",
       "otherGoals": "अन्य लक्ष्य",
-      "allDone": "इस रोडमैप के सभी लक्ष्य पूरे हो गए हैं।"
+      "allDone": "इस रोडमैप के सभी लक्ष्य पूरे हो गए हैं।",
+      "showCount_one": "{{count}} कार्य दिखाएँ",
+      "showCount_other": "{{count}} कार्य दिखाएँ"
     },
     "goalTypes": {
       "task_checklist": "चेकलिस्ट"
@@ -329,7 +320,6 @@
   },
   "zh": {
     "roadmaps": {
-      "title": "路线图",
       "new": "新建路线图",
       "edit": "编辑路线图",
       "name": "路线图名称",
@@ -342,11 +332,9 @@
       "moveUp": "上移",
       "moveDown": "下移",
       "takeOut": "移出路线图",
-      "deleteConfirm": "删除路线图“{{title}}”？其中的目标会保留，但不再属于任何路线图。",
       "field": "路线图",
       "none": "无路线图",
       "next": "下一个：{{title}}",
-      "tasks": "任务",
       "noTasks": "还没有任务。",
       "addTaskPlaceholder": "添加任务…",
       "addTask": "添加",
@@ -362,7 +350,8 @@
       "tagsPlaceholder": "例如：论文、杂事",
       "tagsHelper": "用逗号分隔。按你输入的原样保存。",
       "otherGoals": "其他目标",
-      "allDone": "此路线图中的所有目标都已完成。"
+      "allDone": "此路线图中的所有目标都已完成。",
+      "showCount_other": "显示 {{count}} 项任务"
     },
     "goalTypes": {
       "task_checklist": "清单"
@@ -370,7 +359,6 @@
   },
   "ar": {
     "roadmaps": {
-      "title": "خرائط الطريق",
       "new": "خريطة طريق جديدة",
       "edit": "تعديل خريطة الطريق",
       "name": "اسم خريطة الطريق",
@@ -383,11 +371,9 @@
       "moveUp": "نقل لأعلى",
       "moveDown": "نقل لأسفل",
       "takeOut": "إزالة من خريطة الطريق",
-      "deleteConfirm": "حذف خريطة الطريق «{{title}}»؟ ستبقى أهدافها بلا خريطة طريق.",
       "field": "خريطة الطريق",
       "none": "بلا خريطة طريق",
       "next": "التالي: {{title}}",
-      "tasks": "المهام",
       "noTasks": "لا توجد مهام بعد.",
       "addTaskPlaceholder": "إضافة مهمة…",
       "addTask": "إضافة",
@@ -403,7 +389,13 @@
       "tagsPlaceholder": "مثال: الأطروحة، المشاوير",
       "tagsHelper": "افصل بينها بفواصل. تُحفظ كما تكتبها.",
       "otherGoals": "أهداف أخرى",
-      "allDone": "كل أهداف خريطة الطريق هذه تحققت."
+      "allDone": "كل أهداف خريطة الطريق هذه تحققت.",
+      "showCount_zero": "لا توجد مهام لعرضها",
+      "showCount_one": "عرض مهمة واحدة",
+      "showCount_two": "عرض مهمتين",
+      "showCount_few": "عرض {{count}} مهام",
+      "showCount_many": "عرض {{count}} مهمة",
+      "showCount_other": "عرض {{count}} مهمة"
     },
     "goalTypes": {
       "task_checklist": "قائمة مهام"

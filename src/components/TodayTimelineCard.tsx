@@ -8,7 +8,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Check } from 'lucide-react';
+import { BookOpen, CalendarClock, Check, Dumbbell, FileText, GraduationCap, Repeat, SquareCheck, Timer, type LucideIcon } from 'lucide-react';
+import ShowMore from './ShowMore';
+import './today.css';
 import { useTaskStore } from '../store/useTaskStore';
 import { useHabitsStore } from '../store/useHabitsStore';
 import { useStudiesStore } from '../store/useStudiesStore';
@@ -20,24 +22,32 @@ import { fetchStudyDeadlines, type StudyDeadline } from '../lib/studyDeadlines';
 import { fetchStudySchedule, resolveWeekStart, NO_SCHEDULE, type StudySchedule } from '../lib/studySchedule';
 import { fetchStudyBreaks, studyDeskBreakFor, type StudyDeskBreak } from '../lib/studyBreaks';
 import { buildToday, overdueCount, type TodayItem } from '../lib/todayTimeline';
-import { formatLocale, localDateKey } from '../utils/formatters';
+import { formatClock, formatLocale, localDateKey } from '../utils/formatters';
 import '../i18n/lazy/home';
 
-const DOT: Record<TodayItem['source'], string> = {
-  task: 'bg-primary',
-  habit: 'bg-success',
-  study: 'bg-warning',
-  planned: 'bg-warning/50',
-  lesson: 'bg-primary/60',
-  deadline: 'bg-danger',
-  workout: 'bg-text-muted',
+// v2 polish (NCC#526, NCC-2): an icon and a word say what each entry is, so
+// an exam and a task can be told apart without colour.
+const KIND: Record<Exclude<TodayItem['source'], 'deadline'> | 'exam' | 'assignment', { Icon: LucideIcon; word: string }> = {
+  task: { Icon: SquareCheck, word: 'home.today.task' },
+  habit: { Icon: Repeat, word: 'home.today.habit' },
+  lesson: { Icon: BookOpen, word: 'home.today.lesson' },
+  planned: { Icon: CalendarClock, word: 'home.today.planned' },
+  study: { Icon: Timer, word: 'home.today.study' },
+  exam: { Icon: GraduationCap, word: 'home.today.exam' },
+  assignment: { Icon: FileText, word: 'home.today.assignment' },
+  workout: { Icon: Dumbbell, word: 'home.today.workout' },
 };
 
-// `rows` (NCC#462, the widget's height): how many entries show, the rest as
-// "+N"; `compact`: half width on a phone, so the second line of each entry drops.
+type Read<T> = { key: string; rows: T };
+const NONE: never[] = [];
+
+// `rows` (NCC#462, the widget's height): how many entries show, the rest
+// behind "Show N more"; `compact`: half width on a phone, so the second line
+// keeps only the word.
 export default function TodayTimelineCard({ rows = Infinity, compact = false }: { rows?: number; compact?: boolean }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
   const userId = useSessionStore((s) => s.user?.id);
   const tasks = useTaskStore((s) => s.tasks);
   const habits = useHabitsStore((s) => s.habits);
@@ -79,18 +89,33 @@ export default function TodayTimelineCard({ rows = Infinity, compact = false }: 
   }, [courses]);
 
   const today = localDateKey(new Date());
-  const [deadlines, setDeadlines] = useState<StudyDeadline[]>([]);
-  const [breaks, setBreaks] = useState<StudyDeskBreak[]>([]);
-  const [schedule, setSchedule] = useState<StudySchedule>(NO_SCHEDULE);
+  // Each with the account and day it was read for, so a failed read keeps what
+  // is on screen (NCC#525) and never shows another account's or day's rows.
+  const key = `${userId}:${today}`;
+  const [deadlineRead, setDeadlines] = useState<Read<StudyDeadline[]>>({ key: '', rows: [] });
+  const [breakRead, setBreaks] = useState<Read<StudyDeskBreak[]>>({ key: '', rows: [] });
+  const [scheduleRead, setSchedule] = useState<Read<StudySchedule>>({ key: '', rows: NO_SCHEDULE });
+  const deadlines = deadlineRead.key === key ? deadlineRead.rows : NONE;
+  const breaks = breakRead.key === key ? breakRead.rows : NONE;
+  const schedule = scheduleRead.key === key ? scheduleRead.rows : NO_SCHEDULE;
   useEffect(() => {
     if (!userId) return;
     let cancelled = false;
-    void fetchStudyDeadlines(userId, today, today).then((d) => !cancelled && setDeadlines(d));
+    const readFor = `${userId}:${today}`;
+    const failed = { deadlines: false, breaks: false, schedule: false };
+    const take = <T,>(rows: T, bad: boolean) => (prev: Read<T>): Read<T> =>
+      bad && prev.key === readFor ? prev : { key: readFor, rows };
+    void fetchStudyDeadlines(userId, today, today, () => (failed.deadlines = true)).then(
+      (d) => !cancelled && setDeadlines(take(d, failed.deadlines)),
+    );
     // Together, so a break day's lessons never show while the breaks load.
-    void Promise.all([fetchStudyBreaks(userId), fetchStudySchedule(userId, today)]).then(([b, sc]) => {
+    void Promise.all([
+      fetchStudyBreaks(userId, () => (failed.breaks = true)),
+      fetchStudySchedule(userId, today, () => (failed.schedule = true)),
+    ]).then(([b, sc]) => {
       if (cancelled) return;
-      setBreaks(b);
-      setSchedule(sc);
+      setBreaks(take(b, failed.breaks));
+      setSchedule(take(sc, failed.schedule));
     });
     return () => {
       cancelled = true;
@@ -134,7 +159,7 @@ export default function TodayTimelineCard({ rows = Infinity, compact = false }: 
       <div className="flex items-baseline justify-between gap-2 mb-2">
         <h2 id="today-timeline-title" className="font-heading font-semibold text-sm">{t('home.today.title')}</h2>
         {overdue > 0 && (
-          <button type="button" className="text-xs text-danger" onClick={() => navigate('/tasks')}>
+          <button type="button" className="min-h-11 text-xs text-danger-ink" onClick={() => navigate('/tasks')}>
             {t('home.today.overdue', { count: overdue })}
           </button>
         )}
@@ -143,29 +168,37 @@ export default function TodayTimelineCard({ rows = Infinity, compact = false }: 
       {items.length === 0 ? (
         <div className="text-[0.6875rem] text-text-muted/70 italic">{t('home.today.empty')}</div>
       ) : (
-        <ul className="space-y-0.5">
-          {items.slice(0, rows).map((it) => {
-            const label = it.kind === 'exam' ? t('home.today.exam') : it.kind === 'assignment' ? t('home.today.assignment') : undefined;
-            const Row = it.to ? 'button' : 'div';
-            return (
-              <li key={it.id}>
-                <Row
-                  {...(it.to ? { type: 'button' as const, onClick: () => navigate(it.to!) } : {})}
-                  className="w-full flex items-center gap-3 py-1.5 text-start"
-                >
-                  <span className="w-11 flex-shrink-0 font-mono text-xs text-text-muted tabular-nums">{it.at ?? ''}</span>
-                  <span aria-hidden className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${DOT[it.source]}`} />
-                  <span className={`flex-1 min-w-0 flex flex-col ${it.done ? 'text-text-muted' : ''}`}>
-                    <span className={`text-sm truncate ${it.done && it.source === 'habit' ? 'line-through' : ''}`}>{it.title}</span>
-                    {!compact && (it.detail || label) && <span className="text-[0.6875rem] text-text-muted truncate">{[label, it.detail].filter(Boolean).join(' · ')}</span>}
-                  </span>
-                  {it.done && it.source === 'habit' && <Check size={14} className="text-success flex-shrink-0" aria-hidden="true" />}
-                </Row>
-              </li>
-            );
-          })}
-          {items.length > rows && <li className="py-1.5 text-xs text-text-muted tabular-nums">+{items.length - rows}</li>}
-        </ul>
+        <>
+          <ul className="today-list">
+            {(open ? items : items.slice(0, rows)).map((it) => {
+              const { Icon, word } = KIND[it.source === 'deadline' ? it.kind! : it.source];
+              const second = compact
+                ? [t(word)]
+                : [
+                    t(word),
+                    it.high && t('home.today.highPriority'),
+                    it.until && it.at && `${formatClock(it.at)}–${formatClock(it.until)}`,
+                    it.room && t('home.today.room', { room: it.room }),
+                    it.detail,
+                  ];
+              const Row = it.to ? 'button' : 'div';
+              return (
+                <li key={it.id}>
+                  <Row {...(it.to ? { type: 'button' as const, onClick: () => navigate(it.to!) } : {})} className="today-row">
+                    <Icon className="today-kind" aria-hidden="true" />
+                    <span className={`flex-1 min-w-0 flex flex-col ${it.done ? 'text-text-muted' : ''}`}>
+                      <span className={`text-sm truncate ${it.done && it.source === 'habit' ? 'line-through' : ''}`}>{it.title}</span>
+                      <small className="truncate">{second.filter(Boolean).join(' · ')}</small>
+                    </span>
+                    {it.done && it.source === 'habit' && <Check size={14} className="text-success flex-shrink-0" aria-hidden="true" />}
+                    {it.at && <time dateTime={it.at}>{formatClock(it.at)}</time>}
+                  </Row>
+                </li>
+              );
+            })}
+          </ul>
+          {items.length > rows && <ShowMore count={items.length - rows} open={open} onToggle={() => setOpen((o) => !o)} />}
+        </>
       )}
     </section>
   );

@@ -7,12 +7,21 @@
 
 export type DesktopAuthCallback = { code: string | null; error: string | null };
 
+export type DesktopSignInPage = {
+  lang: string;
+  okTitle: string;
+  okBody: string;
+  failTitle: string;
+  failBody: string;
+};
+
 export type DesktopBridge = {
   /** The loopback OAuth callback this launch is listening on, or null if no
    *  candidate port was free. */
   redirectUri: string | null;
-  /** Hand an https provider URL to the system browser. */
-  beginOAuth: (url: string) => Promise<boolean>;
+  /** Hand an https provider URL to the system browser. `page` is what that
+   *  browser shows when the sign-in comes back, in the app's language. */
+  beginOAuth: (url: string, page: DesktopSignInPage) => Promise<boolean>;
   /** Subscribe to the loopback callback. Returns an unsubscriber. */
   onCallback: (fn: (payload: DesktopAuthCallback) => void) => () => void;
   /** v1.15 — ask the main process whether a newer release exists.

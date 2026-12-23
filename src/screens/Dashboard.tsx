@@ -48,6 +48,7 @@ const RackBudgetMeter = homeLazy(() => import('../components/RackBudgetMeter'));
 const RackMeterBank = homeLazy(() => import('../components/RackDashboard').then((m) => ({ default: m.RackMeterBank })));
 const RackChannels = homeLazy(() => import('../components/RackDashboard').then((m) => ({ default: m.RackChannels })));
 const CrossDomainCard = homeLazy(() => import('../components/CrossDomainCard'));
+const ShowMore = homeLazy(() => import('../components/ShowMore'));
 // v2 (NCC#449): the Today timeline and the arrange controls, with their strings.
 const TodayTimelineCard = homeLazy(() => import('../components/TodayTimelineCard'));
 const ArrangeToggle = homeLazy(() => import('../components/HomeArrange').then((m) => ({ default: m.ArrangeToggle })));
@@ -142,6 +143,15 @@ export default function Dashboard() {
       .reduce((s, t) => s + t.amount, 0);
   }, [transactions]);
 
+  // v2 polish (NCC#526): a card past its height opens in place.
+  const [openCards, setOpenCards] = useState({ tasks: false, goals: false });
+  const moreRow = (card: 'tasks' | 'goals', over: number) =>
+    over > 0 ? (
+      <Suspense fallback={null}>
+        <ShowMore count={over} open={openCards[card]} onToggle={() => setOpenCards((o) => ({ ...o, [card]: !o[card] }))} />
+      </Suspense>
+    ) : undefined;
+
   const tasksToday = tasks.filter((t) => !t.completed && t.dueDate && isToday(t.dueDate)).length;
   const tasksOverdue = tasks.filter((t) => !t.completed && t.dueDate && isOverdue(t.dueDate)).length;
   const tasksOpen = tasks.filter((t) => !t.completed);
@@ -197,7 +207,7 @@ export default function Dashboard() {
         <TodayTimelineCard rows={HEIGHT_ROWS[h]} compact={compact} />
       </Suspense>
     ),
-    habits: (h) => <HabitsDashboardStrip limit={HEIGHT_ROWS[h]} />,
+    habits: () => <HabitsDashboardStrip />,
     // v1.5 — Work domain daily self-assessment. Self-gates: renders only when
     // the active Life Profile includes Work, on weekday afternoons.
     work: () => <WorkRatingCard />,
@@ -301,9 +311,9 @@ export default function Dashboard() {
           </ModuleSummaryCard>
     ),
     tasks: (h, compact) => (
-          <ModuleSummaryCard title={t('nav.tasks')} icon="tasks" tag={tasksOverdue > 0 ? t('dash.tagOverdue') : tasksOpen.length > 0 ? t('dash.tagOpen') : t('dash.tagClear')} tone={tasksOverdue > 0 ? 'danger' : tasksOpen.length > 0 ? 'warn' : 'ok'} to="/tasks" compact={compact}>
+          <ModuleSummaryCard more={moreRow('tasks', tasksOpen.length - HEIGHT_ROWS[h])} title={t('nav.tasks')} icon="tasks" tag={tasksOverdue > 0 ? t('dash.tagOverdue') : tasksOpen.length > 0 ? t('dash.tagOpen') : t('dash.tagClear')} tone={tasksOverdue > 0 ? 'danger' : tasksOpen.length > 0 ? 'warn' : 'ok'} to="/tasks" compact={compact}>
             {tasksOpen.length > 0 ? (
-              tasksOpen.slice(0, HEIGHT_ROWS[h]).map((task) => (
+              tasksOpen.slice(0, openCards.tasks ? undefined : HEIGHT_ROWS[h]).map((task) => (
                 <ListRow
                   key={task.id}
                   label={task.title}
@@ -344,6 +354,7 @@ export default function Dashboard() {
     ),
     goals: (h, compact) => (
           <ModuleSummaryCard
+            more={moreRow('goals', activeGoals.length - HEIGHT_ROWS[h])}
             title={t('dash.goals')}
             icon="goals"
             tag={activeGoals.length > 0 ? t('dash.tagOpen') : t('dash.tagClear')}
@@ -352,7 +363,7 @@ export default function Dashboard() {
             compact={compact}
           >
             {activeGoals.length > 0 ? (
-              activeGoals.slice(0, HEIGHT_ROWS[h]).map(({ goal, pct }) => (
+              activeGoals.slice(0, openCards.goals ? undefined : HEIGHT_ROWS[h]).map(({ goal, pct }) => (
                 <ListRow key={goal.id} label={goal.title} value={compact ? undefined : formatPercent(pct, 0)} />
               ))
             ) : (
@@ -438,7 +449,7 @@ export default function Dashboard() {
             key={item.id}
             // A widget with nothing to show (the work rating, most of the day)
             // takes no cell (NCC#470).
-            className={`relative min-w-0 ${editing ? 'rounded-md outline outline-1 outline-dashed outline-border pt-10' : 'has-[>div:empty]:hidden'}`}
+            className={`relative min-w-0 ${editing ? '' : 'has-[>div:empty]:hidden'}`}
             style={{ gridColumn: `span ${clampSpan(item.span, tier)}` }}
           >
             {editing && (
@@ -449,11 +460,11 @@ export default function Dashboard() {
                     span={clampSpan(item.span, tier)}
                     height={heightOf(item)}
                     tier={tier}
-                    first={i === 0}
-                    last={i === items.length - 1}
+                    index={i}
+                    total={items.length}
                     onMove={(d) => edit((m) => m.moveItem(items, item.id, d))}
-                    onResize={() => edit((m) => m.setSpan(items, item.id, m.nextSpan(clampSpan(item.span, tier), tier), tier))}
-                    onHeight={() => edit((m) => m.setHeight(items, item.id, m.nextHeight(item.id, heightOf(item))))}
+                    onWidth={(span) => edit((m) => m.setSpan(items, item.id, span, tier))}
+                    onHeight={(h) => edit((m) => m.setHeight(items, item.id, h))}
                     onRemove={() => edit((m) => m.removeItem(items, item.id))}
                   />
                 </Suspense>

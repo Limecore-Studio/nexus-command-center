@@ -36,7 +36,6 @@
     "@capacitor/core": "^8.0.0",
     "@capacitor/haptics": "^8.0.2",
     "@capacitor/preferences": "^8.0.0",
-    "@devmaxime/capacitor-health-connect": "^1.1.0",
     "@supabase/supabase-js": "^2.105.4",
     "@vercel/analytics": "^2.0.1",
     "axios": "^1.7.7",

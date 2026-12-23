@@ -17,6 +17,7 @@ import {
   ensureNotificationPermission,
   notificationsAvailable as notificationsAvailableInternal,
   onNotificationTap as onNotificationTapInternal,
+  refusal,
   scheduleNotification,
   type NotificationResult,
 } from './notifications';
@@ -68,7 +69,7 @@ export async function scheduleWeeklyReview(): Promise<NotificationResult> {
   // every app start as long as `weeklyReminder` is true — if the user has
   // since flipped the master toggle off, we don't want to silently re-arm.
   if (!useSettingsStore.getState().notifMasterEnabled) {
-    return { ok: false, reason: 'Notifications are turned off in Settings.' };
+    return refusal('off');
   }
   return scheduleNotification({
     id: NOTIFICATION_ID,

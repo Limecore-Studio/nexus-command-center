@@ -22,6 +22,7 @@ import { isOnboarded } from '../../lib/onboarding';
 import { translateAuthError } from '../../lib/authErrors';
 import { withCaptcha } from '../../lib/captcha';
 import { beginRecovery, endRecovery } from '../../lib/passwordRecovery';
+import { hasLinkProblem, linkProblemShown } from '../../lib/linkProblem';
 import { AgeNote, Field, GuestRow, Head, LinkBtn, Msg, SignInPage, Submit, Swap, Way, WithEmail } from './SignInUI';
 import { focusProblem, looksLikeEmail } from './signInForm';
 import { OTP_MAX, OTP_MIN, useResendCountdown } from './otp';
@@ -30,7 +31,7 @@ type Screen = 'welcome' | 'signin' | 'reset' | 'resetcode';
 type Problems = Partial<Record<'email' | 'password' | 'code', string>>;
 
 export default function Login() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   // v1.8 / ACT-3 — the gate used to greet everyone with "Sign in", which reads
   // as "welcome back" to someone who has never opened the app. `isOnboarded()`
   // is set at the end of onboarding, which lives *behind* this gate, so at gate
@@ -46,6 +47,8 @@ export default function Login() {
   const [otpCode, setOtpCode] = useState('');
   const [resendIn, startResend] = useResendCountdown();
   const [bad, setBad] = useState<Problems>({});
+  // The server refused the password: the field stays marked until it changes.
+  const [wrong, setWrong] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // What is running; its own button shows it, the others wait.
   const [busy, setBusy] = useState<'' | 'google' | 'form' | 'resend'>('');
@@ -67,7 +70,12 @@ export default function Login() {
     return () => window.removeEventListener(OAUTH_FAILED_EVENT, onFailed);
   }, [t, resetting]);
 
-  const clear = () => { setError(null); setNotice(null); setBad({}); };
+  // NCC#525 (web): an expired or used reset link, or one opened in a browser
+  // that did not ask for it, used to land here without a word.
+  const [deadLink, setDeadLink] = useState(hasLinkProblem);
+  useEffect(linkProblemShown, []);
+
+  const clear = () => { setDeadLink(false); setError(null); setNotice(null); setBad({}); setWrong(false); };
   const go = (next: Screen) => { clear(); setOtpCode(''); setScreen(next); };
   const toSignup = () => navigate('/auth/signup', { replace: true, state: { email } });
   // Every press lands and says what is missing; the button is never disabled
@@ -87,6 +95,8 @@ export default function Login() {
     if (!password) problems.password = t('si.errPassword');
     if (refuse(problems)) return;
     setBusy('form');
+    // Signing in with a password: an open reset on this device is over.
+    endRecovery();
     // withCaptcha only involves hCaptcha if the server asks for it — see
     // lib/captcha.ts for why this is not a widget on the screen.
     const { error } = await withCaptcha((captchaToken) =>
@@ -99,7 +109,12 @@ export default function Login() {
       .catch(() => ({ error: {} as { message?: string } }));
     setBusy('');
     if (error) {
-      setError(translateAuthError(error, t) ?? t('auth.errNetwork'));
+      const message = translateAuthError(error, t) ?? t('auth.errNetwork');
+      setError(message);
+      if (message === t('auth.errInvalidCredentials')) {
+        setWrong(true);
+        focusProblem(form.current);
+      }
     }
     // On success, the session store listener will pick up the new session and
     // App.tsx will re-render away from this screen.
@@ -191,7 +206,13 @@ export default function Login() {
         // was gone. The system browser owns this leg; the loopback listener in
         // electron/main.cjs brings the code back and the handler in App.tsx
         // redeems it, where the PKCE verifier lives.
-        const opened = await desktop.beginOAuth(data.url);
+        const opened = await desktop.beginOAuth(data.url, {
+          lang: i18n.language,
+          okTitle: t('si.deskOk'),
+          okBody: t('si.deskOkBody'),
+          failTitle: t('si.deskFail'),
+          failBody: t('si.deskFailBody'),
+        });
         if (!opened) {
           setError(t('auth.errGoogleStart'));
           setBusy('');
@@ -226,7 +247,8 @@ export default function Login() {
   };
 
   const waiting = !!busy;
-  const messages = <>{error && <Msg kind="error">{error}</Msg>}{notice && !error && <Msg kind="info">{notice}</Msg>}</>;
+  const problem = error ?? (deadLink ? t('si.errLink') : null);
+  const messages = <>{problem && <Msg kind="error">{problem}</Msg>}{notice && !problem && <Msg kind="info">{notice}</Msg>}</>;
   const field = (name: keyof Problems, set: (v: string) => void) => ({
     disabled: busy === 'form',
     error: bad[name] ?? '',
@@ -242,7 +264,8 @@ export default function Login() {
           <div className="si-fields">
             {emailField}
             <div className="si-group si-group--tight">
-              <Field label={t('auth.passwordLabel')} type="password" name="password" autoComplete="current-password" value={password} {...field('password', setPassword)} />
+              <Field label={t('auth.passwordLabel')} type="password" name="password" autoComplete="current-password" value={password}
+                {...field('password', (v) => { setPassword(v); setWrong(false); })} aria-invalid={wrong || undefined} />
               <LinkBtn onClick={() => go('reset')} disabled={waiting}>{t('si.forgot')}</LinkBtn>
             </div>
           </div>

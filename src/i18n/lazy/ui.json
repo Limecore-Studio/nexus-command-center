@@ -283,18 +283,18 @@
       },
       "narrative": {
         "title": "Esta semana em resumo",
-        "refreshing": "A atualizar…",
+        "refreshing": "Atualizando…",
         "failed": "Não foi possível gerar o resumo. Toque para tentar novamente.",
         "badge": "IA"
       },
       "share": {
-        "intro": "As pessoas que convidar veem isto ao iniciar sessão. Limite: 50 convites por dia.",
+        "intro": "As pessoas que você convidar veem isto ao entrar. Limite: 50 convites por dia.",
         "enterEmail": "Introduza um endereço de e-mail.",
         "invited": "Convite enviado.",
-        "user": "Utilizador",
+        "user": "Usuário",
         "revoke": "Revogar acesso",
         "emailPh": "nome@exemplo.com",
-        "working": "A processar…",
+        "working": "Processando…",
         "invite": "Convidar"
       }
     }
@@ -338,7 +338,7 @@
         "badge": "AI"
       },
       "share": {
-        "intro": "Orang yang Anda undang melihat ini saat masuk. Batas undangan: 50 per hari.",
+        "intro": "Orang yang kamu undang melihat ini saat masuk. Batas undangan: 50 per hari.",
         "enterEmail": "Masukkan alamat email.",
         "invited": "Undangan terkirim.",
         "user": "Pengguna",

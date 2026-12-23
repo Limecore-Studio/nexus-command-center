@@ -29,8 +29,13 @@ export interface TodayItem {
   title: string;
   /** Local "HH:MM" when the thing has a time; absent = sometime today. */
   at?: string;
-  /** Short second line: a duration, a subject, a count. */
+  /** For the second line: a duration, a count. */
   detail?: string;
+  /** Tasks of high priority. */
+  high?: boolean;
+  /** Lessons: the end time ("HH:MM") and the room. */
+  until?: string;
+  room?: string;
   /** Done (a habit logged, ...). Done items stay in the list, struck through. */
   done?: boolean;
   /** Where tapping goes. */
@@ -74,7 +79,7 @@ export function buildToday(input: TodayInput): TodayItem[] {
     if (t.completed || !t.dueDate) continue;
     if (dueLocalDate(t.dueDate) !== today) continue;
     const at = isDateOnly(t.dueDate) ? undefined : (() => { const d = dueInstant(t.dueDate!); return d ? hhmm(d) : undefined; })();
-    out.push({ id: `task:${t.id}`, source: 'task', title: t.title, at, to: '/tasks' });
+    out.push({ id: `task:${t.id}`, source: 'task', title: t.title, at, high: t.priority === 'high' || undefined, to: '/tasks' });
   }
 
   const done = new Map<string, number>();
@@ -102,7 +107,7 @@ export function buildToday(input: TodayInput): TodayItem[] {
     out.push({
       id: `study:${s.id}`,
       source: 'study',
-      title: subject ? `${labels.study} · ${subject}` : labels.study,
+      title: subject ?? labels.study,
       at: hhmm(d),
       detail: labels.minutes(s.durationMinutes),
       done: true,
@@ -117,7 +122,7 @@ export function buildToday(input: TodayInput): TodayItem[] {
       out.push({
         id: `planned:${p.id}`,
         source: 'planned',
-        title: p.title || (subject ? `${labels.planned} · ${subject}` : labels.planned),
+        title: p.title || subject || labels.planned,
         at: p.at,
         detail: labels.minutes(p.durationMinutes),
       });
@@ -130,7 +135,8 @@ export function buildToday(input: TodayInput): TodayItem[] {
         source: 'lesson',
         title: l.title || subject || labels.lesson,
         at: minutesToHHMM(l.startMin),
-        detail: [`${minutesToHHMM(l.startMin)}–${minutesToHHMM(l.endMin)}`, l.room].filter(Boolean).join(' · '),
+        until: minutesToHHMM(l.endMin),
+        room: l.room || undefined,
       });
     }
   }

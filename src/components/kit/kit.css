@@ -21,6 +21,20 @@
 .kit-ic-btn:hover { background: var(--press); }
 .kit-ic-btn:disabled { opacity: 0.38; cursor: default; background: none; }
 
+/* NCC#526 (NCC-7): the question, in the middle on every screen. */
+.kit-confirm-scrim {
+  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px;
+  background: rgb(var(--c-bg) / 0.9);
+}
+.kit-confirm {
+  width: 100%; max-width: 400px; max-height: 100%; overflow-y: auto; padding: 20px;
+  background: rgb(var(--c-surface)); border: 1px solid rgb(var(--c-field-border)); border-radius: 2px;
+}
+.kit-confirm h2 { margin: 0 0 8px; font-size: 1.125rem; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.kit-confirm p { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: rgb(var(--c-text-muted)); white-space: pre-line; }
+.kit-confirm-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+.kit-confirm-bar--one { grid-template-columns: 1fr; }
+
 /* Buttons inside the kit: sized to their label (brief: no full-width CTAs
    on the wider tiers). */
 .kit-btn {
@@ -87,6 +101,7 @@
   padding: 1.5rem 1rem; max-width: 30rem; margin-inline: auto; text-align: center;
   border: 1px dashed rgb(var(--c-field-border)); border-radius: 2px; color: rgb(var(--c-text-muted));
 }
+.kit-empty-title { margin: 0; font-size: 1rem; font-weight: 600; color: rgb(var(--c-text)); }
 .kit-empty-text { margin: 0; max-width: 18rem; font-size: 0.9375rem; line-height: 1.5; color: rgb(var(--c-text)); }
 .kit-skel { display: flex; flex-direction: column; gap: 0.5rem; }
 .kit-skel span { display: block; height: 3.25rem; border-radius: 2px; background: rgb(var(--c-surface2)); }
@@ -99,7 +114,7 @@
   color: rgb(var(--c-text)); font: inherit; text-align: start; cursor: pointer;
 }
 .kit-row-main:hover { background: var(--press); }
-.kit-row-more { width: 2.5rem; }
+.kit-row-more { width: 2.75rem; }
 @media (hover: hover) and (min-width: 769px) {
   .kit-row .kit-row-more { opacity: 0; }
   .kit-row:hover .kit-row-more, .kit-row:focus-within .kit-row-more, .kit-row-more[aria-expanded='true'] { opacity: 1; }

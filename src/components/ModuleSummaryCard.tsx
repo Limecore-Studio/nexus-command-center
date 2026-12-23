@@ -15,6 +15,8 @@ interface ModuleSummaryCardProps {
   /** NCC#462: half width on a phone; the status word drops out. */
   compact?: boolean;
   children: ReactNode;
+  /** A row under the card's own button ("Show 3 more"). */
+  more?: ReactNode;
 }
 
 /**
@@ -23,16 +25,19 @@ interface ModuleSummaryCardProps {
  * stroke icon that takes its colour from the row rather than from the
  * platform's emoji font.
  */
-export default function ModuleSummaryCard({ title, icon, tag, tone = 'muted', to, compact = false, children }: ModuleSummaryCardProps) {
+export default function ModuleSummaryCard({ title, icon, tag, tone = 'muted', to, compact = false, children, more }: ModuleSummaryCardProps) {
   const navigate = useNavigate();
   return (
+    <div className="panel flex flex-col w-full">
     <button
+      type="button"
       onClick={() => navigate(to)}
-      className="panel p-4 text-start press-spring flex flex-col min-h-[124px] w-full"
+      className="p-4 text-start press-spring flex flex-col flex-1 min-h-[124px] w-full"
     >
-      <div className="flex items-center justify-between mb-2">
-        <span className="font-heading font-semibold text-sm flex items-center gap-2">
-          <Glyph name={icon} size={15} className="text-text-muted" /> {title}
+      {/* A half-width card wraps its title rather than squeezing it (NCC#526). */}
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-2">
+        <span className="min-w-0 font-heading font-semibold text-sm flex items-center gap-2">
+          <Glyph name={icon} size={15} className="shrink-0 text-text-muted" /> {title}
         </span>
         {tag && !compact && (
           // v1.24 (E7): status as text (dot + word), not an outline chip
@@ -45,5 +50,7 @@ export default function ModuleSummaryCard({ title, icon, tag, tone = 'muted', to
       </div>
       <div className="space-y-1.5 flex-1 flex flex-col justify-center">{children}</div>
     </button>
+    {more && <div className="card-more">{more}</div>}
+    </div>
   );
 }

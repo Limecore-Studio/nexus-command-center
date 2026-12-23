@@ -134,6 +134,8 @@ export function SectionHeader({ label, addLabel, onAdd, collapsed, onToggle, id 
 
 interface EmptyStateProps {
   icon?: ReactNode;
+  /** A heading over the sentence. */
+  title?: string;
   text: string;
   actionLabel?: string;
   onAction?: () => void;
@@ -141,7 +143,7 @@ interface EmptyStateProps {
 }
 
 /** B6 — one sentence and one action; three skeleton rows while loading, never "No …". */
-export function EmptyState({ icon, text, actionLabel, onAction, loading }: EmptyStateProps) {
+export function EmptyState({ icon, title, text, actionLabel, onAction, loading }: EmptyStateProps) {
   const { t } = useTranslation();
   if (loading) {
     return (
@@ -155,6 +157,7 @@ export function EmptyState({ icon, text, actionLabel, onAction, loading }: Empty
   return (
     <div className="kit-empty">
       {icon}
+      {title && <h2 className="kit-empty-title">{title}</h2>}
       <p className="kit-empty-text">{text}</p>
       {onAction && (
         <button type="button" className="kit-btn" onClick={onAction}>

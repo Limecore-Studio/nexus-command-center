@@ -8,7 +8,10 @@
 
 import { useMemo, useState } from 'react';
 import { PickerField } from './kit/Pickers';
-import RowActions from './RowActions';
+import { RowActions } from './kit/Menu';
+import { useConfirm } from './ConfirmDialog';
+import { deleteWithUndo, useUndoStore } from '../store/useUndoStore';
+import '../i18n/lazy/del'; // del.*
 import '../i18n/lazy/forms'; // frm.account
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -46,9 +49,11 @@ export default function PortfolioCashCard() {
   const transactions = useFinanceStore((s) => s.transactions);
   const deleteEntry = useFinanceStore((s) => s.deletePortfolioMove);
   const [showEntries, setShowEntries] = useState(false);
+  const confirm = useConfirm();
+  const undoHidden = useUndoStore((s) => s.hidden);
   const removable = useMemo(
-    () => removableCashEntries(cashEntries, lots, sales, holdings),
-    [cashEntries, lots, sales, holdings],
+    () => removableCashEntries(cashEntries, lots, sales, holdings).filter((e) => !undoHidden.has(e.id)),
+    [cashEntries, lots, sales, holdings, undoHidden],
   );
 
   const cash = useMemo(
@@ -100,10 +105,16 @@ export default function PortfolioCashCard() {
     adjust: t('fin.pfCash.title'),
     dividend: t('fin.pfCash.title'),
   };
-  // What else the delete touches, said before it happens.
-  const confirmFor = (e: PortfolioCashEntry) => {
-    if (e.accountId) return t('fin.pfCash.deleteOnly');
-    return transactions.some((x) => x.id === e.relatedId) ? t('fin.pfCash.deleteLinked') : undefined;
+  // NCC#526: an entry that takes its transfer with it asks, and so does an old
+  // account move, whose delete leaves the account balance as it is.
+  const removeEntry = async (e: PortfolioCashEntry, name: string) => {
+    const body = e.accountId
+      ? t('del.balanceBody')
+      : transactions.some((x) => x.id === e.relatedId)
+        ? t('del.linkedBody')
+        : null;
+    if (!body) deleteWithUndo(e.id, name, () => deleteEntry(e.id));
+    else if (await confirm({ title: t('del.entryTitle'), message: body, confirmLabel: t('common.delete') })) await deleteEntry(e.id);
   };
 
   return (
@@ -120,6 +131,7 @@ export default function PortfolioCashCard() {
         {mode === null && (
           <div className="flex gap-2">
             <button
+              data-add
               onClick={() => open('deposit')}
               className="text-xs px-2.5 py-1 rounded-sm border border-primary text-primary active:bg-primary/10"
             >
@@ -212,7 +224,10 @@ export default function PortfolioCashCard() {
                   </span>
                   <span className="flex items-center gap-2 flex-shrink-0">
                     {fmt(e.amount, e.currency)}
-                    <RowActions onDelete={() => void deleteEntry(e.id)} confirmMsg={confirmFor(e)} />
+                    <RowActions
+                      label={`${new Date(e.createdAt).toLocaleDateString(formatLocale())} · ${entryLabel[e.type]}`}
+                      onDelete={() => void removeEntry(e, `${entryLabel[e.type]} ${fmt(e.amount, e.currency)}`)}
+                    />
                   </span>
                 </li>
               ))}

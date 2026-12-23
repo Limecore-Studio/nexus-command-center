@@ -205,7 +205,7 @@ export function SignInPage({ screen, welcome = false, returning = false, onBack,
     const el = main.current;
     if (first || !el) return;
     el.scrollTop = 0;
-    const typing = screen.includes('code') || window.matchMedia('(min-width: 1024px)').matches;
+    const typing = screen.includes('code') || screen === 'newpassword' || window.matchMedia('(min-width: 1024px)').matches;
     const target = (typing && el.querySelector<HTMLElement>('.si-act input'))
       || [...el.querySelectorAll<HTMLElement>('.si-h1')].find((h) => h.offsetParent !== null);
     target?.focus();

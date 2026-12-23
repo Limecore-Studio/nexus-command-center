@@ -1,11 +1,9 @@
 -- v2 — NCC#450 (folds #129, #130, #131): roadmaps, tasks linked to goals,
 -- custom task tags, and a checklist goal type.
 --
--- DRAFT. NOT APPLIED. Needs the owner's approval (CLAUDE.md §2: schema DDL
--- requires explicit approval) and must be live before the NCC release that
--- carries NCC#450. NCC pushes the new columns only on rows that use them, so a
--- device on the new build keeps syncing everything else until then, and the
--- first roadmap, link or tag fails to push (and is retried) until it is applied.
+-- Applied 2026-12-19, with the owner's approval (CLAUDE.md §2). NCC pushes the
+-- new columns only on rows that use them, so older servers and devices keep
+-- syncing everything else.
 --
 -- What it does
 --   1. `roadmaps`           one new table: id, user, title, notes, stamps, tombstone.

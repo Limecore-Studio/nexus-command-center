@@ -49,6 +49,9 @@ button.set-row:active, a.set-row:active, label.set-row:active { background: var(
   flex: 0 1 auto; max-width: 60%; font-size: 0.875rem; line-height: 1.4; color: rgb(var(--c-text-muted));
   text-align: end; overflow-wrap: anywhere;
 }
+/* Beside a value, the title keeps its words whole and the value wraps first. */
+.set-text:has(+ .set-value) { min-width: min-content; }
+.set-text:has(+ .set-value) .set-title { overflow-wrap: break-word; }
 .set-mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; unicode-bidi: isolate; direction: ltr; }
 .set-email { word-break: break-all; }
 .set-chev { flex: none; color: rgb(var(--c-text-muted)); }

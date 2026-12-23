@@ -38,7 +38,7 @@ import {
   guessMappingFromData,
   looksLikeHeader,
   parseDelimited,
-  stripBom,
+  decodeCsv,
   summarise,
   toCsv,
   type ColumnMapping,
@@ -137,7 +137,7 @@ export default function ImportTransactions() {
     }
     let text: string;
     try {
-      text = stripBom(await file.text());
+      text = decodeCsv(await file.arrayBuffer());
     } catch {
       setError(t('fin.imp.unreadable'));
       return;

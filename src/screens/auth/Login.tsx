@@ -47,6 +47,8 @@ export default function Login() {
   const [otpCode, setOtpCode] = useState('');
   const [resendIn, startResend] = useResendCountdown();
   const [bad, setBad] = useState<Problems>({});
+  // The server refused the password: the field stays marked until it changes.
+  const [wrong, setWrong] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // What is running; its own button shows it, the others wait.
   const [busy, setBusy] = useState<'' | 'google' | 'form' | 'resend'>('');
@@ -73,7 +75,7 @@ export default function Login() {
   const [deadLink, setDeadLink] = useState(hasLinkProblem);
   useEffect(linkProblemShown, []);
 
-  const clear = () => { setDeadLink(false); setError(null); setNotice(null); setBad({}); };
+  const clear = () => { setDeadLink(false); setError(null); setNotice(null); setBad({}); setWrong(false); };
   const go = (next: Screen) => { clear(); setOtpCode(''); setScreen(next); };
   const toSignup = () => navigate('/auth/signup', { replace: true, state: { email } });
   // Every press lands and says what is missing; the button is never disabled
@@ -107,7 +109,12 @@ export default function Login() {
       .catch(() => ({ error: {} as { message?: string } }));
     setBusy('');
     if (error) {
-      setError(translateAuthError(error, t) ?? t('auth.errNetwork'));
+      const message = translateAuthError(error, t) ?? t('auth.errNetwork');
+      setError(message);
+      if (message === t('auth.errInvalidCredentials')) {
+        setWrong(true);
+        focusProblem(form.current);
+      }
     }
     // On success, the session store listener will pick up the new session and
     // App.tsx will re-render away from this screen.
@@ -257,7 +264,8 @@ export default function Login() {
           <div className="si-fields">
             {emailField}
             <div className="si-group si-group--tight">
-              <Field label={t('auth.passwordLabel')} type="password" name="password" autoComplete="current-password" value={password} {...field('password', setPassword)} />
+              <Field label={t('auth.passwordLabel')} type="password" name="password" autoComplete="current-password" value={password}
+                {...field('password', (v) => { setPassword(v); setWrong(false); })} aria-invalid={wrong || undefined} />
               <LinkBtn onClick={() => go('reset')} disabled={waiting}>{t('si.forgot')}</LinkBtn>
             </div>
           </div>

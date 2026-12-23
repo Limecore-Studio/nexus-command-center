@@ -1,0 +1,12 @@
+/* NCC#526 (NCC-6): arranging Home. */
+.arr-edit {
+  width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding-inline: 12px 4px; border: 1px dashed rgb(var(--c-field-border)); border-bottom: 0; cursor: pointer;
+  background: rgb(var(--c-surface)); color: rgb(var(--c-text)); font-size: 0.875rem; font-weight: 500; text-align: start;
+}
+.arr-edit-icon { width: 40px; height: 40px; flex: none; display: inline-grid; place-items: center; }
+.arr-row {
+  width: 100%; min-height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 4px; border: 0; background: none;
+  border-bottom: 1px solid rgb(var(--c-border)); color: rgb(var(--c-text)); font-size: 0.9375rem; text-align: start; cursor: pointer;
+}
+.arr-row[aria-disabled='true'] { opacity: 0.38; cursor: default; }

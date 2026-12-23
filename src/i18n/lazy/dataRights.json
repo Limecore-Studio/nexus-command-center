@@ -9,11 +9,11 @@
       "exporting": "Preparing…",
       "exportDone": "Saved {{name}}",
       "exportFailed": "Export failed: {{msg}}",
-      "deleteAccount": "Delete account",
+      "deleteAccount": "Delete my account",
       "deletingAccount": "Deleting…",
       "deleteAccountFailed": "Deletion failed: {{msg}}",
-      "deleteScheduledDone": "Deletion scheduled for {{date}}. We emailed you. Sign in within 7 days to cancel. This device has been cleared and signed out.",
-      "deleteScheduledDoneNoDate": "Deletion scheduled for 7 days from now. We emailed you. Sign in within 7 days to cancel. This device has been cleared and signed out."
+      "deleteScheduledDone": "Deletion scheduled for {{date}}. We emailed you. To cancel, sign in within 7 days and tap “Cancel deletion”. This device has been cleared and signed out.",
+      "deleteScheduledDoneNoDate": "Deletion scheduled for 7 days from now. We emailed you. To cancel, sign in within 7 days and tap “Cancel deletion”. This device has been cleared and signed out."
     },
     "crash": {
       "exportFailed": "Could not save the export. Try again"
@@ -32,8 +32,8 @@
       "deleteAccount": "Poista tilini",
       "deletingAccount": "Poistetaan…",
       "deleteAccountFailed": "Poisto epäonnistui: {{msg}}",
-      "deleteScheduledDone": "Poisto ajoitettu päivälle {{date}}. Lähetimme sinulle sähköpostia. Kirjaudu sisään 7 päivän kuluessa, jos haluat perua poiston. Tämä laite on tyhjennetty ja kirjauduttu ulos.",
-      "deleteScheduledDoneNoDate": "Poisto ajoitettu 7 päivän päähän. Lähetimme sinulle sähköpostia. Kirjaudu sisään 7 päivän kuluessa, jos haluat perua poiston. Tämä laite on tyhjennetty ja kirjauduttu ulos."
+      "deleteScheduledDone": "Poisto ajoitettu päivälle {{date}}. Lähetimme sinulle sähköpostia. Jos haluat perua poiston, kirjaudu sisään 7 päivän kuluessa ja napauta ”Peru poisto”. Tämä laite on tyhjennetty ja kirjauduttu ulos.",
+      "deleteScheduledDoneNoDate": "Poisto ajoitettu 7 päivän päähän. Lähetimme sinulle sähköpostia. Jos haluat perua poiston, kirjaudu sisään 7 päivän kuluessa ja napauta ”Peru poisto”. Tämä laite on tyhjennetty ja kirjauduttu ulos."
     },
     "crash": {
       "exportFailed": "Vientiä ei voitu tallentaa. Yritä uudelleen"
@@ -52,8 +52,8 @@
       "deleteAccount": "Supprimer mon compte",
       "deletingAccount": "Suppression…",
       "deleteAccountFailed": "Échec de la suppression : {{msg}}",
-      "deleteScheduledDone": "Suppression prévue le {{date}}. Nous vous avons envoyé un e-mail. Connectez-vous dans les 7 jours pour annuler. Cet appareil a été vidé et déconnecté.",
-      "deleteScheduledDoneNoDate": "Suppression prévue dans 7 jours. Nous vous avons envoyé un e-mail. Connectez-vous dans les 7 jours pour annuler. Cet appareil a été vidé et déconnecté."
+      "deleteScheduledDone": "Suppression prévue le {{date}}. Nous vous avons envoyé un e-mail. Pour annuler, connectez-vous dans les 7 jours et touchez « Annuler la suppression ». Cet appareil a été vidé et déconnecté.",
+      "deleteScheduledDoneNoDate": "Suppression prévue dans 7 jours. Nous vous avons envoyé un e-mail. Pour annuler, connectez-vous dans les 7 jours et touchez « Annuler la suppression ». Cet appareil a été vidé et déconnecté."
     },
     "crash": {
       "exportFailed": "Impossible d'enregistrer l'export. Réessayez"
@@ -69,11 +69,11 @@
       "exporting": "Wird vorbereitet…",
       "exportDone": "{{name}} gespeichert",
       "exportFailed": "Export fehlgeschlagen: {{msg}}",
-      "deleteAccount": "Konto löschen",
+      "deleteAccount": "Mein Konto löschen",
       "deletingAccount": "Wird gelöscht…",
       "deleteAccountFailed": "Löschen fehlgeschlagen: {{msg}}",
-      "deleteScheduledDone": "Löschung für den {{date}} geplant. Wir haben dir eine E-Mail geschickt. Melde dich innerhalb von 7 Tagen an, um sie abzubrechen. Dieses Gerät wurde geleert und abgemeldet.",
-      "deleteScheduledDoneNoDate": "Löschung in 7 Tagen geplant. Wir haben dir eine E-Mail geschickt. Melde dich innerhalb von 7 Tagen an, um sie abzubrechen. Dieses Gerät wurde geleert und abgemeldet."
+      "deleteScheduledDone": "Löschung für den {{date}} geplant. Wir haben dir eine E-Mail geschickt. Zum Abbrechen melde dich innerhalb von 7 Tagen an und tippe auf „Löschung abbrechen“. Dieses Gerät wurde geleert und abgemeldet.",
+      "deleteScheduledDoneNoDate": "Löschung in 7 Tagen geplant. Wir haben dir eine E-Mail geschickt. Zum Abbrechen melde dich innerhalb von 7 Tagen an und tippe auf „Löschung abbrechen“. Dieses Gerät wurde geleert und abgemeldet."
     },
     "crash": {
       "exportFailed": "Der Export konnte nicht gespeichert werden. Versuch es noch einmal"
@@ -92,8 +92,8 @@
       "deleteAccount": "Eliminar mi cuenta",
       "deletingAccount": "Eliminando…",
       "deleteAccountFailed": "Error al eliminar: {{msg}}",
-      "deleteScheduledDone": "Borrado programado para el {{date}}. Te hemos enviado un correo. Inicia sesión en los próximos 7 días para cancelarlo. Este dispositivo se ha vaciado y se ha cerrado la sesión.",
-      "deleteScheduledDoneNoDate": "Borrado programado para dentro de 7 días. Te hemos enviado un correo. Inicia sesión en los próximos 7 días para cancelarlo. Este dispositivo se ha vaciado y se ha cerrado la sesión."
+      "deleteScheduledDone": "Borrado programado para el {{date}}. Te hemos enviado un correo. Para cancelarlo, inicia sesión en los próximos 7 días y toca «Cancelar el borrado». Este dispositivo se ha vaciado y se ha cerrado la sesión.",
+      "deleteScheduledDoneNoDate": "Borrado programado para dentro de 7 días. Te hemos enviado un correo. Para cancelarlo, inicia sesión en los próximos 7 días y toca «Cancelar el borrado». Este dispositivo se ha vaciado y se ha cerrado la sesión."
     },
     "crash": {
       "exportFailed": "No se pudo guardar la exportación. Inténtalo de nuevo"
@@ -112,8 +112,8 @@
       "deleteAccount": "删除我的账户",
       "deletingAccount": "正在删除…",
       "deleteAccountFailed": "删除失败：{{msg}}",
-      "deleteScheduledDone": "已安排在 {{date}} 删除。我们已给你发送邮件。如需取消，请在 7 天内登录。此设备已清空并退出登录。",
-      "deleteScheduledDoneNoDate": "已安排在 7 天后删除。我们已给你发送邮件。如需取消，请在 7 天内登录。此设备已清空并退出登录。"
+      "deleteScheduledDone": "已安排在 {{date}} 删除。我们已给你发送邮件。如需取消，请在 7 天内登录并点按“取消删除”。此设备已清空并退出登录。",
+      "deleteScheduledDoneNoDate": "已安排在 7 天后删除。我们已给你发送邮件。如需取消，请在 7 天内登录并点按“取消删除”。此设备已清空并退出登录。"
     },
     "crash": {
       "exportFailed": "无法保存导出文件。请重试"
@@ -132,8 +132,8 @@
       "deleteAccount": "मेरा खाता हटाएँ",
       "deletingAccount": "हटाया जा रहा है…",
       "deleteAccountFailed": "हटाना विफल: {{msg}}",
-      "deleteScheduledDone": "खाता {{date}} को हटाया जाएगा। हमने आपको ईमेल भेजा है। रद्द करने के लिए 7 दिनों के भीतर साइन इन करें। यह डिवाइस साफ़ कर दिया गया है और साइन आउट हो गया है।",
-      "deleteScheduledDoneNoDate": "खाता 7 दिन बाद हटाया जाएगा। हमने आपको ईमेल भेजा है। रद्द करने के लिए 7 दिनों के भीतर साइन इन करें। यह डिवाइस साफ़ कर दिया गया है और साइन आउट हो गया है।"
+      "deleteScheduledDone": "खाता {{date}} को हटाया जाएगा। हमने आपको ईमेल भेजा है। रद्द करने के लिए 7 दिनों के भीतर साइन इन करें और “हटाना रद्द करें” पर टैप करें। यह डिवाइस साफ़ कर दिया गया है और साइन आउट हो गया है।",
+      "deleteScheduledDoneNoDate": "खाता 7 दिन बाद हटाया जाएगा। हमने आपको ईमेल भेजा है। रद्द करने के लिए 7 दिनों के भीतर साइन इन करें और “हटाना रद्द करें” पर टैप करें। यह डिवाइस साफ़ कर दिया गया है और साइन आउट हो गया है।"
     },
     "crash": {
       "exportFailed": "एक्सपोर्ट सहेजा नहीं जा सका। फिर से कोशिश करें"
@@ -152,8 +152,8 @@
       "deleteAccount": "Excluir minha conta",
       "deletingAccount": "Excluindo…",
       "deleteAccountFailed": "Falha na exclusão: {{msg}}",
-      "deleteScheduledDone": "Exclusão agendada para {{date}}. Enviamos um e-mail para você. Entre em até 7 dias para cancelar. Este dispositivo foi limpo e desconectado.",
-      "deleteScheduledDoneNoDate": "Exclusão agendada para daqui a 7 dias. Enviamos um e-mail para você. Entre em até 7 dias para cancelar. Este dispositivo foi limpo e desconectado."
+      "deleteScheduledDone": "Exclusão agendada para {{date}}. Enviamos um e-mail para você. Para cancelar, entre em até 7 dias e toque em “Cancelar exclusão”. Este dispositivo foi limpo e desconectado.",
+      "deleteScheduledDoneNoDate": "Exclusão agendada para daqui a 7 dias. Enviamos um e-mail para você. Para cancelar, entre em até 7 dias e toque em “Cancelar exclusão”. Este dispositivo foi limpo e desconectado."
     },
     "crash": {
       "exportFailed": "Não foi possível salvar a exportação. Tente novamente"
@@ -172,8 +172,8 @@
       "deleteAccount": "Hapus akun saya",
       "deletingAccount": "Menghapus…",
       "deleteAccountFailed": "Penghapusan gagal: {{msg}}",
-      "deleteScheduledDone": "Penghapusan dijadwalkan pada {{date}}. Kami sudah mengirimi kamu email. Masuk dalam 7 hari untuk membatalkannya. Perangkat ini sudah dikosongkan dan keluar dari akun.",
-      "deleteScheduledDoneNoDate": "Penghapusan dijadwalkan 7 hari lagi. Kami sudah mengirimi kamu email. Masuk dalam 7 hari untuk membatalkannya. Perangkat ini sudah dikosongkan dan keluar dari akun."
+      "deleteScheduledDone": "Penghapusan dijadwalkan pada {{date}}. Kami sudah mengirimi kamu email. Untuk membatalkannya, masuk dalam 7 hari lalu ketuk “Batalkan penghapusan”. Perangkat ini sudah dikosongkan dan keluar dari akun.",
+      "deleteScheduledDoneNoDate": "Penghapusan dijadwalkan 7 hari lagi. Kami sudah mengirimi kamu email. Untuk membatalkannya, masuk dalam 7 hari lalu ketuk “Batalkan penghapusan”. Perangkat ini sudah dikosongkan dan keluar dari akun."
     },
     "crash": {
       "exportFailed": "Ekspor tidak dapat disimpan. Coba lagi"
@@ -192,8 +192,8 @@
       "deleteAccount": "حذف حسابي",
       "deletingAccount": "جارٍ الحذف…",
       "deleteAccountFailed": "فشل الحذف: {{msg}}",
-      "deleteScheduledDone": "تمت جدولة الحذف في {{date}}. أرسلنا إليك رسالة بالبريد الإلكتروني. سجّل الدخول خلال 7 أيام للإلغاء. تم مسح هذا الجهاز وتسجيل الخروج.",
-      "deleteScheduledDoneNoDate": "تمت جدولة الحذف بعد 7 أيام. أرسلنا إليك رسالة بالبريد الإلكتروني. سجّل الدخول خلال 7 أيام للإلغاء. تم مسح هذا الجهاز وتسجيل الخروج."
+      "deleteScheduledDone": "تمت جدولة الحذف في {{date}}. أرسلنا إليك رسالة بالبريد الإلكتروني. للإلغاء، سجّل الدخول خلال 7 أيام واضغط على «إلغاء الحذف». تم مسح هذا الجهاز وتسجيل الخروج.",
+      "deleteScheduledDoneNoDate": "تمت جدولة الحذف بعد 7 أيام. أرسلنا إليك رسالة بالبريد الإلكتروني. للإلغاء، سجّل الدخول خلال 7 أيام واضغط على «إلغاء الحذف». تم مسح هذا الجهاز وتسجيل الخروج."
     },
     "crash": {
       "exportFailed": "تعذّر حفظ ملف التصدير. حاول مرة أخرى"

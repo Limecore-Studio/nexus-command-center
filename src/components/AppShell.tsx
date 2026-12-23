@@ -435,7 +435,7 @@ export default function AppShell() {
         {/* v1.21.1 (limecore#87) — the opt-in question, once per owner; keyed
             so signing in asks the account's own question. It decides itself. */}
         <Suspense fallback={null}><ConsentPromptCard key={signedIn ? 'account' : 'guest'} /></Suspense>
-        {barShown && <Suspense fallback={null}><UndoBar /></Suspense>}
+        {barShown && <Suspense fallback={null}><UndoBar besideFab={showFAB} /></Suspense>}
         {/* pb-32 (128px) gives clear space below the last card so it isn't clipped
           * by the fixed BottomTabBar (which is ~80px + its own safe-bottom inset). */}
         {/* v1.2 follow-up — pb-32 → pb-44. The floating panel tab bar sits

@@ -1,8 +1,13 @@
 // v2 (NCC#449) — what editing the home screen adds: the Arrange button, the
 // controls on each card, and the panel to add cards back. Loaded only with the
 // home screen's arrange feature (strings: i18n/lazy/home).
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, ArrowRight, Columns2, Plus, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Plus, SlidersHorizontal, X } from 'lucide-react';
+import { Sheet } from './kit/Overlay';
+import { ChipGroup } from './kit/Fields';
+import { useFocusNextRow } from './kit/rowFocus';
+import './homeArrange.css';
 import { type Height, type LayoutItem, type Span, type WidgetId } from '../lib/homeLayout';
 import { HEIGHTS_FOR, hiddenWidgets } from '../lib/homeLayoutEdit';
 import type { ShellTier } from '../lib/useShell';
@@ -18,17 +23,16 @@ export function ArrangeToggle({ editing, onToggle }: { editing: boolean; onToggl
   );
 }
 
-const btn = 'inline-flex items-center justify-center w-8 h-8 rounded-sm text-text-muted hover:text-text disabled:opacity-30';
-
+/** NCC#526 (NCC-6): the bar over a card. It opens the card's own sheet. */
 export function WidgetControls({
   id,
   span,
   height,
   tier,
-  first,
-  last,
+  index,
+  total,
   onMove,
-  onResize,
+  onWidth,
   onHeight,
   onRemove,
 }: {
@@ -36,40 +40,85 @@ export function WidgetControls({
   span: Span;
   height: Height;
   tier: ShellTier;
-  first: boolean;
-  last: boolean;
+  index: number;
+  total: number;
   onMove: (delta: number) => void;
-  onResize: () => void;
-  onHeight: () => void;
+  onWidth: (span: Span) => void;
+  onHeight: (height: Height) => void;
   onRemove: () => void;
 }) {
   const { t } = useTranslation();
-  const name = t(`home.widget.${id}`);
+  const card = t(`home.widget.${id}`);
+  const [open, setOpen] = useState(false);
+  const bar = useRef<HTMLButtonElement>(null);
+  const removing = useRef(false);
+  // Taken off: focus goes to the next card's bar, else to "Add a card".
+  useFocusNextRow(bar, removing, '.arr-edit');
+  const widths: { value: Span; key: string }[] =
+    columnsFor(tier) === 2
+      ? [{ value: 1, key: 'home.widthHalf' }, { value: 2, key: 'home.widthFull' }]
+      : [{ value: 1, key: 'home.widthNarrow' }, { value: 2, key: 'home.widthWide' }, { value: 3, key: 'home.widthFull' }];
+  const heights = HEIGHTS_FOR[id];
+  // aria-disabled, so the button keeps its focus at either end.
+  const move = (delta: number, at: boolean, label: string, Icon: typeof ArrowUp) => (
+    <button type="button" className="arr-row" aria-disabled={at} onClick={() => !at && onMove(delta)}>
+      <Icon size={20} aria-hidden="true" />
+      {label}
+    </button>
+  );
+
   return (
-    // Never wider than the card: on a half-width card the buttons wrap.
-    <div className="absolute top-1 end-1 z-10 max-w-[calc(100%-0.5rem)] flex flex-wrap items-center justify-end gap-0.5 rounded-sm border border-border bg-surface/95 p-0.5">
-      <button type="button" className={btn} disabled={first} aria-label={t('home.moveEarlier', { name })} onClick={() => onMove(-1)}>
-        <ArrowLeft size={16} className="rtl-mirror" aria-hidden="true" />
+    <>
+      <button ref={bar} type="button" className="arr-edit" aria-haspopup="dialog" aria-label={t('home.edit', { card })} onClick={() => setOpen(true)}>
+        <span className="truncate">{card}</span>
+        <span className="arr-edit-icon">
+          <SlidersHorizontal size={20} aria-hidden="true" />
+        </span>
       </button>
-      <button type="button" className={btn} disabled={last} aria-label={t('home.moveLater', { name })} onClick={() => onMove(1)}>
-        <ArrowRight size={16} className="rtl-mirror" aria-hidden="true" />
-      </button>
-      {columnsFor(tier) > 1 && (
-        <button type="button" className={btn} aria-label={t('home.size', { name, size: t(`home.size${span === columnsFor(tier) ? 3 : span}`) })} onClick={onResize}>
-          <Columns2 size={16} aria-hidden="true" />
-        </button>
+      {open && (
+        <Sheet title={card} onClose={() => setOpen(false)}>
+          <div className="flex flex-col gap-4">
+            <div>
+              {move(-1, index === 0, t('home.moveUp'), ArrowUp)}
+              {move(1, index === total - 1, t('home.moveDown'), ArrowDown)}
+            </div>
+            <ChipGroup
+              label={t('home.width')}
+              value={String(span)}
+              onChange={(v) => onWidth(Number(v) as Span)}
+              options={widths.map((w) => ({ value: String(w.value), label: t(w.key) }))}
+            />
+            {heights.length > 0 && (
+              <ChipGroup
+                label={t('home.height')}
+                value={height}
+                onChange={onHeight}
+                options={heights.map((h) => ({ value: h, label: t(HEIGHT_KEYS[h]) }))}
+              />
+            )}
+            <button
+              type="button"
+              className="arr-row"
+              onClick={() => {
+                removing.current = true;
+                setOpen(false);
+                onRemove();
+              }}
+            >
+              <X size={20} aria-hidden="true" />
+              {t('home.takeOff')}
+            </button>
+            <p className="text-xs text-text-muted" role="status" aria-live="polite">
+              {t('home.position', { card, n: index + 1, total })}
+            </p>
+          </div>
+        </Sheet>
       )}
-      {HEIGHTS_FOR[id].length > 0 && (
-        <button type="button" className={`${btn} text-xs font-semibold`} aria-label={t('home.height', { name, size: t(`home.height${height.toUpperCase()}`) })} onClick={onHeight}>
-          <span aria-hidden="true">{height.toUpperCase()}</span>
-        </button>
-      )}
-      <button type="button" className={btn} aria-label={t('home.remove', { name })} onClick={onRemove}>
-        <X size={16} aria-hidden="true" />
-      </button>
-    </div>
+    </>
   );
 }
+
+const HEIGHT_KEYS: Record<Height, string> = { s: 'home.heightSmall', m: 'home.heightMedium', l: 'home.heightLarge' };
 
 export function ArrangePanel({ items, onAdd, onReset }: { items: LayoutItem[]; onAdd: (id: WidgetId) => void; onReset: () => void }) {
   const { t } = useTranslation();
@@ -82,10 +131,10 @@ export function ArrangePanel({ items, onAdd, onReset }: { items: LayoutItem[]; o
         {hidden.length === 0 ? (
           <div className="text-[0.6875rem] text-text-muted/70 italic">{t('home.nothingToAdd')}</div>
         ) : (
-          <div className="flex flex-wrap gap-2">
+          <div className="kit-chips">
             {hidden.map((id) => (
-              <button key={id} type="button" className="chip-micro inline-flex items-center gap-1" onClick={() => onAdd(id)} aria-label={t('home.addNamed', { name: t(`home.widget.${id}`) })}>
-                <Plus size={12} aria-hidden="true" />
+              <button key={id} type="button" data-add className="kit-chip" onClick={() => onAdd(id)} aria-label={t('home.addNamed', { name: t(`home.widget.${id}`) })}>
+                <Plus size={16} aria-hidden="true" />
                 {t(`home.widget.${id}`)}
               </button>
             ))}

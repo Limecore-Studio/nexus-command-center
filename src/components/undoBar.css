@@ -1,0 +1,20 @@
+.undo-bar {
+  position: fixed; z-index: 52; inset-inline: 16px; margin-inline: auto;
+  inline-size: max-content; max-inline-size: min(26rem, calc(100vw - 32px));
+  bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  display: flex; align-items: center; gap: 4px; min-height: 52px; padding-inline-start: 16px;
+  background: rgb(var(--c-surface2)); border: 1px solid rgb(var(--c-field-border)); border-radius: 2px;
+  font-size: 0.875rem;
+}
+/* A phone with the + button: the bar stops short of it. */
+.undo-bar--beside-fab { inset-inline: 16px 88px; max-inline-size: calc(100vw - 104px); }
+/* Only the name is cut short. */
+.undo-bar-text { display: flex; min-width: 0; }
+.undo-bar-text > span { white-space: pre; }
+.undo-bar-text > .undo-bar-name { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.undo-bar-note { min-width: 0; padding-block: 0.5rem; padding-inline-end: 16px; }
+.undo-bar button {
+  flex: none; min-width: 64px; min-height: 48px; padding: 0 14px; border: 0; background: none; cursor: pointer;
+  color: rgb(var(--c-primary)); font: 600 0.75rem 'IBM Plex Mono', monospace; letter-spacing: 0.12em; text-transform: uppercase;
+}
+[data-theme='rack'] .undo-bar button { color: rgb(var(--c-text)); text-decoration: underline; text-underline-offset: 4px; }

@@ -52,7 +52,7 @@ export default function YourDataSection() {
   const guestOnly = !user && (readLastUserId() ?? GUEST_ID) === GUEST_ID;
 
   const onClearAll = async () => {
-    if (!(await confirm({ message: t('settings.clearAllConfirm') }))) return;
+    if (!(await confirm({ message: t('settings.clearAllConfirm'), confirmLabel: t('common.wipe') }))) return;
     // PIN re-entry gate. Without this, briefly-unlocked devices left in
     // someone else's hands could be nuked by a single tap. We require the PIN
     // even though the user has already unlocked the app in this session.
@@ -93,8 +93,9 @@ export default function YourDataSection() {
 
   // ── GDPR Art. 17 — erasure ────────────────────────────────────────────────
   // One account spans all three apps, so this erases LimeLog and StudyDesk
-  // data too. v1.24 (NCC#423): the two plain confirmations became one dialog
-  // that says so, with "Export my data first" beside it (design pass 2).
+  // data too. NCC#526 (NCC-12): one page says what goes, with "Export my data
+  // first" beside the delete button, and then one question. A guest keeps the
+  // single dialog: this device only, at once.
   //
   // v1.23 (limecore#136): the server schedules every request for 7 days and
   // emails the account a notice. Cancelling is the banner shown on the next
@@ -132,6 +133,16 @@ export default function YourDataSection() {
     }
   };
 
+  const askThenDelete = async () => {
+    const sure = await confirm({ title: t('setx.deleteTitle'), message: t('setx.deleteBody'), confirmLabel: t('common.delete') });
+    if (sure) await onDeleteAccount();
+  };
+
+  const exportFirst = () => {
+    setAskDelete(false);
+    void onExport();
+  };
+
   return (
     <>
       <Group label={t('setx.grpExport')}>
@@ -158,21 +169,14 @@ export default function YourDataSection() {
           disabled={deleting}
         />
       </Group>
-      {askDelete && (
+      {askDelete && guestOnly && (
         <Sheet
           variant="dialog"
-          title={t(guestOnly ? 'settings.clearAllData' : 'setx.deleteTitle')}
+          title={t('settings.clearAllData')}
           onClose={() => setAskDelete(false)}
           actions={
             <div className="set-del-bar">
-              <button
-                type="button"
-                className="kit-btn kit-btn--text"
-                onClick={() => {
-                  setAskDelete(false);
-                  void onExport();
-                }}
-              >
+              <button type="button" className="kit-btn kit-btn--text" onClick={exportFirst}>
                 {t('setx.exportFirst')}
               </button>
               <button type="button" className="kit-btn" data-autofocus onClick={() => setAskDelete(false)}>
@@ -180,13 +184,26 @@ export default function YourDataSection() {
               </button>
               <button type="button" className="kit-btn kit-btn--danger" onClick={() => void onDeleteAccount()}>
                 <Trash2 size={16} aria-hidden="true" />
-                {t(guestOnly ? 'settings.clearAllData' : 'settings.deleteAccount')}
+                {t('settings.clearAllData')}
               </button>
             </div>
           }
         >
-          {!guestOnly && <span className="set-del-tag">{t('setx.deleteTag')}</span>}
-          <p className="set-del-body">{t(guestOnly ? 'settings.clearAllConfirm' : 'setx.deleteBody')}</p>
+          <p className="set-del-body">{t('settings.clearAllConfirm')}</p>
+        </Sheet>
+      )}
+      {askDelete && !guestOnly && (
+        <Sheet variant="dialog" title={t('settings.deleteAccount')} onClose={() => setAskDelete(false)}>
+          <div className="set-del-page">
+            <p className="set-del-body">{t('setx.deleteWhat')}</p>
+            <button type="button" className="kit-btn" onClick={exportFirst}>
+              {t('setx.exportFirst')}
+            </button>
+            <button type="button" className="kit-btn kit-btn--danger" onClick={() => void askThenDelete()}>
+              <Trash2 size={16} aria-hidden="true" />
+              {t('settings.deleteAccount')}
+            </button>
+          </div>
         </Sheet>
       )}
     </>

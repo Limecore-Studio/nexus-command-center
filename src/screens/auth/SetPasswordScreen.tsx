@@ -6,6 +6,7 @@ import { clearStoredSession, supabase } from '../../lib/supabase';
 import { translateAuthError } from '../../lib/authErrors';
 import { endRecovery } from '../../lib/passwordRecovery';
 import { meetsPasswordRule } from '../../lib/passwordPolicy';
+import { useSessionStore } from '../../store/useSessionStore';
 import { PasswordChecklist } from '../../components/PasswordChecklist';
 import { Field, Head, LinkBtn, Msg, SignInPage, Submit } from './SignInUI';
 import { focusProblem } from './signInForm';
@@ -16,7 +17,9 @@ export function SetPasswordScreen() {
   const [pwFlag, setPwFlag] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<'' | 'form' | 'out'>('');
+  const [refused, setRefused] = useState(false);
   const form = useRef<HTMLFormElement>(null);
+  const email = useSessionStore((s) => s.user?.email) ?? '';
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -27,6 +30,12 @@ export function SetPasswordScreen() {
     if (err) {
       setError(translateAuthError(err, t) ?? t('si.errSetPw'));
       setBusy('');
+      // A refusal of this password (not a dropped connection) marks the field.
+      const code = (err as { code?: string }).code;
+      if (code === 'weak_password' || code === 'same_password') {
+        setRefused(true);
+        focusProblem(form.current);
+      }
       return;
     }
     // Only now is this an ordinary session; App.tsx opens the app.
@@ -52,11 +61,16 @@ export function SetPasswordScreen() {
 
   return (
     <SignInPage screen="newpassword">
-      <Head title={t('si.newPwTitle')}>{t('si.newPwLine')}</Head>
+      <Head title={t('si.newPwTitle')}>
+        {t('si.newPwLine')}
+        {email && <bdi className="si-addr block">{email}</bdi>}
+      </Head>
       <form className="si-form" ref={form} onSubmit={onSubmit} noValidate>
         <div className="si-group">
+          {/* So a password manager saves the new password under this account. */}
+          <input type="text" name="username" autoComplete="username" value={email} readOnly tabIndex={-1} aria-hidden="true" className="sr-only" />
           <Field label={t('si.newPw')} type="password" name="password" autoComplete="new-password" autoFocus disabled={busy === 'form'} value={password}
-            onChange={(v) => { setPassword(v); setError(null); }} rules="setpw-rules" aria-invalid={pwFlag && !meetsPasswordRule(password) ? true : undefined} />
+            onChange={(v) => { setPassword(v); setError(null); setRefused(false); }} rules="setpw-rules" aria-invalid={refused || (pwFlag && !meetsPasswordRule(password)) ? true : undefined} />
           <PasswordChecklist id="setpw-rules" password={password} flagMissing={pwFlag} />
         </div>
         <div className="si-group">

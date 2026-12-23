@@ -437,6 +437,18 @@
     @apply bg-surface2 border border-border rounded-md p-4;
   }
 
+  /* NCC#526: a checkbox drawn 22px and tapped 48px (19px inner + 2 × 14.5). */
+  .tick {
+    position: relative; flex: none; width: 22px; height: 22px; padding: 0; margin-inline-end: 4px;
+    border: 1.5px solid rgb(var(--c-field-border)); border-radius: 2px; background: transparent; color: transparent;
+    display: inline-grid; place-items: center; cursor: pointer;
+  }
+  .tick::after { content: ''; position: absolute; inset: -14.5px; }
+  .tick[aria-checked='true'] { background: rgb(var(--c-primary)); border-color: rgb(var(--c-primary)); color: rgb(var(--c-bg)); }
+
+  .goal-bar { height: 8px; background: rgb(var(--c-surface2)); border: 1px solid rgb(var(--c-field-border)); border-radius: 2px; overflow: hidden; }
+  .goal-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin-top: 6px; font-size: 0.75rem; color: rgb(var(--c-text-muted)); }
+
   .chip {
     @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border border-border bg-surface text-xs text-text-muted transition-colors;
   }
@@ -661,3 +673,11 @@ html:is(:lang(ar), :lang(hi), :lang(zh)) :is(.sec, .chip-micro, .font-mono.upper
   text-transform: none;
   font-family: inherit;
 }
+
+/* NCC#526 (NCC-11): --c-danger is for meters and fills (4.07:1 as text on a
+   panel); error TEXT takes the ink. Outside the layers, so it wins over the
+   utility and the @apply'd classes. */
+.text-danger,
+.text-danger\/80,
+.alert-danger,
+.pill-danger { color: rgb(var(--c-danger-ink)); }

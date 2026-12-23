@@ -4,7 +4,7 @@ import TemplateChips from '../../components/TemplateChips';
 import { FormSheet } from '../../components/kit/Overlay';
 import { TextField, ChipGroup } from '../../components/kit/Fields';
 import { DateField, PickerField, TimeField } from '../../components/kit/Pickers';
-import { deleteWithUndo } from '../../store/useUndoStore';
+import { deleteWithUndo, showNotice } from '../../store/useUndoStore';
 import { useTaskStore } from '../../store/useTaskStore';
 import { useGoalsStore } from '../../store/useGoalsStore';
 import { formatTags, parseTags } from '../../lib/taskTags';
@@ -15,6 +15,7 @@ import { priorityOptions } from '../../lib/priority';
 import type { TaskCategory, TaskPriority } from '../../types/tasks';
 import '../../i18n/lazy/forms'; // frm.*
 import '../../i18n/lazy/roadmaps'; // roadmaps.*
+import { useQueuesNow } from '../../lib/useQueuesNow';
 
 const CATEGORIES: { value: TaskCategory; key: string }[] = [
   { value: 'study', key: 'addtask.catStudy' },
@@ -31,6 +32,7 @@ const CATEGORIES: { value: TaskCategory; key: string }[] = [
  */
 export default function TaskFormSheet({ editId, onClose }: { editId: string | null; onClose: () => void }) {
   const { t } = useTranslation();
+  const queuesNow = useQueuesNow();
   const tier = useShellTier();
   const task = useTaskStore((s) => (editId ? s.tasks.find((x) => x.id === editId) : undefined));
   const addTask = useTaskStore((s) => s.addTask);
@@ -97,7 +99,10 @@ export default function TaskFormSheet({ editId, onClose }: { editId: string | nu
       tags: parseTags(form.tags).length ? parseTags(form.tags) : task?.tags?.length ? [] : task?.tags,
     };
     if (editId) await updateTask(editId, payload);
-    else await addTask(payload);
+    else {
+      await addTask(payload);
+      showNotice(t('frm.taskAdded'));
+    }
     onClose();
   };
 
@@ -118,7 +123,7 @@ export default function TaskFormSheet({ editId, onClose }: { editId: string | nu
             }
           : undefined
       }
-      deleteConfirm={{ message: t('tasks.deleteConfirm', { title: form.title }) }}
+      deleteConfirm={false}
     >
       <div className="flex flex-col gap-4">
         {!editId && templates.length > 0 && (
@@ -177,7 +182,7 @@ export default function TaskFormSheet({ editId, onClose }: { editId: string | nu
           value={form.notes}
           onChange={(v) => set('notes', v)}
         />
-        <p className="text-xs text-text-muted">{t('addtask.queued')}</p>
+        {queuesNow && <p className="text-xs text-text-muted">{t('addtask.queued')}</p>}
       </div>
     </FormSheet>
   );

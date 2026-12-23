@@ -207,7 +207,7 @@ export default function Dashboard() {
         <TodayTimelineCard rows={HEIGHT_ROWS[h]} compact={compact} />
       </Suspense>
     ),
-    habits: (h) => <HabitsDashboardStrip limit={HEIGHT_ROWS[h]} />,
+    habits: () => <HabitsDashboardStrip />,
     // v1.5 — Work domain daily self-assessment. Self-gates: renders only when
     // the active Life Profile includes Work, on weekday afternoons.
     work: () => <WorkRatingCard />,
@@ -449,7 +449,7 @@ export default function Dashboard() {
             key={item.id}
             // A widget with nothing to show (the work rating, most of the day)
             // takes no cell (NCC#470).
-            className={`relative min-w-0 ${editing ? 'rounded-md outline outline-1 outline-dashed outline-border pt-10' : 'has-[>div:empty]:hidden'}`}
+            className={`relative min-w-0 ${editing ? '' : 'has-[>div:empty]:hidden'}`}
             style={{ gridColumn: `span ${clampSpan(item.span, tier)}` }}
           >
             {editing && (
@@ -460,11 +460,11 @@ export default function Dashboard() {
                     span={clampSpan(item.span, tier)}
                     height={heightOf(item)}
                     tier={tier}
-                    first={i === 0}
-                    last={i === items.length - 1}
+                    index={i}
+                    total={items.length}
                     onMove={(d) => edit((m) => m.moveItem(items, item.id, d))}
-                    onResize={() => edit((m) => m.setSpan(items, item.id, m.nextSpan(clampSpan(item.span, tier), tier), tier))}
-                    onHeight={() => edit((m) => m.setHeight(items, item.id, m.nextHeight(item.id, heightOf(item))))}
+                    onWidth={(span) => edit((m) => m.setSpan(items, item.id, span, tier))}
+                    onHeight={(h) => edit((m) => m.setHeight(items, item.id, h))}
                     onRemove={() => edit((m) => m.removeItem(items, item.id))}
                   />
                 </Suspense>

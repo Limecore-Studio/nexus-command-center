@@ -32,7 +32,6 @@
     "done": "Fertig",
     "close": "Schließen",
     "back": "Zurück",
-    "confirm": "Bestätigen",
     "continue": "Weiter",
     "retry": "Erneut versuchen",
     "loading": "Wird geladen…",
@@ -40,7 +39,10 @@
     "revokeAccess": "Zugriff von {{name}} entfernen?",
     "thisUser": "diese Person",
     "deleteItem": "Dieses Element löschen?",
-    "share": "Teilen"
+    "share": "Teilen",
+    "remove": "Entfernen",
+    "wipe": "Löschen",
+    "resync": "Neu synchronisieren"
   },
   "domains": {
     "lifeScore": "Lebenswert",
@@ -191,7 +193,7 @@
     "signOut": "Abmelden",
     "status": "Status",
     "guestStatus": "Gast — nur lokal",
-    "guestBlurb": "Du nutzt NCC ohne Konto. Lokale Daten bleiben auf diesem Gerät, werden aber nicht zwischen Geräten synchronisiert und überleben keine Deinstallation. Melde dich an, um Supabase-Sync und app-übergreifendes SSO mit LimeLog + StudyDesk zu aktivieren.",
+    "guestBlurb": "Du nutzt Nexus ohne Konto. Deine Daten bleiben auf diesem Gerät und werden nicht gesichert. Melde dich an, um sie auf deinen anderen Geräten sowie mit StudyDesk und LimeLog zu nutzen.",
     "signIn": "Anmelden",
     "security": "Sicherheit",
     "biometricUnlock": "Biometrische Entsperrung",
@@ -241,7 +243,7 @@
     "currencyConvertUndoPending": "Die Umrechnung ist fehlgeschlagen, deine Beträge sind unverändert. Dein Konto wird wieder auf {{from}} gesetzt, sobald du online bist.",
     "lifeProfile": "Lebensprofil",
     "notifications": "Benachrichtigungen",
-    "notifPluginUnavail": "Benachrichtigungs-Plugin nicht verfügbar. Schalter speichern deine Wahl, aber echte Benachrichtigungen brauchen einen funktionierenden nativen Build + Berechtigung auf OS-Ebene.",
+    "notifPluginUnavail": "Erinnerungen funktionieren in der Android-App. Was du hier auswählst, wird gespeichert.",
     "notifMaster": "Benachrichtigungen",
     "weeklyReviewLabel": "Wochenrückblick",
     "weeklyReviewSub": "So 18:00 · Zusammenfassung Finanzen, Lernen, Fitness, Aufgaben",
@@ -280,8 +282,7 @@
     "version": "Version",
     "studio": "Studio",
     "build": "Build",
-    "buildValue": "Capacitor · Web → Android",
-    "clearAllData": "Alle lokalen Daten löschen",
+    "clearAllData": "Dieses Gerät leeren",
     "clearAllConfirm": "ALLE lokalen Daten löschen? Dies kann nicht rückgängig gemacht werden.",
     "pinReentry": "Gib deine 6-stellige PIN erneut ein, um das Löschen zu bestätigen:",
     "wipeLocked": "Zu viele Fehlversuche — für {{n}} s gesperrt. Löschen abgebrochen.",
@@ -490,9 +491,6 @@
     "shared": "Geteilt",
     "done": "Fertig",
     "shareTitle": "\"{{title}}\" teilen",
-    "deleteConfirm": "\"{{title}}\" löschen?",
-    "markIncomplete": "Als unerledigt markieren",
-    "completeTask": "Aufgabe abschließen",
     "emptyAll": "Keine offenen Aufgaben. Alles, was du hier oder über Schnell erfassen hinzufügst, erscheint in dieser Liste.",
     "emptyFilter": "In dieser Ansicht ist nichts.",
     "newTask": "Neue Aufgabe"
@@ -556,11 +554,9 @@
   "goals": {
     "title": "Ziele",
     "new": "Ziel",
-    "noGoalsTitle": "Noch keine Ziele. Tippe + Ziel, um eines festzulegen.",
-    "noGoalsBody": "Ziele werden aus Daten abgeleitet, die du bereits erfasst — Nettovermögen, Aufgaben, Workouts, Lernstunden, Lifts, Notenschnitt.",
+    "noGoalsTitle": "Noch keine Ziele.",
     "active": "Aktiv",
     "completed": "Abgeschlossen",
-    "deleteConfirm": "\"{{title}}\" löschen?",
     "daysLeft": "{{days}} Tage übrig",
     "noDeadline": "keine Frist",
     "markComplete": "Als erledigt markieren",
@@ -569,7 +565,7 @@
     "target": "Ziel",
     "paceAhead": "vor dem Plan",
     "paceOn": "im Plan",
-    "paceBehind": "{{amount}} pro Woche ab jetzt schließt die Lücke",
+    "paceBehind": "{{amount}} pro Woche, um rechtzeitig fertig zu werden",
     "paceBehindNoTime": "{{amount}} übrig",
     "paceDone": "Ziel erreicht"
   },
@@ -646,7 +642,6 @@
       "addTitle": "Transaktion hinzufügen",
       "pickDest": "Wähle ein Zielkonto für die Überweisung.",
       "srcDestDiffer": "Quell- und Zielkonto müssen sich unterscheiden.",
-      "deleteConfirm": "Diese Transaktion löschen?",
       "type": "Typ",
       "amount": "Betrag",
       "description": "Beschreibung",
@@ -674,7 +669,6 @@
       "shared": "Geteilt",
       "autoUpdates": "Aktualisiert automatisch {{name}}",
       "perMonth": "{{amount}} / Monat",
-      "deleteConfirm": "„{{name}}“ löschen? Zugeordnete Transaktionen verlieren die Markierung.",
       "shareTitle": "„{{name}}“ teilen"
     },
     "ov": {
@@ -700,7 +694,6 @@
       "spendEmpty": "Erfasse eine Ausgabe, um dies zu füllen.",
       "recentTx": "Letzte Transaktionen",
       "txTotal": "{{count}} gesamt",
-      "deleteConfirm": "„{{name}}“ löschen?",
       "holdings": "Bestände",
       "holdingsPositions_one": "{{count}} Position · zum Verwalten tippen",
       "holdingsPositions_other": "{{count}} Positionen · zum Verwalten tippen",
@@ -750,7 +743,6 @@
       "notesPh": "Notizen (optional)",
       "liabilityHint": "Verbindlichkeiten (Kreditkarten / Kredite) haben einen negativen Saldo — gib für neue Konten als negative Zahl ein, was du SCHULDEST.",
       "assetHint": "Der Kontostand aktualisiert sich automatisch, wenn du Transaktionen für dieses Konto erfasst.",
-      "removeConfirm": "{{name}} entfernen?",
       "empty": "Noch keine manuellen Vermögenswerte. Füge Bargeld, Immobilien, Kredite oder alles außerhalb deines Aktienportfolios hinzu."
     },
     "ad": {
@@ -803,7 +795,6 @@
       "empty": "Noch keine Einträge. Tippe auf + Beobachten, um einen Ticker zu verfolgen, ohne ihn zu besitzen.",
       "targetAboveHit": "Ziel ≥ erreicht",
       "targetBelowHit": "Ziel ≤ erreicht",
-      "stopWatching": "{{ticker}} nicht mehr beobachten?",
       "pickOne": "Wähle ein Wertpapier, um Details zu sehen."
     },
     "mh": {
@@ -817,7 +808,6 @@
       "empty": "Noch keine Bestände — tippe auf + Neu zum Hinzufügen",
       "noOpen": "Keine offenen Positionen — alle Bestände sind geschlossen",
       "closed": "geschlossen",
-      "removeConfirm": "{{ticker}} aus dem Portfolio entfernen? Die Kaufhistorie wird ebenfalls gelöscht.",
       "closedPositions": "Geschlossene Positionen"
     },
     "port": {

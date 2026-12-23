@@ -49,7 +49,7 @@ export default function GoalPaceBar({ progress, elapsed, status, label }: Props)
   const behind = status === 'behind';
 
   return (
-    <div className="relative flex-1 h-2 rounded-full bg-surface2 overflow-hidden" role="img" aria-label={label}>
+    <div className="goal-bar relative" role="img" aria-label={label}>
       <div
         className={`h-full ${done ? 'bg-success' : 'bg-primary'} transition-all`}
         style={{ width: pct(progress) }}
@@ -59,7 +59,7 @@ export default function GoalPaceBar({ progress, elapsed, status, label }: Props)
       {behind && (
         <div
           className="absolute inset-y-0 bg-text-muted/20"
-          style={{ left: pct(progress), width: pct(Math.max(0, elapsed - progress)) }}
+          style={{ insetInlineStart: pct(progress), width: pct(Math.max(0, elapsed - progress)) }}
         />
       )}
       {/* Where an even pace would have you today. 2px and full height so it
@@ -67,7 +67,7 @@ export default function GoalPaceBar({ progress, elapsed, status, label }: Props)
       {showTick && (
         <div
           className="absolute inset-y-0 w-0.5 bg-text-muted"
-          style={{ left: pct(elapsed), transform: 'translateX(-1px)' }}
+          style={{ insetInlineStart: pct(elapsed), marginInlineStart: -1 }}
         />
       )}
     </div>

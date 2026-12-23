@@ -5,12 +5,13 @@
 
 import { useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowDown, ArrowUp, X } from 'lucide-react';
-import RowActions from '../../components/RowActions';
+import { ArrowDown, ArrowUp, Check, X } from 'lucide-react';
+import { RowActions, type MenuItem } from '../../components/kit/Menu';
+import { useConfirm } from '../../components/ConfirmDialog';
 import { TextField } from '../../components/kit/Fields';
 import { FormSheet } from '../../components/kit/Overlay';
 import { useShellTier } from '../../lib/useShell';
-import { showNotice } from '../../store/useUndoStore';
+import { commitPendingDelete, deleteWithUndo, showNotice } from '../../store/useUndoStore';
 import { useRoadmapsStore } from '../../store/useRoadmapsStore';
 import { useTaskStore } from '../../store/useTaskStore';
 import { linkedTasks } from '../../lib/goals';
@@ -18,10 +19,8 @@ import { goalsInRoadmap, nextGoal, roadmapProgress } from '../../lib/roadmaps';
 import { formatPercent } from '../../utils/formatters';
 import type { Goal, Roadmap } from '../../types/goals';
 import '../../i18n/lazy/roadmaps'; // roadmaps.*
+import '../../i18n/lazy/del'; // del.*
 import '../../i18n/lazy/goalForm'; // goalForm.errRoadmapName, goalForm.roadmapAdded
-
-const iconBtn =
-  'w-8 h-8 inline-flex items-center justify-center rounded-sm border border-border text-text-muted active:bg-surface2 disabled:opacity-30';
 
 /** A thin bar for "n of m". */
 function Bar({ percent, label }: { percent: number; label: string }) {
@@ -32,9 +31,9 @@ function Bar({ percent, label }: { percent: number; label: string }) {
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(percent)}
-      className="h-1.5 rounded-full bg-surface2 overflow-hidden"
+      className="goal-bar"
     >
-      <div className="h-full rounded-full bg-primary" style={{ width: `${Math.min(100, Math.max(0, percent))}%` }} />
+      <div className="h-full bg-primary" style={{ width: `${Math.min(100, Math.max(0, percent))}%` }} />
     </div>
   );
 }
@@ -69,18 +68,34 @@ export function GoalTasks({ goal }: { goal: Goal }) {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="text-[0.625rem] text-text-muted underline-offset-2 active:text-text min-h-8"
+        className="flex items-center gap-2 min-h-11 text-xs text-text-muted active:text-text"
       >
-        {open ? t('roadmaps.hideTasks') : t('roadmaps.showTasks')} · {t('roadmaps.tasksDone', { done, total: linked.length })}
+        <span className="underline underline-offset-2">
+          {open
+            ? t('roadmaps.hideTasks')
+            : linked.length
+              ? t('roadmaps.showCount', { count: linked.length })
+              : t('roadmaps.showTasks')}
+        </span>
+        <span>{t('roadmaps.tasksDone', { done, total: linked.length })}</span>
       </button>
       {open && (
-        <div className="mt-1 space-y-1">
-          {linked.length === 0 && <div className="text-[0.625rem] text-text-muted">{t('roadmaps.noTasks')}</div>}
+        <div className="mt-1">
+          {linked.length === 0 && <div className="text-xs text-text-muted">{t('roadmaps.noTasks')}</div>}
           {linked.map((task) => (
-            <label key={task.id} className="flex items-center gap-2 min-h-8 text-xs">
-              <input type="checkbox" checked={task.completed} onChange={() => void toggleComplete(task.id)} className="shrink-0" />
+            <div key={task.id} className="flex items-center gap-2 min-h-12 text-sm">
+              <button
+                type="button"
+                role="checkbox"
+                aria-checked={task.completed}
+                aria-label={task.title}
+                onClick={() => void toggleComplete(task.id)}
+                className="tick ms-3"
+              >
+                <Check size={14} aria-hidden="true" />
+              </button>
               <span className={`truncate ${task.completed ? 'line-through text-text-muted' : ''}`}>{task.title}</span>
-            </label>
+            </div>
           ))}
           <form
             className="flex gap-2 pt-1"
@@ -164,7 +179,7 @@ export function RoadmapCard({
 }: {
   roadmap: Roadmap;
   goals: Goal[];
-  renderGoal: (g: Goal) => ReactNode;
+  renderGoal: (g: Goal, extra: MenuItem[]) => ReactNode;
   onEdit: () => void;
   onAddGoal: () => void;
 }) {
@@ -176,19 +191,40 @@ export function RoadmapCard({
   const progress = roadmapProgress(roadmap.id, goals);
   const next = nextGoal(roadmap.id, goals);
   const summary = t('roadmaps.progress', { done: progress.done, total: progress.total });
+  const confirm = useConfirm();
+
+  // NCC#526: a roadmap with goals in it asks; an empty one goes at once.
+  const remove = async () => {
+    const count = inRoadmap.length;
+    if (!count) deleteWithUndo(roadmap.id, roadmap.title, () => deleteRoadmap(roadmap.id));
+    else if (await confirm({ title: t('del.title', { name: roadmap.title }), message: t('del.roadmapBody', { count }), confirmLabel: t('common.delete') }))
+      await deleteRoadmap(roadmap.id);
+  };
+  // A goal waiting for its Undo window is made final first, so a move never
+  // swaps places with a row that isn't shown.
+  const move = async (goalId: string, direction: -1 | 1) => {
+    const from = document.activeElement as HTMLElement | null;
+    await commitPendingDelete();
+    await moveGoal(roadmap.id, goalId, direction);
+    // The row moved in the page, which drops its focus: give it back.
+    requestAnimationFrame(() => from?.focus());
+  };
+  const actionsFor = (goalId: string, i: number): MenuItem[] => [
+    ...(i > 0 ? [{ label: t('roadmaps.moveUp'), onSelect: () => void move(goalId, -1), mark: <ArrowUp size={18} aria-hidden="true" /> }] : []),
+    ...(i < inRoadmap.length - 1
+      ? [{ label: t('roadmaps.moveDown'), onSelect: () => void move(goalId, 1), mark: <ArrowDown size={18} aria-hidden="true" /> }]
+      : []),
+    { label: t('roadmaps.takeOut'), onSelect: () => void setGoalRoadmap(goalId, null), mark: <X size={18} aria-hidden="true" /> },
+  ];
 
   return (
     <section className="card space-y-2" aria-label={roadmap.title}>
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <h2 className="font-heading font-semibold text-sm truncate">{roadmap.title}</h2>
-          <div className="text-[0.625rem] text-text-muted">{progress.total > 0 ? summary : t('roadmaps.noGoals')}</div>
+          <div className="text-xs text-text-muted">{progress.total > 0 ? summary : t('roadmaps.noGoals')}</div>
         </div>
-        <RowActions
-          onEdit={onEdit}
-          onDelete={() => void deleteRoadmap(roadmap.id)}
-          confirmMsg={t('roadmaps.deleteConfirm', { title: roadmap.title })}
-        />
+        <RowActions label={roadmap.title} onEdit={onEdit} onDelete={() => void remove()} />
       </div>
 
       {progress.total > 0 && (
@@ -196,34 +232,23 @@ export function RoadmapCard({
           <div className="flex-1">
             <Bar percent={progress.percent} label={summary} />
           </div>
-          <span className="text-[0.625rem] text-text-muted whitespace-nowrap">{formatPercent(Math.round(progress.percent), 0)}</span>
+          <span className="text-xs text-text-muted whitespace-nowrap">{formatPercent(Math.round(progress.percent), 0)}</span>
         </div>
       )}
       {next ? (
-        <div className="text-[0.625rem] text-text-muted truncate">{t('roadmaps.next', { title: next.title })}</div>
+        <div className="text-xs text-text-muted truncate">{t('roadmaps.next', { title: next.title })}</div>
       ) : progress.total > 0 ? (
-        <div className="text-[0.625rem] text-success">{t('roadmaps.allDone')}</div>
+        <div className="text-xs text-success">{t('roadmaps.allDone')}</div>
       ) : null}
 
       <ol className="space-y-0">
         {inRoadmap.map((g, i) => (
           <li key={g.id} className="border-t border-border/40 first:border-0">
             <div className="flex items-start gap-2">
-              <span className="text-[0.625rem] text-text-muted w-4 pt-3 text-right shrink-0" aria-hidden="true">
+              <span className="text-xs text-text-muted w-4 pt-5 text-end shrink-0" aria-hidden="true">
                 {i + 1}
               </span>
-              <div className="flex-1 min-w-0">{renderGoal(g)}</div>
-              <div className="flex flex-col gap-1 pt-2 shrink-0">
-                <button type="button" className={iconBtn} disabled={i === 0} onClick={() => void moveGoal(roadmap.id, g.id, -1)} aria-label={t('roadmaps.moveUp')} title={t('roadmaps.moveUp')}>
-                  <ArrowUp size={14} aria-hidden="true" />
-                </button>
-                <button type="button" className={iconBtn} disabled={i === inRoadmap.length - 1} onClick={() => void moveGoal(roadmap.id, g.id, 1)} aria-label={t('roadmaps.moveDown')} title={t('roadmaps.moveDown')}>
-                  <ArrowDown size={14} aria-hidden="true" />
-                </button>
-                <button type="button" className={iconBtn} onClick={() => void setGoalRoadmap(g.id, null)} aria-label={t('roadmaps.takeOut')} title={t('roadmaps.takeOut')}>
-                  <X size={14} aria-hidden="true" />
-                </button>
-              </div>
+              <div className="flex-1 min-w-0">{renderGoal(g, actionsFor(g.id, i))}</div>
             </div>
           </li>
         ))}

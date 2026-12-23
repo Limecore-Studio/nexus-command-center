@@ -76,7 +76,6 @@
     "done": "Concluído",
     "close": "Fechar",
     "back": "Voltar",
-    "confirm": "Confirmar",
     "continue": "Continuar",
     "retry": "Tentar de novo",
     "loading": "Carregando…",
@@ -84,7 +83,10 @@
     "revokeAccess": "Remover o acesso de {{name}}?",
     "thisUser": "este usuário",
     "deleteItem": "Excluir este item?",
-    "share": "Compartilhar"
+    "share": "Compartilhar",
+    "remove": "Remover",
+    "wipe": "Apagar",
+    "resync": "Ressincronizar"
   },
   "domains": {
     "lifeScore": "Pontuação de Vida",
@@ -243,7 +245,7 @@
     "signOut": "Sair",
     "status": "Status",
     "guestStatus": "Convidado — somente local",
-    "guestBlurb": "Você está usando o NCC sem conta. Os dados locais ficam neste aparelho, mas não sincronizam entre dispositivos e se perdem ao desinstalar. Entre para ativar a sincronização com o Supabase e o SSO com LimeLog + StudyDesk.",
+    "guestBlurb": "Você está usando o Nexus sem uma conta. Seus dados ficam neste aparelho e não têm backup. Entre para usá-los em seus outros aparelhos, com o StudyDesk e o LimeLog.",
     "signIn": "Entrar",
     "security": "Segurança",
     "biometricUnlock": "Desbloqueio biométrico",
@@ -293,7 +295,7 @@
     "currencyConvertUndoPending": "A conversão falhou e os seus valores não foram alterados. A sua conta volta a {{from}} na próxima vez que estiver online.",
     "lifeProfile": "Perfil de Vida",
     "notifications": "Notificações",
-    "notifPluginUnavail": "Plugin de notificações indisponível. Os botões registram sua escolha, mas as notificações reais exigem uma build nativa funcional e permissão do sistema.",
+    "notifPluginUnavail": "Os lembretes funcionam no app para Android. O que você escolher aqui fica salvo.",
     "notifMaster": "Notificações",
     "weeklyReviewLabel": "Revisão semanal",
     "weeklyReviewSub": "Domingo 18:00 · resumo de finanças, estudos, treino e tarefas",
@@ -332,8 +334,7 @@
     "version": "Versão",
     "studio": "Studio",
     "build": "Build",
-    "buildValue": "Capacitor · Web → Android",
-    "clearAllData": "Apagar todos os dados locais",
+    "clearAllData": "Limpar este aparelho",
     "clearAllConfirm": "Apagar TODOS os dados locais? Isso não pode ser desfeito.",
     "pinReentry": "Digite seu PIN de 6 dígitos novamente para confirmar:",
     "wipeLocked": "Tentativas erradas demais — bloqueado por {{n}}s. Exclusão cancelada.",
@@ -447,9 +448,6 @@
     "shared": "Compartilhada",
     "done": "Concluída",
     "shareTitle": "Compartilhar \"{{title}}\"",
-    "deleteConfirm": "Excluir \"{{title}}\"?",
-    "markIncomplete": "Marcar como não concluída",
-    "completeTask": "Concluir tarefa",
     "emptyAll": "Nenhuma tarefa aberta. Tudo o que você adicionar, aqui ou pelo Registro rápido, aparece nesta lista.",
     "emptyFilter": "Nada nesta visualização.",
     "newTask": "Nova tarefa"
@@ -613,11 +611,9 @@
   "goals": {
     "title": "Metas",
     "new": "Meta",
-    "noGoalsTitle": "Nenhuma meta ainda. Toque em + Meta para definir uma.",
-    "noGoalsBody": "As metas vêm dos dados que você já acompanha — patrimônio líquido, tarefas, treinos, horas de estudo, cargas, GPA.",
+    "noGoalsTitle": "Ainda não há metas.",
     "active": "Ativas",
     "completed": "Concluídas",
-    "deleteConfirm": "Excluir \"{{title}}\"?",
     "daysLeft": "faltam {{days}}d",
     "noDeadline": "sem prazo",
     "markComplete": "Marcar como concluída",
@@ -626,7 +622,7 @@
     "target": "Alvo",
     "paceAhead": "à frente do ritmo",
     "paceOn": "no ritmo",
-    "paceBehind": "{{amount}} por semana a partir daqui fecha a diferença",
+    "paceBehind": "{{amount}} por semana para terminar no prazo",
     "paceBehindNoTime": "faltam {{amount}}",
     "paceDone": "objetivo alcançado"
   },
@@ -785,7 +781,6 @@
       "addTitle": "Adicionar transação",
       "pickDest": "Escolha a conta de destino da transferência.",
       "srcDestDiffer": "A origem e o destino da transferência precisam ser diferentes.",
-      "deleteConfirm": "Excluir esta transação?",
       "type": "Tipo",
       "amount": "Valor",
       "description": "Descrição",
@@ -813,7 +808,6 @@
       "shared": "Compartilhada",
       "autoUpdates": "Atualiza {{name}} automaticamente",
       "perMonth": "{{amount}} / mês",
-      "deleteConfirm": "Excluir “{{name}}”? As transações marcadas com ela ficarão sem categoria.",
       "shareTitle": "Compartilhar “{{name}}”"
     },
     "ov": {
@@ -839,7 +833,6 @@
       "spendEmpty": "Registre uma despesa para começar a preencher isto.",
       "recentTx": "Transações recentes",
       "txTotal": "{{count}} no total",
-      "deleteConfirm": "Excluir “{{name}}”?",
       "holdings": "Ativos",
       "holdingsPositions_one": "{{count}} posição · toque para gerenciar",
       "holdingsPositions_other": "{{count}} posições · toque para gerenciar",
@@ -890,7 +883,6 @@
       "notesPh": "Notas (opcional)",
       "liabilityHint": "Passivos (cartões de crédito / empréstimos) têm saldo negativo — informe o que você DEVE como número negativo em contas novas.",
       "assetHint": "O saldo da conta é atualizado automaticamente quando você registra transações nela.",
-      "removeConfirm": "Remover {{name}}?",
       "empty": "Nenhum ativo manual ainda. Adicione poupança, imóveis, empréstimos ou qualquer coisa fora da sua carteira de ações."
     },
     "ad": {
@@ -945,7 +937,6 @@
       "empty": "Nenhum item acompanhado ainda. Toque em + Acompanhar para seguir um ticker sem possuí-lo.",
       "targetAboveHit": "Alvo ≥ atingido",
       "targetBelowHit": "Alvo ≤ atingido",
-      "stopWatching": "Parar de acompanhar {{ticker}}?",
       "pickOne": "Escolha um título para ver o detalhe."
     },
     "mh": {
@@ -959,7 +950,6 @@
       "empty": "Nenhum ativo ainda — toque em + Novo para adicionar",
       "noOpen": "Nenhuma posição aberta — todos os ativos estão encerrados",
       "closed": "encerrada",
-      "removeConfirm": "Remover {{ticker}} da carteira? O histórico de compras também será excluído.",
       "closedPositions": "Posições encerradas"
     },
     "port": {

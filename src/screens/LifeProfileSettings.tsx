@@ -13,7 +13,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import AppHeader from '../components/AppHeader';
+import { useNavigate } from 'react-router-dom';
+import { PageHeader } from '../components/kit/Layout';
 import { useLifeProfileStore } from '../store/useLifeProfileStore';
 import {
   DOMAIN_KEYS,
@@ -59,6 +60,7 @@ const DOMAIN_NOTE_KEY: Record<DomainKey, string> = {
 
 export default function LifeProfileSettings() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const profile = useLifeProfileStore((s) => s.profile);
   const setProfile = useLifeProfileStore((s) => s.setProfile);
 
@@ -121,7 +123,7 @@ export default function LifeProfileSettings() {
 
   return (
     <>
-      <AppHeader title={t('lifeProfile.title')} back="/settings" backLabel={t('settings.title')} showAvatar={false} />
+      <PageHeader title={t('lifeProfile.title')} back={{ onClick: () => navigate('/settings') }} />
       <div className="space-y-4">
         <p className="text-xs text-text-muted px-1 leading-relaxed">
           {t('lifeProfile.blurb')}

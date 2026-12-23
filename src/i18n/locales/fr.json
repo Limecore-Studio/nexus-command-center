@@ -32,7 +32,6 @@
     "done": "Terminé",
     "close": "Fermer",
     "back": "Retour",
-    "confirm": "Confirmer",
     "continue": "Continuer",
     "retry": "Réessayer",
     "loading": "Chargement…",
@@ -40,7 +39,10 @@
     "revokeAccess": "Retirer l'accès de {{name}} ?",
     "thisUser": "cet utilisateur",
     "deleteItem": "Supprimer cet élément ?",
-    "share": "Partager"
+    "share": "Partager",
+    "remove": "Retirer",
+    "wipe": "Effacer",
+    "resync": "Resynchroniser"
   },
   "domains": {
     "lifeScore": "Score de vie",
@@ -191,7 +193,7 @@
     "signOut": "Se déconnecter",
     "status": "Statut",
     "guestStatus": "Invité — local uniquement",
-    "guestBlurb": "Vous utilisez NCC sans compte. Les données locales restent sur cet appareil, mais ne se synchronisent pas entre appareils et ne survivent pas à une désinstallation. Connectez-vous pour activer la synchronisation Supabase et le SSO inter-apps avec LimeLog + StudyDesk.",
+    "guestBlurb": "Vous utilisez Nexus sans compte. Vos données restent sur cet appareil et ne sont pas sauvegardées. Connectez-vous pour les utiliser sur vos autres appareils, avec StudyDesk et LimeLog.",
     "signIn": "Se connecter",
     "security": "Sécurité",
     "biometricUnlock": "Déverrouillage biométrique",
@@ -241,7 +243,7 @@
     "currencyConvertUndoPending": "La conversion a échoué et vos montants sont inchangés. Votre compte repassera en {{from}} dès que vous serez en ligne.",
     "lifeProfile": "Profil de vie",
     "notifications": "Notifications",
-    "notifPluginUnavail": "Module de notifications indisponible. Les interrupteurs enregistrent votre choix, mais les vraies notifications nécessitent une build native fonctionnelle + une autorisation au niveau de l’OS.",
+    "notifPluginUnavail": "Les rappels fonctionnent dans l’application Android. Vos choix ici sont enregistrés.",
     "notifMaster": "Notifications",
     "weeklyReviewLabel": "Bilan hebdomadaire",
     "weeklyReviewSub": "Dim. 18h00 · résumé finances, études, forme, tâches",
@@ -280,8 +282,7 @@
     "version": "Version",
     "studio": "Studio",
     "build": "Build",
-    "buildValue": "Capacitor · Web → Android",
-    "clearAllData": "Effacer toutes les données locales",
+    "clearAllData": "Effacer cet appareil",
     "clearAllConfirm": "Effacer TOUTES les données locales ? Action irréversible.",
     "pinReentry": "Saisissez à nouveau votre code PIN à 6 chiffres pour confirmer l’effacement :",
     "wipeLocked": "Trop de tentatives erronées — verrouillé {{n}} s. Effacement annulé.",
@@ -492,9 +493,6 @@
     "shared": "Partagé",
     "done": "Fait",
     "shareTitle": "Partager \"{{title}}\"",
-    "deleteConfirm": "Supprimer \"{{title}}\" ?",
-    "markIncomplete": "Marquer non terminée",
-    "completeTask": "Terminer la tâche",
     "emptyAll": "Aucune tâche ouverte. Tout ce que vous ajoutez, ici ou depuis la saisie rapide, apparaît dans cette liste.",
     "emptyFilter": "Rien dans cette vue.",
     "newTask": "Nouvelle tâche"
@@ -558,11 +556,9 @@
   "goals": {
     "title": "Objectifs",
     "new": "Objectif",
-    "noGoalsTitle": "Aucun objectif. Touchez + Objectif pour en définir un.",
-    "noGoalsBody": "Les objectifs sont dérivés de données que vous suivez déjà — valeur nette, tâches, séances, heures d'étude, soulevés, moyenne.",
+    "noGoalsTitle": "Aucun objectif pour l’instant.",
     "active": "Actifs",
     "completed": "Terminés",
-    "deleteConfirm": "Supprimer \"{{title}}\" ?",
     "daysLeft": "{{days}} j restants",
     "noDeadline": "pas d'échéance",
     "markComplete": "Marquer terminé",
@@ -571,7 +567,7 @@
     "target": "Cible",
     "paceAhead": "en avance",
     "paceOn": "dans les temps",
-    "paceBehind": "{{amount}} par semaine à partir d'ici comble l'écart",
+    "paceBehind": "{{amount}} par semaine pour finir à temps",
     "paceBehindNoTime": "il reste {{amount}}",
     "paceDone": "objectif atteint"
   },
@@ -649,7 +645,6 @@
       "addTitle": "Ajouter une transaction",
       "pickDest": "Choisissez un compte de destination pour le virement.",
       "srcDestDiffer": "Les comptes source et destination doivent différer.",
-      "deleteConfirm": "Supprimer cette transaction ?",
       "type": "Type",
       "amount": "Montant",
       "description": "Description",
@@ -677,7 +672,6 @@
       "shared": "Partagée",
       "autoUpdates": "Met à jour {{name}}",
       "perMonth": "{{amount}} / mois",
-      "deleteConfirm": "Supprimer “{{name}}” ? Les transactions associées seront désétiquetées.",
       "shareTitle": "Partager “{{name}}”"
     },
     "ov": {
@@ -703,7 +697,6 @@
       "spendEmpty": "Enregistrez une dépense pour commencer à remplir ceci.",
       "recentTx": "Transactions récentes",
       "txTotal": "{{count}} au total",
-      "deleteConfirm": "Supprimer “{{name}}” ?",
       "holdings": "Positions",
       "holdingsPositions_one": "{{count}} position · appuyez pour gérer",
       "holdingsPositions_other": "{{count}} positions · appuyez pour gérer",
@@ -754,7 +747,6 @@
       "notesPh": "Notes (facultatif)",
       "liabilityHint": "Les passifs (cartes de crédit / prêts) ont un solde négatif — saisissez ce que vous DEVEZ en nombre négatif pour les nouveaux comptes.",
       "assetHint": "Le solde du compte se met à jour automatiquement lorsque vous enregistrez des transactions sur ce compte.",
-      "removeConfirm": "Supprimer {{name}} ?",
       "empty": "Aucun actif manuel. Ajoutez des liquidités, des biens, des prêts ou tout ce qui est en dehors de votre portefeuille d’actions."
     },
     "ad": {
@@ -808,7 +800,6 @@
       "empty": "Aucun élément suivi. Appuyez sur + Suivre pour suivre un ticker sans le détenir.",
       "targetAboveHit": "Objectif ≥ atteint",
       "targetBelowHit": "Objectif ≤ atteint",
-      "stopWatching": "Arrêter de suivre {{ticker}} ?",
       "tickers_many": "{{count}} tickers",
       "pickOne": "Choisissez un titre pour voir son détail."
     },
@@ -823,7 +814,6 @@
       "empty": "Aucune position — appuyez sur + Nouvelle pour en ajouter",
       "noOpen": "Aucune position ouverte — toutes les positions sont clôturées",
       "closed": "clôturée",
-      "removeConfirm": "Retirer {{ticker}} du portefeuille ? L’historique d’achat sera aussi supprimé.",
       "closedPositions": "Positions clôturées"
     },
     "port": {

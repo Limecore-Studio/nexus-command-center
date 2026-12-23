@@ -13,7 +13,9 @@ import { formatLocale, localDateKey } from '../../utils/formatters';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import AppHeader from '../../components/AppHeader';
-import RowActions from '../../components/RowActions';
+import { RowActions } from '../../components/kit/Menu';
+import { useConfirm } from '../../components/ConfirmDialog';
+import { commitPendingDelete, deleteWithUndo, useUndoStore } from '../../store/useUndoStore';
 import { useFinanceStore } from '../../store/useFinanceStore';
 import { computeSale, totalRemainingShares, saleCostBasisInCurrency, soldLotIds } from '../../lib/stockSaleFifo';
 import { convertSync } from '../../api/fxRates';
@@ -44,6 +46,8 @@ export default function ManageLots() {
   const addStockSale = useFinanceStore((s) => s.addStockSale);
   const refreshPortfolio = useFinanceStore((s) => s.refreshPortfolio);
   const fxRates = useFinanceStore((s) => s.fxRates);
+  const confirm = useConfirm();
+  const undoHidden = useUndoStore((s) => s.hidden);
 
   const lots = useMemo(
     () =>
@@ -166,12 +170,25 @@ export default function ManageLots() {
     cancel();
   };
 
-  const onDelete = async (lotId: string) => {
-    await deleteLot(lotId);
-    await refreshPortfolio();
+  const lotName = (lot: (typeof lots)[number]) =>
+    isRewardLot(lot)
+      ? t('fin.ml.rewardUnits', { qty: formatNumber(lot.quantity) })
+      : t('fin.ml.unitsAt', { qty: formatNumber(lot.quantity), price: formatNumber(lot.costPerUnit), cur: lot.costCurrency });
+
+  // NCC#526: a purchase goes at once, with Undo. One with sold shares asks,
+  // because its money does not come back to portfolio cash.
+  const onDelete = async (lot: (typeof lots)[number], name: string) => {
+    const run = async () => {
+      await deleteLot(lot.id);
+      await refreshPortfolio();
+    };
+    if (!sold.has(lot.id)) deleteWithUndo(lot.id, name, run);
+    else if (await confirm({ title: t('fin.ml.deletePurchase'), message: t('fin.pfCash.soldNotReturned'), confirmLabel: t('common.delete') })) await run();
   };
 
   const startSell = () => {
+    // A purchase waiting for its Undo window must not be sold from.
+    void commitPendingDelete();
     setAdding(false);
     setEditingId(null);
     setSelling(true);
@@ -269,6 +286,7 @@ export default function ManageLots() {
                 </button>
               )}
               <button
+                data-add
                 onClick={startAdd}
                 className="chip press-spring"
               >
@@ -419,7 +437,7 @@ export default function ManageLots() {
               {t('fin.ml.noPurchases')}
             </div>
           )}
-          {lots.map((lot) => (
+          {lots.filter((l) => !undoHidden.has(l.id)).map((lot) => (
             <div key={lot.id} className="flex items-center gap-2 py-2 border-b border-border/40 last:border-0">
               <div className="flex-1 min-w-0">
                 <div className="text-sm font-medium flex items-center gap-1.5">
@@ -441,9 +459,9 @@ export default function ManageLots() {
                 </div>
               </div>
               <RowActions
+                label={lotName(lot)}
                 onEdit={() => startEdit(lot)}
-                onDelete={() => onDelete(lot.id)}
-                confirmMsg={[t('fin.ml.deletePurchase'), sold.has(lot.id) && t('fin.pfCash.soldNotReturned')].filter(Boolean).join(' ')}
+                onDelete={() => void onDelete(lot, lotName(lot))}
               />
             </div>
           ))}

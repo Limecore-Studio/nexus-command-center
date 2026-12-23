@@ -32,7 +32,6 @@
     "done": "Valmis",
     "close": "Sulje",
     "back": "Takaisin",
-    "confirm": "Vahvista",
     "continue": "Jatka",
     "retry": "Yritä uudelleen",
     "loading": "Ladataan…",
@@ -40,7 +39,10 @@
     "revokeAccess": "Poistetaanko käyttäjän {{name}} käyttöoikeus?",
     "thisUser": "tämä käyttäjä",
     "deleteItem": "Poistetaanko tämä?",
-    "share": "Jaa"
+    "share": "Jaa",
+    "remove": "Poista",
+    "wipe": "Tyhjennä",
+    "resync": "Synkronoi"
   },
   "domains": {
     "lifeScore": "Elämäpisteet",
@@ -191,7 +193,7 @@
     "signOut": "Kirjaudu ulos",
     "status": "Tila",
     "guestStatus": "Vieras — vain paikallinen",
-    "guestBlurb": "Käytät NCC:tä ilman tiliä. Paikalliset tiedot pysyvät tällä laitteella, mutta eivät synkronoidu laitteiden välillä eivätkä säily asennuksen poiston jälkeen. Kirjaudu sisään ottaaksesi käyttöön Supabase-synkronoinnin ja sovellusten välisen SSO:n LimeLogin + StudyDeskin kanssa.",
+    "guestBlurb": "Käytät Nexusta ilman tiliä. Tietosi pysyvät tällä laitteella, eikä niistä ole varmuuskopiota. Kirjaudu sisään, niin voit käyttää niitä muilla laitteillasi sekä StudyDeskin ja LimeLogin kanssa.",
     "signIn": "Kirjaudu sisään",
     "security": "Turvallisuus",
     "biometricUnlock": "Biometrinen avaus",
@@ -241,7 +243,7 @@
     "currencyConvertUndoPending": "Muunnos epäonnistui, eivätkä summasi muuttuneet. Tilisi palautetaan valuuttaan {{from}}, kun olet seuraavan kerran verkossa.",
     "lifeProfile": "Elämänprofiili",
     "notifications": "Ilmoitukset",
-    "notifPluginUnavail": "Ilmoituslaajennus ei ole käytettävissä. Valinnat tallennetaan, mutta varsinaiset ilmoitukset vaativat toimivan natiivirakennelman + käyttöjärjestelmätason luvan.",
+    "notifPluginUnavail": "Muistutukset toimivat Android-sovelluksessa. Tässä tekemäsi valinnat tallennetaan.",
     "notifMaster": "Ilmoitukset",
     "weeklyReviewLabel": "Viikkokatsaus",
     "weeklyReviewSub": "Su 18.00 · yhteenveto taloudesta, opinnoista, kunnosta ja tehtävistä",
@@ -280,8 +282,7 @@
     "version": "Versio",
     "studio": "Studio",
     "build": "Koontiversio",
-    "buildValue": "Capacitor · Web → Android",
-    "clearAllData": "Tyhjennä kaikki paikalliset tiedot",
+    "clearAllData": "Tyhjennä tämä laite",
     "clearAllConfirm": "Pyyhitäänkö KAIKKI paikalliset tiedot? Tätä ei voi kumota.",
     "pinReentry": "Syötä 6-numeroinen PIN-koodisi uudelleen vahvistaaksesi pyyhinnän:",
     "wipeLocked": "Liian monta väärää yritystä — lukittu {{n}} s. Pyyhintä peruutettu.",
@@ -490,9 +491,6 @@
     "shared": "Jaettu",
     "done": "Valmis",
     "shareTitle": "Jaa \"{{title}}\"",
-    "deleteConfirm": "Poistetaanko \"{{title}}\"?",
-    "markIncomplete": "Merkitse keskeneräiseksi",
-    "completeTask": "Merkitse valmiiksi",
     "emptyAll": "Ei avoimia tehtäviä. Kaikki mitä lisäät, täällä tai pikakirjauksesta, näkyy tässä listassa.",
     "emptyFilter": "Tässä näkymässä ei ole mitään.",
     "newTask": "Uusi tehtävä"
@@ -556,11 +554,9 @@
   "goals": {
     "title": "Tavoitteet",
     "new": "Tavoite",
-    "noGoalsTitle": "Ei tavoitteita. Aseta yksi napauttamalla + Tavoite.",
-    "noGoalsBody": "Tavoitteet johdetaan jo seuraamastasi datasta — nettovarallisuus, tehtävät, treenit, opiskelutunnit, nostot, keskiarvo.",
+    "noGoalsTitle": "Ei vielä tavoitteita.",
     "active": "Aktiiviset",
     "completed": "Valmiit",
-    "deleteConfirm": "Poistetaanko \"{{title}}\"?",
     "daysLeft": "{{days}} pv jäljellä",
     "noDeadline": "ei määräaikaa",
     "markComplete": "Merkitse valmiiksi",
@@ -569,7 +565,7 @@
     "target": "Tavoite",
     "paceAhead": "edellä tahtia",
     "paceOn": "tahdissa",
-    "paceBehind": "{{amount}} viikossa tästä eteenpäin kuroo eron umpeen",
+    "paceBehind": "{{amount}} viikossa, niin valmista ajoissa",
     "paceBehindNoTime": "{{amount}} jäljellä",
     "paceDone": "tavoite saavutettu"
   },
@@ -646,7 +642,6 @@
       "addTitle": "Lisää tapahtuma",
       "pickDest": "Valitse kohdetili siirrolle.",
       "srcDestDiffer": "Siirron lähde- ja kohdetilin on oltava eri.",
-      "deleteConfirm": "Poistetaanko tämä tapahtuma?",
       "type": "Tyyppi",
       "amount": "Summa",
       "description": "Kuvaus",
@@ -674,7 +669,6 @@
       "shared": "Jaettu",
       "autoUpdates": "Päivittää automaattisesti {{name}}",
       "perMonth": "{{amount}} / kk",
-      "deleteConfirm": "Poistetaanko “{{name}}”? Siihen merkityt tapahtumat menettävät merkinnän.",
       "shareTitle": "Jaa “{{name}}”"
     },
     "ov": {
@@ -700,7 +694,6 @@
       "spendEmpty": "Kirjaa meno aloittaaksesi täytön.",
       "recentTx": "Viimeisimmät tapahtumat",
       "txTotal": "{{count}} yhteensä",
-      "deleteConfirm": "Poistetaanko “{{name}}”?",
       "holdings": "Omistukset",
       "holdingsPositions_one": "{{count}} positio · hallitse napauttamalla",
       "holdingsPositions_other": "{{count}} positiota · hallitse napauttamalla",
@@ -750,7 +743,6 @@
       "notesPh": "Muistiinpanot (valinnainen)",
       "liabilityHint": "Velat (luottokortit / lainat) ovat negatiivisia — syötä mitä OLET VELKAA negatiivisena lukuna uusille tileille.",
       "assetHint": "Tilin saldo päivittyy automaattisesti kun kirjaat tapahtumia tälle tilille.",
-      "removeConfirm": "Poistetaanko {{name}}?",
       "empty": "Ei vielä manuaalista omaisuutta. Lisää käteissäästöjä, kiinteistöjä, lainoja tai mitä tahansa salkun ulkopuolista."
     },
     "ad": {
@@ -803,7 +795,6 @@
       "empty": "Ei vielä seurattavia. Napauta + Seuraa seurataksesi tikkeriä omistamatta sitä.",
       "targetAboveHit": "Tavoite ≥ saavutettu",
       "targetBelowHit": "Tavoite ≤ saavutettu",
-      "stopWatching": "Lopetetaanko seuranta {{ticker}}?",
       "pickOne": "Valitse tikkeri nähdäksesi tiedot."
     },
     "mh": {
@@ -817,7 +808,6 @@
       "empty": "Ei vielä omistuksia — lisää napauttamalla + Uusi",
       "noOpen": "Ei avoimia positioita — kaikki omistukset suljettu",
       "closed": "suljettu",
-      "removeConfirm": "Poistetaanko {{ticker}} salkusta? Myös ostohistoria poistetaan.",
       "closedPositions": "Suljetut positiot"
     },
     "port": {

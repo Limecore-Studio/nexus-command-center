@@ -32,7 +32,6 @@
     "done": "Done",
     "close": "Close",
     "back": "Back",
-    "confirm": "Confirm",
     "continue": "Continue",
     "retry": "Retry",
     "loading": "Loading…",
@@ -40,7 +39,10 @@
     "revokeAccess": "Remove {{name}}'s access?",
     "thisUser": "this user",
     "deleteItem": "Delete this item?",
-    "share": "Share"
+    "share": "Share",
+    "remove": "Remove",
+    "wipe": "Wipe",
+    "resync": "Re-sync"
   },
   "domains": {
     "lifeScore": "Life Score",
@@ -191,7 +193,7 @@
     "signOut": "Sign out",
     "status": "Status",
     "guestStatus": "Guest — local only",
-    "guestBlurb": "You're using NCC without an account. Local data stays on this device, but won't sync across devices and won't survive uninstall. Sign in to enable Supabase sync and cross-app SSO with LimeLog + StudyDesk.",
+    "guestBlurb": "You’re using Nexus without an account. Your data stays on this device and isn’t backed up. Sign in to use it on your other devices, with StudyDesk and LimeLog.",
     "signIn": "Sign in",
     "security": "Security",
     "biometricUnlock": "Biometric unlock",
@@ -241,7 +243,7 @@
     "currencyConvertUndoPending": "The conversion failed and your amounts are unchanged. Your account goes back to {{from}} next time you are online.",
     "lifeProfile": "Life profile",
     "notifications": "Notifications",
-    "notifPluginUnavail": "Notifications plugin unavailable. Toggles still record your choice, but actual notifications need a working native build + OS-level permission to fire.",
+    "notifPluginUnavail": "Reminders work in the Android app. What you choose here is saved.",
     "notifMaster": "Allow notifications",
     "weeklyReviewLabel": "Weekly review",
     "weeklyReviewSub": "Sunday 18:00 · summary of finance, study, fitness, tasks",
@@ -280,8 +282,7 @@
     "version": "Version",
     "studio": "Studio",
     "build": "Build",
-    "buildValue": "Capacitor · Web → Android",
-    "clearAllData": "Clear local data",
+    "clearAllData": "Clear this device",
     "clearAllConfirm": "Wipe ALL local data? This cannot be undone.",
     "pinReentry": "Re-enter your 6-digit PIN to confirm wipe:",
     "wipeLocked": "Too many wrong attempts — locked for {{n}}s. Wipe cancelled.",
@@ -490,9 +491,6 @@
     "shared": "Shared",
     "done": "Done",
     "shareTitle": "Share \"{{title}}\"",
-    "deleteConfirm": "Delete \"{{title}}\"?",
-    "markIncomplete": "Mark incomplete",
-    "completeTask": "Complete task",
     "emptyAll": "No open tasks. Anything you add, here or from Quick Log, shows up in this list.",
     "emptyFilter": "Nothing in this view.",
     "newTask": "New task"
@@ -556,11 +554,9 @@
   "goals": {
     "title": "Goals",
     "new": "Goal",
-    "noGoalsTitle": "No goals yet. Tap + Goal to set one.",
-    "noGoalsBody": "Goals are derived from data you already track — net worth, tasks, workouts, study hours, lifts, GPA.",
+    "noGoalsTitle": "No goals yet.",
     "active": "Active",
     "completed": "Completed",
-    "deleteConfirm": "Delete \"{{title}}\"?",
     "daysLeft": "{{days}}d left",
     "noDeadline": "no deadline",
     "markComplete": "Mark complete",
@@ -569,7 +565,7 @@
     "target": "Target",
     "paceAhead": "ahead of pace",
     "paceOn": "on pace",
-    "paceBehind": "{{amount}} a week from here closes the gap",
+    "paceBehind": "{{amount}} a week to finish on time",
     "paceBehindNoTime": "{{amount}} left",
     "paceDone": "target reached"
   },
@@ -646,7 +642,6 @@
       "addTitle": "Add transaction",
       "pickDest": "Pick a destination account for the transfer.",
       "srcDestDiffer": "Transfer source and destination must differ.",
-      "deleteConfirm": "Delete this transaction?",
       "type": "Type",
       "amount": "Amount",
       "description": "Description",
@@ -674,7 +669,6 @@
       "shared": "Shared",
       "autoUpdates": "Auto-updates {{name}}",
       "perMonth": "{{amount}} / month",
-      "deleteConfirm": "Delete “{{name}}”? Transactions tagged to it will be untagged.",
       "shareTitle": "Share “{{name}}”"
     },
     "ov": {
@@ -700,7 +694,6 @@
       "spendEmpty": "Log an expense to start filling this in.",
       "recentTx": "Recent transactions",
       "txTotal": "{{count}} total",
-      "deleteConfirm": "Delete “{{name}}”?",
       "holdings": "Holdings",
       "holdingsPositions_one": "{{count}} position · tap to manage",
       "holdingsPositions_other": "{{count}} positions · tap to manage",
@@ -750,7 +743,6 @@
       "notesPh": "Notes (optional)",
       "liabilityHint": "Liabilities (credit cards / loans) carry a negative balance — enter what you OWE as a negative number for new accounts.",
       "assetHint": "Account balance updates automatically when you log transactions against this account.",
-      "removeConfirm": "Remove {{name}}?",
       "empty": "No manual assets yet. Add cash savings, property, loans, or anything outside your stock portfolio."
     },
     "ad": {
@@ -803,7 +795,6 @@
       "empty": "No watchlist items yet. Tap + Watch to track a ticker without owning it.",
       "targetAboveHit": "Target ≥ hit",
       "targetBelowHit": "Target ≤ hit",
-      "stopWatching": "Stop watching {{ticker}}?",
       "pickOne": "Pick a ticker to see its detail."
     },
     "mh": {
@@ -817,7 +808,6 @@
       "empty": "No holdings yet — tap + New to add one",
       "noOpen": "No open positions — all holdings are closed",
       "closed": "closed",
-      "removeConfirm": "Remove {{ticker}} from portfolio? Purchase history will also be deleted.",
       "closedPositions": "Closed positions"
     },
     "port": {

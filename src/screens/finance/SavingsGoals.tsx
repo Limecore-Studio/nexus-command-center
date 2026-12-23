@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { PickerField } from '../../components/kit/Pickers';
 import { useConfirm } from '../../components/ConfirmDialog';
-import { formatMoney } from '../../lib/currencies';
+import { currencyOptions, formatMoney } from '../../lib/currencies';
 import { formatLocale, parseDateLocal, formatPercent } from '../../utils/formatters';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
@@ -369,7 +369,7 @@ export default function SavingsGoals() {
                 label={t('fin.sg.currency')}
                 value={currency}
                 onChange={setCurrency}
-                options={['EUR', 'USD', 'GBP', 'SEK', 'NOK', 'DKK', 'CHF', 'JPY'].map((c) => ({ value: c, label: c }))}
+                options={currencyOptions(formatLocale()).map((c) => ({ value: c.code, label: c.label }))}
               />
             </div>
           </div>

@@ -4,7 +4,8 @@
 // What is in the base currency, with no currency of its own: every
 // transaction's `amount` (kept as its original where an account is in the old
 // currency, NCC#507, NCC#518), every
-// budget's `monthlyLimit`, and the amount of a
+// budget's `monthlyLimit`, a watchlist item's price targets (2.0.1), and the
+// amount of a
 // recurring `transaction` or `cash_deposit` rule (it generates transactions /
 // cash deposits in the base currency). Everything else (accounts, holdings,
 // lots, portfolio cash, savings goals) carries its own currency and is left
@@ -21,7 +22,7 @@ import { db } from '../db/database';
 import { enqueue } from '../db/syncQueue';
 import { convertSync } from '../api/fxRates';
 import { transactionInAccountCurrency } from './accountBalance';
-import type { Account, BudgetCategory, Transaction } from '../types/finance';
+import type { Account, BudgetCategory, Transaction, WatchlistItem } from '../types/finance';
 import type { RecurringRule } from '../types/recurring';
 
 export interface CurrencyRebasePlan {
@@ -32,12 +33,16 @@ export interface CurrencyRebasePlan {
   transactions: Transaction[];
   budgets: BudgetCategory[];
   rules: RecurringRule[];
+  /** Watchlist items with a price target. */
+  watchlist: WatchlistItem[];
   /** Budgets shared with this user, left as their owner set them. */
   sharedSkipped: number;
 }
 
 /** Rounded to the cent, which is how every amount is entered. */
 const round2 = (n: number) => Math.round(n * 100) / 100;
+/** A price: one below 1 (most altcoins) keeps its digits. */
+const roundPrice = (n: number) => (n >= 1 ? round2(n) : Number(n.toPrecision(4)));
 
 /** The rows to rewrite, already converted. Null when no rate is known for
  *  the pair (nothing must change then: a half-converted ledger is worse than
@@ -51,6 +56,7 @@ export function planCurrencyRebase(input: {
   transactions: Transaction[];
   budgets: BudgetCategory[];
   rules: RecurringRule[];
+  watchlist: WatchlistItem[];
   userId: string | null;
   now?: string;
 }): CurrencyRebasePlan | null {
@@ -110,13 +116,24 @@ export function planCurrencyRebase(input: {
     }
   }
 
-  return { from, to, rate, transactions, budgets, rules, sharedSkipped };
+  const target = (n: number | undefined) => (n == null ? n : roundPrice(n * rate));
+  const watchlist = input.watchlist
+    .filter((w) => w.targetAbove != null || w.targetBelow != null)
+    .map((w): WatchlistItem => ({
+      ...w,
+      targetAbove: target(w.targetAbove),
+      targetBelow: target(w.targetBelow),
+      syncStatus: 'pending',
+      updatedAt: now,
+    }));
+
+  return { from, to, rate, transactions, budgets, rules, watchlist, sharedSkipped };
 }
 
 /** How many rows a change would touch, so the caller can skip the dialog
  *  when there is nothing to convert. */
-export function planSize(p: Pick<CurrencyRebasePlan, 'transactions' | 'budgets' | 'rules'>): number {
-  return p.transactions.length + p.budgets.length + p.rules.length;
+export function planSize(p: Pick<CurrencyRebasePlan, 'transactions' | 'budgets' | 'rules' | 'watchlist'>): number {
+  return p.transactions.length + p.budgets.length + p.rules.length + p.watchlist.length;
 }
 
 /** Writes the converted rows and queues each for push, in one Dexie
@@ -125,14 +142,16 @@ export function planSize(p: Pick<CurrencyRebasePlan, 'transactions' | 'budgets' 
 export async function applyCurrencyRebase(plan: CurrencyRebasePlan): Promise<void> {
   await db.transaction(
     'rw',
-    [db.transactions, db.budgetCategories, db.recurringRules, db.syncQueue],
+    [db.transactions, db.budgetCategories, db.recurringRules, db.watchlistItems, db.syncQueue],
     async () => {
       if (plan.transactions.length) await db.transactions.bulkPut(plan.transactions);
       if (plan.budgets.length) await db.budgetCategories.bulkPut(plan.budgets);
       if (plan.rules.length) await db.recurringRules.bulkPut(plan.rules);
+      if (plan.watchlist.length) await db.watchlistItems.bulkPut(plan.watchlist);
       for (const t of plan.transactions) await enqueue('transaction', t.id, 'update', t);
       for (const b of plan.budgets) await enqueue('budget_category', b.id, 'update', b);
       for (const r of plan.rules) await enqueue('recurring_rule', r.id, 'update', r);
+      for (const w of plan.watchlist) await enqueue('watchlist_item', w.id, 'update', w);
     },
   );
 }

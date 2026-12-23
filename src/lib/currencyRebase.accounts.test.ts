@@ -18,7 +18,7 @@ const tx = (over: object = {}) =>
   ({ id: 't', type: 'expense', accountId: 'a', description: 'x', date: '2026-12-01', createdAt: '', syncStatus: 'synced', amount: 200, ...over }) as any;
 /** `currency`: the currency of the account the row is on. */
 const rebase = (from: string, to: string, t: any, eurUsd: number, currency = 'EUR') =>
-  planCurrencyRebase({ from, to, rates: at(eurUsd), accounts: [account(currency)], transactions: [t], budgets: [], rules: [], userId: 'u' })!.transactions[0];
+  planCurrencyRebase({ from, to, rates: at(eurUsd), accounts: [account(currency)], transactions: [t], budgets: [], rules: [], watchlist: [], userId: 'u' })!.transactions[0];
 const balance = (currency: string, t: any, base: string, eurUsd: number) =>
   computeAccountBalance(account(currency), [t], at(eurUsd), base).balance;
 
@@ -53,7 +53,7 @@ describe('base currency change and account balances (NCC#507)', () => {
   it('budgets and base-currency totals still convert', () => {
     const plan = planCurrencyRebase({
       from: 'EUR', to: 'USD', rates: at(1.1), accounts: [account('EUR')], transactions: [tx(), tx({ id: 'u', amount: 100 })],
-      budgets: [{ id: 'b', name: 'b', monthlyLimit: 500, createdAt: '' }], rules: [], userId: 'u',
+      budgets: [{ id: 'b', name: 'b', monthlyLimit: 500, createdAt: '' }], rules: [], watchlist: [], userId: 'u',
     })!;
     expect(plan.transactions.reduce((sum, t) => sum + t.amount, 0)).toBe(330);
     expect(plan.budgets[0].monthlyLimit).toBe(550);
@@ -83,7 +83,7 @@ const usd50 = { amount: 46, originalAmount: 50, originalCurrency: 'USD' };
 const gbp50 = { amount: 58, originalAmount: 50, originalCurrency: 'GBP' };
 const acct = (id: string, currency: string) => ({ ...account(currency), id });
 const step = (from: string, to: string, rows: any[], accounts: any[], eurUsd: number) =>
-  planCurrencyRebase({ from, to, rates: at(eurUsd), accounts, transactions: rows, budgets: [], rules: [], userId: 'u' })!.transactions;
+  planCurrencyRebase({ from, to, rates: at(eurUsd), accounts, transactions: rows, budgets: [], rules: [], watchlist: [], userId: 'u' })!.transactions;
 const balances = (rows: any[], accounts: any[], base: string, eurUsd: number) =>
   accounts.map((a) => +computeAccountBalance(a, rows, at(eurUsd), base).balance.toFixed(2));
 

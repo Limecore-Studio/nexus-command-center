@@ -690,6 +690,8 @@ function MarkShellShown() {
 function NotificationBridge() {
   const navigate = useNavigate();
   const weeklyReminder = useSettingsStore((s) => s.weeklyReminder);
+  const notificationsOn = useSettingsStore((s) => s.notifMasterEnabled);
+  const audience = useSessionStore((s) => s.user?.id ?? null);
   const settingsLoaded = useSettingsStore((s) => s.loaded);
   const loadSettings = useSettingsStore((s) => s.load);
 
@@ -700,10 +702,12 @@ function NotificationBridge() {
 
   useEffect(() => {
     if (!settingsLoaded) return;
-    if (weeklyReminder) {
+    if (weeklyReminder && notificationsOn) {
       void scheduleWeeklyReview();
     }
-  }, [settingsLoaded, weeklyReminder]);
+    // 2.0.1: also when notifications come back on and after signing in again;
+    // both had cancelled it until the next app start.
+  }, [settingsLoaded, weeklyReminder, notificationsOn, audience]);
 
   // v1.18.1 (NCC#151): re-arm habit reminders once settings and habits are
   // loaded with notifications on, and each time the master switch turns back

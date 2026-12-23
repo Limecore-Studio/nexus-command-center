@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { buildWeeklyReview } from './weeklyReview';
 import { buildWeeklyExtras } from './weeklyExtras';
 import i18n from '../i18n';
+import { localDateKey } from '../utils/formatters';
 
 // v1.22 (NCC#278) — the Weekly Review's suite view and its translated text.
 
@@ -67,5 +68,15 @@ describe('weekly review extras', () => {
     } finally {
       await i18n.changeLanguage('en');
     }
+  });
+});
+
+describe('overdue tasks (2.0.1)', () => {
+  it('starts the day after the due date', () => {
+    const today = localDateKey(new Date());
+    const y = new Date(); y.setDate(y.getDate() - 1);
+    const task = (id: string, dueDate: string) => ({ id, title: id, completed: false, dueDate, createdAt: '2020-01-01T00:00:00Z' });
+    const r = buildWeeklyReview({ ...base, tasks: [task('today', today), task('late', localDateKey(y))] });
+    expect(r.tasks.overdue).toBe(1);
   });
 });

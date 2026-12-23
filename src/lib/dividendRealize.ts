@@ -38,10 +38,11 @@
 // can be slightly off. The ledger is append-only and every entry carries a
 // descriptive note, so a manual `adjust` can correct any edge case.
 
-import type { PortfolioHolding, PortfolioCashEntry } from '../types/finance';
+import type { PortfolioHolding, PortfolioCashEntry, PortfolioLot, StockSale } from '../types/finance';
 import type { DividendEvent } from '../api/stockDetail';
 import { generateId, legacyIdToUuid } from '../utils/uuid';
 import { localDateKey } from '@/utils/formatters';
+import { unitsHeldOn } from './manualValuation';
 
 const ANCHOR_KEY = 'nexus.dividendRealize.anchor.v1';
 
@@ -108,6 +109,8 @@ export function guestDividendKey(): string {
  * @param now             injectable clock
  * @param ownerKey        the signed-in user's id, or a per-install key for a
  *                        guest; part of every credit's id (NCC#152)
+ * @param lots, sales     what was held on each ex-dividend date; a holding
+ *                        without lots counts from the day it was added
  */
 export function computeDividendCredits(
   holdings: PortfolioHolding[],
@@ -115,6 +118,8 @@ export function computeDividendCredits(
   existingEntries: PortfolioCashEntry[],
   now: number = Date.now(),
   ownerKey: string = 'local',
+  lots: PortfolioLot[] = [],
+  sales: StockSale[] = [],
 ): DividendCredit[] {
   const today = localDateKey(new Date(now));
   const anchor = getDividendAnchor(now);
@@ -137,9 +142,10 @@ export function computeDividendCredits(
     const ticker = h.ticker.toUpperCase();
     const events = dividends[ticker];
     if (!events?.length) continue;
+    const own = lots.filter((l) => l.holdingId === h.id);
 
     for (const e of events) {
-      if (!(e.amount > 0)) continue;
+      if (!(e.amount > 0) || e.estimate) continue;
       // Pay date is when cash actually lands; fall back to ex-div date when the
       // provider omits it. Guard against a pay date that predates ex-div (bad
       // data) by taking the later of the two.
@@ -158,7 +164,12 @@ export function computeDividendCredits(
       if (existingIds.has(id) || seen.has(id) || existingDividends.has(legacyIdToUuid(relatedId))) continue;
       seen.add(id);
 
-      const amount = Math.round(e.amount * h.quantity * 100) / 100;
+      // Paid on the units held when it went ex-dividend. Today's quantity
+      // credited a stock added yesterday with months of past dividends.
+      const units = own.length
+        ? unitsHeldOn(h.id, own, sales, e.date)
+        : localDateKey(new Date(h.createdAt)) < e.date ? h.quantity : 0;
+      const amount = Math.round(e.amount * units * 100) / 100;
       if (!(amount > 0)) continue;
 
       credits.push({
@@ -168,9 +179,9 @@ export function computeDividendCredits(
         amount,
         currency: e.currency,
         perShare: e.amount,
-        quantity: h.quantity,
+        quantity: units,
         realizeDate,
-        note: `Dividend · ${ticker} · ${e.amount} ${e.currency}/sh × ${h.quantity}`,
+        note: `Dividend · ${ticker} · ${e.amount} ${e.currency}/sh × ${units}`,
       });
     }
   }

@@ -49,11 +49,12 @@ export default function MarketsPage() {
         // from a stale one: stop, and let the user pick again from the new one.
         if (useSettingsStore.getState().baseCurrency !== from) return;
       }
-      const [accounts, transactions, budgets, rules] = await Promise.all([
+      const [accounts, transactions, budgets, rules, watchlist] = await Promise.all([
         db.manualAssets.toArray(),
         db.transactions.toArray(),
         db.budgetCategories.toArray(),
         db.recurringRules.toArray(),
+        db.watchlistItems.toArray(),
       ]);
       const userId = useSessionStore.getState().user?.id ?? null;
       // v1.21 (NCC#248): another device may already have converted the account.
@@ -67,7 +68,7 @@ export default function MarketsPage() {
         setCurrencyError(t('settings.currencyChangedElsewhere', { to: read.code }));
         return;
       }
-      const probe = planCurrencyRebase({ from, to, rates: { [from]: 1, [to]: 1 }, accounts, transactions, budgets, rules, userId });
+      const probe = planCurrencyRebase({ from, to, rates: { [from]: 1, [to]: 1 }, accounts, transactions, budgets, rules, watchlist, userId });
       if (!probe || planSize(probe) === 0) {
         // Nothing to convert. If the account already has a currency, move it
         // too, or the next sync would switch this device straight back.
@@ -82,7 +83,7 @@ export default function MarketsPage() {
         return;
       }
       const fx = await ensureFxRates();
-      const plan = planCurrencyRebase({ from, to, rates: fx?.rates ?? null, accounts, transactions, budgets, rules, userId });
+      const plan = planCurrencyRebase({ from, to, rates: fx?.rates ?? null, accounts, transactions, budgets, rules, watchlist, userId });
       if (!plan) {
         setCurrencyError(t('settings.currencyRateMissing', { from, to }));
         return;
@@ -95,6 +96,7 @@ export default function MarketsPage() {
           budgets: plan.budgets.length,
           rules: plan.rules.length,
         }),
+        plan.watchlist.length > 0 ? t('settings.currencyConvertTargets', { n: plan.watchlist.length }) : null,
         plan.sharedSkipped > 0 ? t('settings.currencyConvertShared', { n: plan.sharedSkipped }) : null,
         // v1.21 (NCC#266): net-worth goals are not converted yet (NCC#255).
         t('settings.currencyConvertGoals'),
@@ -112,11 +114,12 @@ export default function MarketsPage() {
       // v1.21 (NCC#266): rows edited or synced in while the dialog was open
       // must convert too, so the plan is built again from what is stored now,
       // at the rate the user just confirmed.
-      const [accountsNow, txNow, budgetsNow, rulesNow] = await Promise.all([
+      const [accountsNow, txNow, budgetsNow, rulesNow, watchlistNow] = await Promise.all([
         db.manualAssets.toArray(),
         db.transactions.toArray(),
         db.budgetCategories.toArray(),
         db.recurringRules.toArray(),
+        db.watchlistItems.toArray(),
       ]);
       const finalPlan = planCurrencyRebase({
         from,
@@ -126,6 +129,7 @@ export default function MarketsPage() {
         transactions: txNow,
         budgets: budgetsNow,
         rules: rulesNow,
+        watchlist: watchlistNow,
         userId,
       });
       if (!finalPlan) {
@@ -141,7 +145,7 @@ export default function MarketsPage() {
         to,
         userId,
         plan: finalPlan,
-        probe: conv.conversionProbe(finalPlan, { transactions: txNow, budgets: budgetsNow, rules: rulesNow }),
+        probe: conv.conversionProbe(finalPlan, { transactions: txNow, budgets: budgetsNow, rules: rulesNow, watchlist: watchlistNow }),
       });
       if (result.kind === 'conflict' && userId) {
         await conv.adoptCloudBaseCurrency(userId);

@@ -15,7 +15,8 @@ import type { Transaction, PortfolioHolding } from '../types/finance';
 import type { Course, StudySession } from '../types/studies';
 import type { WorkoutSession, WorkoutSet } from '../types/fitness';
 import type { Task } from '../types/tasks';
-import { parseDateLocal } from '@/utils/formatters';
+import { localDateKey, parseDateLocal } from '@/utils/formatters';
+import { dueLocalDate } from './taskDue';
 import i18n from '../i18n';
 
 // ───────────────────────────────────────────────────────────────────────────
@@ -250,7 +251,9 @@ function aggregateTasks(tasks: Task[], weekStart: Date): TasksWeekly {
     if (inRange(t.createdAt, weekStart, weekEnd)) created++;
     if (!t.completed) {
       stillOpen++;
-      if (t.dueDate && parseDateLocal(t.dueDate).getTime() < now.getTime()) overdue++;
+      // From the day after, as in the task list: due today is not overdue.
+      const due = t.dueDate ? dueLocalDate(t.dueDate) : null;
+      if (due && due < localDateKey(now)) overdue++;
     }
   }
 

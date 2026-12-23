@@ -622,6 +622,7 @@ export async function getYahooDividendApproximation(args: DividendApproxArgs): P
         date: oneYearAgo.toISOString().slice(0, 10),
         amount: annualPerShare,
         currency,
+        estimate: true,
       },
     ];
     // If there's a known upcoming ex-div date, also surface that — gives

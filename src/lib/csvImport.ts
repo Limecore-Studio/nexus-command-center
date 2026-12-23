@@ -140,6 +140,20 @@ export function stripBom(text: string): string {
   return text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
 }
 
+/** 2.0.1: a bank file's text. Many banks, and Excel in Europe, still save CSV as
+ *  Windows-1252, where a UTF-8 reader turned every ä, ñ and € into "�". Some
+ *  save UTF-16, which says so in its first two bytes. */
+export function decodeCsv(buffer: ArrayBuffer): string {
+  const [a, b] = new Uint8Array(buffer);
+  if (a === 0xff && b === 0xfe) return stripBom(new TextDecoder('utf-16le').decode(buffer));
+  if (a === 0xfe && b === 0xff) return stripBom(new TextDecoder('utf-16be').decode(buffer));
+  try {
+    return stripBom(new TextDecoder('utf-8', { fatal: true }).decode(buffer));
+  } catch {
+    return new TextDecoder('windows-1252').decode(buffer);
+  }
+}
+
 // ─── Column mapping ────────────────────────────────────────────────────────
 
 export type ColumnRole =

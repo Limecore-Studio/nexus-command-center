@@ -166,11 +166,13 @@
 }
 .kit-sheet--full { max-height: none; height: 100%; border: none; border-radius: 0; padding-top: var(--inset-top); }
 .kit-sheet--dialog { max-width: 560px; max-height: 85vh; border-bottom: 1px solid rgb(var(--c-border)); border-radius: 2px; }
-.kit-sheet--side { max-width: min(560px, 60vw); max-height: none; height: 100%; border-radius: 0; border-block: none; border-inline-end: none; }
+.kit-sheet--side { max-width: min(560px, 60vw); max-height: none; height: 100%; border-radius: 0; border-block: none; border-inline-end: none; padding-top: var(--inset-top); }
 .kit-sheet-handle { width: 36px; height: 4px; border-radius: 2px; background: rgb(var(--c-field-border)); margin: 0.5rem auto 0; flex: none; }
 .kit-sheet-head { display: flex; align-items: center; gap: 0.25rem; padding: 0.5rem 0.5rem 0; padding-inline-start: 1.25rem; min-height: 3.5rem; flex: none; }
 .kit-sheet-title { flex: 1; min-width: 0; margin: 0; font-size: 1.125rem; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
 .kit-sheet-body { flex: 1; min-height: 0; overflow: auto; padding: 0.5rem 1.25rem 1.25rem; display: flex; flex-direction: column; gap: 1.25rem; }
+/* Without buttons below it, the content itself ends above the navigation bar. */
+.kit-sheet:not(.kit-sheet--dialog) > .kit-sheet-body:last-child { padding-bottom: calc(1.25rem + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))); }
 .kit-sheet-bar {
   flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem; min-height: 4.5rem;
   padding: 0.75rem 1.25rem calc(0.75rem + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));

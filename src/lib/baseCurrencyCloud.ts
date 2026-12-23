@@ -31,7 +31,7 @@ import {
   type ConversionMarker,
   type ConversionProbe,
 } from './currencyConversionMarker';
-import type { BudgetCategory, Transaction } from '../types/finance';
+import type { BudgetCategory, Transaction, WatchlistItem } from '../types/finance';
 import type { RecurringRule } from '../types/recurring';
 
 export type CloudRead =
@@ -134,18 +134,19 @@ export async function adoptCloudBaseCurrency(userId: string): Promise<string | n
   // arrive already converted with the pull that follows.
   const pendingIds = new Set(
     (await listPending())
-      .filter((q) => q.entityType === 'transaction' || q.entityType === 'budget_category' || q.entityType === 'recurring_rule')
+      .filter((q) => q.entityType === 'transaction' || q.entityType === 'budget_category' || q.entityType === 'recurring_rule' || q.entityType === 'watchlist_item')
       .map((q) => q.entityId),
   );
   if (pendingIds.size > 0) {
-    const [accounts, transactions, budgets, rules] = await Promise.all([
+    const [accounts, transactions, budgets, rules, watchlist] = await Promise.all([
       db.manualAssets.toArray(),
       db.transactions.filter((t) => pendingIds.has(t.id)).toArray(),
       db.budgetCategories.filter((b) => pendingIds.has(b.id)).toArray(),
       db.recurringRules.filter((r) => pendingIds.has(r.id)).toArray(),
+      db.watchlistItems.filter((w) => pendingIds.has(w.id)).toArray(),
     ]);
     const fx = await ensureFxRates();
-    const plan = planCurrencyRebase({ from, to, rates: fx?.rates ?? null, accounts, transactions, budgets, rules, userId });
+    const plan = planCurrencyRebase({ from, to, rates: fx?.rates ?? null, accounts, transactions, budgets, rules, watchlist, userId });
     // No rate offline: adopt anyway (the label must follow the account), and
     // leave these few rows as they are rather than block every sync. Logged so
     // it can be traced.
@@ -184,7 +185,7 @@ export type ConvertResult =
  *  to 1): then a committed and an uncommitted rewrite look the same. */
 export function conversionProbe(
   plan: CurrencyRebasePlan,
-  originals: { transactions: Transaction[]; budgets: BudgetCategory[]; rules: RecurringRule[] },
+  originals: { transactions: Transaction[]; budgets: BudgetCategory[]; rules: RecurringRule[]; watchlist: WatchlistItem[] },
 ): ConversionProbe | null {
   const tx = new Map(originals.transactions.map((t) => [t.id, t.amount]));
   for (const t of plan.transactions) {
@@ -204,10 +205,18 @@ export function conversionProbe(
     if (o !== undefined && c !== undefined && o !== c)
       return { table: 'recurringRules', id: r.id, original: o, converted: c };
   }
+  const wa = new Map(originals.watchlist.map((w) => [w.id, watchTarget(w)]));
+  for (const w of plan.watchlist) {
+    const o = wa.get(w.id);
+    const c = watchTarget(w);
+    if (o !== undefined && c !== undefined && o !== c)
+      return { table: 'watchlistItems', id: w.id, original: o, converted: c };
+  }
   return null;
 }
 
 const asBase = (c: string) => c as BaseCurrency;
+const watchTarget = (w: WatchlistItem): number | undefined => w.targetAbove ?? w.targetBelow;
 /** Only `transaction` and `cash_deposit` rules carry an amount the
  *  conversion touches (currencyRebase.ts). */
 const ruleAmount = (r: RecurringRule): number | undefined => (r.template as { amount?: number }).amount;
@@ -289,7 +298,9 @@ async function rewriteCommitted(p: ConversionProbe | null): Promise<boolean> {
       ? (row as Transaction).amount
       : p.table === 'budgetCategories'
         ? (row as BudgetCategory).monthlyLimit
-        : ruleAmount(row as RecurringRule);
+        : p.table === 'recurringRules'
+          ? ruleAmount(row as RecurringRule)
+          : watchTarget(row as WatchlistItem);
   return amount !== p.original;
 }
 

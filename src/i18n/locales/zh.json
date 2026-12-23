@@ -231,6 +231,7 @@
     "currencyConvertTitle": "将金额换算为 {{to}}？",
     "currencyConvertBody": "你的金额以 {{from}} 存储。将按今日汇率换算（1 {{from}} = {{rate}} {{to}}），并四舍五入到分。",
     "currencyConvertCounts": "交易：{{tx}} · 预算：{{budgets}} · 定期规则：{{rules}}",
+    "currencyConvertTargets": "自选列表目标价：{{n}}",
     "currencyConvertShared": "与你共享的预算（{{n}} 个）将保持其所有者设置的金额。",
     "currencyConvertConfirm": "换算",
     "currencyRateMissing": "无法加载今日 {{from}} → {{to}} 汇率，因此货币未更改。请联网后重试。",

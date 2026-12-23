@@ -283,6 +283,7 @@
     "currencyConvertTitle": "राशियों को {{to}} में बदलें?",
     "currencyConvertBody": "आपकी राशियाँ {{from}} में सहेजी गई हैं। उन्हें आज की दर, 1 {{from}} = {{rate}} {{to}}, पर बदला जाएगा और पैसे तक पूर्णांकित किया जाएगा।",
     "currencyConvertCounts": "लेन-देन: {{tx}} · बजट: {{budgets}} · आवर्ती नियम: {{rules}}",
+    "currencyConvertTargets": "वॉचलिस्ट के लक्ष्य मूल्य: {{n}}",
     "currencyConvertShared": "आपके साथ साझा किए गए बजट ({{n}}) वैसे ही रहेंगे जैसे उनके स्वामी ने तय किए।",
     "currencyConvertConfirm": "बदलें",
     "currencyRateMissing": "आज की {{from}} → {{to}} दर लोड नहीं हो सकी, इसलिए मुद्रा नहीं बदली गई। ऑनलाइन होने पर फिर से कोशिश करें।",

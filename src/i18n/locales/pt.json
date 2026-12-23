@@ -283,6 +283,7 @@
     "currencyConvertTitle": "Converter os valores para {{to}}?",
     "currencyConvertBody": "Seus valores estão salvos em {{from}}. Serão convertidos pela taxa de hoje, 1 {{from}} = {{rate}} {{to}}, e arredondados para centavos.",
     "currencyConvertCounts": "Transações: {{tx}} · Orçamentos: {{budgets}} · Regras recorrentes: {{rules}}",
+    "currencyConvertTargets": "Preços-alvo da lista de observação: {{n}}",
     "currencyConvertShared": "Os orçamentos compartilhados com você ({{n}}) ficam como o proprietário os definiu.",
     "currencyConvertConfirm": "Converter",
     "currencyRateMissing": "Não foi possível carregar a taxa de hoje {{from}} → {{to}}, por isso a moeda não foi alterada. Tente novamente quando estiver online.",

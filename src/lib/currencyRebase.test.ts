@@ -3,7 +3,7 @@ import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { db } from '../db/database';
 import { applyCurrencyRebase, planCurrencyRebase, planSize } from './currencyRebase';
-import type { BudgetCategory, Transaction } from '../types/finance';
+import type { BudgetCategory, Transaction, WatchlistItem } from '../types/finance';
 import type { RecurringRule } from '../types/recurring';
 
 // USD-based like the fx feed: 1 USD = 0.9 EUR = 81 INR → 1 EUR = 90 INR.
@@ -29,7 +29,7 @@ const plan = (over: Partial<Parameters<typeof planCurrencyRebase>[0]> = {}) =>
     from: 'EUR', to: 'INR', rates: RATES, accounts: [],
     transactions: [tx('t1', 1200), tx('t2', 0.333)],
     budgets: [budget('b-mine', 300), budget('b-own-pulled', 50, 'me'), budget('b-shared', 400, 'someone-else')],
-    rules, userId: 'me', now: NOW, ...over,
+    rules, watchlist: [], userId: 'me', now: NOW, ...over,
   });
 
 describe('planCurrencyRebase', () => {
@@ -51,6 +51,19 @@ describe('planCurrencyRebase', () => {
     const amounts = p.rules.map((r) => (r.template as { amount: number }).amount);
     expect(amounts).toEqual([1125, 9000]);
     expect(p.rules.every((r) => r.syncStatus === 'pending' && r.updatedAt === NOW)).toBe(true);
+  });
+
+  it('converts watchlist price targets, which are typed in the base currency (2.0.1)', async () => {
+    const item = (id: string, over: Partial<WatchlistItem>): WatchlistItem =>
+      ({ id, ticker: id, name: id, assetType: 'stock', syncStatus: 'synced', createdAt: NOW, ...over });
+    const p = plan({ transactions: [], budgets: [], rules: [], watchlist: [
+      item('w1', { targetAbove: 200, targetBelow: 0.00012345 }), item('w2', {}),
+    ] })!;
+    expect(planSize(p)).toBe(1);
+    expect(p.watchlist[0]).toMatchObject({ id: 'w1', targetAbove: 18000, targetBelow: 0.01111, syncStatus: 'pending', updatedAt: NOW });
+    await applyCurrencyRebase(p);
+    expect((await db.watchlistItems.get('w1'))?.targetAbove).toBe(18000);
+    expect((await db.syncQueue.toArray()).some((q) => q.entityType === 'watchlist_item' && q.entityId === 'w1')).toBe(true);
   });
 
   it('returns null with no rate for the pair, so nothing half-converts', () => {

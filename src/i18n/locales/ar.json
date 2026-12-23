@@ -283,6 +283,7 @@
     "currencyConvertTitle": "تحويل المبالغ إلى {{to}}؟",
     "currencyConvertBody": "مبالغك محفوظة بعملة {{from}}. سيتم تحويلها بسعر اليوم، 1 {{from}} = {{rate}} {{to}}، وتقريبها إلى أقرب سنت.",
     "currencyConvertCounts": "المعاملات: {{tx}} · الميزانيات: {{budgets}} · القواعد المتكررة: {{rules}}",
+    "currencyConvertTargets": "أسعار الهدف في قائمة المتابعة: {{n}}",
     "currencyConvertShared": "الميزانيات المشتركة معك ({{n}}) تبقى كما حددها مالكها.",
     "currencyConvertConfirm": "تحويل",
     "currencyRateMissing": "تعذّر تحميل سعر اليوم {{from}} ← {{to}}، لذلك لم تتغيّر العملة. حاول مرة أخرى عند الاتصال بالإنترنت.",

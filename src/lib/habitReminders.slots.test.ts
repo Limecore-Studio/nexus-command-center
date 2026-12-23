@@ -264,3 +264,36 @@ describe('habit reminder slots (NCC#178)', () => {
     expect(m.habitReminderIds('second')).not.toEqual([8015, 8016, 8017]);
   });
 });
+
+describe('the 08:00 catch-up (2.0.1)', () => {
+  const morning = () => plugin.schedule.mock.calls
+    .map((c) => c[0] as { atMillis?: number; at?: number; extra?: unknown })
+    .map((c) => JSON.stringify(c)).filter((c) => c.includes('catchup'));
+  const at8 = (offset: number) => new Date(2026, 11, 10 + offset, 8, 0, 0, 0).getTime();
+
+  beforeEach(() => {
+    plugin.schedule.mockClear();
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 11, 10, 7, 0) });
+  });
+  afterEach(() => vi.useRealTimers());
+
+  it('asks this morning only when yesterday is still open', async () => {
+    const m = await start();
+    await m.scheduleHabitReminder(habit('open'), 0, false, true);
+    expect(morning()).toHaveLength(1);
+    expect(morning()[0]).toContain(String(at8(0)));
+  });
+
+  it('logged last night: the next question is tomorrow, about today', async () => {
+    const m = await start();
+    await m.scheduleHabitReminder(habit('done'), 0, false, false);
+    expect(morning()).toHaveLength(1);
+    expect(morning()[0]).toContain(String(at8(1)));
+  });
+
+  it('both days logged: no question', async () => {
+    const m = await start();
+    await m.scheduleHabitReminder(habit('both'), 0, true, false);
+    expect(morning()).toHaveLength(0);
+  });
+});

@@ -395,6 +395,8 @@ export async function hydrateBodyMetricsFromCloud(
   let count = 0;
 
   try {
+    // Read first: a row that arrives live during the fetch is not a deleted one.
+    const known = await db.bodyMetrics.toCollection().primaryKeys();
     const { data, error } = await selectAll(supabase, 'body_metrics', {
       filter: (q) => q.eq('user_id', userId),
     });
@@ -416,6 +418,10 @@ export async function hydrateBodyMetricsFromCloud(
         updatedAt: r.updated_at,
       }));
       await putFromCloud(db.bodyMetrics, rows);
+      // 2.0.1: LimeLog deletes a weigh-in outright, with no tombstone, and NCC
+      // writes none itself, so what the server no longer has is gone.
+      const live = new Set(rows.map((r) => r.id));
+      await db.bodyMetrics.bulkDelete(known.filter((id) => !live.has(id)));
       count = rows.length;
     }
   } catch (e) {

@@ -283,6 +283,7 @@
     "currencyConvertTitle": "Konversi jumlah ke {{to}}?",
     "currencyConvertBody": "Jumlah kamu disimpan dalam {{from}}. Jumlah akan dikonversi dengan kurs hari ini, 1 {{from}} = {{rate}} {{to}}, dan dibulatkan ke sen.",
     "currencyConvertCounts": "Transaksi: {{tx}} · Anggaran: {{budgets}} · Aturan berulang: {{rules}}",
+    "currencyConvertTargets": "Target harga watchlist: {{n}}",
     "currencyConvertShared": "Anggaran yang dibagikan kepada kamu ({{n}}) tetap seperti yang diatur pemiliknya.",
     "currencyConvertConfirm": "Konversi",
     "currencyRateMissing": "Kurs hari ini {{from}} → {{to}} tidak dapat dimuat, jadi mata uang tidak diubah. Coba lagi saat kamu online.",

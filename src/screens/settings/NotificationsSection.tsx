@@ -97,11 +97,13 @@ export default function NotificationsSection() {
                 setNotifNewsEnabled(true),
                 setNotifWatchlistEnabled(true),
               ]);
-              void rearmTaskReminders();
-              void runPortfolioEodTick();
-              void runNewsAlertsTick();
-              void runWatchlistAlertsTick();
             }
+            // 2.0.1: always. Master off cancelled them, and each checks its
+            // own switch. (The weekly review follows in NotificationBridge.)
+            void rearmTaskReminders();
+            void runPortfolioEodTick();
+            void runNewsAlertsTick();
+            void runWatchlistAlertsTick();
             // v1.18.1 (NCC#186) — master off cancels habit reminders too now
             // (cancelAllReminders), so master on re-arms them, with the same
             // call the app makes at sign-in (App.tsx habits hydration).

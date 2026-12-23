@@ -85,6 +85,11 @@ function indexByDate(rows: HabitCompletion[]): Map<string, number> {
   return out;
 }
 
+/** Whether the habit met its target on `date`. */
+export function isHabitHit(habit: Habit, date: Date, completions: HabitCompletion[]): boolean {
+  return isHitOn(habit, date, indexByDate(completions));
+}
+
 export interface StreakResult {
   current: number;
   longest: number;
@@ -177,9 +182,10 @@ export function computeStreak(
       scanCursor = addDays(scanCursor, 1);
       continue;
     }
-    // Don't penalize "today not hit yet" for the longest scan either.
-    const isToday = dateKey(scanCursor) === todayKey;
-    const hit = isHitOn(habit, scanCursor, byDate) || (isToday && !todayHit && todayEligible);
+    // Today not hit yet is neither a miss nor a day of the streak (2.0.1: it
+    // counted as one, so a habit never done showed "Longest 1d").
+    if (dateKey(scanCursor) === todayKey && !todayHit) break;
+    const hit = isHitOn(habit, scanCursor, byDate);
     if (hit) {
       runLen += 1;
       runWindow.push(false);
@@ -202,5 +208,7 @@ export function computeStreak(
     scanCursor = addDays(scanCursor, 1);
   }
 
-  return { current, longest, todayHit, todayEligible };
+  // The two scans place the forgiven miss from opposite ends, so they can
+  // disagree on a run that is still going (2.0.1).
+  return { current, longest: Math.max(longest, current), todayHit, todayEligible };
 }

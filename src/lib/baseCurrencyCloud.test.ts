@@ -203,7 +203,7 @@ describe('convertBaseCurrency (NCC#266)', () => {
   async function seedAndPlan() {
     const tx = [{ id: 't1', amount: 10, description: 'x', date: '2026-11-01', type: 'expense', syncStatus: 'synced', createdAt: NOW }];
     await db.transactions.bulkPut(tx as never);
-    const originals = { transactions: await db.transactions.toArray(), budgets: [], rules: [] };
+    const originals = { transactions: await db.transactions.toArray(), budgets: [], rules: [], watchlist: [] };
     const plan = planCurrencyRebase({ from: 'EUR', to: 'INR', rates: RATES, accounts: [], ...originals, userId: U })!;
     return { plan, probe: conversionProbe(plan, originals) };
   }

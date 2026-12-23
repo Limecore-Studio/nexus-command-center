@@ -33,6 +33,7 @@ import { RackLevels, RackLog, type LevelRow } from '../components/RackWeekly';
 import { useActiveTheme } from '../lib/theme';
 import Glyph from '../components/Glyph';
 import SuiteAppLink from '../components/SuiteAppLink';
+import { liveGpa } from '../utils/gpa';
 
 function formatRange(start: Date, end: Date): string {
   const sameMonth = start.getMonth() === end.getMonth();
@@ -93,7 +94,7 @@ export default function WeeklyReview() {
         sessions: studySessions,
         workouts,
         tasks,
-        currentGpa: currentImport?.calculatedGpa ?? null,
+        currentGpa: liveGpa(currentImport),
         holdings,
       }),
     [
@@ -161,7 +162,7 @@ export default function WeeklyReview() {
       sessions: studySessions,
       workouts,
       tasks,
-      currentGpa: currentImport?.calculatedGpa ?? null,
+      currentGpa: liveGpa(currentImport),
       holdings,
     });
   }, [rack, currentWeekStart, transactions, courses, studySessions, workouts, tasks, currentImport, holdings]);

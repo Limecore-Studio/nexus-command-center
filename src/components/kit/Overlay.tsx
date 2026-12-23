@@ -160,9 +160,10 @@ interface FormSheetProps {
   dirty: boolean;
   discardText?: string;
   deleteLabel?: string;
-  /** Called only after the confirm dialog says yes. */
+  /** Called after the confirm dialog says yes, or at once when
+   *  `deleteConfirm` is false (the caller then offers Undo, NCC#526). */
   onDelete?: () => void;
-  deleteConfirm?: { message?: string; title?: string; confirmLabel?: string };
+  deleteConfirm?: { message?: string; title?: string; confirmLabel?: string } | false;
   variant?: SheetVariant;
   children: ReactNode;
 }
@@ -201,6 +202,10 @@ export function FormSheet({
   };
 
   const remove = async () => {
+    if (deleteConfirm === false) {
+      onDelete?.();
+      return;
+    }
     const c = deleteConfirm ?? {};
     const ok = await confirm({
       message: c.message || t('common.deleteItem'),

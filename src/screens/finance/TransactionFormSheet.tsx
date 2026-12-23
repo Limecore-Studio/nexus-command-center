@@ -21,6 +21,8 @@ import { formatLocale } from '../../utils/formatters';
 import { numberInput } from '@/lib/numberInput';
 import { formatCurrency, localDateKey } from '@/utils/formatters';
 import '../../i18n/lazy/forms'; // frm.*
+import '../../i18n/lazy/del'; // del.*
+import { deleteWithUndo, showNotice } from '../../store/useUndoStore';
 
 /**
  * v1.24 (NCC#425): Add and Edit transaction as one kit form. Full screen on
@@ -62,6 +64,7 @@ export default function TransactionFormSheet({ editId, onClose }: { editId: stri
   // v2 (NCC#286): a move to or from the portfolio has one account only and a
   // cash entry that must keep its size, so its money fields are read-only.
   const portfolioMove = Boolean(tx && isPortfolioTransfer(tx));
+  const hasCashEntry = useFinanceStore((s) => editId != null && s.portfolioCashEntries.some((e) => e.relatedId === editId));
   const [form, setForm] = useState(initial);
   const [seeded, setSeeded] = useState(initial);
   // The transaction can arrive after the sheet opens (cold start on a link).
@@ -135,7 +138,10 @@ export default function TransactionFormSheet({ editId, onClose }: { editId: stri
       destinationAccountId: form.type === 'transfer' ? form.destinationAccountId || undefined : undefined,
     };
     if (editId) await updateTransaction(editId, payload);
-    else await addTransaction(payload);
+    else {
+      await addTransaction(payload);
+      showNotice(t('frm.txAdded'));
+    }
     onClose();
   };
 
@@ -153,12 +159,19 @@ export default function TransactionFormSheet({ editId, onClose }: { editId: stri
       onDelete={
         editId
           ? () => {
-              void deleteTransaction(editId);
+              if (hasCashEntry) void deleteTransaction(editId);
+              else deleteWithUndo(editId, tx?.description ?? form.description, () => deleteTransaction(editId));
               onClose();
             }
           : undefined
       }
-      deleteConfirm={{ message: t('fin.tx.deleteConfirm') }}
+      // v2 (NCC#286): a transfer to or from the portfolio takes its cash entry
+      // with it, so that one asks; any other goes at once, with Undo.
+      deleteConfirm={
+        hasCashEntry
+          ? { title: t('del.title', { name: tx?.description ?? form.description }), message: t('del.movedBody') }
+          : false
+      }
     >
       <div className="flex flex-col gap-4">
         {!editId && templates.length > 0 && (

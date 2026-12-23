@@ -16,6 +16,7 @@ import HeatmapCalendar from '../../components/HeatmapCalendar';
 import CashFlowForecastCard from '../../components/CashFlowForecastCard';
 import MarketsSegment from '../../components/MarketsSegment';
 import { deleteWithUndo, useUndoStore } from '../../store/useUndoStore';
+import '../../i18n/lazy/del'; // del.*
 import { useFinanceStore } from '../../store/useFinanceStore';
 import { limitInBase } from '../../lib/budgetLimit';
 import { useSessionStore } from '../../store/useSessionStore';
@@ -578,7 +579,8 @@ export default function FinanceOverview() {
                     deleteLabel={t('fin.ov.deleteTx')}
                     onDelete={async () => {
                       if (movedIds.has(tx.id)) {
-                        if (await confirm({ message: t('fin.ov.deleteConfirm', { name: tx.description }) })) void deleteTransaction(tx.id);
+                        const title = t('del.title', { name: tx.description });
+                        if (await confirm({ title, message: t('del.movedBody'), confirmLabel: t('common.delete') })) void deleteTransaction(tx.id);
                       } else deleteWithUndo(tx.id, tx.description, () => deleteTransaction(tx.id));
                     }}
                   >

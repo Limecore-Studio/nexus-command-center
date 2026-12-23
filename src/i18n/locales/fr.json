@@ -492,9 +492,6 @@
     "shared": "Partagé",
     "done": "Fait",
     "shareTitle": "Partager \"{{title}}\"",
-    "deleteConfirm": "Supprimer \"{{title}}\" ?",
-    "markIncomplete": "Marquer non terminée",
-    "completeTask": "Terminer la tâche",
     "emptyAll": "Aucune tâche ouverte. Tout ce que vous ajoutez, ici ou depuis la saisie rapide, apparaît dans cette liste.",
     "emptyFilter": "Rien dans cette vue.",
     "newTask": "Nouvelle tâche"
@@ -562,7 +559,6 @@
     "noGoalsBody": "Les objectifs sont dérivés de données que vous suivez déjà — valeur nette, tâches, séances, heures d'étude, soulevés, moyenne.",
     "active": "Actifs",
     "completed": "Terminés",
-    "deleteConfirm": "Supprimer \"{{title}}\" ?",
     "daysLeft": "{{days}} j restants",
     "noDeadline": "pas d'échéance",
     "markComplete": "Marquer terminé",
@@ -649,7 +645,6 @@
       "addTitle": "Ajouter une transaction",
       "pickDest": "Choisissez un compte de destination pour le virement.",
       "srcDestDiffer": "Les comptes source et destination doivent différer.",
-      "deleteConfirm": "Supprimer cette transaction ?",
       "type": "Type",
       "amount": "Montant",
       "description": "Description",
@@ -677,7 +672,6 @@
       "shared": "Partagée",
       "autoUpdates": "Met à jour {{name}}",
       "perMonth": "{{amount}} / mois",
-      "deleteConfirm": "Supprimer “{{name}}” ? Les transactions associées seront désétiquetées.",
       "shareTitle": "Partager “{{name}}”"
     },
     "ov": {
@@ -703,7 +697,6 @@
       "spendEmpty": "Enregistrez une dépense pour commencer à remplir ceci.",
       "recentTx": "Transactions récentes",
       "txTotal": "{{count}} au total",
-      "deleteConfirm": "Supprimer “{{name}}” ?",
       "holdings": "Positions",
       "holdingsPositions_one": "{{count}} position · appuyez pour gérer",
       "holdingsPositions_other": "{{count}} positions · appuyez pour gérer",
@@ -754,7 +747,6 @@
       "notesPh": "Notes (facultatif)",
       "liabilityHint": "Les passifs (cartes de crédit / prêts) ont un solde négatif — saisissez ce que vous DEVEZ en nombre négatif pour les nouveaux comptes.",
       "assetHint": "Le solde du compte se met à jour automatiquement lorsque vous enregistrez des transactions sur ce compte.",
-      "removeConfirm": "Supprimer {{name}} ?",
       "empty": "Aucun actif manuel. Ajoutez des liquidités, des biens, des prêts ou tout ce qui est en dehors de votre portefeuille d’actions."
     },
     "ad": {
@@ -808,7 +800,6 @@
       "empty": "Aucun élément suivi. Appuyez sur + Suivre pour suivre un ticker sans le détenir.",
       "targetAboveHit": "Objectif ≥ atteint",
       "targetBelowHit": "Objectif ≤ atteint",
-      "stopWatching": "Arrêter de suivre {{ticker}} ?",
       "tickers_many": "{{count}} tickers",
       "pickOne": "Choisissez un titre pour voir son détail."
     },
@@ -823,7 +814,6 @@
       "empty": "Aucune position — appuyez sur + Nouvelle pour en ajouter",
       "noOpen": "Aucune position ouverte — toutes les positions sont clôturées",
       "closed": "clôturée",
-      "removeConfirm": "Retirer {{ticker}} du portefeuille ? L’historique d’achat sera aussi supprimé.",
       "closedPositions": "Positions clôturées"
     },
     "port": {

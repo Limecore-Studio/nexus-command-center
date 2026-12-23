@@ -13,11 +13,12 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import { Check, EllipsisVertical, Search } from 'lucide-react';
+import { Check, EllipsisVertical, Pencil, Share2, Trash2, Search } from 'lucide-react';
 import { filterOptions, moveIndex } from './logic';
 import { rowKeyHandler, useSwipeDelete } from './hooks';
 import { isComposing } from '../../lib/imeSubmit';
 import { pushBack } from './overlayStore';
+import { useFocusNextRow } from './rowFocus';
 import '../../i18n/lazy/kit';
 import './kit.css';
 
@@ -211,20 +212,40 @@ interface RowActionsProps {
   /** The row's name, for "Actions for {name}". */
   label: string;
   onEdit?: () => void;
-  onDelete: () => void;
+  onDelete?: () => void;
+  onShare?: () => void;
+  /** Further actions, between Edit and Delete. */
+  extra?: MenuItem[];
   editLabel?: string;
   deleteLabel?: string;
 }
 
-/** The ⋯ on a row: Edit and Delete… (always visible on a phone, on hover or focus on desktop). */
-export function RowActions({ label, onEdit, onDelete, editLabel, deleteLabel }: RowActionsProps) {
+/** The ⋯ on a row: Edit and Delete… (always visible on a phone, on hover or
+ *  focus on desktop). Delete is last, in the danger colour; the caller decides
+ *  whether it asks or offers Undo. */
+export function RowActions({ label, onEdit, onDelete, onShare, extra, editLabel, deleteLabel }: RowActionsProps) {
   const { t } = useTranslation();
   const ref = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
+  const deleting = useRef(false);
+  useFocusNextRow(ref, deleting);
   const items: MenuItem[] = [
-    ...(onEdit ? [{ label: editLabel || t('common.edit'), onSelect: onEdit }] : []),
-    { label: deleteLabel || t('common.delete'), onSelect: onDelete, danger: true },
+    ...(onEdit ? [{ label: editLabel || t('common.edit'), onSelect: onEdit, mark: <Pencil size={18} aria-hidden="true" /> }] : []),
+    ...(onShare ? [{ label: t('common.share'), onSelect: onShare, mark: <Share2 size={18} aria-hidden="true" /> }] : []),
+    ...(extra ?? []),
+    ...(onDelete
+      ? [{
+          label: deleteLabel || t('common.delete'),
+          onSelect: () => {
+            deleting.current = true;
+            onDelete();
+          },
+          danger: true,
+          mark: <Trash2 size={18} aria-hidden="true" />,
+        }]
+      : []),
   ];
+  if (!onEdit && !onShare && !onDelete && !extra?.length) return null;
   return (
     <>
       <button
@@ -237,17 +258,19 @@ export function RowActions({ label, onEdit, onDelete, editLabel, deleteLabel }: 
         title={t('kit.more')}
         onClick={(e) => {
           e.stopPropagation();
+          deleting.current = false;
           setOpen((o) => !o);
         }}
       >
         <EllipsisVertical size={20} aria-hidden="true" />
       </button>
-      {open && <Menu anchorRef={ref} items={items} onClose={() => setOpen(false)} />}
+      {open && <Menu anchorRef={ref} items={items} label={t('kit.actionsFor', { name: label })} onClose={() => setOpen(false)} />}
     </>
   );
 }
 
 interface ListRowProps extends RowActionsProps {
+  onDelete: () => void;
   children: ReactNode;
   className?: string;
 }

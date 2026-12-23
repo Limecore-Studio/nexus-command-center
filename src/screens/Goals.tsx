@@ -11,7 +11,7 @@ import { useTranslation } from 'react-i18next';
 import AppHeader from '../components/AppHeader';
 import GoalPaceBar from '../components/GoalPaceBar';
 import { pacingFor } from '../lib/goalPacing';
-import RowActions from '../components/RowActions';
+import { RowActions } from '../components/kit/Menu';
 import { useGoalDataSources } from '../lib/useGoalDataSources';
 import { useGoalsStore } from '../store/useGoalsStore';
 import { haptic } from '../lib/haptic';
@@ -22,7 +22,7 @@ import {
 } from '../lib/goals';
 import { GOAL_TYPE_LABELS, type Goal } from '../types/goals';
 import Glyph from '../components/Glyph';
-import { showNotice } from '../store/useUndoStore';
+import { deleteWithUndo, showNotice, useUndoStore } from '../store/useUndoStore';
 import GoalForm from './goals/GoalForm';
 import { useRoadmapsStore } from '../store/useRoadmapsStore';
 import { appendPosition } from '../lib/roadmaps';
@@ -34,7 +34,10 @@ import { formatPercent } from '@/utils/formatters';
 
 export default function Goals() {
   const { t } = useTranslation();
-  const goals = useGoalsStore((s) => s.goals);
+  const allGoals = useGoalsStore((s) => s.goals);
+  // NCC#526: a deleted goal or roadmap is hidden while its Undo waits.
+  const undoHidden = useUndoStore((s) => s.hidden);
+  const goals = useMemo(() => allGoals.filter((g) => !undoHidden.has(g.id)), [allGoals, undoHidden]);
   const addGoal = useGoalsStore((s) => s.addGoal);
   const updateGoal = useGoalsStore((s) => s.updateGoal);
   const markCompleted = useGoalsStore((s) => s.markCompleted);
@@ -47,7 +50,8 @@ export default function Goals() {
 
   // v2 (NCC#450, #131): roadmaps group goals. A goal whose roadmap is gone
   // (deleted on another device) reads as having none.
-  const roadmaps = useRoadmapsStore((s) => s.roadmaps);
+  const allRoadmaps = useRoadmapsStore((s) => s.roadmaps);
+  const roadmaps = useMemo(() => allRoadmaps.filter((r) => !undoHidden.has(r.id)), [allRoadmaps, undoHidden]);
   const loadRoadmaps = useRoadmapsStore((s) => s.load);
   useEffect(() => {
     void loadRoadmaps();
@@ -72,6 +76,8 @@ export default function Goals() {
     setRoadmapForm(null);
   };
 
+  const removeGoal = (g: Goal) => deleteWithUndo(g.id, g.title, () => deleteGoal(g.id));
+
   const renderGoal = (g: Goal) => (
     <GoalRow
       goal={g}
@@ -82,7 +88,7 @@ export default function Goals() {
         if (!g.completed) haptic.success(); // v1.22 (limecore#130)
         void markCompleted(g.id, !g.completed);
       }}
-      onDelete={() => deleteGoal(g.id)}
+      onDelete={() => removeGoal(g)}
     />
   );
 
@@ -98,7 +104,7 @@ export default function Goals() {
             <button onClick={() => setRoadmapForm('new')} className="chip press-spring">
               + {t('roadmaps.new')}
             </button>
-            <button onClick={() => setAdding(true)} className="chip press-spring">
+            <button data-add onClick={() => setAdding(true)} className="chip press-spring">
               + {t('goals.new')}
             </button>
           </div>
@@ -188,7 +194,7 @@ export default function Goals() {
                   haptic.success(); // v1.22 (limecore#130)
                   void markCompleted(g.id, true);
                 }}
-                onDelete={() => deleteGoal(g.id)}
+                onDelete={() => removeGoal(g)}
               />
             ))}
           </div>
@@ -205,7 +211,7 @@ export default function Goals() {
                 baseCurrency={baseCurrency}
                 onEdit={() => setEditing(g)}
                 onComplete={() => markCompleted(g.id, false)}
-                onDelete={() => deleteGoal(g.id)}
+                onDelete={() => removeGoal(g)}
               />
             ))}
           </div>
@@ -284,11 +290,7 @@ function GoalRow({
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between gap-2">
             <div className="font-heading font-semibold text-sm truncate">{goal.title}</div>
-            <RowActions
-              onEdit={onEdit}
-              onDelete={onDelete}
-              confirmMsg={t('goals.deleteConfirm', { title: goal.title })}
-            />
+            <RowActions label={goal.title} onEdit={onEdit} onDelete={onDelete} />
           </div>
           <div className="flex items-center gap-2 mt-1">
             <GoalPaceBar

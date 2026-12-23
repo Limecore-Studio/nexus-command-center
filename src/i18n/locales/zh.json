@@ -488,9 +488,6 @@
     "shared": "已共享",
     "done": "完成",
     "shareTitle": "共享“{{title}}”",
-    "deleteConfirm": "删除“{{title}}”？",
-    "markIncomplete": "标记为未完成",
-    "completeTask": "完成任务",
     "emptyAll": "没有未完成的任务。你在这里或在快速记录中添加的内容都会显示在此列表中。",
     "emptyFilter": "此视图中没有内容。",
     "newTask": "新建任务"
@@ -558,7 +555,6 @@
     "noGoalsBody": "目标来自你已经追踪的数据 — 净资产、任务、训练、学习时长、举重、绩点。",
     "active": "进行中",
     "completed": "已完成",
-    "deleteConfirm": "删除“{{title}}”？",
     "daysLeft": "还剩 {{days}} 天",
     "noDeadline": "无截止日期",
     "markComplete": "标记完成",
@@ -643,7 +639,6 @@
       "addTitle": "添加交易",
       "pickDest": "请为转账选择目标账户。",
       "srcDestDiffer": "转账的来源账户和目标账户必须不同。",
-      "deleteConfirm": "删除此交易？",
       "type": "类型",
       "amount": "金额",
       "description": "描述",
@@ -671,7 +666,6 @@
       "shared": "已共享",
       "autoUpdates": "自动更新 {{name}}",
       "perMonth": "{{amount}} / 月",
-      "deleteConfirm": "删除“{{name}}”？标记到它的交易将取消标记。",
       "shareTitle": "共享“{{name}}”"
     },
     "ov": {
@@ -697,7 +691,6 @@
       "spendEmpty": "记录一笔支出以开始填充。",
       "recentTx": "最近交易",
       "txTotal": "共 {{count}} 笔",
-      "deleteConfirm": "删除“{{name}}”？",
       "holdings": "持仓",
       "holdingsPositions_one": "{{count}} 个持仓 · 点击管理",
       "holdingsPositions_other": "{{count}} 个持仓 · 点击管理",
@@ -747,7 +740,6 @@
       "notesPh": "备注（可选）",
       "liabilityHint": "负债（信用卡 / 贷款）余额为负 — 对新账户请将你所欠金额输入为负数。",
       "assetHint": "当你对此账户记录交易时，账户余额会自动更新。",
-      "removeConfirm": "移除 {{name}}？",
       "empty": "还没有手动资产。添加现金储蓄、房产、贷款或股票投资组合之外的任何资产。"
     },
     "ad": {
@@ -800,7 +792,6 @@
       "empty": "还没有关注项。点击 + 关注以关注一个代码而无需持有。",
       "targetAboveHit": "已达目标 ≥",
       "targetBelowHit": "已达目标 ≤",
-      "stopWatching": "停止关注 {{ticker}}？",
       "pickOne": "选择一个标的以查看详情。"
     },
     "mh": {
@@ -814,7 +805,6 @@
       "empty": "还没有持仓 — 点击 + 新建添加",
       "noOpen": "没有未平仓位 — 所有持仓均已平仓",
       "closed": "已平仓",
-      "removeConfirm": "将 {{ticker}} 从投资组合中移除？买入记录也将被删除。",
       "closedPositions": "已平仓位"
     },
     "port": {

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router-dom';
 import AppHeader from '../../components/AppHeader';
 import StatCard from '../../components/StatCard';
-import RowActions from '../../components/RowActions';
+import { RowActions } from '../../components/kit/Menu';
 import ShareModal from '../../components/ShareModal';
 import HeatmapCalendar from '../../components/HeatmapCalendar';
 import { deleteWithUndo, useUndoStore } from '../../store/useUndoStore';
@@ -114,6 +114,7 @@ export default function TasksOverview() {
         title={t('nav.tasks')}
         action={
           <button
+            data-add
             onClick={() => openForm(null)}
             className="chip press-spring"
           >
@@ -284,17 +285,16 @@ function TaskItem({
   };
 
   return (
-    <div className="flex items-center gap-2 py-1.5">
+    <div className="flex items-center gap-2 min-h-12">
       <button
+        type="button"
+        role="checkbox"
+        aria-checked={task.completed}
         onClick={() => onToggle(task.id)}
-        className={`w-4 h-4 rounded-sm border flex-shrink-0 flex items-center justify-center text-[0.625rem] ${
-          task.completed
-            ? 'bg-success border-success text-bg'
-            : 'border-border bg-surface2'
-        }`}
-        aria-label={task.completed ? t('tasks.markIncomplete') : t('tasks.completeTask')}
+        className="tick"
+        aria-label={task.title}
       >
-        {task.completed && <Glyph name="check" size={12} />}
+        <Glyph name="check" size={14} />
       </button>
       <span className={`flex-1 text-sm truncate ${task.completed ? 'line-through text-text-muted' : ''}`}>
         {task.title}
@@ -321,11 +321,10 @@ function TaskItem({
         </span>
       )}
       <RowActions
+        label={task.title}
         onShare={SHARING_ENABLED && !sharedFromOther ? () => onShare(task) : undefined}
         onEdit={() => onEdit(task.id)}
         onDelete={!sharedFromOther ? () => onDelete(task.id) : undefined}
-        noConfirm
-        confirmMsg={t('tasks.deleteConfirm', { title: task.title })}
       />
     </div>
   );

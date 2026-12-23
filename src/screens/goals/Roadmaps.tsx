@@ -6,11 +6,12 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowDown, ArrowUp, X } from 'lucide-react';
-import RowActions from '../../components/RowActions';
+import { RowActions } from '../../components/kit/Menu';
+import { useConfirm } from '../../components/ConfirmDialog';
 import { TextField } from '../../components/kit/Fields';
 import { FormSheet } from '../../components/kit/Overlay';
 import { useShellTier } from '../../lib/useShell';
-import { showNotice } from '../../store/useUndoStore';
+import { commitPendingDelete, deleteWithUndo, showNotice } from '../../store/useUndoStore';
 import { useRoadmapsStore } from '../../store/useRoadmapsStore';
 import { useTaskStore } from '../../store/useTaskStore';
 import { linkedTasks } from '../../lib/goals';
@@ -18,6 +19,7 @@ import { goalsInRoadmap, nextGoal, roadmapProgress } from '../../lib/roadmaps';
 import { formatPercent } from '../../utils/formatters';
 import type { Goal, Roadmap } from '../../types/goals';
 import '../../i18n/lazy/roadmaps'; // roadmaps.*
+import '../../i18n/lazy/del'; // del.*
 import '../../i18n/lazy/goalForm'; // goalForm.errRoadmapName, goalForm.roadmapAdded
 
 const iconBtn =
@@ -176,6 +178,21 @@ export function RoadmapCard({
   const progress = roadmapProgress(roadmap.id, goals);
   const next = nextGoal(roadmap.id, goals);
   const summary = t('roadmaps.progress', { done: progress.done, total: progress.total });
+  const confirm = useConfirm();
+
+  // NCC#526: a roadmap with goals in it asks; an empty one goes at once.
+  const remove = async () => {
+    const count = inRoadmap.length;
+    if (!count) deleteWithUndo(roadmap.id, roadmap.title, () => deleteRoadmap(roadmap.id));
+    else if (await confirm({ title: t('del.title', { name: roadmap.title }), message: t('del.roadmapBody', { count }), confirmLabel: t('common.delete') }))
+      await deleteRoadmap(roadmap.id);
+  };
+  // A goal waiting for its Undo window is made final first, so a move never
+  // swaps places with a row that isn't shown.
+  const move = async (goalId: string, direction: -1 | 1) => {
+    await commitPendingDelete();
+    await moveGoal(roadmap.id, goalId, direction);
+  };
 
   return (
     <section className="card space-y-2" aria-label={roadmap.title}>
@@ -184,11 +201,7 @@ export function RoadmapCard({
           <h2 className="font-heading font-semibold text-sm truncate">{roadmap.title}</h2>
           <div className="text-[0.625rem] text-text-muted">{progress.total > 0 ? summary : t('roadmaps.noGoals')}</div>
         </div>
-        <RowActions
-          onEdit={onEdit}
-          onDelete={() => void deleteRoadmap(roadmap.id)}
-          confirmMsg={t('roadmaps.deleteConfirm', { title: roadmap.title })}
-        />
+        <RowActions label={roadmap.title} onEdit={onEdit} onDelete={() => void remove()} />
       </div>
 
       {progress.total > 0 && (
@@ -214,10 +227,10 @@ export function RoadmapCard({
               </span>
               <div className="flex-1 min-w-0">{renderGoal(g)}</div>
               <div className="flex flex-col gap-1 pt-2 shrink-0">
-                <button type="button" className={iconBtn} disabled={i === 0} onClick={() => void moveGoal(roadmap.id, g.id, -1)} aria-label={t('roadmaps.moveUp')} title={t('roadmaps.moveUp')}>
+                <button type="button" className={iconBtn} disabled={i === 0} onClick={() => void move(g.id, -1)} aria-label={t('roadmaps.moveUp')} title={t('roadmaps.moveUp')}>
                   <ArrowUp size={14} aria-hidden="true" />
                 </button>
-                <button type="button" className={iconBtn} disabled={i === inRoadmap.length - 1} onClick={() => void moveGoal(roadmap.id, g.id, 1)} aria-label={t('roadmaps.moveDown')} title={t('roadmaps.moveDown')}>
+                <button type="button" className={iconBtn} disabled={i === inRoadmap.length - 1} onClick={() => void move(g.id, 1)} aria-label={t('roadmaps.moveDown')} title={t('roadmaps.moveDown')}>
                   <ArrowDown size={14} aria-hidden="true" />
                 </button>
                 <button type="button" className={iconBtn} onClick={() => void setGoalRoadmap(g.id, null)} aria-label={t('roadmaps.takeOut')} title={t('roadmaps.takeOut')}>

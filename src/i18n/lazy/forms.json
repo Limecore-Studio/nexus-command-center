@@ -21,7 +21,9 @@
       "approxBase": "About {{amount}} at today’s rate. Budgets and net worth use this figure.",
       "noRate": "No exchange rate for {{currency}} is loaded yet. Check your connection and try again.",
       "enterTarget": "Enter a target above 0.",
-      "enterExercise": "Choose an exercise."
+      "enterExercise": "Choose an exercise.",
+      "taskAdded": "Task added",
+      "txAdded": "Transaction added"
     }
   },
   "fi": {
@@ -46,7 +48,9 @@
       "approxBase": "Noin {{amount}} tämän päivän kurssilla. Budjetit ja nettovarallisuus käyttävät tätä lukua.",
       "noRate": "Valuutan {{currency}} kurssia ei ole vielä ladattu. Tarkista yhteys ja yritä uudelleen.",
       "enterTarget": "Anna tavoite, joka on suurempi kuin 0.",
-      "enterExercise": "Valitse liike."
+      "enterExercise": "Valitse liike.",
+      "taskAdded": "Tehtävä lisätty",
+      "txAdded": "Tapahtuma lisätty"
     }
   },
   "de": {
@@ -71,7 +75,9 @@
       "approxBase": "Etwa {{amount}} zum heutigen Kurs. Budgets und Vermögen verwenden diesen Wert.",
       "noRate": "Für {{currency}} ist noch kein Wechselkurs geladen. Prüfe die Verbindung und versuche es erneut.",
       "enterTarget": "Gib ein Ziel über 0 ein.",
-      "enterExercise": "Wähle eine Übung."
+      "enterExercise": "Wähle eine Übung.",
+      "taskAdded": "Aufgabe hinzugefügt",
+      "txAdded": "Buchung hinzugefügt"
     }
   },
   "es": {
@@ -96,7 +102,9 @@
       "approxBase": "Unos {{amount}} al cambio de hoy. Los presupuestos y el patrimonio usan esta cifra.",
       "noRate": "Aún no hay tipo de cambio cargado para {{currency}}. Revisa la conexión e inténtalo de nuevo.",
       "enterTarget": "Introduce un objetivo mayor que 0.",
-      "enterExercise": "Elige un ejercicio."
+      "enterExercise": "Elige un ejercicio.",
+      "taskAdded": "Tarea añadida",
+      "txAdded": "Transacción añadida"
     }
   },
   "fr": {
@@ -121,7 +129,9 @@
       "approxBase": "Environ {{amount}} au taux du jour. Les budgets et le patrimoine utilisent ce montant.",
       "noRate": "Aucun taux de change n’est encore chargé pour {{currency}}. Vérifiez la connexion et réessayez.",
       "enterTarget": "Saisissez un objectif supérieur à 0.",
-      "enterExercise": "Choisissez un exercice."
+      "enterExercise": "Choisissez un exercice.",
+      "taskAdded": "Tâche ajoutée",
+      "txAdded": "Transaction ajoutée"
     }
   },
   "pt": {
@@ -146,7 +156,9 @@
       "approxBase": "Cerca de {{amount}} à cotação de hoje. Orçamentos e patrimônio usam este valor.",
       "noRate": "Ainda não há cotação carregada para {{currency}}. Verifique a conexão e tente de novo.",
       "enterTarget": "Insira uma meta maior que 0.",
-      "enterExercise": "Escolha um exercício."
+      "enterExercise": "Escolha um exercício.",
+      "taskAdded": "Tarefa adicionada",
+      "txAdded": "Transação adicionada"
     }
   },
   "id": {
@@ -171,7 +183,9 @@
       "approxBase": "Sekitar {{amount}} dengan kurs hari ini. Anggaran dan kekayaan bersih memakai angka ini.",
       "noRate": "Kurs untuk {{currency}} belum dimuat. Periksa koneksi lalu coba lagi.",
       "enterTarget": "Masukkan target di atas 0.",
-      "enterExercise": "Pilih gerakan."
+      "enterExercise": "Pilih gerakan.",
+      "taskAdded": "Tugas ditambahkan",
+      "txAdded": "Transaksi ditambahkan"
     }
   },
   "hi": {
@@ -196,7 +210,9 @@
       "approxBase": "आज की दर पर लगभग {{amount}}। बजट और नेट वर्थ इसी आँकड़े का उपयोग करते हैं।",
       "noRate": "{{currency}} की विनिमय दर अभी लोड नहीं हुई है। कनेक्शन जाँचें और फिर कोशिश करें।",
       "enterTarget": "0 से बड़ा लक्ष्य डालें।",
-      "enterExercise": "एक व्यायाम चुनें।"
+      "enterExercise": "एक व्यायाम चुनें।",
+      "taskAdded": "कार्य जोड़ा गया",
+      "txAdded": "लेन-देन जोड़ा गया"
     }
   },
   "zh": {
@@ -221,7 +237,9 @@
       "approxBase": "按今日汇率约 {{amount}}。预算和净资产使用这个数值。",
       "noRate": "尚未加载 {{currency}} 的汇率。请检查网络后重试。",
       "enterTarget": "请输入大于 0 的目标值。",
-      "enterExercise": "请选择动作。"
+      "enterExercise": "请选择动作。",
+      "taskAdded": "任务已添加",
+      "txAdded": "交易已添加"
     }
   },
   "ar": {
@@ -246,7 +264,9 @@
       "approxBase": "نحو {{amount}} بسعر اليوم. تستخدم الميزانيات وصافي الثروة هذا الرقم.",
       "noRate": "لم يتم تحميل سعر صرف {{currency}} بعد. تحقق من الاتصال وحاول مرة أخرى.",
       "enterTarget": "أدخل هدفًا أكبر من 0.",
-      "enterExercise": "اختر تمرينًا."
+      "enterExercise": "اختر تمرينًا.",
+      "taskAdded": "تمت إضافة المهمة",
+      "txAdded": "تمت إضافة المعاملة"
     }
   }
 }

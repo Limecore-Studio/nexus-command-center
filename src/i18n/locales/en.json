@@ -490,9 +490,6 @@
     "shared": "Shared",
     "done": "Done",
     "shareTitle": "Share \"{{title}}\"",
-    "deleteConfirm": "Delete \"{{title}}\"?",
-    "markIncomplete": "Mark incomplete",
-    "completeTask": "Complete task",
     "emptyAll": "No open tasks. Anything you add, here or from Quick Log, shows up in this list.",
     "emptyFilter": "Nothing in this view.",
     "newTask": "New task"
@@ -560,7 +557,6 @@
     "noGoalsBody": "Goals are derived from data you already track — net worth, tasks, workouts, study hours, lifts, GPA.",
     "active": "Active",
     "completed": "Completed",
-    "deleteConfirm": "Delete \"{{title}}\"?",
     "daysLeft": "{{days}}d left",
     "noDeadline": "no deadline",
     "markComplete": "Mark complete",
@@ -646,7 +642,6 @@
       "addTitle": "Add transaction",
       "pickDest": "Pick a destination account for the transfer.",
       "srcDestDiffer": "Transfer source and destination must differ.",
-      "deleteConfirm": "Delete this transaction?",
       "type": "Type",
       "amount": "Amount",
       "description": "Description",
@@ -674,7 +669,6 @@
       "shared": "Shared",
       "autoUpdates": "Auto-updates {{name}}",
       "perMonth": "{{amount}} / month",
-      "deleteConfirm": "Delete “{{name}}”? Transactions tagged to it will be untagged.",
       "shareTitle": "Share “{{name}}”"
     },
     "ov": {
@@ -700,7 +694,6 @@
       "spendEmpty": "Log an expense to start filling this in.",
       "recentTx": "Recent transactions",
       "txTotal": "{{count}} total",
-      "deleteConfirm": "Delete “{{name}}”?",
       "holdings": "Holdings",
       "holdingsPositions_one": "{{count}} position · tap to manage",
       "holdingsPositions_other": "{{count}} positions · tap to manage",
@@ -750,7 +743,6 @@
       "notesPh": "Notes (optional)",
       "liabilityHint": "Liabilities (credit cards / loans) carry a negative balance — enter what you OWE as a negative number for new accounts.",
       "assetHint": "Account balance updates automatically when you log transactions against this account.",
-      "removeConfirm": "Remove {{name}}?",
       "empty": "No manual assets yet. Add cash savings, property, loans, or anything outside your stock portfolio."
     },
     "ad": {
@@ -803,7 +795,6 @@
       "empty": "No watchlist items yet. Tap + Watch to track a ticker without owning it.",
       "targetAboveHit": "Target ≥ hit",
       "targetBelowHit": "Target ≤ hit",
-      "stopWatching": "Stop watching {{ticker}}?",
       "pickOne": "Pick a ticker to see its detail."
     },
     "mh": {
@@ -817,7 +808,6 @@
       "empty": "No holdings yet — tap + New to add one",
       "noOpen": "No open positions — all holdings are closed",
       "closed": "closed",
-      "removeConfirm": "Remove {{ticker}} from portfolio? Purchase history will also be deleted.",
       "closedPositions": "Closed positions"
     },
     "port": {

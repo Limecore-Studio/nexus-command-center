@@ -492,9 +492,6 @@
     "shared": "Compartida",
     "done": "Hecho",
     "shareTitle": "Compartir \"{{title}}\"",
-    "deleteConfirm": "¿Eliminar \"{{title}}\"?",
-    "markIncomplete": "Marcar incompleta",
-    "completeTask": "Completar tarea",
     "emptyAll": "No hay tareas abiertas. Todo lo que añadas, aquí o desde Registro rápido, aparece en esta lista.",
     "emptyFilter": "No hay nada en esta vista.",
     "newTask": "Nueva tarea"
@@ -562,7 +559,6 @@
     "noGoalsBody": "Los objetivos se derivan de datos que ya registras — patrimonio, tareas, entrenos, horas de estudio, levantamientos, promedio.",
     "active": "Activos",
     "completed": "Completados",
-    "deleteConfirm": "¿Eliminar \"{{title}}\"?",
     "daysLeft": "{{days}} d restantes",
     "noDeadline": "sin fecha límite",
     "markComplete": "Marcar completado",
@@ -649,7 +645,6 @@
       "addTitle": "Añadir transacción",
       "pickDest": "Elige una cuenta de destino para la transferencia.",
       "srcDestDiffer": "Las cuentas de origen y destino deben ser distintas.",
-      "deleteConfirm": "¿Eliminar esta transacción?",
       "type": "Tipo",
       "amount": "Importe",
       "description": "Descripción",
@@ -677,7 +672,6 @@
       "shared": "Compartida",
       "autoUpdates": "Actualiza automáticamente {{name}}",
       "perMonth": "{{amount}} / mes",
-      "deleteConfirm": "¿Eliminar “{{name}}”? Las transacciones etiquetadas perderán la etiqueta.",
       "shareTitle": "Compartir “{{name}}”"
     },
     "ov": {
@@ -703,7 +697,6 @@
       "spendEmpty": "Registra un gasto para empezar a rellenar esto.",
       "recentTx": "Transacciones recientes",
       "txTotal": "{{count}} en total",
-      "deleteConfirm": "¿Eliminar “{{name}}”?",
       "holdings": "Posiciones",
       "holdingsPositions_one": "{{count}} posición · toca para gestionar",
       "holdingsPositions_other": "{{count}} posiciones · toca para gestionar",
@@ -754,7 +747,6 @@
       "notesPh": "Notas (opcional)",
       "liabilityHint": "Los pasivos (tarjetas de crédito / préstamos) tienen saldo negativo — introduce lo que DEBES como número negativo para cuentas nuevas.",
       "assetHint": "El saldo de la cuenta se actualiza automáticamente cuando registras transacciones contra esta cuenta.",
-      "removeConfirm": "¿Eliminar {{name}}?",
       "empty": "Aún no hay activos manuales. Añade ahorros en efectivo, propiedades, préstamos o cualquier cosa fuera de tu cartera de acciones."
     },
     "ad": {
@@ -808,7 +800,6 @@
       "empty": "Aún no hay elementos. Toca + Seguir para seguir un ticker sin poseerlo.",
       "targetAboveHit": "Objetivo ≥ alcanzado",
       "targetBelowHit": "Objetivo ≤ alcanzado",
-      "stopWatching": "¿Dejar de seguir {{ticker}}?",
       "tickers_many": "{{count}} tickers",
       "pickOne": "Elige un valor para ver su detalle."
     },
@@ -823,7 +814,6 @@
       "empty": "Aún no hay posiciones — toca + Nueva para añadir una",
       "noOpen": "Sin posiciones abiertas — todas las posiciones están cerradas",
       "closed": "cerrada",
-      "removeConfirm": "¿Eliminar {{ticker}} de la cartera? También se eliminará el historial de compras.",
       "closedPositions": "Posiciones cerradas"
     },
     "port": {

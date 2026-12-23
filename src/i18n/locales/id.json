@@ -445,9 +445,6 @@
     "shared": "Dibagikan",
     "done": "Selesai",
     "shareTitle": "Bagikan \"{{title}}\"",
-    "deleteConfirm": "Hapus \"{{title}}\"?",
-    "markIncomplete": "Tandai belum selesai",
-    "completeTask": "Selesaikan tugas",
     "emptyAll": "Tidak ada tugas terbuka. Apa pun yang kamu tambahkan, di sini atau dari Catat cepat, muncul di daftar ini.",
     "emptyFilter": "Tidak ada apa pun di tampilan ini.",
     "newTask": "Tugas baru"
@@ -613,7 +610,6 @@
     "noGoalsBody": "Target diambil dari data yang sudah kamu lacak — kekayaan bersih, tugas, latihan, jam belajar, angkatan, GPA.",
     "active": "Aktif",
     "completed": "Selesai",
-    "deleteConfirm": "Hapus \"{{title}}\"?",
     "daysLeft": "sisa {{days}} hr",
     "noDeadline": "tanpa tenggat",
     "markComplete": "Tandai selesai",
@@ -779,7 +775,6 @@
       "addTitle": "Tambah transaksi",
       "pickDest": "Pilih akun tujuan untuk transfer.",
       "srcDestDiffer": "Akun asal dan tujuan transfer harus berbeda.",
-      "deleteConfirm": "Hapus transaksi ini?",
       "type": "Jenis",
       "amount": "Jumlah",
       "description": "Keterangan",
@@ -807,7 +802,6 @@
       "shared": "Dibagikan",
       "autoUpdates": "Memperbarui {{name}} otomatis",
       "perMonth": "{{amount}} / bulan",
-      "deleteConfirm": "Hapus “{{name}}”? Transaksi yang ditandai dengannya akan kehilangan tanda.",
       "shareTitle": "Bagikan “{{name}}”"
     },
     "ov": {
@@ -833,7 +827,6 @@
       "spendEmpty": "Catat satu pengeluaran untuk mulai mengisi bagian ini.",
       "recentTx": "Transaksi terbaru",
       "txTotal": "{{count}} total",
-      "deleteConfirm": "Hapus “{{name}}”?",
       "holdings": "Kepemilikan",
       "holdingsPositions_other": "{{count}} posisi · ketuk untuk mengelola",
       "holdingsEmpty": "Belum ada kepemilikan — ketuk untuk menambah",
@@ -882,7 +875,6 @@
       "notesPh": "Catatan (opsional)",
       "liabilityHint": "Kewajiban (kartu kredit / pinjaman) bersaldo negatif — untuk akun baru, masukkan jumlah UTANGMU sebagai angka negatif.",
       "assetHint": "Saldo akun diperbarui otomatis saat kamu mencatat transaksi pada akun ini.",
-      "removeConfirm": "Hapus {{name}}?",
       "empty": "Belum ada aset manual. Tambahkan tabungan tunai, properti, pinjaman, atau apa pun di luar portofolio sahammu."
     },
     "ad": {
@@ -933,7 +925,6 @@
       "empty": "Belum ada item pantauan. Ketuk + Pantau untuk melacak sebuah ticker tanpa memilikinya.",
       "targetAboveHit": "Target ≥ tercapai",
       "targetBelowHit": "Target ≤ tercapai",
-      "stopWatching": "Berhenti memantau {{ticker}}?",
       "pickOne": "Pilih tiker untuk melihat detailnya."
     },
     "mh": {
@@ -947,7 +938,6 @@
       "empty": "Belum ada kepemilikan — ketuk + Baru untuk menambah",
       "noOpen": "Tidak ada posisi terbuka — semua kepemilikan sudah ditutup",
       "closed": "ditutup",
-      "removeConfirm": "Hapus {{ticker}} dari portofolio? Riwayat pembelian juga akan dihapus.",
       "closedPositions": "Posisi tertutup"
     },
     "port": {

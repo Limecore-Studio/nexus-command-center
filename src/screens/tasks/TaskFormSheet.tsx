@@ -4,7 +4,7 @@ import TemplateChips from '../../components/TemplateChips';
 import { FormSheet } from '../../components/kit/Overlay';
 import { TextField, ChipGroup } from '../../components/kit/Fields';
 import { DateField, PickerField, TimeField } from '../../components/kit/Pickers';
-import { deleteWithUndo } from '../../store/useUndoStore';
+import { deleteWithUndo, showNotice } from '../../store/useUndoStore';
 import { useTaskStore } from '../../store/useTaskStore';
 import { useGoalsStore } from '../../store/useGoalsStore';
 import { formatTags, parseTags } from '../../lib/taskTags';
@@ -97,7 +97,10 @@ export default function TaskFormSheet({ editId, onClose }: { editId: string | nu
       tags: parseTags(form.tags).length ? parseTags(form.tags) : task?.tags?.length ? [] : task?.tags,
     };
     if (editId) await updateTask(editId, payload);
-    else await addTask(payload);
+    else {
+      await addTask(payload);
+      showNotice(t('frm.taskAdded'));
+    }
     onClose();
   };
 
@@ -118,7 +121,7 @@ export default function TaskFormSheet({ editId, onClose }: { editId: string | nu
             }
           : undefined
       }
-      deleteConfirm={{ message: t('tasks.deleteConfirm', { title: form.title }) }}
+      deleteConfirm={false}
     >
       <div className="flex flex-col gap-4">
         {!editId && templates.length > 0 && (

@@ -2,7 +2,10 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import AppHeader from '../../components/AppHeader';
-import RowActions from '../../components/RowActions';
+import { RowActions } from '../../components/kit/Menu';
+import { useConfirm } from '../../components/ConfirmDialog';
+import { deleteWithUndo, useUndoStore } from '../../store/useUndoStore';
+import '../../i18n/lazy/del'; // del.*
 import { useFinanceStore } from '../../store/useFinanceStore';
 import { isHoldingClosed } from '../../lib/positionStatus';
 import type { PortfolioHolding } from '../../types/finance';
@@ -16,7 +19,10 @@ import HoldingForm from './HoldingForm';
 export default function ManageHoldings() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const holdings = useFinanceStore((s) => s.holdings);
+  const allHoldings = useFinanceStore((s) => s.holdings);
+  const undoHidden = useUndoStore((s) => s.hidden);
+  const holdings = allHoldings.filter((h) => !undoHidden.has(h.id));
+  const confirm = useConfirm();
   const portfolioLots = useFinanceStore((s) => s.portfolioLots);
   const deleteHolding = useFinanceStore((s) => s.deleteHolding);
   const refreshPortfolio = useFinanceStore((s) => s.refreshPortfolio);
@@ -49,9 +55,17 @@ export default function ManageHoldings() {
     setAdding(false);
   };
 
-  const onDelete = async (id: string) => {
-    await deleteHolding(id);
-    await refreshPortfolio();
+  // A holding takes its purchases with it, so that one asks (NCC#526); an
+  // empty one goes at once, with Undo.
+  const onDelete = async (h: PortfolioHolding) => {
+    const name = h.ticker.toUpperCase();
+    const run = async () => {
+      await deleteHolding(h.id);
+      await refreshPortfolio();
+    };
+    const count = lotsByHolding(h.id).length;
+    if (!count) deleteWithUndo(h.id, name, run);
+    else if (await confirm({ title: t('del.title', { name }), message: t('del.holdingBody', { count }), confirmLabel: t('common.delete') })) await run();
   };
 
   const renderHoldingRow = (h: PortfolioHolding, closed = false) => {
@@ -80,11 +94,7 @@ export default function ManageHoldings() {
         >
           <Glyph name="lots" size={11} className="inline-block align-[-1px] me-1" />{lotCount}
         </button>
-        <RowActions
-          onEdit={() => startEdit(h)}
-          onDelete={() => onDelete(h.id)}
-          confirmMsg={t('fin.mh.removeConfirm', { ticker: h.ticker.toUpperCase() })}
-        />
+        <RowActions label={h.ticker.toUpperCase()} onEdit={() => startEdit(h)} onDelete={() => void onDelete(h)} />
       </div>
     );
   };
@@ -98,6 +108,7 @@ export default function ManageHoldings() {
         showAvatar={false}
         action={
           <button
+            data-add
             onClick={startAdd}
             className="chip press-spring"
           >

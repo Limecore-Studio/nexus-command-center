@@ -99,7 +99,7 @@
   color: rgb(var(--c-text)); font: inherit; text-align: start; cursor: pointer;
 }
 .kit-row-main:hover { background: var(--press); }
-.kit-row-more { width: 2.5rem; }
+.kit-row-more { width: 2.75rem; }
 @media (hover: hover) and (min-width: 769px) {
   .kit-row .kit-row-more { opacity: 0; }
   .kit-row:hover .kit-row-more, .kit-row:focus-within .kit-row-more, .kit-row-more[aria-expanded='true'] { opacity: 1; }

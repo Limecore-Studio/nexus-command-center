@@ -437,6 +437,15 @@
     @apply bg-surface2 border border-border rounded-md p-4;
   }
 
+  /* NCC#526: a checkbox drawn 22px and tapped 48px (19px inner + 2 × 14.5). */
+  .tick {
+    position: relative; flex: none; width: 22px; height: 22px; padding: 0; margin-inline-end: 4px;
+    border: 1.5px solid rgb(var(--c-field-border)); border-radius: 2px; background: transparent; color: transparent;
+    display: inline-grid; place-items: center; cursor: pointer;
+  }
+  .tick::after { content: ''; position: absolute; inset: -14.5px; }
+  .tick[aria-checked='true'] { background: rgb(var(--c-primary)); border-color: rgb(var(--c-primary)); color: rgb(var(--c-bg)); }
+
   .chip {
     @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border border-border bg-surface text-xs text-text-muted transition-colors;
   }

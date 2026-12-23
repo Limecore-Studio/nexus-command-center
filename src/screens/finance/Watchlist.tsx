@@ -13,7 +13,8 @@ import { formatMoney } from '../../lib/currencies';
 import { formatLocale, formatPercent } from '../../utils/formatters';
 import { useTranslation } from 'react-i18next';
 import AppHeader from '../../components/AppHeader';
-import RowActions from '../../components/RowActions';
+import { RowActions } from '../../components/kit/Menu';
+import { deleteWithUndo, useUndoStore } from '../../store/useUndoStore';
 import SparkLine from '../../components/SparkLine';
 import HoldingDetailSheet from '../../components/HoldingDetailSheet';
 import RatingPill from '../../components/RatingPill';
@@ -32,7 +33,9 @@ function fmt(amount: number, currency: string): string {
 
 export default function Watchlist() {
   const { t } = useTranslation();
-  const watchlist = useFinanceStore((s) => s.watchlist);
+  const allWatched = useFinanceStore((s) => s.watchlist);
+  const undoHidden = useUndoStore((s) => s.hidden);
+  const watchlist = useMemo(() => allWatched.filter((w) => !undoHidden.has(w.id)), [allWatched, undoHidden]);
   const stockQuotes = useFinanceStore((s) => s.stockQuotes);
   const cryptoPrices = useFinanceStore((s) => s.cryptoPrices);
   const sparklines = useFinanceStore((s) => s.sparklines);
@@ -183,6 +186,7 @@ export default function Watchlist() {
                 {refreshing ? '…' : '↻'}
               </button>
               <button
+                data-add
                 onClick={startAdd}
                 className="chip press-spring"
               >
@@ -345,9 +349,9 @@ export default function Watchlist() {
                 </div>
               </button>
               <RowActions
+                label={r.item.ticker.toUpperCase()}
                 onEdit={() => startEdit(r.item)}
-                onDelete={() => deleteItem(r.item.id)}
-                confirmMsg={t('fin.wl.stopWatching', { ticker: r.item.ticker.toUpperCase() })}
+                onDelete={() => deleteWithUndo(r.item.id, r.item.ticker.toUpperCase(), () => deleteItem(r.item.id))}
               />
             </div>
           ))}

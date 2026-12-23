@@ -490,9 +490,6 @@
     "shared": "Jaettu",
     "done": "Valmis",
     "shareTitle": "Jaa \"{{title}}\"",
-    "deleteConfirm": "Poistetaanko \"{{title}}\"?",
-    "markIncomplete": "Merkitse keskeneräiseksi",
-    "completeTask": "Merkitse valmiiksi",
     "emptyAll": "Ei avoimia tehtäviä. Kaikki mitä lisäät, täällä tai pikakirjauksesta, näkyy tässä listassa.",
     "emptyFilter": "Tässä näkymässä ei ole mitään.",
     "newTask": "Uusi tehtävä"
@@ -560,7 +557,6 @@
     "noGoalsBody": "Tavoitteet johdetaan jo seuraamastasi datasta — nettovarallisuus, tehtävät, treenit, opiskelutunnit, nostot, keskiarvo.",
     "active": "Aktiiviset",
     "completed": "Valmiit",
-    "deleteConfirm": "Poistetaanko \"{{title}}\"?",
     "daysLeft": "{{days}} pv jäljellä",
     "noDeadline": "ei määräaikaa",
     "markComplete": "Merkitse valmiiksi",
@@ -646,7 +642,6 @@
       "addTitle": "Lisää tapahtuma",
       "pickDest": "Valitse kohdetili siirrolle.",
       "srcDestDiffer": "Siirron lähde- ja kohdetilin on oltava eri.",
-      "deleteConfirm": "Poistetaanko tämä tapahtuma?",
       "type": "Tyyppi",
       "amount": "Summa",
       "description": "Kuvaus",
@@ -674,7 +669,6 @@
       "shared": "Jaettu",
       "autoUpdates": "Päivittää automaattisesti {{name}}",
       "perMonth": "{{amount}} / kk",
-      "deleteConfirm": "Poistetaanko “{{name}}”? Siihen merkityt tapahtumat menettävät merkinnän.",
       "shareTitle": "Jaa “{{name}}”"
     },
     "ov": {
@@ -700,7 +694,6 @@
       "spendEmpty": "Kirjaa meno aloittaaksesi täytön.",
       "recentTx": "Viimeisimmät tapahtumat",
       "txTotal": "{{count}} yhteensä",
-      "deleteConfirm": "Poistetaanko “{{name}}”?",
       "holdings": "Omistukset",
       "holdingsPositions_one": "{{count}} positio · hallitse napauttamalla",
       "holdingsPositions_other": "{{count}} positiota · hallitse napauttamalla",
@@ -750,7 +743,6 @@
       "notesPh": "Muistiinpanot (valinnainen)",
       "liabilityHint": "Velat (luottokortit / lainat) ovat negatiivisia — syötä mitä OLET VELKAA negatiivisena lukuna uusille tileille.",
       "assetHint": "Tilin saldo päivittyy automaattisesti kun kirjaat tapahtumia tälle tilille.",
-      "removeConfirm": "Poistetaanko {{name}}?",
       "empty": "Ei vielä manuaalista omaisuutta. Lisää käteissäästöjä, kiinteistöjä, lainoja tai mitä tahansa salkun ulkopuolista."
     },
     "ad": {
@@ -803,7 +795,6 @@
       "empty": "Ei vielä seurattavia. Napauta + Seuraa seurataksesi tikkeriä omistamatta sitä.",
       "targetAboveHit": "Tavoite ≥ saavutettu",
       "targetBelowHit": "Tavoite ≤ saavutettu",
-      "stopWatching": "Lopetetaanko seuranta {{ticker}}?",
       "pickOne": "Valitse tikkeri nähdäksesi tiedot."
     },
     "mh": {
@@ -817,7 +808,6 @@
       "empty": "Ei vielä omistuksia — lisää napauttamalla + Uusi",
       "noOpen": "Ei avoimia positioita — kaikki omistukset suljettu",
       "closed": "suljettu",
-      "removeConfirm": "Poistetaanko {{ticker}} salkusta? Myös ostohistoria poistetaan.",
       "closedPositions": "Suljetut positiot"
     },
     "port": {

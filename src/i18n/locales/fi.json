@@ -32,7 +32,6 @@
     "done": "Valmis",
     "close": "Sulje",
     "back": "Takaisin",
-    "confirm": "Vahvista",
     "continue": "Jatka",
     "retry": "Yritä uudelleen",
     "loading": "Ladataan…",
@@ -40,7 +39,10 @@
     "revokeAccess": "Poistetaanko käyttäjän {{name}} käyttöoikeus?",
     "thisUser": "tämä käyttäjä",
     "deleteItem": "Poistetaanko tämä?",
-    "share": "Jaa"
+    "share": "Jaa",
+    "remove": "Poista",
+    "wipe": "Tyhjennä",
+    "resync": "Synkronoi"
   },
   "domains": {
     "lifeScore": "Elämäpisteet",

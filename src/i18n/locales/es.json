@@ -32,7 +32,6 @@
     "done": "Hecho",
     "close": "Cerrar",
     "back": "Atrás",
-    "confirm": "Confirmar",
     "continue": "Continuar",
     "retry": "Reintentar",
     "loading": "Cargando…",
@@ -40,7 +39,10 @@
     "revokeAccess": "¿Quitar el acceso de {{name}}?",
     "thisUser": "este usuario",
     "deleteItem": "¿Eliminar este elemento?",
-    "share": "Compartir"
+    "share": "Compartir",
+    "remove": "Quitar",
+    "wipe": "Borrar",
+    "resync": "Resincronizar"
   },
   "domains": {
     "lifeScore": "Puntuación de vida",

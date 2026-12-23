@@ -86,7 +86,7 @@ export default function Settings() {
 
   const onForceResync = async () => {
     if (!user) return;
-    if (!(await confirm({ message: t('settings.forceResyncConfirm') }))) return;
+    if (!(await confirm({ message: t('settings.forceResyncConfirm'), confirmLabel: t('common.resync'), destructive: false }))) return;
     // v1.22 (NCC#261): only rows the server has never had; see resyncLocalData.
     // If the ids cannot be read, nothing is queued; the sync below still runs
     // and reports the connection problem.

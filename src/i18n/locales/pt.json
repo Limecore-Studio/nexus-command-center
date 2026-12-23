@@ -76,7 +76,6 @@
     "done": "Concluído",
     "close": "Fechar",
     "back": "Voltar",
-    "confirm": "Confirmar",
     "continue": "Continuar",
     "retry": "Tentar de novo",
     "loading": "Carregando…",
@@ -84,7 +83,10 @@
     "revokeAccess": "Remover o acesso de {{name}}?",
     "thisUser": "este usuário",
     "deleteItem": "Excluir este item?",
-    "share": "Compartilhar"
+    "share": "Compartilhar",
+    "remove": "Remover",
+    "wipe": "Apagar",
+    "resync": "Ressincronizar"
   },
   "domains": {
     "lifeScore": "Pontuação de Vida",

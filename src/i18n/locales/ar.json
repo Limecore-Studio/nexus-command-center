@@ -76,7 +76,6 @@
     "done": "تم",
     "close": "إغلاق",
     "back": "رجوع",
-    "confirm": "تأكيد",
     "continue": "متابعة",
     "retry": "إعادة المحاولة",
     "loading": "جارٍ التحميل…",
@@ -84,7 +83,10 @@
     "revokeAccess": "إزالة صلاحية {{name}}؟",
     "thisUser": "هذا المستخدم",
     "deleteItem": "حذف هذا العنصر؟",
-    "share": "مشاركة"
+    "share": "مشاركة",
+    "remove": "إزالة",
+    "wipe": "مسح",
+    "resync": "إعادة المزامنة"
   },
   "domains": {
     "lifeScore": "مؤشر الحياة",

@@ -32,7 +32,6 @@
     "done": "完成",
     "close": "关闭",
     "back": "返回",
-    "confirm": "确认",
     "continue": "继续",
     "retry": "重试",
     "loading": "加载中…",
@@ -40,7 +39,10 @@
     "revokeAccess": "移除 {{name}} 的访问权限？",
     "thisUser": "该用户",
     "deleteItem": "删除此项？",
-    "share": "共享"
+    "share": "共享",
+    "remove": "移除",
+    "wipe": "清除",
+    "resync": "重新同步"
   },
   "domains": {
     "lifeScore": "生活评分",

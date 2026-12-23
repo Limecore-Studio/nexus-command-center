@@ -76,7 +76,6 @@
     "done": "Selesai",
     "close": "Tutup",
     "back": "Kembali",
-    "confirm": "Konfirmasi",
     "continue": "Lanjutkan",
     "retry": "Coba lagi",
     "loading": "Memuat…",
@@ -84,7 +83,10 @@
     "revokeAccess": "Cabut akses {{name}}?",
     "thisUser": "pengguna ini",
     "deleteItem": "Hapus item ini?",
-    "share": "Bagikan"
+    "share": "Bagikan",
+    "remove": "Hapus",
+    "wipe": "Hapus",
+    "resync": "Sinkronkan ulang"
   },
   "domains": {
     "lifeScore": "Skor Hidup",

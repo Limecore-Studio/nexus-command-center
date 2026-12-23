@@ -51,7 +51,7 @@ export function ApiKeysSection() {
   };
 
   const onClearKey = async (slot: 'finnhub' | 'finnhub2') => {
-    if (!(await confirm({ message: t('settings.clearKeyConfirm') }))) return;
+    if (!(await confirm({ message: t('settings.clearKeyConfirm'), confirmLabel: t('common.remove') }))) return;
     await clearApiKey(slot);
     if (slot === 'finnhub') setFinnhubKey('');
     else setFinnhubKey2('');

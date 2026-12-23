@@ -52,7 +52,7 @@ export default function YourDataSection() {
   const guestOnly = !user && (readLastUserId() ?? GUEST_ID) === GUEST_ID;
 
   const onClearAll = async () => {
-    if (!(await confirm({ message: t('settings.clearAllConfirm') }))) return;
+    if (!(await confirm({ message: t('settings.clearAllConfirm'), confirmLabel: t('common.wipe') }))) return;
     // PIN re-entry gate. Without this, briefly-unlocked devices left in
     // someone else's hands could be nuked by a single tap. We require the PIN
     // even though the user has already unlocked the app in this session.

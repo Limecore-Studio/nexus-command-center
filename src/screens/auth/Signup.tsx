@@ -81,7 +81,6 @@ export default function Signup() {
     e.preventDefault();
     clear();
     const problems: Problems = {};
-    if (!fullName.trim()) problems.name = t('si.errName');
     if (!looksLikeEmail(email)) problems.email = t('si.errEmail');
     // v1.20 (limecore#73) — the server's rule, with its own symbol set: the
     // old /[^A-Za-z0-9]/ ticked an `ä` or a space the server then refused. The
@@ -94,7 +93,8 @@ export default function Signup() {
         email: email.trim(),
         password,
         options: {
-          data: { full_name: fullName.trim() },
+          // The name is optional (NCC#526): nothing is sent when it is blank.
+          data: fullName.trim() ? { full_name: fullName.trim() } : {},
           captchaToken,
         },
       }))
@@ -148,7 +148,7 @@ export default function Signup() {
       <Head title={t('si.create')} />
       <form className="si-form" ref={form} onSubmit={onSubmit} noValidate>
         <div className="si-fields">
-          <Field label={t('si.name')} type="text" name="name" autoComplete="name" value={fullName} {...field('name', setFullName)} />
+          <Field label={t('si.name')} helper={t('si.nameHelp')} type="text" name="name" autoComplete="name" value={fullName} {...field('name', setFullName)} />
           <Field label={t('auth.emailLabel')} type="email" name="email" autoComplete="email" value={email} {...field('email', (v) => setEmail(v.trim()))} />
           <div className="si-group">
             <Field label={t('auth.passwordLabel')} type="password" name="password" autoComplete="new-password" value={password}

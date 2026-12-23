@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { HEIGHT_ROWS, clampSpan, columnsFor, defaultLayout, heightOf, loadLayout, parseLayout, resetLayout, saveLayout, WIDGET_IDS } from './homeLayout';
-import { HEIGHTS_FOR, addItem, hiddenWidgets, moveItem, nextHeight, nextSpan, removeItem, setHeight, setSpan } from './homeLayoutEdit';
+import { HEIGHTS_FOR, addItem, hiddenWidgets, moveItem, removeItem, setHeight, setSpan } from './homeLayoutEdit';
 
 describe('home layout (NCC#449)', () => {
   beforeEach(() => localStorage.clear());
@@ -16,9 +16,6 @@ describe('home layout (NCC#449)', () => {
     expect(clampSpan(3, 'tablet')).toBe(2);
     expect(clampSpan(0, 'desktop')).toBe(1);
     expect(clampSpan(NaN, 'desktop')).toBe(1);
-    expect(nextSpan(1, 'desktop')).toBe(2);
-    expect(nextSpan(3, 'desktop')).toBe(1);
-    expect(nextSpan(2, 'tablet')).toBe(1);
   });
 
   it('moves, resizes, removes and adds', () => {
@@ -62,8 +59,6 @@ describe('home layout (NCC#449)', () => {
   // NCC#462: widths on a phone, and heights on every size.
   it('the phone has two columns: half or full width, full by default', () => {
     expect(clampSpan(3, 'phone')).toBe(2);
-    expect(nextSpan(1, 'phone')).toBe(2);
-    expect(nextSpan(2, 'phone')).toBe(1);
     expect(defaultLayout('phone').every((i) => i.span === 2)).toBe(true);
     expect(defaultLayout('tablet')[1].span).toBe(1);
   });
@@ -85,11 +80,10 @@ describe('home layout (NCC#449)', () => {
     expect(loadLayout('phone')).toEqual([{ id: 'tasks', span: 1 }]);
   });
 
-  it('heights cycle through what a widget offers, and are set per widget', () => {
+  it('each widget offers its own heights, and they are set per widget', () => {
     expect([HEIGHT_ROWS.s, HEIGHT_ROWS.m, HEIGHT_ROWS.l]).toEqual([3, 5, 8]);
-    expect(nextHeight('tasks', 's')).toBe('m');
-    expect(nextHeight('tasks', 'l')).toBe('s');
-    expect(nextHeight('overview', 'm')).toBe('s'); // the overview has two sizes
+    expect(HEIGHTS_FOR.overview).toEqual(['s', 'm']); // two tiles or four
+    expect(HEIGHTS_FOR.habits).toEqual([]); // all of today's, never cut (NCC#526)
     expect(HEIGHTS_FOR.work).toEqual([]); // a single item: no height to choose
     expect(Object.keys(HEIGHTS_FOR).sort()).toEqual([...WIDGET_IDS].sort());
     const l = setHeight(defaultLayout('desktop'), 'tasks', 'l');

@@ -56,6 +56,8 @@ export function installMiniDom() {
     ...events,
   };
   doc.body = new El('BODY', doc);
+  doc.querySelector = () => null;
+  doc.querySelectorAll = () => [];
   doc.defaultView = win;
   vi.stubGlobal('window', win);
   vi.stubGlobal('document', doc);

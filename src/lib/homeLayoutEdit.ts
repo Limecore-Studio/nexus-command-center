@@ -1,7 +1,7 @@
 // v2 (NCC#449): the edits the Arrange panel makes to the home layout. Split
 // from homeLayout.ts, which a cold start needs to read the saved arrangement,
 // so this loads only when someone arranges the home screen.
-import { WIDGET_IDS, clampSpan, columnsFor, defaultSpan, type Height, type LayoutItem, type Span, type WidgetId } from './homeLayout';
+import { WIDGET_IDS, clampSpan, defaultSpan, type Height, type LayoutItem, type WidgetId } from './homeLayout';
 import type { ShellTier } from './useShell';
 
 /** Move a widget `delta` places earlier (negative) or later (positive). */
@@ -35,19 +35,13 @@ export function hiddenWidgets(items: LayoutItem[]): WidgetId[] {
   return WIDGET_IDS.filter((id) => !on.has(id));
 }
 
-/** The next size when a widget's size button is pressed: 1 → 2 → … → max → 1. */
-export function nextSpan(span: Span, tier: ShellTier): Span {
-  const max = columnsFor(tier);
-  return (span >= max ? 1 : span + 1) as Span;
-}
-
-
 /** The heights a widget offers (NCC#462). Most show 3 / 5 / 8 rows; the
  *  overview has two sizes (two tiles or four); the work rating and the
- *  patterns card are one item each, so a height would change nothing. */
+ *  patterns card are one item each, and the habits strip shows all of today's
+ *  (NCC#526), so a height would change nothing. */
 export const HEIGHTS_FOR: Record<WidgetId, readonly Height[]> = {
   today: ['s', 'm', 'l'],
-  habits: ['s', 'm', 'l'],
+  habits: [],
   work: [],
   patterns: [],
   overview: ['s', 'm'],
@@ -57,12 +51,6 @@ export const HEIGHTS_FOR: Record<WidgetId, readonly Height[]> = {
   goals: ['s', 'm', 'l'],
   review: ['s', 'm', 'l'],
 };
-
-/** The next height when a widget's height button is pressed: s → m → l → s. */
-export function nextHeight(id: WidgetId, current: Height): Height {
-  const options = HEIGHTS_FOR[id];
-  return options[(options.indexOf(current) + 1) % options.length] ?? current;
-}
 
 export function setHeight(items: LayoutItem[], id: WidgetId, height: Height): LayoutItem[] {
   return items.map((i) => (i.id === id ? { ...i, height } : i));

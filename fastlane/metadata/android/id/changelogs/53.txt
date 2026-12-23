@@ -1,0 +1,5 @@
+Perbaikan kecil.
+
+Menghapus kepemilikan kini mengembalikan uang dari pembelian yang belum pernah kamu jual ke kas portofolio. Di layar kecil dan dengan teks besar, judul halaman dan nama tab tidak lagi terpotong atau berdesakan.
+
+Rentetan kebiasaan dan angka mingguan kini dihitung dengan benar. Pengingat kembali setelah kamu masuk. Mengedit pembelian tidak lagi mengubah bulan-bulan sebelumnya.

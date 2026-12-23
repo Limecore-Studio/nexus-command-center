@@ -151,7 +151,7 @@ export default function YearReview() {
               <div className="text-[0.625rem] uppercase tracking-wider text-text-muted">{t('yearReview.topCategories')}</div>
               {topCategoryNames.map((c, i) => (
                 <div key={i} className="flex items-center justify-between text-xs">
-                  <span className="truncate">{c.name}</span>
+                  <span dir="auto" className="user-text truncate">{c.name}</span>
                   <span className="text-text-muted whitespace-nowrap ms-2">{fmtMoney(c.total)}</span>
                 </div>
               ))}
@@ -213,7 +213,7 @@ export default function YearReview() {
               <div className="text-[0.625rem] uppercase tracking-wider text-text-muted">{t('yearReview.mostTrained')}</div>
               {data.fitness.topExercises.map((ex, i) => (
                 <div key={i} className="flex items-center justify-between text-xs">
-                  <span className="truncate">{ex.exercise}</span>
+                  <span dir="auto" className="user-text truncate">{ex.exercise}</span>
                   <span className="text-text-muted whitespace-nowrap ms-2">{ex.sets} {t('yearReview.sets').toLowerCase()}</span>
                 </div>
               ))}

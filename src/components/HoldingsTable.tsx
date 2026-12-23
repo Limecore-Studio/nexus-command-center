@@ -232,7 +232,7 @@ export default function HoldingsTable({ rows, totalBase, baseCurrency, onSelect 
 
               <div role="cell" className="relative min-w-0">
                 <div className="font-heading font-semibold text-sm truncate">{r.holding.ticker}</div>
-                <div className="text-[0.6875rem] text-text-muted truncate">{r.holding.name}</div>
+                <div dir="auto" className="user-text text-[0.6875rem] text-text-muted truncate">{r.holding.name}</div>
               </div>
               <div role="cell" className="relative min-w-0 self-center">
                 {/* The sector cell is the filter handle. stopPropagation so a

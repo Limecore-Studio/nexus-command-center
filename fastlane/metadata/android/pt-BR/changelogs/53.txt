@@ -1,0 +1,5 @@
+Pequenas correções.
+
+Ao excluir uma posição, o dinheiro das compras das quais você não vendeu nada volta para o caixa da carteira. Em telas pequenas e com texto grande, os títulos das páginas e os nomes das abas não ficam mais cortados nem apertados.
+
+As sequências de hábitos e os números da semana agora são contados certo. Os lembretes voltam depois que você entra. Editar uma compra não muda mais os meses anteriores.

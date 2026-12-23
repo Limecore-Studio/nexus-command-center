@@ -45,7 +45,13 @@ describe('deleteHolding (NCC#250)', () => {
     expect(deletes.map((q) => q.entityId).sort()).toEqual(['c1', 'c2']);
   });
 
-  it('leaves cash as it is once anything was sold', async () => {
+  it('gives back only the purchases no sale drew from (NCC#519)', async () => {
+    useFinanceStore.setState({ stockSales: [{ id: 's1', holdingId: H, ticker: 'ABC', sharesSold: 1, lotAllocations: [{ lotId: 'l1', sharesTaken: 1 }] }] } as any);
+    await useFinanceStore.getState().deleteHolding(H);
+    expect((await db.portfolioCashEntries.toArray()).map((e) => e.id).sort()).toEqual(['c1', 'c3']);
+  });
+
+  it('leaves cash as it is when a sale does not say which purchases it took', async () => {
     useFinanceStore.setState({ stockSales: [{ id: 's1', holdingId: H, ticker: 'ABC', sharesSold: 1 }] } as any);
     await useFinanceStore.getState().deleteHolding(H);
     expect((await db.portfolioCashEntries.toArray()).map((e) => e.id).sort()).toEqual(['c1', 'c2', 'c3']);

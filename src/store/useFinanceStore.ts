@@ -30,7 +30,7 @@ import { useSettingsStore } from './useSettingsStore';
 import { useSessionStore } from './useSessionStore';
 import i18n from '../i18n';
 import { checkBudgetThresholds } from '../lib/budgetAlerts';
-import { isPortfolioTransfer } from '../lib/portfolioCash';
+import { isPortfolioTransfer, occurredAt } from '../lib/portfolioCash';
 // v1.2 follow-up — CTO Account refactor. The BUG-6 budgetAssetBridge helper
 // is no longer wired (and the file removed): in the Account model every
 // transaction already carries `accountId`, and `computeAccountBalance`
@@ -319,6 +319,13 @@ export const useFinanceStore = create<FinanceStore>((set, get) => ({
     set({
       transactions: get().transactions.map((t) => (t.id === id ? updated : t)),
     });
+    // The portfolio side of the move goes to the new day too, or net worth
+    // shows the money missing (or twice) between the two dates.
+    if (isPortfolioTransfer(existing) && updated.date !== existing.date) {
+      for (const e of get().portfolioCashEntries.filter((x) => x.relatedId === id)) {
+        await patchCashEntry(set, get, e, { createdAt: occurredAt(updated.date) });
+      }
+    }
     // v1.2 follow-up — CTO Account refactor. No bridge calls: balance is
     // derived from the transaction set, so changing accountId (or any
     // other field) is automatically reflected in every account's
@@ -456,15 +463,17 @@ export const useFinanceStore = create<FinanceStore>((set, get) => ({
     // just need to drain our local rows + sync queue entries.
     const lots = await db.portfolioLots.where('holdingId').equals(id).toArray();
     // v1.22 (NCC#250): as deleteLot does, a deleted holding gives its lots'
-    // purchases back to portfolio cash, so the result no longer depends on
-    // deleting the lots first. Not once anything was sold: the sales and
-    // their proceeds stay, and returning the purchases as well would create
-    // money (a closed position deleted to tidy up).
-    const refundBuys = !get().stockSales.some((sale) => sale.holdingId === id);
+    // purchases back to portfolio cash, so the result does not depend on
+    // deleting the lots first. A purchase a sale drew from stays: the sale's
+    // proceeds stay too, and returning both would create money (NCC#519). A
+    // sale that does not say which lots it took could be any of them.
+    const sales = get().stockSales.filter((sale) => sale.holdingId === id);
+    const sold = soldLotIds(sales);
+    const unclear = sales.some((sale) => !sale.lotAllocations?.length);
     for (const lot of lots) {
       await db.portfolioLots.delete(lot.id);
       await enqueue('portfolio_lot', lot.id, 'delete', { id: lot.id });
-      if (refundBuys) await removeCashEntriesFor(set, get, lot.id);
+      if (!unclear && !sold.has(lot.id)) await removeCashEntriesFor(set, get, lot.id);
     }
     // v1.19 (NCC#204): a bond's coupon rule goes with it; the coupons and
     // the redemption it already wrote stay, like any past entries.
@@ -519,14 +528,15 @@ export const useFinanceStore = create<FinanceStore>((set, get) => ({
     // v1.3.2 — keep the buy cash entry in lockstep with the edited lot cost.
     // Only touches lots that already produced a buy entry (post-feature buys),
     // so legacy/synthesized lots without an entry stay at zero cash impact.
-    if (get().portfolioCashEntries.some((e) => e.relatedId === id && e.type === 'buy')) {
-      await removeCashEntriesFor(set, get, id);
-      await addCashEntry(set, get, {
-        type: 'buy',
+    // Changed in place: a new entry was dated today, so past months lost the
+    // purchase, and two devices editing one purchase each added their own.
+    const [entry, ...extra] = get().portfolioCashEntries.filter((e) => e.relatedId === id && e.type === 'buy');
+    if (entry) {
+      await patchCashEntry(set, get, entry, {
         amount: -(updated.quantity * updated.costPerUnit),
         currency: updated.costCurrency,
-        relatedId: id,
       });
+      for (const e of extra) await removeCashEntriesFor(set, get, e.id, 'id');
     }
     await recomputeHoldingAggregates(updated.holdingId, nextLots, set, get);
   },
@@ -893,6 +903,8 @@ export const useFinanceStore = create<FinanceStore>((set, get) => ({
         Date.now(),
         // v1.18.1 (NCC#152): credit ids are per owner.
         useSessionStore.getState().user?.id ?? guestDividendKey(),
+        get().portfolioLots,
+        get().stockSales,
       );
       for (const c of credits) {
         await addCashEntry(set, get, {
@@ -1105,6 +1117,20 @@ async function addCashEntry(
   await db.portfolioCashEntries.add(entry);
   await enqueue('portfolio_cash_entry', entry.id, 'insert', entry);
   setState({ portfolioCashEntries: [...getState().portfolioCashEntries, entry] });
+}
+
+/** Change a cash entry in place; its id and, unless given, its date stay. */
+async function patchCashEntry(
+  setState: (partial: Partial<FinanceStore>) => void,
+  getState: () => FinanceStore,
+  entry: PortfolioCashEntry,
+  patch: Partial<Pick<PortfolioCashEntry, 'amount' | 'currency' | 'createdAt'>>,
+): Promise<void> {
+  const next: PortfolioCashEntry = { ...entry, ...patch, syncStatus: 'pending' };
+  if (next.amount === entry.amount && next.currency === entry.currency && next.createdAt === entry.createdAt) return;
+  await db.portfolioCashEntries.put(next);
+  await enqueue('portfolio_cash_entry', next.id, 'update', next);
+  setState({ portfolioCashEntries: getState().portfolioCashEntries.map((e) => (e.id === next.id ? next : e)) });
 }
 
 // Remove every cash entry linked to a lot/sale id (reverses its cash impact

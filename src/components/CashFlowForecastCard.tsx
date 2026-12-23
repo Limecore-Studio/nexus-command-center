@@ -132,7 +132,7 @@ export default function CashFlowForecastCard() {
                     {r.type === 'income' ? '↑' : '↓'}
                   </span>
                   <div className="flex-1 min-w-0">
-                    <div className="text-xs truncate">{r.label}</div>
+                    <div dir="auto" className="user-text text-xs truncate">{r.label}</div>
                     <div className="text-[0.625rem] text-text-muted">
                       {r.rule ? ruleCadenceLabel(t, r.rule) : cadenceLabel(t, r.intervalDays)} · {t('ui.cff.next', { date: formatShortDate(r.nextExpected) })}
                       {r.confidence === 'medium' && ` · ${t('ui.cff.lowConf')}`}

@@ -20,10 +20,11 @@ import { useTranslation } from 'react-i18next';
 import { useFinanceStore } from '../store/useFinanceStore';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { formatMoney } from '../lib/currencies';
-import { formatLocale, localDateKey } from '../utils/formatters';
+import { formatLocale } from '../utils/formatters';
 import { isComplete, parseQuickEntry, rankMatches } from '../lib/quickEntry';
 import Glyph from './Glyph';
 import { compositionTracking, isComposing } from '../lib/imeSubmit';
+import { useToday } from '../lib/useToday';
 
 interface Props {
   open: boolean;
@@ -44,7 +45,7 @@ export default function QuickAddOverlay({ open, onClose }: Props) {
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState<string | null>(null);
 
-  const today = useMemo(() => localDateKey(new Date()), []);
+  const today = useToday();
   const draft = useMemo(() => parseQuickEntry(text, today, caret), [text, today, caret]);
 
   const liveAccounts = useMemo(() => accounts.filter((a) => !a.archivedAt), [accounts]);

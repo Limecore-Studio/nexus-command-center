@@ -33,6 +33,7 @@ import { RackLevels, RackLog, type LevelRow } from '../components/RackWeekly';
 import { useActiveTheme } from '../lib/theme';
 import Glyph from '../components/Glyph';
 import SuiteAppLink from '../components/SuiteAppLink';
+import { liveGpa } from '../utils/gpa';
 
 function formatRange(start: Date, end: Date): string {
   const sameMonth = start.getMonth() === end.getMonth();
@@ -93,7 +94,7 @@ export default function WeeklyReview() {
         sessions: studySessions,
         workouts,
         tasks,
-        currentGpa: currentImport?.calculatedGpa ?? null,
+        currentGpa: liveGpa(currentImport),
         holdings,
       }),
     [
@@ -161,7 +162,7 @@ export default function WeeklyReview() {
       sessions: studySessions,
       workouts,
       tasks,
-      currentGpa: currentImport?.calculatedGpa ?? null,
+      currentGpa: liveGpa(currentImport),
       holdings,
     });
   }, [rack, currentWeekStart, transactions, courses, studySessions, workouts, tasks, currentImport, holdings]);
@@ -319,7 +320,7 @@ export default function WeeklyReview() {
             <div className="mt-2 space-y-0.5">
               {extras.studyByCourse.slice(0, 4).map((c) => (
                 <div key={c.courseId} className="flex justify-between items-center gap-2 text-[0.625rem] text-text-muted">
-                  <span className="truncate">{c.name}</span>
+                  <span dir="auto" className="user-text truncate">{c.name}</span>
                   <span className="flex items-center gap-2">
                     <span className="font-mono">{formatMinutes(c.minutes)}</span>
                     {/* v1.22 (limecore#131): that course in StudyDesk. */}

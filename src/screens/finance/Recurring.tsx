@@ -7,7 +7,7 @@ import Glyph from '../../components/Glyph';
 import { useFinanceStore } from '../../store/useFinanceStore';
 import { useRecurringStore, type RecurringRuleInput } from '../../store/useRecurringStore';
 import { useSettingsStore } from '../../store/useSettingsStore';
-import { formatMoney, type BaseCurrency } from '../../lib/currencies';
+import { currencyOptions, formatMoney, type BaseCurrency } from '../../lib/currencies';
 import { nextOccurrence } from '../../lib/recurring';
 import { isRewardLot } from '../../lib/recurringMaterialize';
 import { formatLocale, formatShortDate, localDateKey, parseDateLocal } from '../../utils/formatters';
@@ -406,12 +406,12 @@ export default function Recurring() {
                   label={(k) => t(`recurring.buyBy_${k}`)}
                   onChange={(buyBy) => set({ buyBy })}
                 />
-                <div className="flex gap-2">
-                  <input className="input flex-1 min-w-0" inputMode="decimal" value={draft.amount}
+                <div className="space-y-2">
+                  <input className="input" inputMode="decimal" value={draft.amount}
                     placeholder={draft.buyBy === 'amount' ? t('recurring.amount') : t('recurring.quantity')}
                     onChange={(e) => set({ amount: e.target.value })} />
-                  <input className="input w-20 uppercase" maxLength={3} aria-label={t('recurring.currency')} value={draft.currency}
-                    onChange={(e) => set({ currency: e.target.value.toUpperCase() })} />
+                  <PickerField label={t('recurring.currency')} value={draft.currency} onChange={(currency) => set({ currency })}
+                    options={currencyOptions(formatLocale()).map((c) => ({ value: c.code, label: c.label }))} />
                 </div>
                 <Segmented
                   value={draft.priceMode}
@@ -493,7 +493,7 @@ export default function Recurring() {
                 <span className="w-7 flex justify-center text-text-muted"><Glyph name={icon} size={15} /></span>
                 <div className="flex-1 min-w-0">
                   <div className="text-sm flex items-center gap-1.5">
-                    <span className="truncate">{title}</span>
+                    <span dir="auto" className="user-text truncate">{title}</span>
                     {r.pausedAt && (
                       <span className="text-[0.5625rem] px-1.5 py-0.5 rounded-sm border border-border text-text-muted whitespace-nowrap">
                         {t('recurring.paused')}
@@ -501,8 +501,8 @@ export default function Recurring() {
                     )}
                     {!r.pausedAt && r.waitingSince && (
                       <span className="text-[0.5625rem] px-1.5 py-0.5 rounded-sm bg-warning/10 text-warning border border-warning/30 whitespace-nowrap"
-                        title={t('recurring.waitingTitle', { date: formatShortDate(r.waitingSince) })}>
-                        {t('recurring.waiting')}
+                        title={r.kind === 'buy' ? t('recurring.waitingTitle', { date: formatShortDate(r.waitingSince) }) : undefined}>
+                        {t(r.kind === 'transaction' || r.kind === 'cash_deposit' ? 'recurring.waitingAccount' : 'recurring.waiting')}
                       </span>
                     )}
                   </div>

@@ -244,6 +244,16 @@ export default function Portfolio() {
   const refreshErrors = useFinanceStore((s) => s.refreshErrors);
   const baseCurrency = useSettingsStore((s) => s.baseCurrency);
 
+  // A day saved in another base currency is converted; without a rate it is
+  // left out, not drawn as if it were in this one.
+  const chartSnapshots = useMemo(
+    () => snapshots.flatMap((s) => {
+      const valueBase = s.baseCurrency === baseCurrency ? s.valueBase : convertSync(s.valueBase, s.baseCurrency, baseCurrency, fxRates);
+      return valueBase == null ? [] : [{ ...s, valueBase, baseCurrency }];
+    }),
+    [snapshots, baseCurrency, fxRates],
+  );
+
   const [allocationView, setAllocationView] = useState<AllocationView>('class');
   // Tap state for the detail sheet. Storing the full holding (not just the
   // id) keeps the sheet rendering its last frame during the slide-out
@@ -508,7 +518,7 @@ export default function Portfolio() {
             total={totals.total}
             dayChange={totals.dayChange}
             dayPct={totals.dayPct}
-            snapshots={snapshots}
+            snapshots={chartSnapshots}
             baseCurrency={baseCurrency}
             fmt={fmt}
             cost={totals.hasCost ? totals.cost : null}
@@ -567,7 +577,7 @@ export default function Portfolio() {
 
         {/* Portfolio value history */}
         <PortfolioValueChart
-          snapshots={snapshots}
+          snapshots={chartSnapshots}
           baseCurrency={baseCurrency}
           formatCurrency={fmt}
         />

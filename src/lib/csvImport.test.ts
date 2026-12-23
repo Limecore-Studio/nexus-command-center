@@ -4,6 +4,7 @@ import {
   parseDelimited,
   detectDelimiter,
   stripBom,
+  decodeCsv,
   parseAmount,
   detectDecimalSeparator,
   detectDateOrder,
@@ -82,6 +83,31 @@ describe('detectDelimiter', () => {
   it('falls back to comma when nothing splits into columns', () => {
     expect(detectDelimiter('just one line of prose\n')).toBe(',');
   });
+});
+
+describe('decodeCsv (2.0.1)', () => {
+  const buf = (...bytes: number[]) => new Uint8Array(bytes).buffer;
+  const utf16 = (s: string, big: boolean) => buf(...['\ufeff', ...s].flatMap((c) => {
+    const n = c.charCodeAt(0);
+    return big ? [n >> 8, n & 255] : [n & 255, n >> 8];
+  }));
+
+  it('reads UTF-8, with and without a mark at the start', () => {
+    const bytes = [...new TextEncoder().encode('Müller;5 €')];
+    expect(decodeCsv(buf(...bytes))).toBe('Müller;5 €');
+    expect(decodeCsv(buf(0xef, 0xbb, 0xbf, ...bytes))).toBe('Müller;5 €');
+  });
+
+  it('reads Windows-1252, as many banks save it', () => {
+    expect(decodeCsv(buf(0x4d, 0xfc, 0x6c, 0x6c, 0x65, 0x72, 0x3b, 0x35, 0x20, 0x80))).toBe('Müller;5 €');
+  });
+
+  it('reads UTF-16 either way round', () => {
+    expect(decodeCsv(utf16('Müller;5 €', false))).toBe('Müller;5 €');
+    expect(decodeCsv(utf16('Müller;5 €', true))).toBe('Müller;5 €');
+  });
+
+  it('gives an empty text for an empty file', () => { expect(decodeCsv(buf())).toBe(''); });
 });
 
 describe('stripBom', () => {

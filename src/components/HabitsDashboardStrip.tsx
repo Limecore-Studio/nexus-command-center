@@ -14,7 +14,9 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import HabitRing from './HabitRing';
 import { useHabitsStore } from '../store/useHabitsStore';
-import { isEligibleOn, dateKey } from '../lib/habitStreaks';
+import { isEligibleOn } from '../lib/habitStreaks';
+import { useToday } from '../lib/useToday';
+import { parseDateLocal } from '../utils/formatters';
 
 // All of today's habits show (NCC#526): the strip scrolls sideways, so there
 // is nothing for a card height to cut.
@@ -24,8 +26,8 @@ export default function HabitsDashboardStrip() {
   const habits = useHabitsStore((s) => s.habits);
   const completions = useHabitsStore((s) => s.completions);
 
-  const today = useMemo(() => new Date(), []);
-  const todayKey = dateKey(today);
+  const todayKey = useToday();
+  const today = useMemo(() => parseDateLocal(todayKey), [todayKey]);
 
   // Active habits (exclude archived); only those eligible today.
   const eligible = useMemo(
@@ -116,7 +118,7 @@ export default function HabitsDashboardStrip() {
                 strokeWidth={4}
                 color={h.color}
               />
-              <div className="text-[0.625rem] text-text-muted truncate max-w-full leading-tight">
+              <div dir="auto" className="text-[0.625rem] text-text-muted truncate max-w-full leading-tight">
                 {h.title}
               </div>
             </button>

@@ -94,6 +94,8 @@ export interface DividendEvent {
   currency: string;
   payDate?: string;
   recordDate?: string;
+  /** Not a payment: a year's total made up from the yield, dated a year ago. */
+  estimate?: boolean;
 }
 
 // ── Cache helpers (parallel to the standard 60min cache) ─────────────────

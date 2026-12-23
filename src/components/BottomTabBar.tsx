@@ -109,7 +109,7 @@ export default function BottomTabBar() {
                   onClick={() => navigate(tab.to)}
                   aria-label={t(tab.labelKey)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`flex-1 flex flex-col items-center justify-center gap-0.5 py-2 relative z-10 transition-colors duration-200 ${
+                  className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-2 relative z-10 transition-colors duration-200 ${
                     isActive ? 'text-primary' : 'text-text-muted'
                   }`}
                 >
@@ -119,7 +119,10 @@ export default function BottomTabBar() {
                   <span className="leading-none">
                     <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
                   </span>
-                  <span className="font-mono text-[0.625rem] uppercase tracking-[0.12em] leading-tight">{t(tab.labelKey)}</span>
+                  {/* NCC#530: grows with the text size only as far as the
+                      longest name (8 letters) still fits its quarter; the
+                      button's aria-label has the full name. */}
+                  <span className="font-mono text-[min(0.625rem,3.6vw,16px)] uppercase tracking-[0.12em] leading-tight max-w-full whitespace-nowrap text-ellipsis [overflow-x:clip]">{t(tab.labelKey)}</span>
                 </button>
               );
             })}

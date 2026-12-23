@@ -50,6 +50,21 @@ describe('deleting a purchase (NCC#515)', () => {
     expect(cash()).toBe(100);
   });
 
+  // NCC#519: the steps from the report, both ways round.
+  it.each([[10, 100], [4, -560]])('deleting the holding gives the same cash as deleting the unsold purchase first (%i sold)', async (shares, after) => {
+    for (const lotFirst of [true, false]) {
+      await Promise.all(db.tables.map((t) => t.clear()));
+      useFinanceStore.setState({ holdings: [], portfolioLots: [], stockSales: [], portfolioCashEntries: [] });
+      const { holdingId } = await buy({ purchaseDate: '2026-01-01' });
+      await s().addLot({ holdingId, quantity: 5, costPerUnit: 100, costCurrency: 'EUR', purchaseDate: '2026-02-01' } as any);
+      await sell(holdingId, shares);
+      if (lotFirst) await s().deleteLot(s().portfolioLots.find((l) => l.quantity === 5)!.id);
+      await s().deleteHolding(holdingId);
+      expect(cash()).toBe(after);
+      expect(offered()).toEqual([]);
+    }
+  });
+
   it('after its sale was deleted: refunded', async () => {
     const { holdingId, lotId } = await buy();
     await sell(holdingId, 10);

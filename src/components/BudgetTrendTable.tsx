@@ -107,7 +107,7 @@ export default function BudgetTrendTable({
           title={label}
         >
           {icon && <span aria-hidden>{icon}</span>}
-          <span className="truncate">{label}</span>
+          <span dir="auto" className="user-text truncate">{label}</span>
         </div>
         <div className="px-2 py-1.5 text-xs text-end tabular-nums text-text-muted">
           {hasLimit ? money(limit) : <span title={t('fin.bvt.noLimit')}>—</span>}

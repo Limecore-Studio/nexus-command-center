@@ -25,6 +25,8 @@ import { useHabitsStore } from '../../store/useHabitsStore';
 import { isEligibleOn, dateKey } from '../../lib/habitStreaks';
 import type { Habit } from '../../types/habits';
 import Glyph from '../../components/Glyph';
+import { parseDateLocal } from '../../utils/formatters';
+import { useToday } from '../../lib/useToday';
 
 export default function HabitsOverview() {
   const { t } = useTranslation();
@@ -68,8 +70,8 @@ export default function HabitsOverview() {
     }
   }, [searchParams, habits, setSearchParams]);
 
-  const today = useMemo(() => new Date(), []);
-  const todayKey = dateKey(today);
+  const todayKey = useToday();
+  const today = useMemo(() => parseDateLocal(todayKey), [todayKey]);
 
   const active = useMemo(() => habits.filter((h) => !h.archivedAt), [habits]);
   const archived = useMemo(() => habits.filter((h) => h.archivedAt), [habits]);
@@ -200,8 +202,8 @@ export default function HabitsOverview() {
                         <button
                           onClick={() =>
                             h.type === 'binary'
-                              ? toggle(h.id)
-                              : addToCompletion(h.id, step)
+                              ? toggle(h.id, todayKey)
+                              : addToCompletion(h.id, step, todayKey)
                           }
                           type="button"
                           aria-label={
@@ -240,7 +242,7 @@ export default function HabitsOverview() {
                             </div>
                           </HabitRing>
                         </button>
-                        <div className="mt-2 font-heading font-semibold text-sm truncate w-full">
+                        <div dir="auto" className="mt-2 font-heading font-semibold text-sm truncate w-full">
                           {h.title}
                         </div>
                         <div className="text-[0.625rem] text-text-muted mb-2">
@@ -261,7 +263,7 @@ export default function HabitsOverview() {
                         {h.type === 'binary' ? (
                           <div className="flex gap-1.5 w-full items-stretch">
                             <button
-                              onClick={() => toggle(h.id)}
+                              onClick={() => toggle(h.id, todayKey)}
                               className="pill flex-1 press-spring min-h-11 bg-surface2 text-text"
                               type="button"
                             >
@@ -279,7 +281,7 @@ export default function HabitsOverview() {
                         ) : (
                           <div className="flex gap-1.5 w-full items-stretch">
                             <button
-                              onClick={() => addToCompletion(h.id, -step)}
+                              onClick={() => addToCompletion(h.id, -step, todayKey)}
                               className="pill press-spring min-h-11 min-w-11 inline-flex items-center justify-center flex-shrink-0"
                               type="button"
                               aria-label={t('habits.subtract', { amt: `${step}${h.unit ? ` ${h.unit}` : ''}` })}
@@ -292,7 +294,7 @@ export default function HabitsOverview() {
                                 line on any unit length. aria-label still
                                 carries the unit for screen readers. */}
                             <button
-                              onClick={() => addToCompletion(h.id, step)}
+                              onClick={() => addToCompletion(h.id, step, todayKey)}
                               className="pill flex-1 press-spring min-h-11 inline-flex items-center justify-center whitespace-nowrap bg-surface2 text-text"
                               type="button"
                               aria-label={t('habits.addToHabit', { amt: `${step}${h.unit ? ` ${h.unit}` : ''}`, title: h.title })}
@@ -338,7 +340,7 @@ export default function HabitsOverview() {
                           color={h.color}
                         />
                         <div className="flex-1 min-w-0">
-                          <div className="font-heading font-semibold text-sm truncate">
+                          <div dir="auto" className="user-text font-heading font-semibold text-sm truncate">
                             {h.title}
                           </div>
                           <div className="text-[0.625rem] text-text-muted">
@@ -346,7 +348,7 @@ export default function HabitsOverview() {
                           </div>
                         </div>
                         <button
-                          onClick={() => toggle(h.id)}
+                          onClick={() => toggle(h.id, todayKey)}
                           className="pill press-spring min-h-11"
                           type="button"
                           title={t('habits.undo')}
@@ -393,7 +395,7 @@ export default function HabitsOverview() {
                           strokeWidth={3}
                         />
                         <div className="flex-1 min-w-0">
-                          <div className="font-heading font-semibold text-sm truncate">
+                          <div dir="auto" className="user-text font-heading font-semibold text-sm truncate">
                             {h.title}
                           </div>
                           <div className="text-[0.625rem] text-text-muted truncate">
@@ -438,7 +440,7 @@ export default function HabitsOverview() {
                     className="panel-2 p-2.5 flex items-center gap-3 opacity-60"
                   >
                     <div className="flex-1 min-w-0">
-                      <div className="font-heading font-semibold text-sm truncate">
+                      <div dir="auto" className="user-text font-heading font-semibold text-sm truncate">
                         {h.title}
                       </div>
                       <div className="text-[0.625rem] text-text-muted">

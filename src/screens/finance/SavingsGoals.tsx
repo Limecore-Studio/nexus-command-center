@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { PickerField } from '../../components/kit/Pickers';
 import { useConfirm } from '../../components/ConfirmDialog';
-import { formatMoney } from '../../lib/currencies';
+import { currencyOptions, formatMoney } from '../../lib/currencies';
 import { formatLocale, parseDateLocal, formatPercent } from '../../utils/formatters';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
@@ -369,7 +369,7 @@ export default function SavingsGoals() {
                 label={t('fin.sg.currency')}
                 value={currency}
                 onChange={setCurrency}
-                options={['EUR', 'USD', 'GBP', 'SEK', 'NOK', 'DKK', 'CHF', 'JPY'].map((c) => ({ value: c, label: c }))}
+                options={currencyOptions(formatLocale()).map((c) => ({ value: c.code, label: c.label }))}
               />
             </div>
           </div>
@@ -588,7 +588,7 @@ function GoalRow({ goal, onAllocate, onSet, onEdit, onDelete }: GoalRowProps) {
           <div className="font-heading font-semibold text-sm flex items-center gap-1.5">
             {isBuffer && <Glyph name="buffer" size={13} className="text-warning" />}
             {!isBuffer && completed && <Glyph name="check" size={13} className="text-success" />}
-            <span className="truncate">{isBuffer ? t('fin.sg.emergencyBuffer') : goal.title}</span>
+            <span dir="auto" className="user-text truncate">{isBuffer ? t('fin.sg.emergencyBuffer') : goal.title}</span>
           </div>
           <div className="text-[0.625rem] text-text-muted truncate">
             {isBuffer ? (
@@ -639,7 +639,9 @@ function GoalRow({ goal, onAllocate, onSet, onEdit, onDelete }: GoalRowProps) {
       <div className="flex items-center justify-between mt-1">
         <div className="text-[0.625rem] text-text-muted">{formatPercent(pct, 0)}</div>
         {goal.notes && (
-          <div className="text-[0.625rem] text-text-muted/80 italic truncate ms-2">{goal.notes}</div>
+          <div className="min-w-0 ms-2">
+            <div dir="auto" className="user-text text-[0.625rem] text-text-muted/80 italic truncate">{goal.notes}</div>
+          </div>
         )}
       </div>
 

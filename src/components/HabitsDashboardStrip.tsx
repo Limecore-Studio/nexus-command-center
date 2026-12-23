@@ -116,7 +116,7 @@ export default function HabitsDashboardStrip() {
                 strokeWidth={4}
                 color={h.color}
               />
-              <div className="text-[0.625rem] text-text-muted truncate max-w-full leading-tight">
+              <div dir="auto" className="text-[0.625rem] text-text-muted truncate max-w-full leading-tight">
                 {h.title}
               </div>
             </button>

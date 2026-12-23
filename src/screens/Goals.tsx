@@ -292,7 +292,7 @@ function GoalRow({
     <div className="py-2 border-b border-border/40 last:border-0">
       <div className="flex items-center gap-2">
         <Glyph name={meta.icon} size={15} className="text-text-muted shrink-0" />
-        <div className="flex-1 min-w-0 font-heading font-semibold text-sm truncate">{goal.title}</div>
+        <div dir="auto" className="user-text flex-1 min-w-0 font-heading font-semibold text-sm truncate">{goal.title}</div>
         <RowActions label={goal.title} onEdit={onEdit} extra={extra} onDelete={onDelete} />
       </div>
       <GoalPaceBar

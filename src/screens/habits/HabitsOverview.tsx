@@ -240,7 +240,7 @@ export default function HabitsOverview() {
                             </div>
                           </HabitRing>
                         </button>
-                        <div className="mt-2 font-heading font-semibold text-sm truncate w-full">
+                        <div dir="auto" className="mt-2 font-heading font-semibold text-sm truncate w-full">
                           {h.title}
                         </div>
                         <div className="text-[0.625rem] text-text-muted mb-2">
@@ -338,7 +338,7 @@ export default function HabitsOverview() {
                           color={h.color}
                         />
                         <div className="flex-1 min-w-0">
-                          <div className="font-heading font-semibold text-sm truncate">
+                          <div dir="auto" className="user-text font-heading font-semibold text-sm truncate">
                             {h.title}
                           </div>
                           <div className="text-[0.625rem] text-text-muted">
@@ -393,7 +393,7 @@ export default function HabitsOverview() {
                           strokeWidth={3}
                         />
                         <div className="flex-1 min-w-0">
-                          <div className="font-heading font-semibold text-sm truncate">
+                          <div dir="auto" className="user-text font-heading font-semibold text-sm truncate">
                             {h.title}
                           </div>
                           <div className="text-[0.625rem] text-text-muted truncate">
@@ -438,7 +438,7 @@ export default function HabitsOverview() {
                     className="panel-2 p-2.5 flex items-center gap-3 opacity-60"
                   >
                     <div className="flex-1 min-w-0">
-                      <div className="font-heading font-semibold text-sm truncate">
+                      <div dir="auto" className="user-text font-heading font-semibold text-sm truncate">
                         {h.title}
                       </div>
                       <div className="text-[0.625rem] text-text-muted">

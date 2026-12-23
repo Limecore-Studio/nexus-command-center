@@ -234,7 +234,7 @@ export default function ManageBudgets() {
                 </span>
                 <div className="flex-1 min-w-0">
                   <div className="text-sm flex items-center gap-1.5">
-                    <span className="truncate">{c.name}</span>
+                    <span dir="auto" className="user-text truncate">{c.name}</span>
                     {sharedFromOther && (
                       <span className="text-[0.5625rem] px-1.5 py-0.5 rounded-sm bg-primary/15 text-primary border border-primary/30 whitespace-nowrap">
                         {t('fin.budg.shared')}

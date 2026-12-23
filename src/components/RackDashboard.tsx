@@ -134,7 +134,7 @@ export function RackChannels({ tasks }: { tasks: Task[] }) {
               className={`flex items-center gap-2 py-1.5 ${i > 0 ? 'border-t border-border-soft' : ''}`}
             >
               <span className={`rack-led ${over ? 'rack-led--on' : 'rack-led--ok'}`} aria-hidden="true" />
-              <span className="flex-1 min-w-0 truncate text-xs">{task.title}</span>
+              <span dir="auto" className="user-text flex-1 min-w-0 truncate text-xs">{task.title}</span>
               <span className={`font-mono text-[0.5625rem] tracking-[0.1em] uppercase ${over ? 'text-danger' : 'text-text-faint'}`}>
                 {over ? t('rack.statusOver') : t('rack.statusToday')}
               </span>

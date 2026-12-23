@@ -456,15 +456,17 @@ export const useFinanceStore = create<FinanceStore>((set, get) => ({
     // just need to drain our local rows + sync queue entries.
     const lots = await db.portfolioLots.where('holdingId').equals(id).toArray();
     // v1.22 (NCC#250): as deleteLot does, a deleted holding gives its lots'
-    // purchases back to portfolio cash, so the result no longer depends on
-    // deleting the lots first. Not once anything was sold: the sales and
-    // their proceeds stay, and returning the purchases as well would create
-    // money (a closed position deleted to tidy up).
-    const refundBuys = !get().stockSales.some((sale) => sale.holdingId === id);
+    // purchases back to portfolio cash, so the result does not depend on
+    // deleting the lots first. A purchase a sale drew from stays: the sale's
+    // proceeds stay too, and returning both would create money (NCC#519). A
+    // sale that does not say which lots it took could be any of them.
+    const sales = get().stockSales.filter((sale) => sale.holdingId === id);
+    const sold = soldLotIds(sales);
+    const unclear = sales.some((sale) => !sale.lotAllocations?.length);
     for (const lot of lots) {
       await db.portfolioLots.delete(lot.id);
       await enqueue('portfolio_lot', lot.id, 'delete', { id: lot.id });
-      if (refundBuys) await removeCashEntriesFor(set, get, lot.id);
+      if (!unclear && !sold.has(lot.id)) await removeCashEntriesFor(set, get, lot.id);
     }
     // v1.19 (NCC#204): a bond's coupon rule goes with it; the coupons and
     // the redemption it already wrote stay, like any past entries.

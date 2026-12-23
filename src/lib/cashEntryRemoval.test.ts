@@ -27,12 +27,12 @@ describe('removableCashEntries', () => {
       .toEqual(['wd', 'sell-orphan', 'buy-orphan', 'dep']);
   });
 
-  // NCC#508: a deleted holding keeps its purchases once anything was sold.
+  // NCC#508, NCC#519: a sold purchase stays, and an unsold one can go.
   it('offers no buy entry that a counted sale still depends on', () => {
     const rows = [e('sold', 'buy', 'a'), e('never-sold', 'buy', 'b'), e('dep', 'deposit')];
     const sale = { id: 's', holdingId: 'gone', lotAllocations: [{ lotId: 'a', quantity: 1 }] };
-    expect(removableCashEntries(rows, [], [sale], []).map((r) => r.id)).toEqual(['dep']);
-    // A sale with no holding at all (an older row) counts the same.
+    expect(removableCashEntries(rows, [], [sale], []).map((r) => r.id).sort()).toEqual(['dep', 'never-sold']);
+    // A sale that names no lots (an older row) could be any of them.
     expect(removableCashEntries(rows, [], [{ id: 's', lotAllocations: [] }], []).map((r) => r.id)).toEqual(['dep']);
     // The holding still exists: only the lot that was sold from is held back.
     expect(removableCashEntries(rows, [], [{ ...sale, holdingId: 'h' }], [{ id: 'h' }]).map((r) => r.id).sort())

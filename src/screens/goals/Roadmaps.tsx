@@ -94,7 +94,7 @@ export function GoalTasks({ goal }: { goal: Goal }) {
               >
                 <Check size={14} aria-hidden="true" />
               </button>
-              <span className={`truncate ${task.completed ? 'line-through text-text-muted' : ''}`}>{task.title}</span>
+              <span dir="auto" className={`user-text truncate ${task.completed ? 'line-through text-text-muted' : ''}`}>{task.title}</span>
             </div>
           ))}
           <form
@@ -221,7 +221,7 @@ export function RoadmapCard({
     <section className="card space-y-2" aria-label={roadmap.title}>
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <h2 className="font-heading font-semibold text-sm truncate">{roadmap.title}</h2>
+          <h2 dir="auto" className="user-text font-heading font-semibold text-sm truncate">{roadmap.title}</h2>
           <div className="text-xs text-text-muted">{progress.total > 0 ? summary : t('roadmaps.noGoals')}</div>
         </div>
         <RowActions label={roadmap.title} onEdit={onEdit} onDelete={() => void remove()} />

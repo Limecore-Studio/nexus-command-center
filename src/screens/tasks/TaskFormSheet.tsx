@@ -132,7 +132,7 @@ export default function TaskFormSheet({ editId, onClose }: { editId: string | nu
             onPick={(tp) =>
               setForm((f) => ({ ...f, title: tp.title, priority: tp.priority, category: tp.category ?? f.category }))
             }
-            label={(tp) => <span className="truncate max-w-[180px]">{tp.title}</span>}
+            label={(tp) => <span dir="auto" className="user-text truncate max-w-[180px]">{tp.title}</span>}
           />
         )}
         <TextField

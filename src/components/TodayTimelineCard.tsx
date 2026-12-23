@@ -187,7 +187,7 @@ export default function TodayTimelineCard({ rows = Infinity, compact = false }: 
                   <Row {...(it.to ? { type: 'button' as const, onClick: () => navigate(it.to!) } : {})} className="today-row">
                     <Icon className="today-kind" aria-hidden="true" />
                     <span className={`flex-1 min-w-0 flex flex-col ${it.done ? 'text-text-muted' : ''}`}>
-                      <span className={`text-sm truncate ${it.done && it.source === 'habit' ? 'line-through' : ''}`}>{it.title}</span>
+                      <span dir="auto" className={`user-text text-sm truncate ${it.done && it.source === 'habit' ? 'line-through' : ''}`}>{it.title}</span>
                       <small className="truncate">{second.filter(Boolean).join(' · ')}</small>
                     </span>
                     {it.done && it.source === 'habit' && <Check size={14} className="text-success flex-shrink-0" aria-hidden="true" />}

@@ -184,7 +184,7 @@ export default function TransactionFormSheet({ editId, onClose }: { editId: stri
             }
             label={(tp) => (
               <>
-                <span className="truncate max-w-[140px]">{tp.description}</span>
+                <span dir="auto" className="user-text truncate max-w-[140px]">{tp.description}</span>
                 <span className="opacity-60">·</span>
                 <span className="font-medium">
                   {tp.type === 'income' ? '+' : tp.type === 'expense' ? '−' : ''}

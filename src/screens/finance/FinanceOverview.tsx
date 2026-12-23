@@ -585,7 +585,7 @@ export default function FinanceOverview() {
                     }}
                   >
                     <span className="flex-1 min-w-0 flex flex-col">
-                      <span className="text-base leading-snug truncate">{tx.description}</span>
+                      <span dir="auto" className="user-text text-base leading-snug truncate">{tx.description}</span>
                       <span className="font-mono text-xs text-text-muted">
                         {formatRowDate(tx.date)}
                         {tx.originalCurrency && tx.originalAmount != null ? ` · ${formatCurrency(tx.originalAmount, tx.originalCurrency)}` : ''}

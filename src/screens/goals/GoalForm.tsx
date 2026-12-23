@@ -20,6 +20,7 @@ import { localDateKey } from '../../utils/formatters';
 import '../../i18n/lazy/roadmaps'; // roadmaps.*, goalTypes.task_checklist
 import '../../i18n/lazy/forms'; // frm.*
 import '../../i18n/lazy/goalForm'; // goalForm.*
+import './goalForm.css';
 
 export type GoalFormValues = Omit<
   Goal,
@@ -208,7 +209,7 @@ export default function GoalForm({
         )}
 
         <div>
-          <div className="grid grid-cols-1 min-[340px]:grid-cols-2 gap-3 items-start">
+          <div className="date-pair">
             <DateField label={t('goalForm.starts')} value={startDate} onChange={(d) => set('startDate', d)} />
             <DateField
               label={t('goalForm.ends')}

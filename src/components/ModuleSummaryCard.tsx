@@ -49,7 +49,7 @@ export default function ModuleSummaryCard({ title, icon, tag, tone = 'muted', to
       </div>
       <div className="space-y-1.5 flex-1 flex flex-col justify-center">{children}</div>
     </button>
-    {more}
+    {more && <div className="card-more">{more}</div>}
     </div>
   );
 }

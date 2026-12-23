@@ -9,5 +9,5 @@
   .today-row time { display: none; }
 }
 .today-more { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 0; border-top: 1px solid rgb(var(--c-border)); background: none; color: rgb(var(--c-text)); font-size: 0.875rem; text-align: start; }
-/* At the foot of a card, inset like its contents. */
-.panel > .today-more { padding-inline: 1rem; }
+/* Under a module card's button, inset like its contents. */
+.card-more > .today-more { padding-inline: 1rem; }

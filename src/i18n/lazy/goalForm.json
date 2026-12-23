@@ -19,8 +19,8 @@
       "added": "Goal added",
       "roadmapAdded": "Roadmap added",
       "errRoadmapName": "Enter a roadmap name.",
-      "newTitle": "New Goal",
-      "editTitle": "Edit Goal",
+      "newTitle": "New goal",
+      "editTitle": "Edit goal",
       "exercisePlaceholder": "e.g. Bench Press",
       "exerciseHint": "Matches case-insensitively against the \"exercise\" field on your workout sets.",
       "exerciseName": "Exercise name"

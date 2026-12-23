@@ -1,0 +1,3 @@
+Pequenas correções.
+
+Ao excluir uma posição, o dinheiro das compras das quais você não vendeu nada volta para o caixa da carteira. Em telas pequenas e com texto grande, os títulos das páginas e os nomes das abas não ficam mais cortados nem apertados.

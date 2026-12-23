@@ -275,14 +275,15 @@ function nextSpecificDaysFire(hour: number, minute: number, daysOfWeek: number[]
 }
 
 /** Schedule (or re-schedule) a habit's reminders. Pass the current streak so
- *  the copy + evening nudge are streak-aware, and `completedToday` so the
- *  evening/morning nudges don't nag about a habit that's already logged.
+ *  the copy + evening nudge are streak-aware, `completedToday` so the evening
+ *  nudge doesn't nag about a habit that's already logged, and `yesterdayOpen`
+ *  (due yesterday, not logged) for the morning catch-up.
  *  Idempotent by ID. */
-export function scheduleHabitReminder(habit: Habit, streak = 0, completedToday = false): Promise<void> {
-  return serial(() => schedule(habit, streak, completedToday));
+export function scheduleHabitReminder(habit: Habit, streak = 0, completedToday = false, yesterdayOpen = false): Promise<void> {
+  return serial(() => schedule(habit, streak, completedToday, yesterdayOpen));
 }
 
-async function schedule(habit: Habit, streak: number, completedToday: boolean): Promise<void> {
+async function schedule(habit: Habit, streak: number, completedToday: boolean, yesterdayOpen: boolean): Promise<void> {
   // No reminder / archived / malformed → nothing to schedule. v1.18.1
   // (NCC#168, NCC#178): what it had is left to reconcileHabitReminders, which
   // the store runs after every habit change and which frees its slot.
@@ -341,17 +342,22 @@ async function schedule(habit: Habit, streak: number, completedToday: boolean): 
   }
 
   // ── 3. Morning catch-up at 08:00 — log last night's habit from bed-time.
-  //       Suppressed when today is already logged (nothing to catch up on —
-  //       this was the "fires next morning even though I did it" bug). One-shot
-  //       + re-armed, same as the evening nudge.
-  if (!completedToday) {
+  //       It asks about the day before it fires: yesterday when it is still
+  //       before 08:00, else today (2.0.1: before 08:00 it looked at today, and
+  //       asked about a habit logged last night). One-shot + re-armed, same as
+  //       the evening nudge.
+  const now = new Date();
+  const thisMorning = atDayOffset(now, 0, 8, 0);
+  const morningAt = yesterdayOpen && thisMorning > now ? thisMorning
+    : completedToday ? null : atDayOffset(now, 1, 8, 0);
+  if (morningAt) {
     const mm = habitMessage('morning', habit.title, streak);
     await scheduleNotification({
       id: morning,
       category: 'habits',
       title: mm.title,
       body: mm.body,
-      at: nextDailyFire(8, 0),
+      at: morningAt,
       extra: { route: `/habits?catchup=${habit.id}`, habitId: habit.id },
     });
   } else {

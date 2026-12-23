@@ -34,7 +34,7 @@ import { db } from '../db/database';
 import { generateId } from '../utils/uuid';
 import { enqueue } from '../db/syncQueue';
 import type { Habit, HabitCompletion } from '../types/habits';
-import { computeStreak, dateKey, type StreakResult } from '../lib/habitStreaks';
+import { computeStreak, dateKey, type StreakResult, isHabitHit } from '../lib/habitStreaks';
 // v1.24 (NCC#375): the reminder scheduler loads on its first use. Every call
 // below is fire-and-forget, and calls still run in the order they were made
 // (each waits on the same import), so only its ~3.7 KB leave the startup chunk.
@@ -77,8 +77,9 @@ interface HabitsStore {
    *  result is clamped at 0 (which deletes the row). */
   addToCompletion: (habitId: string, delta: number, date?: string) => Promise<void>;
 
-  /** Internal — fire a milestone celebration if the streak just hit 7/30/100/365. */
-  _celebrateIfMilestone: (habitId: string) => void;
+  /** Internal — fire a milestone celebration if the streak just rose from
+   *  `before` to 7/30/100/365. */
+  _celebrateIfMilestone: (habitId: string, before: number) => void;
 
   /** Internal — re-arm a habit's reminders from current completion state so the
    *  one-shot evening/morning nudges cancel on log (and re-arm on un-log). */
@@ -143,7 +144,11 @@ export const useHabitsStore = create<HabitsStore>((set, get) => ({
     if (!habit || !habit.reminderTime || habit.archivedAt) return;
     const rows = get().completions.filter((c) => c.habitId === habitId);
     const st = computeStreak(habit, rows);
-    void reminders().then((r) => r.scheduleHabitReminder(habit, st.current, st.todayHit));
+    const y = new Date();
+    y.setDate(y.getDate() - 1);
+    // Yesterday counts from the day the habit was made.
+    const yesterdayOpen = dateKey(new Date(habit.createdAt)) <= dateKey(y) && !isHabitHit(habit, y, rows);
+    void reminders().then((r) => r.scheduleHabitReminder(habit, st.current, st.todayHit, yesterdayOpen));
   },
 
   _reconcileReminders() {
@@ -153,13 +158,15 @@ export const useHabitsStore = create<HabitsStore>((set, get) => ({
   },
 
   // Fire a one-off celebration if the habit's streak just landed on a
-  // milestone (7/30/100/365). Called after a completion is recorded.
-  _celebrateIfMilestone(habitId: string) {
+  // milestone (7/30/100/365). Called after a completion is recorded, with the
+  // streak before it: a write that leaves the streak on 7 (another step of a
+  // measured habit, a day caught up elsewhere) is not a new milestone (2.0.1).
+  _celebrateIfMilestone(habitId: string, before: number) {
     const habit = get().habits.find((h) => h.id === habitId);
     if (!habit) return;
     const rows = get().completions.filter((c) => c.habitId === habitId);
     const st = computeStreak(habit, rows);
-    if ((STREAK_MILESTONES as readonly number[]).includes(st.current)) {
+    if (st.current > before && (STREAK_MILESTONES as readonly number[]).includes(st.current)) {
       void reminders().then((r) => r.fireHabitMilestone(habit, st.current));
     }
   },
@@ -183,7 +190,7 @@ export const useHabitsStore = create<HabitsStore>((set, get) => ({
     await db.habits.add(habit);
     await enqueue('habit', habit.id, 'insert', habit);
     set({ habits: sortHabits([...get().habits, habit]) });
-    if (habit.reminderTime) void reminders().then((r) => r.scheduleHabitReminder(habit));
+    get()._rearmReminder(habit.id);
     return habit;
   },
 
@@ -260,10 +267,11 @@ export const useHabitsStore = create<HabitsStore>((set, get) => ({
       syncStatus: 'pending',
       createdAt: now,
     };
+    const before = get().streakFor(habitId).current;
     await db.habitCompletions.add(row);
     await enqueue('habit_completion', row.id, 'insert', row);
     set({ completions: [...get().completions, row] });
-    get()._celebrateIfMilestone(habitId);
+    get()._celebrateIfMilestone(habitId, before);
     get()._rearmReminder(habitId);
   },
 
@@ -281,6 +289,7 @@ export const useHabitsStore = create<HabitsStore>((set, get) => ({
       get()._rearmReminder(habitId);
       return;
     }
+    const before = get().streakFor(habitId).current;
     if (existing) {
       const updated: HabitCompletion = { ...existing, amount: clamped, syncStatus: 'pending' };
       await db.habitCompletions.put(updated);
@@ -288,7 +297,7 @@ export const useHabitsStore = create<HabitsStore>((set, get) => ({
       set({
         completions: get().completions.map((c) => (c.id === existing.id ? updated : c)),
       });
-      get()._celebrateIfMilestone(habitId);
+      get()._celebrateIfMilestone(habitId, before);
       get()._rearmReminder(habitId);
       return;
     }
@@ -304,7 +313,7 @@ export const useHabitsStore = create<HabitsStore>((set, get) => ({
     await db.habitCompletions.add(row);
     await enqueue('habit_completion', row.id, 'insert', row);
     set({ completions: [...get().completions, row] });
-    get()._celebrateIfMilestone(habitId);
+    get()._celebrateIfMilestone(habitId, before);
     get()._rearmReminder(habitId);
   },
 

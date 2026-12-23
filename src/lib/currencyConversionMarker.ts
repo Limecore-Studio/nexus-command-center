@@ -10,7 +10,7 @@ const KEY = 'ncc.currencyConversion';
 
 /** One converted row, to tell afterwards whether the rewrite committed. */
 export interface ConversionProbe {
-  table: 'transactions' | 'budgetCategories' | 'recurringRules';
+  table: 'transactions' | 'budgetCategories' | 'recurringRules' | 'watchlistItems';
   id: string;
   original: number;
   converted: number;

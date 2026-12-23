@@ -7,7 +7,8 @@ vi.mock('./supabase', () => ({ supabase: {} }));
 // materialiser against real Dexie (fake-indexeddb), and the forecast.
 
 const { occurrenceAt, occurrencesBetween, nextOccurrence, uuidv5, occurrenceId } = await import('./recurring');
-const { materializeDue, occurredAt } = await import('./recurringMaterialize');
+const { materializeDue } = await import('./recurringMaterialize');
+const { occurredAt } = await import('./portfolioCash');
 const { localDateKey } = await import('@/utils/formatters');
 const { detectRecurring, projectCashFlow } = await import('./cashFlowForecast');
 const { db } = await import('../db/database');
@@ -39,6 +40,7 @@ const expense = (over: Partial<Rule> = {}): Rule =>
 
 beforeEach(async () => {
   await Promise.all(db.tables.map((t) => t.clear()));
+  await db.manualAssets.bulkPut(['acc-1', 'a', 'b'].map((id) => ({ id, name: id, currency: 'EUR' })) as never[]);
 });
 
 describe('occurrence dates', () => {
@@ -121,6 +123,21 @@ describe('materialising', () => {
     expect(tx.destinationAccountId).toBeUndefined();
     expect(cash).toMatchObject({ type: 'deposit', amount: 200, currency: 'EUR', relatedId: tx.id });
     expect(cash.accountId).toBeUndefined();
+  });
+
+  // 2.0.1: it kept adding portfolio cash that no account had paid.
+  it('a deposit or transfer waits while its account is gone; an expense goes on', async () => {
+    await db.manualAssets.delete('acc-1');
+    await db.recurringRules.bulkPut([
+      rule({ kind: 'cash_deposit', template: { accountId: 'acc-1', amount: 200 }, startDate: '2026-10-01' }),
+      { ...rule({ kind: 'transaction', template: { type: 'transfer', amount: 10, description: 'x', accountId: 'acc-1', destinationAccountId: 'b' }, startDate: '2026-10-01' }), id: '22222222-2222-4333-8444-555555555555' },
+    ] as Rule[]);
+    expect((await materializeDue(deps())).created).toBe(0);
+    expect(await db.portfolioCashEntries.count()).toBe(0);
+    expect((await db.recurringRules.toArray()).map((r) => r.waitingSince)).toEqual(['2026-10-01', '2026-10-01']);
+    await db.recurringRules.clear();
+    await db.recurringRules.put(expense({ startDate: '2026-10-01' }));
+    expect((await materializeDue(deps())).created).toBe(1);
   });
 
   it('a catch-up dates each cash deposit on its own occurrence day, like its transfer (NCC#256)', async () => {

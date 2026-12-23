@@ -87,3 +87,15 @@ export const isPortfolioTransfer = (tx: Pick<Transaction, 'type' | 'accountId' |
  */
 export const allocationBase = (positionsValue: number, cash: number): number =>
   positionsValue + Math.max(0, cash);
+
+/**
+ * v1.22 (NCC#256): when a generated portfolio cash entry happened. A cash
+ * entry has no date of its own, so its `createdAt` is what the net-worth trend
+ * and the statement date it by; a catch-up writing three months at once used
+ * to put all three deposits on today, while their account transfers carried
+ * their own dates. Noon of the occurrence day (local), never later than now.
+ */
+export function occurredAt(date: string, nowMs: number = Date.now()): string {
+  const [y, m, d] = date.split('-').map(Number);
+  return new Date(Math.min(new Date(y, m - 1, d, 12).getTime(), nowMs)).toISOString();
+}

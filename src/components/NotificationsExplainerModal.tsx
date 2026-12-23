@@ -40,6 +40,7 @@ import { useTranslation } from 'react-i18next';
 import { Capacitor } from '@capacitor/core';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { ensureNotificationPermission, hasNotificationPermission } from '../lib/notifications';
+import { rearmTaskReminders } from '../lib/taskReminders';
 
 export default function NotificationsExplainerModal() {
   const { t } = useTranslation();
@@ -91,6 +92,7 @@ export default function NotificationsExplainerModal() {
           setNotifPortfolioEodEnabled(true),
           setNotifNewsEnabled(true),
         ]);
+        void rearmTaskReminders();
         if (!cancelled) await setIntroSeen(true);
       } catch (e) {
         console.warn('[notif-modal] auto-skip check failed:', (e as Error).message);
@@ -122,6 +124,7 @@ export default function NotificationsExplainerModal() {
       setNotifPortfolioEodEnabled(true),
       setNotifNewsEnabled(true),
     ]);
+    void rearmTaskReminders();
     await setIntroSeen(true);
   };
 

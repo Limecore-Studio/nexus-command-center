@@ -132,7 +132,7 @@ function bucketStudyByWeek(
     let minutesOnWorkoutDays = 0;
     let minutesOnRestDays = 0;
     for (const s of inThisWeek) {
-      const day = s.startedAt.slice(0, 10);
+      const day = dateKey(new Date(s.startedAt));
       if (workoutDays.has(day)) minutesOnWorkoutDays += s.durationMinutes;
       else minutesOnRestDays += s.durationMinutes;
     }
@@ -223,7 +223,12 @@ export function bucketHabitsByWeek(
   habits: Habit[],
   completions: HabitCompletion[],
   weeks: Date[],
+  now: Date = new Date(),
 ): WeeklyHabits[] {
+  // 2.0.1: only days that have happened. Today counts once the habit is done,
+  // so a week in progress is not marked down for the days still to come.
+  const todayKey = dateKey(now);
+  const madeOn = new Map(habits.map((h) => [h.id, dateKey(new Date(h.createdAt))]));
   // Pre-index completions by (habitId, date) for O(1) lookup. The completion
   // count is small (low-hundreds for a typical user) so a Map is overkill
   // but keeps the helper future-proof.
@@ -240,15 +245,18 @@ export function bucketHabitsByWeek(
       const day = new Date(w);
       day.setDate(day.getDate() + dayOffset);
       const dayK = dateKey(day);
+      if (dayK > todayKey) break;
       for (const h of habits) {
         if (h.archivedAt) continue;
-        // Don't count days that predate the habit's creation.
-        if (day.toISOString() < h.createdAt) continue;
+        // Don't count days that predate the habit's creation; its first day counts.
+        if (dayK < madeOn.get(h.id)!) continue;
         if (!isEligibleOn(h, day)) continue;
-        eligibleCount += 1;
         const amount = completionsByKey.get(`${h.id}:${dayK}`) ?? 0;
-        const target = h.type === 'binary' ? 1 : Math.max(1, h.targetAmount ?? 1);
-        if (amount >= target) hitCount += 1;
+        const target = h.type !== 'binary' && h.targetAmount && h.targetAmount > 0 ? h.targetAmount : 1;
+        const hit = amount >= target;
+        if (dayK === todayKey && !hit) continue;
+        eligibleCount += 1;
+        if (hit) hitCount += 1;
       }
     }
     return {

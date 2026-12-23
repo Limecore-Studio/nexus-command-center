@@ -1,0 +1,3 @@
+Pieniä korjauksia.
+
+Kun poistat omistuksen, niiden ostojen rahat, joista et ole myynyt mitään, palautuvat nyt salkun käteiseen. Pienillä näytöillä ja suurella tekstillä sivujen otsikot ja välilehtien nimet eivät enää katkea tai puristu yhteen.

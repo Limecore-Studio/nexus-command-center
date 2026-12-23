@@ -1,0 +1,3 @@
+Small fixes.
+
+Deleting a holding now returns the money of purchases you never sold from to your portfolio cash. On small screens and with large text, page titles and tab names are no longer cut or squeezed together. In Arabic, titles written in Latin letters are cut at the end, not at the start.

@@ -140,6 +140,12 @@ export function formatRowDate(iso: string, now = new Date()): string {
   }).format(d);
 }
 
+/** A "HH:MM" wall-clock time the region's way: "8:15 AM", "8.15". */
+export function formatClock(hhmm: string): string {
+  const [h, m] = hhmm.split(':').map(Number);
+  return new Intl.DateTimeFormat(formatLocale(), { hour: 'numeric', minute: '2-digit' }).format(new Date(2000, 0, 1, h, m));
+}
+
 export function isToday(iso: string): boolean {
   const d = parseDateLocal(iso);
   const t = new Date();

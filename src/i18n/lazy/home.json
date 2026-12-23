@@ -41,12 +41,18 @@
         "exam": "Exam",
         "assignment": "Assignment due",
         "planned": "Planned study",
-        "lesson": "Lesson"
+        "lesson": "Lesson",
+        "task": "Task",
+        "habit": "Habit",
+        "highPriority": "high priority",
+        "room": "Room {{room}}"
       },
       "height": "Height of {{name}}: {{size}}. Press to change.",
       "heightS": "small",
       "heightM": "medium",
-      "heightL": "large"
+      "heightL": "large",
+      "showMore": "Show {{count}} more",
+      "showLess": "Show less"
     }
   },
   "fi": {
@@ -91,12 +97,18 @@
         "exam": "Koe",
         "assignment": "Palautus erääntyy",
         "planned": "Suunniteltu opiskelu",
-        "lesson": "Oppitunti"
+        "lesson": "Oppitunti",
+        "task": "Tehtävä",
+        "habit": "Tapa",
+        "highPriority": "korkea prioriteetti",
+        "room": "Tila {{room}}"
       },
       "height": "{{name}}: korkeus {{size}}. Vaihda painamalla.",
       "heightS": "pieni",
       "heightM": "keskikokoinen",
-      "heightL": "suuri"
+      "heightL": "suuri",
+      "showMore": "Näytä {{count}} lisää",
+      "showLess": "Näytä vähemmän"
     }
   },
   "de": {
@@ -141,12 +153,18 @@
         "exam": "Prüfung",
         "assignment": "Abgabe fällig",
         "planned": "Geplantes Lernen",
-        "lesson": "Unterricht"
+        "lesson": "Unterricht",
+        "task": "Aufgabe",
+        "habit": "Gewohnheit",
+        "highPriority": "hohe Priorität",
+        "room": "Raum {{room}}"
       },
       "height": "Höhe von {{name}}: {{size}}. Zum Ändern drücken.",
       "heightS": "klein",
       "heightM": "mittel",
-      "heightL": "groß"
+      "heightL": "groß",
+      "showMore": "{{count}} weitere anzeigen",
+      "showLess": "Weniger anzeigen"
     }
   },
   "es": {
@@ -191,12 +209,18 @@
         "exam": "Examen",
         "assignment": "Entrega hoy",
         "planned": "Estudio planificado",
-        "lesson": "Clase"
+        "lesson": "Clase",
+        "task": "Tarea",
+        "habit": "Hábito",
+        "highPriority": "prioridad alta",
+        "room": "Aula {{room}}"
       },
       "height": "Altura de {{name}}: {{size}}. Pulsa para cambiar.",
       "heightS": "pequeña",
       "heightM": "mediana",
-      "heightL": "grande"
+      "heightL": "grande",
+      "showMore": "Mostrar {{count}} más",
+      "showLess": "Mostrar menos"
     }
   },
   "fr": {
@@ -241,12 +265,18 @@
         "exam": "Examen",
         "assignment": "Devoir à rendre",
         "planned": "Étude prévue",
-        "lesson": "Cours"
+        "lesson": "Cours",
+        "task": "Tâche",
+        "habit": "Habitude",
+        "highPriority": "priorité haute",
+        "room": "Salle {{room}}"
       },
       "height": "Hauteur de {{name}} : {{size}}. Appuyez pour changer.",
       "heightS": "petite",
       "heightM": "moyenne",
-      "heightL": "grande"
+      "heightL": "grande",
+      "showMore": "Afficher {{count}} de plus",
+      "showLess": "Afficher moins"
     }
   },
   "pt": {
@@ -291,12 +321,18 @@
         "exam": "Exame",
         "assignment": "Entrega hoje",
         "planned": "Estudo planejado",
-        "lesson": "Aula"
+        "lesson": "Aula",
+        "task": "Tarefa",
+        "habit": "Hábito",
+        "highPriority": "prioridade alta",
+        "room": "Sala {{room}}"
       },
       "height": "Altura de {{name}}: {{size}}. Pressione para alterar.",
       "heightS": "pequena",
       "heightM": "média",
-      "heightL": "grande"
+      "heightL": "grande",
+      "showMore": "Mostrar mais {{count}}",
+      "showLess": "Mostrar menos"
     }
   },
   "id": {
@@ -341,12 +377,18 @@
         "exam": "Ujian",
         "assignment": "Tugas jatuh tempo",
         "planned": "Belajar terjadwal",
-        "lesson": "Pelajaran"
+        "lesson": "Pelajaran",
+        "task": "Tugas",
+        "habit": "Kebiasaan",
+        "highPriority": "prioritas tinggi",
+        "room": "Ruang {{room}}"
       },
       "height": "Tinggi {{name}}: {{size}}. Tekan untuk mengubah.",
       "heightS": "kecil",
       "heightM": "sedang",
-      "heightL": "besar"
+      "heightL": "besar",
+      "showMore": "Tampilkan {{count}} lagi",
+      "showLess": "Tampilkan lebih sedikit"
     }
   },
   "hi": {
@@ -391,12 +433,18 @@
         "exam": "परीक्षा",
         "assignment": "असाइनमेंट की अंतिम तिथि",
         "planned": "नियोजित अध्ययन",
-        "lesson": "कक्षा"
+        "lesson": "कक्षा",
+        "task": "कार्य",
+        "habit": "आदत",
+        "highPriority": "उच्च प्राथमिकता",
+        "room": "कमरा {{room}}"
       },
       "height": "{{name}} की ऊँचाई: {{size}}। बदलने के लिए दबाएँ।",
       "heightS": "छोटी",
       "heightM": "मध्यम",
-      "heightL": "बड़ी"
+      "heightL": "बड़ी",
+      "showMore": "{{count}} और दिखाएँ",
+      "showLess": "कम दिखाएँ"
     }
   },
   "zh": {
@@ -441,12 +489,18 @@
         "exam": "考试",
         "assignment": "作业到期",
         "planned": "计划学习",
-        "lesson": "课程"
+        "lesson": "课程",
+        "task": "任务",
+        "habit": "习惯",
+        "highPriority": "高优先级",
+        "room": "教室 {{room}}"
       },
       "height": "{{name}}的高度：{{size}}。按下以更改。",
       "heightS": "小",
       "heightM": "中",
-      "heightL": "大"
+      "heightL": "大",
+      "showMore": "再显示 {{count}} 项",
+      "showLess": "收起"
     }
   },
   "ar": {
@@ -499,12 +553,18 @@
         "sets_many": "{{count}} مجموعة",
         "sets_other": "{{count}} مجموعة",
         "planned": "دراسة مخطط لها",
-        "lesson": "درس"
+        "lesson": "درس",
+        "task": "مهمة",
+        "habit": "عادة",
+        "highPriority": "أولوية عالية",
+        "room": "القاعة {{room}}"
       },
       "height": "ارتفاع {{name}}: {{size}}. اضغط للتغيير.",
       "heightS": "صغير",
       "heightM": "متوسط",
-      "heightL": "كبير"
+      "heightL": "كبير",
+      "showMore": "عرض {{count}} أخرى",
+      "showLess": "عرض أقل"
     }
   }
 }

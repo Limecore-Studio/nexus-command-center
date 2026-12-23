@@ -29,9 +29,20 @@ interface Pending {
 interface UndoState {
   pending: Pending | null;
   hidden: ReadonlySet<string>;
+  /** v2 polish (NCC#526): a short message with nothing to undo ("Goal added"),
+   *  shown in the same bar. */
+  notice: string | null;
 }
 
-export const useUndoStore = create<UndoState>(() => ({ pending: null, hidden: new Set() }));
+export const useUndoStore = create<UndoState>(() => ({ pending: null, hidden: new Set(), notice: null }));
+
+export const NOTICE_MS = 4000;
+let noticeTimer: ReturnType<typeof setTimeout> | null = null;
+export function showNotice(text: string): void {
+  if (noticeTimer) clearTimeout(noticeTimer);
+  useUndoStore.setState({ notice: text });
+  noticeTimer = setTimeout(() => useUndoStore.setState({ notice: null }), NOTICE_MS);
+}
 
 let timer: ReturnType<typeof setTimeout> | null = null;
 

@@ -6,6 +6,7 @@
 
 import { useMemo, useState } from 'react';
 import { PickerField } from '../../components/kit/Pickers';
+import { TextField } from '../../components/kit/Fields';
 import '../../i18n/lazy/forms'; // frm.currency
 import { currencyOptions } from '../../lib/currencies';
 import { formatLocale, localDateKey } from '../../utils/formatters';
@@ -329,35 +330,22 @@ export default function ManageLots() {
             <div className="font-heading font-semibold text-sm">
               {editingId ? t('fin.ml.editPurchase') : t('fin.ml.newPurchase')}
             </div>
-            <div className="flex items-end gap-2">
-              <input
-                className="input flex-1"
-                placeholder={t('fin.ml.quantity')}
-                inputMode="decimal"
-                value={qty}
-                onChange={(e) => setQty(e.target.value)}
-                autoFocus
-              />
-              <input
-                className="input flex-1"
-                placeholder={t('fin.ml.pricePerUnit')}
-                inputMode="decimal"
-                value={price}
-                onChange={(e) => setPrice(e.target.value)}
-              />
-              <div className="w-[140px] flex-shrink-0">
-                <PickerField label={t('frm.currency')} value={currency} onChange={setCurrency} options={currencyPickerOptions} />
-              </div>
+            <div className="grid grid-cols-2 gap-2">
+              <TextField label={t('fin.ml.quantity')} inputMode="decimal" value={qty} onChange={setQty} data-autofocus />
+              <TextField label={t('fin.ml.pricePerUnit')} inputMode="decimal" value={price} onChange={setPrice} />
             </div>
+            <PickerField label={t('frm.currency')} value={currency} onChange={setCurrency} options={currencyPickerOptions} />
             <input
               className="input"
               type="date"
+              aria-label={t('frm.date')}
               value={date}
               onChange={(e) => setDate(e.target.value)}
             />
             <input
               className="input"
               placeholder={t('fin.ml.notesPh')}
+              aria-label={t('fin.ml.notesPh')}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
             />
@@ -382,29 +370,15 @@ export default function ManageLots() {
             <div className="text-[0.625rem] text-text-muted">
               {t('fin.ml.unitsAvailable', { units: formatNumber(remainingShares) })}
             </div>
-            <div className="flex items-end gap-2">
-              <input
-                className="input flex-1"
-                placeholder={t('fin.ml.sharesToSell')}
-                inputMode="decimal"
-                value={sellShares}
-                onChange={(e) => setSellShares(e.target.value)}
-                autoFocus
-              />
-              <input
-                className="input flex-1"
-                placeholder={t('fin.ml.salePrice')}
-                inputMode="decimal"
-                value={sellPrice}
-                onChange={(e) => setSellPrice(e.target.value)}
-              />
-              <div className="w-[140px] flex-shrink-0">
-                <PickerField label={t('frm.currency')} value={sellCurrency} onChange={setSellCurrency} options={currencyPickerOptions} />
-              </div>
+            <div className="grid grid-cols-2 gap-2">
+              <TextField label={t('fin.ml.sharesToSell')} inputMode="decimal" value={sellShares} onChange={setSellShares} data-autofocus />
+              <TextField label={t('fin.ml.salePrice')} inputMode="decimal" value={sellPrice} onChange={setSellPrice} />
             </div>
+            <PickerField label={t('frm.currency')} value={sellCurrency} onChange={setSellCurrency} options={currencyPickerOptions} />
             <input
               className="input"
               type="date"
+              aria-label={t('frm.date')}
               value={sellDate}
               onChange={(e) => setSellDate(e.target.value)}
             />

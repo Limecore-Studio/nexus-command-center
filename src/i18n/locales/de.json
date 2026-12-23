@@ -282,7 +282,7 @@
     "version": "Version",
     "studio": "Studio",
     "build": "Build",
-    "clearAllData": "Alle lokalen Daten löschen",
+    "clearAllData": "Dieses Gerät leeren",
     "clearAllConfirm": "ALLE lokalen Daten löschen? Dies kann nicht rückgängig gemacht werden.",
     "pinReentry": "Gib deine 6-stellige PIN erneut ein, um das Löschen zu bestätigen:",
     "wipeLocked": "Zu viele Fehlversuche — für {{n}} s gesperrt. Löschen abgebrochen.",

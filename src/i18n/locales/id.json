@@ -334,7 +334,7 @@
     "version": "Versi",
     "studio": "Studio",
     "build": "Build",
-    "clearAllData": "Hapus semua data lokal",
+    "clearAllData": "Kosongkan perangkat ini",
     "clearAllConfirm": "Hapus SEMUA data lokal? Tindakan ini tidak bisa dibatalkan.",
     "pinReentry": "Masukkan lagi PIN 6 digitmu untuk mengonfirmasi penghapusan:",
     "wipeLocked": "Terlalu banyak percobaan salah — terkunci {{n}} dtk. Penghapusan dibatalkan.",

@@ -282,7 +282,7 @@
     "version": "Versio",
     "studio": "Studio",
     "build": "Koontiversio",
-    "clearAllData": "Tyhjennä kaikki paikalliset tiedot",
+    "clearAllData": "Tyhjennä tämä laite",
     "clearAllConfirm": "Pyyhitäänkö KAIKKI paikalliset tiedot? Tätä ei voi kumota.",
     "pinReentry": "Syötä 6-numeroinen PIN-koodisi uudelleen vahvistaaksesi pyyhinnän:",
     "wipeLocked": "Liian monta väärää yritystä — lukittu {{n}} s. Pyyhintä peruutettu.",

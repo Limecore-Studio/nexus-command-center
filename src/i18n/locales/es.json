@@ -282,7 +282,7 @@
     "version": "Versión",
     "studio": "Estudio",
     "build": "Compilación",
-    "clearAllData": "Borrar todos los datos locales",
+    "clearAllData": "Borrar este dispositivo",
     "clearAllConfirm": "¿Borrar TODOS los datos locales? Esto no se puede deshacer.",
     "pinReentry": "Vuelve a introducir tu PIN de 6 dígitos para confirmar el borrado:",
     "wipeLocked": "Demasiados intentos fallidos — bloqueado {{n}} s. Borrado cancelado.",

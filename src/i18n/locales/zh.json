@@ -282,7 +282,7 @@
     "version": "版本",
     "studio": "工作室",
     "build": "构建",
-    "clearAllData": "清除所有本地数据",
+    "clearAllData": "清除此设备",
     "clearAllConfirm": "清除所有本地数据？此操作无法撤销。",
     "pinReentry": "重新输入你的 6 位 PIN 以确认清除：",
     "wipeLocked": "错误尝试过多 — 已锁定 {{n}} 秒。清除已取消。",

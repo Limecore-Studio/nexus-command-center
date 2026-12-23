@@ -282,7 +282,7 @@
     "version": "Version",
     "studio": "Studio",
     "build": "Build",
-    "clearAllData": "Effacer toutes les données locales",
+    "clearAllData": "Effacer cet appareil",
     "clearAllConfirm": "Effacer TOUTES les données locales ? Action irréversible.",
     "pinReentry": "Saisissez à nouveau votre code PIN à 6 chiffres pour confirmer l’effacement :",
     "wipeLocked": "Trop de tentatives erronées — verrouillé {{n}} s. Effacement annulé.",

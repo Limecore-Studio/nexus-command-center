@@ -334,7 +334,7 @@
     "version": "Versão",
     "studio": "Studio",
     "build": "Build",
-    "clearAllData": "Apagar todos os dados locais",
+    "clearAllData": "Limpar este aparelho",
     "clearAllConfirm": "Apagar TODOS os dados locais? Isso não pode ser desfeito.",
     "pinReentry": "Digite seu PIN de 6 dígitos novamente para confirmar:",
     "wipeLocked": "Tentativas erradas demais — bloqueado por {{n}}s. Exclusão cancelada.",

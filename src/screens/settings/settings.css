@@ -108,7 +108,7 @@ html[dir='rtl'] .set-chev { transform: scaleX(-1); }
   font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.625rem; letter-spacing: 0.12em; text-transform: uppercase;
   color: rgb(var(--c-text-muted));
 }
-html[lang='ar'] :is(.set-tag, .set-del-tag), html[lang='hi'] :is(.set-tag, .set-del-tag), html[lang='zh'] :is(.set-tag, .set-del-tag) {
+html[lang='ar'] .set-tag, html[lang='hi'] .set-tag, html[lang='zh'] .set-tag {
   text-transform: none; letter-spacing: 0; font-family: inherit;
 }
 
@@ -123,11 +123,9 @@ html[lang='ar'] :is(.set-tag, .set-del-tag), html[lang='hi'] :is(.set-tag, .set-
 
 /* Delete dialog: the tag, then the title and body; buttons stack when they
    don't fit side by side. */
-.set-del-tag {
-  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase;
-  color: rgb(var(--c-danger-ink));
-}
 .set-del-body { margin: 0; font-size: 0.9375rem; line-height: 1.55; }
+.set-del-page { display: flex; flex-direction: column; gap: 0.75rem; }
+.set-del-page .kit-btn { min-height: 3rem; justify-content: center; }
 .set-del-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: flex-end; }
 .set-del-bar .kit-btn--text { margin-inline-end: auto; }
 

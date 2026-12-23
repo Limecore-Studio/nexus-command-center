@@ -282,7 +282,7 @@
     "version": "Version",
     "studio": "Studio",
     "build": "Build",
-    "clearAllData": "Clear local data",
+    "clearAllData": "Clear this device",
     "clearAllConfirm": "Wipe ALL local data? This cannot be undone.",
     "pinReentry": "Re-enter your 6-digit PIN to confirm wipe:",
     "wipeLocked": "Too many wrong attempts — locked for {{n}}s. Wipe cancelled.",

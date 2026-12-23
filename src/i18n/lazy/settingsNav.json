@@ -44,9 +44,8 @@
       "exportSub": "One file for all three apps",
       "removeNote": "One account covers Nexus Command Center, StudyDesk and LimeLog.",
       "clearSub": "Signs out and wipes this device",
-      "deleteTag": "Permanent after 7 days",
       "deleteTitle": "Delete your account?",
-      "deleteBody": "Your account and its data in Nexus Command Center, StudyDesk and LimeLog are erased after 7 days. Sign in within that time to cancel.",
+      "deleteBody": "Your data in StudyDesk, Nexus and LimeLog is erased after 7 days. To cancel, sign in within that time and tap “Cancel deletion”.",
       "exportFirst": "Export my data first",
       "grpDiagnostics": "Diagnostics",
       "grpSources": "Sources",
@@ -54,7 +53,8 @@
       "grpPrivacy": "Privacy",
       "grpTheme": "Theme",
       "grpCurrency": "Currency",
-      "notSignedIn": "Not signed in"
+      "notSignedIn": "Not signed in",
+      "deleteWhat": "Your account and its data in StudyDesk, Nexus and LimeLog are erased after 7 days."
     }
   },
   "fi": {
@@ -102,9 +102,8 @@
       "exportSub": "Yksi tiedosto kaikille kolmelle sovellukselle",
       "removeNote": "Yksi tili kattaa Nexus Command Centerin, StudyDeskin ja LimeLogin.",
       "clearSub": "Kirjaa ulos ja tyhjentää tämän laitteen",
-      "deleteTag": "Pysyvä 7 päivän kuluttua",
       "deleteTitle": "Poistetaanko tilisi?",
-      "deleteBody": "Tilisi ja sen tiedot Nexus Command Centerissä, StudyDeskissä ja LimeLogissa poistetaan 7 päivän kuluttua. Kirjaudu sisään sinä aikana peruaksesi.",
+      "deleteBody": "Tietosi StudyDeskissä, Nexuksessa ja LimeLogissa poistetaan 7 päivän kuluttua. Jos haluat perua poiston, kirjaudu sisään sitä ennen ja napauta ”Peru poisto”.",
       "exportFirst": "Vie tietoni ensin",
       "grpDiagnostics": "Diagnostiikka",
       "grpSources": "Lähteet",
@@ -112,7 +111,8 @@
       "grpPrivacy": "Yksityisyys",
       "grpTheme": "Teema",
       "grpCurrency": "Valuutta",
-      "notSignedIn": "Et ole kirjautunut"
+      "notSignedIn": "Et ole kirjautunut",
+      "deleteWhat": "Tilisi ja sen tiedot StudyDeskissä, Nexuksessa ja LimeLogissa poistetaan 7 päivän kuluttua."
     }
   },
   "de": {
@@ -160,9 +160,8 @@
       "exportSub": "Eine Datei für alle drei Apps",
       "removeNote": "Ein Konto gilt für Nexus Command Center, StudyDesk und LimeLog.",
       "clearSub": "Meldet ab und leert dieses Gerät",
-      "deleteTag": "Endgültig nach 7 Tagen",
       "deleteTitle": "Konto löschen?",
-      "deleteBody": "Dein Konto und seine Daten in Nexus Command Center, StudyDesk und LimeLog werden nach 7 Tagen gelöscht. Melde dich in dieser Zeit an, um abzubrechen.",
+      "deleteBody": "Deine Daten in StudyDesk, Nexus und LimeLog werden nach 7 Tagen gelöscht. Zum Abbrechen melde dich innerhalb dieser Zeit an und tippe auf „Löschung abbrechen“.",
       "exportFirst": "Zuerst meine Daten exportieren",
       "grpDiagnostics": "Diagnose",
       "grpSources": "Quellen",
@@ -170,7 +169,8 @@
       "grpPrivacy": "Datenschutz",
       "grpTheme": "Design",
       "grpCurrency": "Währung",
-      "notSignedIn": "Nicht angemeldet"
+      "notSignedIn": "Nicht angemeldet",
+      "deleteWhat": "Dein Konto und seine Daten in StudyDesk, Nexus und LimeLog werden nach 7 Tagen gelöscht."
     }
   },
   "es": {
@@ -218,9 +218,8 @@
       "exportSub": "Un archivo para las tres apps",
       "removeNote": "Una cuenta abarca Nexus Command Center, StudyDesk y LimeLog.",
       "clearSub": "Cierra la sesión y borra este dispositivo",
-      "deleteTag": "Permanente tras 7 días",
       "deleteTitle": "¿Eliminar tu cuenta?",
-      "deleteBody": "Tu cuenta y sus datos en Nexus Command Center, StudyDesk y LimeLog se borran tras 7 días. Inicia sesión en ese plazo para cancelar.",
+      "deleteBody": "Tus datos en StudyDesk, Nexus y LimeLog se borran al cabo de 7 días. Para cancelarlo, inicia sesión dentro de ese plazo y toca «Cancelar el borrado».",
       "exportFirst": "Exportar mis datos primero",
       "grpDiagnostics": "Diagnóstico",
       "grpSources": "Fuentes",
@@ -228,7 +227,8 @@
       "grpPrivacy": "Privacidad",
       "grpTheme": "Tema",
       "grpCurrency": "Moneda",
-      "notSignedIn": "Sin iniciar sesión"
+      "notSignedIn": "Sin iniciar sesión",
+      "deleteWhat": "Tu cuenta y sus datos en StudyDesk, Nexus y LimeLog se borran al cabo de 7 días."
     }
   },
   "fr": {
@@ -276,9 +276,8 @@
       "exportSub": "Un fichier pour les trois apps",
       "removeNote": "Un seul compte couvre Nexus Command Center, StudyDesk et LimeLog.",
       "clearSub": "Déconnecte et efface cet appareil",
-      "deleteTag": "Définitif après 7 jours",
       "deleteTitle": "Supprimer votre compte ?",
-      "deleteBody": "Votre compte et ses données dans Nexus Command Center, StudyDesk et LimeLog sont effacés après 7 jours. Connectez-vous pendant ce délai pour annuler.",
+      "deleteBody": "Vos données dans StudyDesk, Nexus et LimeLog sont effacées au bout de 7 jours. Pour annuler, connectez-vous dans ce délai et touchez « Annuler la suppression ».",
       "exportFirst": "Exporter mes données d'abord",
       "grpDiagnostics": "Diagnostic",
       "grpSources": "Sources",
@@ -286,7 +285,8 @@
       "grpPrivacy": "Confidentialité",
       "grpTheme": "Thème",
       "grpCurrency": "Devise",
-      "notSignedIn": "Non connecté"
+      "notSignedIn": "Non connecté",
+      "deleteWhat": "Votre compte et ses données dans StudyDesk, Nexus et LimeLog sont effacés au bout de 7 jours."
     }
   },
   "pt": {
@@ -334,9 +334,8 @@
       "exportSub": "Um arquivo para os três apps",
       "removeNote": "Uma conta cobre Nexus Command Center, StudyDesk e LimeLog.",
       "clearSub": "Sai da conta e apaga este dispositivo",
-      "deleteTag": "Permanente após 7 dias",
       "deleteTitle": "Excluir sua conta?",
-      "deleteBody": "Sua conta e os dados dela no Nexus Command Center, StudyDesk e LimeLog são apagados após 7 dias. Entre nesse prazo para cancelar.",
+      "deleteBody": "Seus dados no StudyDesk, no Nexus e no LimeLog são apagados após 7 dias. Para cancelar, entre dentro desse prazo e toque em “Cancelar exclusão”.",
       "exportFirst": "Exportar meus dados primeiro",
       "grpDiagnostics": "Diagnóstico",
       "grpSources": "Fontes",
@@ -344,7 +343,8 @@
       "grpPrivacy": "Privacidade",
       "grpTheme": "Tema",
       "grpCurrency": "Moeda",
-      "notSignedIn": "Sem login"
+      "notSignedIn": "Sem login",
+      "deleteWhat": "Sua conta e os dados dela no StudyDesk, no Nexus e no LimeLog são apagados após 7 dias."
     }
   },
   "id": {
@@ -392,9 +392,8 @@
       "exportSub": "Satu file untuk ketiga aplikasi",
       "removeNote": "Satu akun mencakup Nexus Command Center, StudyDesk, dan LimeLog.",
       "clearSub": "Keluar dan menghapus isi perangkat ini",
-      "deleteTag": "Permanen setelah 7 hari",
       "deleteTitle": "Hapus akun kamu?",
-      "deleteBody": "Akun kamu dan datanya di Nexus Command Center, StudyDesk, dan LimeLog dihapus setelah 7 hari. Masuk dalam waktu itu untuk membatalkan.",
+      "deleteBody": "Datamu di StudyDesk, Nexus, dan LimeLog dihapus setelah 7 hari. Untuk membatalkan, masuk dalam waktu itu lalu ketuk “Batalkan penghapusan”.",
       "exportFirst": "Ekspor data saya dulu",
       "grpDiagnostics": "Diagnostik",
       "grpSources": "Sumber",
@@ -402,7 +401,8 @@
       "grpPrivacy": "Privasi",
       "grpTheme": "Tema",
       "grpCurrency": "Mata uang",
-      "notSignedIn": "Belum masuk"
+      "notSignedIn": "Belum masuk",
+      "deleteWhat": "Akunmu dan datanya di StudyDesk, Nexus, dan LimeLog dihapus setelah 7 hari."
     }
   },
   "hi": {
@@ -450,9 +450,8 @@
       "exportSub": "तीनों ऐप्स के लिए एक फ़ाइल",
       "removeNote": "एक खाता Nexus Command Center, StudyDesk और LimeLog तीनों के लिए है।",
       "clearSub": "साइन आउट करता है और इस डिवाइस को साफ़ करता है",
-      "deleteTag": "7 दिन बाद स्थायी",
       "deleteTitle": "अपना खाता हटाएँ?",
-      "deleteBody": "Nexus Command Center, StudyDesk और LimeLog में आपका खाता और उसका डेटा 7 दिन बाद मिटा दिया जाता है। रद्द करने के लिए उस समय के भीतर साइन इन करें।",
+      "deleteBody": "StudyDesk, Nexus और LimeLog में आपका डेटा 7 दिन बाद मिटा दिया जाता है। रद्द करने के लिए उस समय के भीतर साइन इन करें और “हटाना रद्द करें” पर टैप करें।",
       "exportFirst": "पहले मेरा डेटा एक्सपोर्ट करें",
       "grpDiagnostics": "निदान",
       "grpSources": "स्रोत",
@@ -460,7 +459,8 @@
       "grpPrivacy": "गोपनीयता",
       "grpTheme": "थीम",
       "grpCurrency": "मुद्रा",
-      "notSignedIn": "साइन इन नहीं है"
+      "notSignedIn": "साइन इन नहीं है",
+      "deleteWhat": "StudyDesk, Nexus और LimeLog में आपका खाता और उसका डेटा 7 दिन बाद मिटा दिया जाता है।"
     }
   },
   "zh": {
@@ -508,9 +508,8 @@
       "exportSub": "三个应用合为一个文件",
       "removeNote": "一个账户涵盖 Nexus Command Center、StudyDesk 和 LimeLog。",
       "clearSub": "退出登录并清除此设备",
-      "deleteTag": "7 天后永久生效",
       "deleteTitle": "删除你的账户？",
-      "deleteBody": "你在 Nexus Command Center、StudyDesk 和 LimeLog 中的账户及其数据将在 7 天后被清除。在此期间登录即可取消。",
+      "deleteBody": "你在 StudyDesk、Nexus 和 LimeLog 中的数据将在 7 天后清除。如需取消，请在此期间登录并点按“取消删除”。",
       "exportFirst": "先导出我的数据",
       "grpDiagnostics": "诊断",
       "grpSources": "数据源",
@@ -518,7 +517,8 @@
       "grpPrivacy": "隐私",
       "grpTheme": "主题",
       "grpCurrency": "货币",
-      "notSignedIn": "未登录"
+      "notSignedIn": "未登录",
+      "deleteWhat": "你的账户及其在 StudyDesk、Nexus 和 LimeLog 中的数据将在 7 天后清除。"
     }
   },
   "ar": {
@@ -566,9 +566,8 @@
       "exportSub": "ملف واحد للتطبيقات الثلاثة",
       "removeNote": "حساب واحد يشمل Nexus Command Center وStudyDesk وLimeLog.",
       "clearSub": "يسجّل الخروج ويمسح هذا الجهاز",
-      "deleteTag": "نهائي بعد 7 أيام",
       "deleteTitle": "هل تريد حذف حسابك؟",
-      "deleteBody": "يُمسح حسابك وبياناته في Nexus Command Center وStudyDesk وLimeLog بعد 7 أيام. سجّل الدخول خلال هذه المدة للإلغاء.",
+      "deleteBody": "يتم محو بياناتك في StudyDesk وNexus وLimeLog بعد 7 أيام. للإلغاء، سجّل الدخول خلال تلك المدة واضغط على «إلغاء الحذف».",
       "exportFirst": "صدّر بياناتي أولًا",
       "grpDiagnostics": "التشخيص",
       "grpSources": "المصادر",
@@ -576,7 +575,8 @@
       "grpPrivacy": "الخصوصية",
       "grpTheme": "المظهر",
       "grpCurrency": "العملة",
-      "notSignedIn": "لم تسجّل الدخول"
+      "notSignedIn": "لم تسجّل الدخول",
+      "deleteWhat": "يتم محو حسابك وبياناته في StudyDesk وNexus وLimeLog بعد 7 أيام."
     }
   }
 }

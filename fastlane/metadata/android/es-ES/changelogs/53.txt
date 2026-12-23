@@ -1,3 +1,5 @@
 Pequeñas correcciones.
 
 Al eliminar una posición, el dinero de las compras de las que no vendiste nada vuelve al efectivo de tu cartera. En pantallas pequeñas y con texto grande, los títulos de las páginas y los nombres de las pestañas ya no se cortan ni se amontonan.
+
+Las rachas de hábitos y las cifras semanales ahora se cuentan bien. Los recordatorios vuelven al iniciar sesión. Editar una compra ya no cambia los meses anteriores.

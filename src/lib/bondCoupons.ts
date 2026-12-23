@@ -58,8 +58,14 @@ const SCHEDULE_KEYS = ['every', 'unit', 'anchorDay', 'startDate', 'endDate'] as 
 
 /** Creates, updates or (for a holding that is no longer a bond) removes the
  *  coupon rules, so the materialiser sees them current. A rule whose holding
- *  is not on this device yet is left alone: it waits for the holding. */
-export async function reconcileCouponRules(): Promise<void> {
+ *  is not on this device yet is left alone: it waits for the holding.
+ *
+ *  Returns, for each rule whose start moved EARLIER (a lot was edited to an
+ *  earlier purchase date, or an older one was added; NCC#210), the start it
+ *  had. Its progress is already past the dates in between, so the caller
+ *  writes those once (materializeDue). */
+export async function reconcileCouponRules(): Promise<Map<string, string>> {
+  const movedEarlier = new Map<string, string>();
   const [holdings, lots, rules] = await Promise.all([
     db.portfolioHoldings.toArray(),
     db.portfolioLots.toArray(),
@@ -79,6 +85,7 @@ export async function reconcileCouponRules(): Promise<void> {
       continue;
     }
     if (SCHEDULE_KEYS.every((k) => have[k] === want[k])) continue;
+    if (want.startDate < have.startDate) movedEarlier.set(want.id, have.startDate);
     // Terms or lots changed. Progress stays: dates already written are not
     // written again, and the new schedule continues after them.
     const next = { ...have, ...Object.fromEntries(SCHEDULE_KEYS.map((k) => [k, want[k]])), syncStatus: 'pending', updatedAt: new Date().toISOString() } as RecurringRule;
@@ -92,6 +99,7 @@ export async function reconcileCouponRules(): Promise<void> {
     if (r.kind !== 'coupon' || wanted.has(r.id) || !present.has(r.template.holdingId)) continue;
     await removeCouponRule(r.id);
   }
+  return movedEarlier;
 }
 
 /** Tombstones a coupon rule (deleting a bond holding). Entries it wrote stay. */

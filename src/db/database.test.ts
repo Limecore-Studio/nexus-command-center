@@ -1,14 +1,5 @@
-import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import Dexie from 'dexie';
-
-// `database.ts` imports `clearEntitlement` (used only inside
-// `clearAllLocalData`), and that one import pulls in `lib/supabase`, which
-// evaluates `window.location.origin` at module scope. Stubbing the seam keeps
-// this a storage-layer test instead of dragging a Supabase client and a DOM
-// into it. The coupling itself is worth revisiting in the code-health pass
-// (limecore#12) — a Dexie schema file should not transitively construct a
-// network client.
-vi.mock('../lib/entitlement', () => ({ clearEntitlement: vi.fn() }));
 
 // v1.16, issue #45 + limecore#11.
 //
@@ -72,8 +63,8 @@ describe('Dexie v23 upgrade from v1.15 data (issue #45)', () => {
   });
 
   // v1.19 (NCC#202): v24 adds recurringRules; the v23 index still applies.
-  it('upgrades to the latest schema version (24)', () => {
-    expect(db.verno).toBe(24);
+  it('upgrades to the latest schema version (25)', () => {
+    expect(db.verno).toBe(25);
   });
 
   it('declares categoryId as an index on transactions', () => {

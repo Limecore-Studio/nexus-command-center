@@ -28,7 +28,14 @@
         "withdrawHead": "Withdraw portfolio → account",
         "amount": "Amount ({{currency}})",
         "noAccount": "No liquid account",
-        "depositBtn": "Deposit"
+        "depositBtn": "Deposit",
+        "history": "Cash entries",
+        "soldNotReturned": "A purchase with sold shares is not refunded to portfolio cash."
+      },
+      "ticker": {
+        "required": "Ticker is required.",
+        "tooLong": "Ticker is too long (max 20 chars).",
+        "chars": "Ticker can only contain letters, digits, and . ^ : = -"
       },
       "port": {
         "clsBonds": "Bonds",
@@ -142,7 +149,14 @@
         "withdrawHead": "Nosto salkusta → tilille",
         "amount": "Summa ({{currency}})",
         "noAccount": "Ei käteistiliä",
-        "depositBtn": "Talleta"
+        "depositBtn": "Talleta",
+        "history": "Käteiskirjaukset",
+        "soldNotReturned": "Ostoa, jonka osakkeita on myyty, ei palauteta salkun käteiseen."
+      },
+      "ticker": {
+        "required": "Tunnus vaaditaan.",
+        "tooLong": "Tunnus on liian pitkä (enintään 20 merkkiä).",
+        "chars": "Tunnuksessa voi olla vain kirjaimia, numeroita ja merkkejä . ^ : = -"
       },
       "port": {
         "clsBonds": "Joukkovelkakirjat",
@@ -256,7 +270,14 @@
         "withdrawHead": "Auszahlung vom Depot → Konto",
         "amount": "Betrag ({{currency}})",
         "noAccount": "Kein liquides Konto",
-        "depositBtn": "Einzahlen"
+        "depositBtn": "Einzahlen",
+        "history": "Cash-Buchungen",
+        "soldNotReturned": "Ein Kauf mit verkauften Anteilen wird nicht in den Portfolio-Barbestand zurückgebucht."
+      },
+      "ticker": {
+        "required": "Das Börsenkürzel ist erforderlich.",
+        "tooLong": "Das Börsenkürzel ist zu lang (höchstens 20 Zeichen).",
+        "chars": "Das Börsenkürzel darf nur Buchstaben, Ziffern und . ^ : = - enthalten"
       },
       "port": {
         "clsBonds": "Anleihen",
@@ -370,7 +391,14 @@
         "withdrawHead": "Retiro de cartera → cuenta",
         "amount": "Importe ({{currency}})",
         "noAccount": "Sin cuenta líquida",
-        "depositBtn": "Depositar"
+        "depositBtn": "Depositar",
+        "history": "Movimientos de efectivo",
+        "soldNotReturned": "Una compra con acciones vendidas no se reembolsa al efectivo de la cartera."
+      },
+      "ticker": {
+        "required": "Falta el símbolo.",
+        "tooLong": "El símbolo es demasiado largo (máx. 20 caracteres).",
+        "chars": "El símbolo solo puede contener letras, números y . ^ : = -"
       },
       "port": {
         "clsBonds": "Bonos",
@@ -484,7 +512,14 @@
         "withdrawHead": "Retrait du portefeuille → compte",
         "amount": "Montant ({{currency}})",
         "noAccount": "Aucun compte liquide",
-        "depositBtn": "Déposer"
+        "depositBtn": "Déposer",
+        "history": "Mouvements de liquidités",
+        "soldNotReturned": "Un achat dont des actions ont été vendues n’est pas recrédité aux liquidités du portefeuille."
+      },
+      "ticker": {
+        "required": "Le symbole est obligatoire.",
+        "tooLong": "Le symbole est trop long (20 caractères max.).",
+        "chars": "Le symbole ne peut contenir que des lettres, des chiffres et . ^ : = -"
       },
       "port": {
         "clsBonds": "Obligations",
@@ -598,7 +633,14 @@
         "withdrawHead": "Saque da carteira → conta",
         "amount": "Valor ({{currency}})",
         "noAccount": "Nenhuma conta líquida",
-        "depositBtn": "Depositar"
+        "depositBtn": "Depositar",
+        "history": "Movimentos de caixa",
+        "soldNotReturned": "Uma compra com ações vendidas não é devolvida ao caixa da carteira."
+      },
+      "ticker": {
+        "required": "O código é obrigatório.",
+        "tooLong": "O código é muito longo (máx. 20 caracteres).",
+        "chars": "O código só pode conter letras, números e . ^ : = -"
       },
       "port": {
         "clsBonds": "Obrigações",
@@ -712,7 +754,14 @@
         "withdrawHead": "Tarik dari portofolio → akun",
         "amount": "Jumlah ({{currency}})",
         "noAccount": "Tidak ada akun likuid",
-        "depositBtn": "Setor"
+        "depositBtn": "Setor",
+        "history": "Catatan kas",
+        "soldNotReturned": "Pembelian yang sahamnya sudah dijual tidak dikembalikan ke kas portofolio."
+      },
+      "ticker": {
+        "required": "Kode saham wajib diisi.",
+        "tooLong": "Kode saham terlalu panjang (maks. 20 karakter).",
+        "chars": "Kode saham hanya boleh berisi huruf, angka, dan . ^ : = -"
       },
       "port": {
         "clsBonds": "Obligasi",
@@ -826,7 +875,14 @@
         "withdrawHead": "पोर्टफ़ोलियो से निकासी → खाता",
         "amount": "राशि ({{currency}})",
         "noAccount": "कोई तरल खाता नहीं",
-        "depositBtn": "जमा करें"
+        "depositBtn": "जमा करें",
+        "history": "नकद प्रविष्टियाँ",
+        "soldNotReturned": "जिस ख़रीद के शेयर बिक चुके हैं, उसकी रकम पोर्टफ़ोलियो कैश में वापस नहीं आती।"
+      },
+      "ticker": {
+        "required": "टिकर ज़रूरी है।",
+        "tooLong": "टिकर बहुत लंबा है (अधिकतम 20 अक्षर)।",
+        "chars": "टिकर में केवल अक्षर, अंक और . ^ : = - हो सकते हैं"
       },
       "port": {
         "clsBonds": "बॉन्ड",
@@ -940,7 +996,14 @@
         "withdrawHead": "从投资组合取出 → 账户",
         "amount": "金额（{{currency}}）",
         "noAccount": "没有流动账户",
-        "depositBtn": "存入"
+        "depositBtn": "存入",
+        "history": "现金记录",
+        "soldNotReturned": "已有股份卖出的买入记录，其款项不会退回投资组合现金。"
+      },
+      "ticker": {
+        "required": "请输入代码。",
+        "tooLong": "代码过长（最多 20 个字符）。",
+        "chars": "代码只能包含字母、数字和 . ^ : = -"
       },
       "port": {
         "clsBonds": "债券",
@@ -1054,7 +1117,14 @@
         "withdrawHead": "سحب من المحفظة ← الحساب",
         "amount": "المبلغ ({{currency}})",
         "noAccount": "لا يوجد حساب سائل",
-        "depositBtn": "إيداع"
+        "depositBtn": "إيداع",
+        "history": "قيود النقد",
+        "soldNotReturned": "عملية الشراء التي بيعت منها أسهم لا تُعاد قيمتها إلى نقد المحفظة."
+      },
+      "ticker": {
+        "required": "رمز السهم مطلوب.",
+        "tooLong": "رمز السهم طويل جدًا (20 حرفًا كحد أقصى).",
+        "chars": "يمكن أن يحتوي الرمز على أحرف وأرقام و . ^ : = - فقط"
       },
       "port": {
         "clsBonds": "سندات",

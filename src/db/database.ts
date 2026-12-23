@@ -3,13 +3,12 @@ import { Transaction, BudgetCategory, PortfolioHolding, PortfolioLot, ApiCacheEn
 import { Course, Grade, GradeImport, StudySession } from '../types/studies';
 import { WorkoutSession, WorkoutSet, BodyMetric } from '../types/fitness';
 import { Task } from '../types/tasks';
-import { Goal } from '../types/goals';
+import { Goal, Roadmap } from '../types/goals';
 import { Habit, HabitCompletion } from '../types/habits';
 import { WorkQualityLog } from '../types/work';
 import { BraindumpEntry } from '../types/braindump';
 import type { RecurringRule } from '../types/recurring';
 import { generateId } from '../utils/uuid';
-import { clearEntitlement } from '../lib/entitlement';
 import { cancelAllReminders } from '../lib/notifications';
 import { Preferences } from '@capacitor/preferences';
 
@@ -100,6 +99,8 @@ export interface SyncQueueItem {
     | 'braindump_entry'
     // v1.19 - NCC#202 recurring rules.
     | 'recurring_rule'
+    // v2 - NCC#450 roadmaps.
+    | 'roadmap'
     // v1.22 (NCC#247) - writes of derived columns only, never the whole row:
     // a rule's materialisation progress, and a holding's lot aggregates.
     | 'recurring_rule_progress'
@@ -111,6 +112,9 @@ export interface SyncQueueItem {
   // v1.16 (limecore#27): the edit's `updated_at`, computed when the edit is
   // enqueued (src/lib/editStamp.ts). Absent on items queued by older builds.
   stamp?: string;
+  /** v2 (NCC#509): a transaction queued by a build that knows its original
+   *  amount. Without it (1.24) the push leaves the server's originals alone. */
+  originals?: boolean;
   /** v1.18.1 (limecore#59 §2, NCC#140): whose edit this is. The signed-in
    *  user's id, null for an edit made as a guest (no account), absent on
    *  items queued by older builds. Only the owner's items are pushed. */
@@ -198,6 +202,8 @@ class NexusDB extends Dexie {
   braindumpEntries!: Table<BraindumpEntry, string>;
   // v1.19 - NCC#202.
   recurringRules!: Table<RecurringRule, string>;
+  // v2 - NCC#450.
+  roadmaps!: Table<Roadmap, string>;
 
   // v15 — BUG-23 Stock Sales Tracking (v1.3.1). One row per realized sale.
   // FIFO cost basis computed at sale time; realized P&L is Σ realizedGainLoss.
@@ -893,6 +899,13 @@ class NexusDB extends Dexie {
     this.version(24).stores({
       recurringRules: 'id, kind, syncStatus',
     });
+
+    // v25 - v2, NCC#450 roadmaps. Additive: one new table, no upgrade hook.
+    // Tasks gain `goalId` / `tags` and goals gain `roadmapId` / `position`,
+    // all unindexed (a user's tasks are a scan, never a lookup by link).
+    this.version(25).stores({
+      roadmaps: 'id, syncStatus',
+    });
   }
 }
 
@@ -930,6 +943,7 @@ export async function clearAllLocalData(): Promise<void> {
       db.workQualityLogs,
       db.braindumpEntries,
       db.recurringRules,
+      db.roadmaps,
       db.syncQueue,
     ],
     async () => {
@@ -962,16 +976,11 @@ export async function clearAllLocalData(): Promise<void> {
         db.workQualityLogs.clear(),
         db.braindumpEntries.clear(),
         db.recurringRules.clear(),
+        db.roadmaps.clear(),
         db.syncQueue.clear(),
       ]);
     }
   );
-  // v1.12 Item 5 — the supporter entitlement is cached in localStorage so a
-  // perk survives being offline, which also means it survives a sign-out
-  // unless something clears it. Cleared here rather than at each sign-out call
-  // site because this function is the single entry point every one of them
-  // already goes through — Settings, AdoptionPrompt and the App-level wipe.
-  clearEntitlement();
   // v1.18.1 — the person's own values kept outside Dexie go too. After a
   // Discard, the life profile and the onboarded flag were back-filled into the
   // next account's cloud (useLifeProfileStore.load, hydrateOnboardedFromCloud),
@@ -991,7 +1000,12 @@ export async function clearAllLocalData(): Promise<void> {
 /** v1.18.1 — see clearAllLocalData. The fitness values live in Capacitor
  *  Preferences on native (localStorage on web), the rest in localStorage. */
 export const PERSONAL_LOCAL_KEYS = ['ncc.lifeProfile', 'ncc.lifeProfile.owner', 'ncc.onboarded', 'nexus.referralAsked'];
-export const PERSONAL_PREF_KEYS = ['fitness.manualWeightKg', 'fitness.manualSteps', 'fitness.stepHistory'];
+export const PERSONAL_PREF_KEYS = [
+  'fitness.manualWeightKg', 'fitness.manualSteps', 'fitness.stepHistory',
+  // The person's own API keys (api/keys.ts, lib/aiProvider.ts). On Android
+  // they are outside localStorage, so `localStorage.clear()` misses them.
+  'apikey_finnhub', 'apikey_finnhub2', 'apikey_gemini',
+];
 async function removePersonalKeys(): Promise<void> {
   for (const key of [...PERSONAL_LOCAL_KEYS, ...PERSONAL_PREF_KEYS]) {
     try {

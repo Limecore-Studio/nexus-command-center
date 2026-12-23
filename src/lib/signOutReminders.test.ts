@@ -31,7 +31,6 @@ vi.mock('./nexusNotificationsPlugin', () => ({
 }));
 // CI's Node 20 has no WebSocket; nothing here talks to Supabase.
 vi.mock('./supabase', () => ({ supabase: {} }));
-vi.mock('./entitlement', () => ({ clearEntitlement: () => {} }));
 vi.mock('../store/useSettingsStore', () => ({
   // v1.18.2 merge: `loaded` too, for scheduleNotification's master-switch gate (NCC#151).
   useSettingsStore: { getState: () => ({ loaded: true, notifMasterEnabled: true, notifTasksEnabled: true }) },

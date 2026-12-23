@@ -17,6 +17,8 @@
 import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import AppHeader from '../components/AppHeader';
+import { Link } from 'react-router-dom';
+import Glyph from '../components/Glyph';
 import LifeScoreRing, { type RingSegment } from '../components/LifeScoreRing';
 import LifeNarrativeCard from '../components/LifeNarrativeCard';
 import DomainTrendGrid, { DOMAIN_COLOURS } from '../components/DomainTrendGrid';
@@ -541,6 +543,20 @@ export default function Life() {
         )}
         </div>
       </div>
+
+      {/* v2 (NCC#463): Goals and the Weekly review used to open only from their Home widgets. */}
+      <nav className="panel divide-y divide-border mt-4">
+        {[
+          { to: '/goals', label: t('dash.goals'), icon: 'goals' },
+          { to: '/review', label: t('weeklyReview.title'), icon: 'calendar' },
+        ].map((l) => (
+          <Link key={l.to} to={l.to} className="flex items-center gap-3 px-4 py-3 press-spring">
+            <Glyph name={l.icon} size={15} className="text-text-muted" />
+            <span className="flex-1 text-sm font-heading font-semibold">{l.label}</span>
+            <span className="text-text-faint rtl:rotate-180" aria-hidden>›</span>
+          </Link>
+        ))}
+      </nav>
 
       <div className="text-[0.625rem] text-text-muted text-center mt-6">
         {t('life.footer')}

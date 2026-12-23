@@ -1,0 +1,180 @@
+{
+  "en": {
+    "del": {
+      "title": "Delete {{name}}?",
+      "movedBody": "Its portfolio cash entry is deleted too.",
+      "entryTitle": "Delete this entry?",
+      "linkedBody": "Its linked transfer is deleted too.",
+      "balanceBody": "The account balance is not changed.",
+      "budgetBody_one": "{{count}} transaction tagged to it becomes untagged.",
+      "budgetBody_other": "{{count}} transactions tagged to it become untagged.",
+      "holdingBody_one": "Its {{count}} purchase is deleted too.",
+      "holdingBody_other": "Its {{count}} purchases are deleted too.",
+      "accountBody_one": "Its {{count}} transaction stays, without an account.",
+      "accountBody_other": "Its {{count}} transactions stay, without an account.",
+      "roadmapBody_one": "The {{count}} goal in it stays, without a roadmap.",
+      "roadmapBody_other": "The {{count}} goals in it stay, without a roadmap."
+    }
+  },
+  "fi": {
+    "del": {
+      "title": "Poistetaanko {{name}}?",
+      "movedBody": "Myös sen salkun käteiskirjaus poistetaan.",
+      "entryTitle": "Poistetaanko tämä kirjaus?",
+      "linkedBody": "Myös siihen liittyvä siirto poistetaan.",
+      "balanceBody": "Tilin saldo ei muutu.",
+      "budgetBody_one": "{{count}} tapahtuma menettää tämän luokan.",
+      "budgetBody_other": "{{count}} tapahtumaa menettää tämän luokan.",
+      "holdingBody_one": "Myös sen {{count}} osto poistetaan.",
+      "holdingBody_other": "Myös sen {{count}} ostoa poistetaan.",
+      "accountBody_one": "Sen {{count}} tapahtuma säilyy ilman tiliä.",
+      "accountBody_other": "Sen {{count}} tapahtumaa säilyy ilman tiliä.",
+      "roadmapBody_one": "Sen {{count}} tavoite säilyy ilman roadmapia.",
+      "roadmapBody_other": "Sen {{count}} tavoitetta säilyy ilman roadmapia."
+    }
+  },
+  "de": {
+    "del": {
+      "title": "{{name}} löschen?",
+      "movedBody": "Der zugehörige Portfolio-Bareintrag wird mitgelöscht.",
+      "entryTitle": "Diesen Eintrag löschen?",
+      "linkedBody": "Die verknüpfte Umbuchung wird mitgelöscht.",
+      "balanceBody": "Der Kontostand bleibt unverändert.",
+      "budgetBody_one": "{{count}} Buchung verliert diese Kategorie.",
+      "budgetBody_other": "{{count}} Buchungen verlieren diese Kategorie.",
+      "holdingBody_one": "Der zugehörige {{count}} Kauf wird mitgelöscht.",
+      "holdingBody_other": "Die zugehörigen {{count}} Käufe werden mitgelöscht.",
+      "accountBody_one": "{{count}} Buchung bleibt erhalten, ohne Konto.",
+      "accountBody_other": "{{count}} Buchungen bleiben erhalten, ohne Konto.",
+      "roadmapBody_one": "{{count}} Ziel darin bleibt erhalten, ohne Roadmap.",
+      "roadmapBody_other": "{{count}} Ziele darin bleiben erhalten, ohne Roadmap."
+    }
+  },
+  "es": {
+    "del": {
+      "title": "¿Eliminar {{name}}?",
+      "movedBody": "También se elimina su movimiento de efectivo de la cartera.",
+      "entryTitle": "¿Eliminar este movimiento?",
+      "linkedBody": "También se elimina su transferencia vinculada.",
+      "balanceBody": "El saldo de la cuenta no cambia.",
+      "budgetBody_one": "{{count}} transacción se queda sin categoría.",
+      "budgetBody_other": "{{count}} transacciones se quedan sin categoría.",
+      "holdingBody_one": "También se elimina su {{count}} compra.",
+      "holdingBody_other": "También se eliminan sus {{count}} compras.",
+      "accountBody_one": "Su {{count}} transacción se conserva, sin cuenta.",
+      "accountBody_other": "Sus {{count}} transacciones se conservan, sin cuenta.",
+      "roadmapBody_one": "El {{count}} objetivo que contiene se conserva, sin hoja de ruta.",
+      "roadmapBody_other": "Los {{count}} objetivos que contiene se conservan, sin hoja de ruta."
+    }
+  },
+  "fr": {
+    "del": {
+      "title": "Supprimer {{name}} ?",
+      "movedBody": "Son mouvement de liquidités du portefeuille est supprimé aussi.",
+      "entryTitle": "Supprimer ce mouvement ?",
+      "linkedBody": "Le virement associé est supprimé aussi.",
+      "balanceBody": "Le solde du compte ne change pas.",
+      "budgetBody_one": "{{count}} transaction n’aura plus de catégorie.",
+      "budgetBody_other": "{{count}} transactions n’auront plus de catégorie.",
+      "holdingBody_one": "Son {{count}} achat est supprimé aussi.",
+      "holdingBody_other": "Ses {{count}} achats sont supprimés aussi.",
+      "accountBody_one": "Sa {{count}} transaction est conservée, sans compte.",
+      "accountBody_other": "Ses {{count}} transactions sont conservées, sans compte.",
+      "roadmapBody_one": "Le {{count}} objectif qu’elle contient est conservé, sans feuille de route.",
+      "roadmapBody_other": "Les {{count}} objectifs qu’elle contient sont conservés, sans feuille de route."
+    }
+  },
+  "pt": {
+    "del": {
+      "title": "Excluir {{name}}?",
+      "movedBody": "O lançamento de caixa da carteira também é excluído.",
+      "entryTitle": "Excluir este movimento?",
+      "linkedBody": "A transferência associada também é excluída.",
+      "balanceBody": "O saldo da conta não é alterado.",
+      "budgetBody_one": "{{count}} transação fica sem categoria.",
+      "budgetBody_other": "{{count}} transações ficam sem categoria.",
+      "holdingBody_one": "A {{count}} compra também é excluída.",
+      "holdingBody_other": "As {{count}} compras também são excluídas.",
+      "accountBody_one": "A {{count}} transação permanece, sem conta.",
+      "accountBody_other": "As {{count}} transações permanecem, sem conta.",
+      "roadmapBody_one": "A {{count}} meta incluída permanece, sem roteiro.",
+      "roadmapBody_other": "As {{count}} metas incluídas permanecem, sem roteiro."
+    }
+  },
+  "id": {
+    "del": {
+      "title": "Hapus {{name}}?",
+      "movedBody": "Catatan kas portofolionya juga dihapus.",
+      "entryTitle": "Hapus catatan ini?",
+      "linkedBody": "Transfer terkaitnya juga dihapus.",
+      "balanceBody": "Saldo akun tidak berubah.",
+      "budgetBody_other": "{{count}} transaksi menjadi tanpa kategori.",
+      "holdingBody_other": "{{count}} pembeliannya juga dihapus.",
+      "accountBody_other": "{{count}} transaksinya tetap ada, tanpa akun.",
+      "roadmapBody_other": "{{count}} target di dalamnya tetap ada, tanpa peta jalan."
+    }
+  },
+  "hi": {
+    "del": {
+      "title": "{{name}} हटाएँ?",
+      "movedBody": "इसकी पोर्टफ़ोलियो कैश प्रविष्टि भी हट जाएगी।",
+      "entryTitle": "यह प्रविष्टि हटाएँ?",
+      "linkedBody": "इससे जुड़ा ट्रांसफ़र भी हट जाएगा।",
+      "balanceBody": "खाते की शेष राशि नहीं बदलेगी।",
+      "budgetBody_one": "{{count}} लेन-देन की श्रेणी हट जाएगी।",
+      "budgetBody_other": "{{count}} लेन-देन की श्रेणी हट जाएगी।",
+      "holdingBody_one": "इसकी {{count}} ख़रीद भी हट जाएगी।",
+      "holdingBody_other": "इसकी {{count}} ख़रीद भी हट जाएँगी।",
+      "accountBody_one": "इसका {{count}} लेन-देन बिना खाते के बना रहेगा।",
+      "accountBody_other": "इसके {{count}} लेन-देन बिना खाते के बने रहेंगे।",
+      "roadmapBody_one": "इसमें मौजूद {{count}} लक्ष्य बिना रोडमैप के बना रहेगा।",
+      "roadmapBody_other": "इसमें मौजूद {{count}} लक्ष्य बिना रोडमैप के बने रहेंगे।"
+    }
+  },
+  "zh": {
+    "del": {
+      "title": "删除 {{name}}？",
+      "movedBody": "其投资组合现金记录也会一并删除。",
+      "entryTitle": "删除这条记录？",
+      "linkedBody": "关联的转账也会一并删除。",
+      "balanceBody": "账户余额不会改变。",
+      "budgetBody_other": "{{count}} 笔标记到它的交易将变为未分类。",
+      "holdingBody_other": "它的 {{count}} 条买入记录也会一并删除。",
+      "accountBody_other": "它的 {{count}} 笔交易会保留，但不再关联账户。",
+      "roadmapBody_other": "其中的 {{count}} 个目标会保留，但不再属于路线图。"
+    }
+  },
+  "ar": {
+    "del": {
+      "title": "هل تريد حذف {{name}}؟",
+      "movedBody": "سيُحذف أيضًا قيد نقد المحفظة المرتبط به.",
+      "entryTitle": "هل تريد حذف هذا القيد؟",
+      "linkedBody": "سيُحذف أيضًا التحويل المرتبط به.",
+      "balanceBody": "لن يتغير رصيد الحساب.",
+      "budgetBody_zero": "لن تفقد أي معاملة فئتها.",
+      "budgetBody_one": "ستصبح معاملة واحدة بلا فئة.",
+      "budgetBody_two": "ستصبح معاملتان بلا فئة.",
+      "budgetBody_few": "ستصبح {{count}} معاملات بلا فئة.",
+      "budgetBody_many": "ستصبح {{count}} معاملة بلا فئة.",
+      "budgetBody_other": "ستصبح {{count}} معاملة بلا فئة.",
+      "holdingBody_zero": "لا توجد عمليات شراء لحذفها.",
+      "holdingBody_one": "ستُحذف أيضًا عملية شراء واحدة.",
+      "holdingBody_two": "ستُحذف أيضًا عمليتا شراء.",
+      "holdingBody_few": "ستُحذف أيضًا {{count}} عمليات شراء.",
+      "holdingBody_many": "ستُحذف أيضًا {{count}} عملية شراء.",
+      "holdingBody_other": "ستُحذف أيضًا {{count}} عملية شراء.",
+      "accountBody_zero": "لا توجد معاملات مرتبطة به.",
+      "accountBody_one": "ستبقى معاملة واحدة بلا حساب.",
+      "accountBody_two": "ستبقى معاملتان بلا حساب.",
+      "accountBody_few": "ستبقى {{count}} معاملات بلا حساب.",
+      "accountBody_many": "ستبقى {{count}} معاملة بلا حساب.",
+      "accountBody_other": "ستبقى {{count}} معاملة بلا حساب.",
+      "roadmapBody_zero": "لا توجد أهداف فيها.",
+      "roadmapBody_one": "سيبقى هدف واحد فيها، بلا خارطة طريق.",
+      "roadmapBody_two": "سيبقى الهدفان فيها، بلا خارطة طريق.",
+      "roadmapBody_few": "ستبقى {{count}} أهداف فيها، بلا خارطة طريق.",
+      "roadmapBody_many": "سيبقى {{count}} هدفًا فيها، بلا خارطة طريق.",
+      "roadmapBody_other": "سيبقى {{count}} هدف فيها، بلا خارطة طريق."
+    }
+  }
+}

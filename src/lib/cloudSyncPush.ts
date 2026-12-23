@@ -9,7 +9,7 @@ import type { Transaction, BudgetCategory, PortfolioHolding, PortfolioLot, Manua
 import { isManuallyPriced } from '../types/finance';
 import type { CoursePushPayload, Grade } from '../types/studies';
 import type { Task, TaskPriority } from '../types/tasks';
-import type { Goal } from '../types/goals';
+import type { Goal, Roadmap } from '../types/goals';
 import type { Habit, HabitCompletion } from '../types/habits';
 import type { WorkQualityLog } from '../types/work';
 import type { BraindumpEntry } from '../types/braindump';
@@ -76,14 +76,14 @@ async function softDeleteOrHard(table: string, entityId: string, stamped: boolea
     .update(stamped ? { deleted_at: stamp, updated_at: stamp } : { deleted_at: stamp })
     .eq('id', id);
   if (!error) return;
-  if (!missingDeletedAt(error)) throw error;
+  if (!missingColumn(error)) throw error;
   const hard = await supabase.from(table).delete().eq('id', id);
   if (hard.error) throw hard.error;
 }
 
-/** The column `deleted_at` does not exist yet: the v1.20 migration is not
- *  applied (PostgREST PGRST204, Postgres 42703). */
-const missingDeletedAt = (e: { code?: string } | null | undefined) => e?.code === 'PGRST204' || e?.code === '42703';
+/** A column the write names does not exist: its migration is not applied
+ *  (PostgREST PGRST204, Postgres 42703). */
+const missingColumn = (e: { code?: string } | null | undefined) => e?.code === 'PGRST204' || e?.code === '42703';
 
 /**
  * v1.20 (NCC#92) — a write to a one-row-per-day table (habit completions, work
@@ -95,7 +95,7 @@ async function reviving<R extends { error: { code?: string } | null }>(
   write: (revive: { deleted_at: null } | Record<string, never>) => PromiseLike<R>,
 ): Promise<R> {
   const res = await write({ deleted_at: null });
-  return missingDeletedAt(res.error) ? write({}) : res;
+  return missingColumn(res.error) ? write({}) : res;
 }
 
 /**
@@ -150,7 +150,20 @@ async function pushTransaction(item: SyncQueueItem, ctx: PushContext): Promise<v
     date: local.date,
     updated_at: stampOf(item),
   };
-  await upsertMaybeGenerated('transactions', row, item, local.recurringRuleId);
+  // v2 (NCC#222, #472): the foreign amount, or null for both. An upsert changes
+  // only the columns it sends, so leaving them out kept stale originals. But an
+  // edit queued by 1.24 knows nothing of them and must leave them (NCC#509).
+  const foreign = !!local.originalCurrency && local.originalAmount != null;
+  const originals = foreign
+    ? { original_amount: local.originalAmount, original_currency: local.originalCurrency }
+    : item.originals ? { original_amount: null, original_currency: null } : {};
+  try {
+    await upsertMaybeGenerated('transactions', { ...row, ...originals }, item, local.recurringRuleId);
+  } catch (e) {
+    // A server without the columns still takes a row with no foreign amount.
+    if (foreign || !missingColumn(e as { code?: string })) throw e;
+    await upsertMaybeGenerated('transactions', row, item, local.recurringRuleId);
+  }
 }
 
 async function pushBudgetCategory(item: SyncQueueItem, ctx: PushContext): Promise<void> {
@@ -379,6 +392,11 @@ async function pushGoal(item: SyncQueueItem, ctx: PushContext): Promise<void> {
     completed: local.completed,
     completed_at: local.completedAt ?? null,
     updated_at: updatedAt,
+    // v2 (NCC#450): the roadmap columns only once this goal has had a roadmap
+    // set or cleared, so a goal that never used one still pushes to a server
+    // that has not had the roadmaps migration yet.
+    ...(local.roadmapId !== undefined ? { roadmap_id: local.roadmapId } : {}),
+    ...(local.position !== undefined ? { position: local.position } : {}),
     // v1.16 (limecore#27, registry P6): `deleted_at` only when the goal IS
     // deleted. Sending `deleted_at: null` for every live edit made each one an
     // explicit revival, so an edit from a device that had not yet seen a
@@ -412,6 +430,11 @@ async function pushTask(item: SyncQueueItem, ctx: PushContext): Promise<void> {
     due_date: local.dueDate ? dueLocalDate(local.dueDate) : null,
     due_at: local.dueDate ? dueAtForServer(local.dueDate) : null,
     updated_at: updatedAt,
+    // v2 (NCC#450, #129 / #130): the link and the tags only once a task has
+    // had them set or cleared (see Task.goalId), so every other task keeps
+    // pushing to a server that has not had the migration yet.
+    ...(local.goalId !== undefined ? { goal_id: local.goalId ? legacyIdToUuid(local.goalId) : null } : {}),
+    ...(local.tags !== undefined ? { tags: local.tags } : {}),
   };
   const { error } = await supabase.from('tasks').upsert(row);
   if (error) throw error;
@@ -421,19 +444,17 @@ async function pushCourse(item: SyncQueueItem, ctx: PushContext): Promise<void> 
   // Local Course = subject only. Grades live in their own table now (since
   // v1.0.3), pushed via pushGrade below.
   if (item.operation === 'delete') {
-    // NCC#57 — soft delete, exactly as StudyDesk's deleteSubject does. A hard
-    // DELETE cascaded server-side through assignments, exams and attachments
-    // with no tombstone, so StudyDesk never learned of it: its reconcile saw
-    // the course missing and re-uploaded it with its children, and the course
-    // came back here on the next pull. study_actions are left alone, as in
-    // StudyDesk (a to-do keeps a dangling course tag rather than vanishing).
+    // NCC#57 — a soft delete: a hard DELETE cascaded server-side through
+    // assignments, exams and attachments with no tombstone, so StudyDesk never
+    // learned of it, re-uploaded the course and it came back here.
+    // NCC#471 — only NCC's own rows (subjects, grades) are written. StudyDesk
+    // owns assignments and exams and cleans up after a deleted course itself;
+    // NCC skips them when it reads (lib/studyDeadlines.ts).
     const uuid = legacyIdToUuid(item.entityId);
     const stamp = new Date().toISOString();
     const tomb = { deleted_at: stamp, updated_at: stamp };
-    for (const table of ['grades', 'assignments', 'exams'] as const) {
-      const { error: childErr } = await supabase.from(table).update(tomb).eq('subject_id', uuid);
-      if (childErr) throw childErr;
-    }
+    const { error: gradesErr } = await supabase.from('grades').update(tomb).eq('subject_id', uuid);
+    if (gradesErr) throw gradesErr;
     const { error } = await supabase.from('subjects').update(tomb).eq('id', uuid);
     if (error) throw error;
     return;
@@ -679,7 +700,7 @@ async function pushHabit(item: SyncQueueItem, ctx: PushContext): Promise<void> {
     const stamp = new Date().toISOString();
     const days = await supabase.from('habit_completions').update({ deleted_at: stamp })
       .eq('habit_id', uuid).is('deleted_at', null);
-    if (missingDeletedAt(days.error)) {
+    if (missingColumn(days.error)) {
       await supabase.from('habit_completions').delete().eq('habit_id', uuid);
     } else if (days.error) {
       throw days.error;
@@ -749,7 +770,7 @@ async function pushHabitCompletion(item: SyncQueueItem, ctx: PushContext): Promi
     // devices clear it too. Re-marking it later revives the same row.
     const soft = await byKey(supabase.from('habit_completions').update({ deleted_at: new Date().toISOString() }));
     if (!soft.error) return;
-    if (!missingDeletedAt(soft.error)) throw soft.error;
+    if (!missingColumn(soft.error)) throw soft.error;
     const { error } = await byKey(supabase.from('habit_completions').delete());
     if (error) throw error;
     return;
@@ -848,6 +869,26 @@ async function pushRecurringRule(item: SyncQueueItem, ctx: PushContext): Promise
   if (error) throw error;
 }
 
+// v2 (NCC#450, #131) — a roadmap. Deletes are tombstones; the goals in it are
+// taken out of it by the store (they stay, as ordinary goals).
+async function pushRoadmap(item: SyncQueueItem, ctx: PushContext): Promise<void> {
+  if (item.operation === 'delete') {
+    await softDelete('roadmaps', item.entityId);
+    return;
+  }
+  const local: Roadmap = JSON.parse(item.payload);
+  const row = {
+    id: legacyIdToUuid(local.id),
+    user_id: ctx.userId,
+    title: local.title,
+    notes: local.notes ?? null,
+    created_at: local.createdAt,
+    updated_at: stampOf(item, local),
+  };
+  const { error } = await supabase.from('roadmaps').upsert(row);
+  if (error) throw error;
+}
+
 /**
  * v1.22 (NCC#247) — a rule's materialisation progress, and nothing else.
  * Materialising used to queue the whole rule stamped "now", so a device
@@ -925,6 +966,7 @@ export const pushHandlers: Record<SyncQueueItem['entityType'], (item: SyncQueueI
   habit_completion: pushHabitCompletion,
   work_quality_log: pushWorkQualityLog,
   recurring_rule: pushRecurringRule,
+  roadmap: pushRoadmap,
   recurring_rule_progress: pushRecurringRuleProgress,
   holding_aggregates: pushHoldingAggregates,
   // grade_import is a local-only snapshot concept — courses sync individually.

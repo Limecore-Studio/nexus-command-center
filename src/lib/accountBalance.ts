@@ -42,6 +42,24 @@ interface AccountBalanceResult {
 }
 
 /**
+ * v2 (NCC#222): a transaction's size in an account's currency. One entered in
+ * that very currency moves the account by exactly what was typed; any other is
+ * its base-currency amount converted at the loaded rate (null without one).
+ */
+export function transactionInAccountCurrency(
+  t: Pick<Transaction, 'amount' | 'originalAmount' | 'originalCurrency'>,
+  accountCurrency: string,
+  baseCurrency: string,
+  fxRates: Record<string, number> | null,
+): number | null {
+  if (t.originalCurrency && t.originalCurrency === accountCurrency && t.originalAmount != null) {
+    return t.originalAmount;
+  }
+  if (baseCurrency === accountCurrency) return t.amount;
+  return convertSync(t.amount, baseCurrency, accountCurrency, fxRates);
+}
+
+/**
  * Compute one account's derived balance. Pure. The caller passes the live
  * transactions slice; we filter internally so the helper stays single-arg
  * and easy to call from selectors.
@@ -62,25 +80,23 @@ export function computeAccountBalance(
 
   // Helper — convert a baseCurrency amount into account.currency, returning
   // null when the rate is missing.
-  const convert = (amount: number): number | null => {
-    if (baseCurrency === account.currency) return amount;
-    return convertSync(amount, baseCurrency, account.currency, fxRates);
-  };
+  const convert = (t: Transaction): number | null =>
+    transactionInAccountCurrency(t, account.currency, baseCurrency, fxRates);
 
   for (const t of transactions) {
     let signed: number | null = null;
     if (t.type === 'expense' && t.accountId === account.id) {
-      const c = convert(t.amount);
+      const c = convert(t);
       signed = c == null ? null : -c;
     } else if (t.type === 'income' && t.accountId === account.id) {
-      const c = convert(t.amount);
+      const c = convert(t);
       signed = c == null ? null : c;
     } else if (t.type === 'transfer') {
       if (t.accountId === account.id) {
-        const c = convert(t.amount);
+        const c = convert(t);
         signed = c == null ? null : -c;
       } else if (t.destinationAccountId === account.id) {
-        const c = convert(t.amount);
+        const c = convert(t);
         signed = c == null ? null : c;
       }
     }

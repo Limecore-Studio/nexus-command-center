@@ -16,7 +16,9 @@ import { create } from 'zustand';
 import { Capacitor } from '@capacitor/core';
 import { App as CapacitorApp } from '@capacitor/app';
 
-export const UNDO_WINDOW_MS = 5000;
+export const UNDO_WINDOW_MS = 8000;
+/** After a pause (NCC#526) at least this much is left. */
+export const UNDO_MIN_LEFT_MS = 3000;
 
 interface Pending {
   /** The row being deleted; lists hide it while it waits. */
@@ -29,11 +31,42 @@ interface Pending {
 interface UndoState {
   pending: Pending | null;
   hidden: ReadonlySet<string>;
+  /** v2 polish (NCC#526): a short message with nothing to undo ("Goal added"),
+   *  shown in the same bar. */
+  notice: string | null;
 }
 
-export const useUndoStore = create<UndoState>(() => ({ pending: null, hidden: new Set() }));
+export const useUndoStore = create<UndoState>(() => ({ pending: null, hidden: new Set(), notice: null }));
+
+export const NOTICE_MS = 4000;
+let noticeTimer: ReturnType<typeof setTimeout> | null = null;
+export function showNotice(text: string): void {
+  if (noticeTimer) clearTimeout(noticeTimer);
+  useUndoStore.setState({ notice: text });
+  noticeTimer = setTimeout(() => useUndoStore.setState({ notice: null }), NOTICE_MS);
+}
 
 let timer: ReturnType<typeof setTimeout> | null = null;
+let deadline = 0;
+let left = 0;
+
+function arm(ms: number): void {
+  deadline = Date.now() + ms;
+  timer = setTimeout(() => void commitPendingDelete(), ms);
+}
+
+/** The window stands still while the bar is hovered or holds focus. */
+export function pauseUndo(): void {
+  if (!timer) return;
+  clearTimeout(timer);
+  timer = null;
+  left = deadline - Date.now();
+}
+
+export function resumeUndo(): void {
+  if (timer || !useUndoStore.getState().pending) return;
+  arm(Math.max(left, UNDO_MIN_LEFT_MS));
+}
 
 function unhide(id: string): void {
   const hidden = new Set(useUndoStore.getState().hidden);
@@ -79,7 +112,7 @@ export function deleteWithUndo(id: string, label: string, commit: () => Promise<
   const hidden = new Set(useUndoStore.getState().hidden);
   hidden.add(id);
   useUndoStore.setState({ pending: { id, label, commit }, hidden });
-  timer = setTimeout(() => void commitPendingDelete(), UNDO_WINDOW_MS);
+  arm(UNDO_WINDOW_MS);
 }
 
 /** Undo: the row shows again and nothing is deleted. */

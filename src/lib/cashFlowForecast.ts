@@ -11,6 +11,7 @@
 // so this module needs no FX conversion — amounts are summed directly. The
 // base-currency code is carried through only for display labelling.
 
+import i18n from '../i18n';
 import type { Transaction } from '../types/finance';
 import type { RecurringRule, RecurringUnit } from '../types/recurring';
 import { localDateKey, parseDateLocal } from '@/utils/formatters';
@@ -96,8 +97,8 @@ export function detectRecurring(
       ? `${t.type}:cat:${t.categoryId}`
       : `${t.type}:desc:${desc.toLowerCase()}`;
     const label = t.categoryId
-      ? (categoryNames.get(t.categoryId) ?? desc) || 'Uncategorised'
-      : desc || (t.type === 'income' ? 'Income' : 'Expense');
+      ? (categoryNames.get(t.categoryId) ?? desc) || i18n.t('fin.flow.uncategorised')
+      : desc || i18n.t(t.type === 'income' ? 'fin.tx.income' : 'fin.tx.expense');
 
     const g = groups.get(groupId);
     if (g) g.points.push({ date: dateMs, amount: t.amount });

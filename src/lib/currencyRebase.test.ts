@@ -1,8 +1,6 @@
 // v1.21 (NCC#230): base-currency change converts what is stored in it.
 import 'fake-indexeddb/auto';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-// See database.test.ts for why this seam is stubbed.
-vi.mock('../lib/entitlement', () => ({ clearEntitlement: vi.fn() }));
+import { beforeEach, describe, expect, it } from 'vitest';
 import { db } from '../db/database';
 import { applyCurrencyRebase, planCurrencyRebase, planSize } from './currencyRebase';
 import type { BudgetCategory, Transaction } from '../types/finance';
@@ -28,7 +26,7 @@ const rules: RecurringRule[] = [
 
 const plan = (over: Partial<Parameters<typeof planCurrencyRebase>[0]> = {}) =>
   planCurrencyRebase({
-    from: 'EUR', to: 'INR', rates: RATES,
+    from: 'EUR', to: 'INR', rates: RATES, accounts: [],
     transactions: [tx('t1', 1200), tx('t2', 0.333)],
     budgets: [budget('b-mine', 300), budget('b-own-pulled', 50, 'me'), budget('b-shared', 400, 'someone-else')],
     rules, userId: 'me', now: NOW, ...over,
@@ -92,5 +90,22 @@ describe('applyCurrencyRebase', () => {
       'transaction:t2:update',
     ]);
     expect(JSON.parse(q.find((i) => i.entityId === 't1')!.payload).amount).toBe(108000);
+  });
+});
+
+// NCC#479 — a transaction typed in what becomes the base currency is that
+// amount again, not the old base figure converted back at another rate.
+describe('planCurrencyRebase: a transaction typed in the new base currency (NCC#479)', () => {
+  it('takes its own amount and drops the originals; another currency keeps them', () => {
+    const p = plan({
+      transactions: [
+        { ...tx('usd', 92), originalAmount: 100, originalCurrency: 'INR' },
+        { ...tx('other', 10), originalAmount: 12, originalCurrency: 'USD' },
+      ],
+    })!;
+    expect(p.transactions[0].amount).toBe(100);
+    expect(p.transactions[0].originalAmount).toBeUndefined();
+    expect(p.transactions[0].originalCurrency).toBeUndefined();
+    expect(p.transactions[1]).toMatchObject({ amount: 900, originalAmount: 12, originalCurrency: 'USD' });
   });
 });

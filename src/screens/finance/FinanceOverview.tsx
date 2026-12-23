@@ -16,7 +16,10 @@ import HeatmapCalendar from '../../components/HeatmapCalendar';
 import CashFlowForecastCard from '../../components/CashFlowForecastCard';
 import MarketsSegment from '../../components/MarketsSegment';
 import { deleteWithUndo, useUndoStore } from '../../store/useUndoStore';
+import '../../i18n/lazy/del'; // del.*
 import { useFinanceStore } from '../../store/useFinanceStore';
+import { limitInBase } from '../../lib/budgetLimit';
+import { useSessionStore } from '../../store/useSessionStore';
 import { useSettingsStore } from '../../store/useSettingsStore';
 import { convertSync, normalizeCurrency } from '../../api/fxRates';
 import { formatCurrency, formatRowDate, localDateKey, formatLocale, parseDateLocal } from '../../utils/formatters';
@@ -99,6 +102,7 @@ export default function FinanceOverview() {
   const manualAssets = useFinanceStore((s) => s.manualAssets);
   const portfolioCashEntries = useFinanceStore((s) => s.portfolioCashEntries);
   const baseCurrency = useSettingsStore((s) => s.baseCurrency);
+  const currentUserId = useSessionStore((s) => s.user?.id);
 
   // Active segment. Seeds from a `?tab=` query param so a deep link (e.g. a
   // market-news notification, which routes to /finance?tab=portfolio now that
@@ -439,7 +443,7 @@ export default function FinanceOverview() {
                     key={c.id}
                     label={`${c.icon ? c.icon + ' ' : ''}${c.name}`}
                     value={spendByCategory.get(c.id) ?? 0}
-                    max={c.monthlyLimit}
+                    max={limitInBase(c, baseCurrency, fxRates, currentUserId)}
                     format={(v, m) => `${formatCurrency(v, baseCurrency)} / ${formatCurrency(m, baseCurrency)}`}
                   />
                 ))}
@@ -575,7 +579,8 @@ export default function FinanceOverview() {
                     deleteLabel={t('fin.ov.deleteTx')}
                     onDelete={async () => {
                       if (movedIds.has(tx.id)) {
-                        if (await confirm({ message: t('fin.ov.deleteConfirm', { name: tx.description }) })) void deleteTransaction(tx.id);
+                        const title = t('del.title', { name: tx.description });
+                        if (await confirm({ title, message: t('del.movedBody'), confirmLabel: t('common.delete') })) void deleteTransaction(tx.id);
                       } else deleteWithUndo(tx.id, tx.description, () => deleteTransaction(tx.id));
                     }}
                   >
@@ -583,6 +588,7 @@ export default function FinanceOverview() {
                       <span className="text-base leading-snug truncate">{tx.description}</span>
                       <span className="font-mono text-xs text-text-muted">
                         {formatRowDate(tx.date)}
+                        {tx.originalCurrency && tx.originalAmount != null ? ` · ${formatCurrency(tx.originalAmount, tx.originalCurrency)}` : ''}
                         {wide && tx.categoryId && catName.get(tx.categoryId) ? ` · ${catName.get(tx.categoryId)}` : ''}
                       </span>
                     </span>

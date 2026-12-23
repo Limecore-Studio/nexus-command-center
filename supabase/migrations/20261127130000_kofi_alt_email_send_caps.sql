@@ -1,9 +1,8 @@
 -- v1.22 (limecore#99, StudyDesk#246): send caps for kofi_alt_email_begin.
 --
--- NOT APPLIED. Written for the limecore session to review; apply it only
--- through the usual owner-approved migration step, then redeploy nothing (the
--- Edge Function is unchanged: every new refusal is the existing
--- 'rate_limited' or 'busy' status, which the clients already show).
+-- Applied 2026-11-27. The Edge Function needed no redeploy: every new refusal
+-- is the existing 'rate_limited' or 'busy' status, which the clients already
+-- show.
 --
 -- What 20261008_kofi_alt_email_verified.sql already limits, per account: one
 -- send a minute, five a day. What it does not:

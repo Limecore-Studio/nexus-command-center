@@ -16,6 +16,8 @@ import HabitRing from './HabitRing';
 import { useHabitsStore } from '../store/useHabitsStore';
 import { isEligibleOn, dateKey } from '../lib/habitStreaks';
 
+// All of today's habits show (NCC#526): the strip scrolls sideways, so there
+// is nothing for a card height to cut.
 export default function HabitsDashboardStrip() {
   const navigate = useNavigate();
   const { t } = useTranslation();

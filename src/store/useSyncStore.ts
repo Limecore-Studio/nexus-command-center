@@ -54,6 +54,10 @@ async function reloadDataStores(): Promise<void> {
       // daily alarm until the next cold start. load() cancels that alarm and
       // re-arms the rest from the synced completions.
       useHabitsStore.getState().load(),
+      // v2 (NCC#450): roadmaps. Loaded on demand so a store that only the
+      // Goals screen shows is not in the startup bundle; a failure here must
+      // not fail the reload of the others.
+      import('./useRoadmapsStore').then((m) => m.useRoadmapsStore.getState().load()).catch(() => {}),
     ]);
     // v1.19 (NCC#202): rules (and their progress) may have arrived from
     // another device; write what is due. Deterministic ids make an occurrence

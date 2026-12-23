@@ -592,7 +592,7 @@ export default function HabitsOverview() {
             <button
               onClick={() => {
                 void (async () => {
-                  const ok = await confirm({ message: t('habits.deleteConfirm', { title: menuHabit.title }) });
+                  const ok = await confirm({ message: t('habits.deleteConfirm', { title: menuHabit.title }), confirmLabel: t('common.delete') });
                   if (ok) {
                     deleteHabit(menuHabit.id);
                     setActiveMenu(null);

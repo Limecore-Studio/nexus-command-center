@@ -19,6 +19,7 @@
 // one day is a real thing and only the user knows which it was.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { PickerField } from '../../components/kit/Pickers';
 import { useTranslation } from 'react-i18next';
 import AppHeader from '../../components/AppHeader';
 import { useFinanceStore } from '../../store/useFinanceStore';
@@ -310,7 +311,7 @@ export default function ImportTransactions() {
       }
       const n = await addBulk(
         selected.map((r, i) => ({
-          amount: amounts[i],
+          ...amounts[i],
           description: r.description,
           date: r.date as string,
           type: r.type,
@@ -435,60 +436,46 @@ export default function ImportTransactions() {
                         active ? 'border-primary/50 bg-primary/[0.06]' : 'border-border bg-surface2/40'
                       }`}
                     >
-                      <div className="sec truncate" title={h}>
-                        {h}
-                      </div>
-                      <div className="text-[0.6875rem] text-text-muted truncate h-4" title={samples.join(' · ')}>
+                      <div className="text-[0.6875rem] text-text-muted truncate h-4 mb-1" title={samples.join(' · ')}>
                         {samples[0] ?? '—'}
                       </div>
-                      <select
-                        aria-label={t('fin.imp.roleFor', { column: h })}
-                        className="input mt-1.5 py-1.5 text-xs"
+                      <PickerField
+                        label={h}
                         value={mapping[i] ?? 'ignore'}
-                        onChange={(e) => setRole(i, e.target.value as ColumnRole)}
-                      >
-                        {ROLES.map((r) => (
-                          <option key={r} value={r}>
-                            {t(`fin.imp.role.${r}`)}
-                          </option>
-                        ))}
-                      </select>
+                        onChange={(v) => setRole(i, v as ColumnRole)}
+                        options={ROLES.map((r) => ({ value: r, label: t(`fin.imp.role.${r}`) }))}
+                      />
                     </div>
                   );
                 })}
               </div>
 
               <div className="grid gap-2 mt-3 grid-cols-1 tablet:grid-cols-2 desktop:grid-cols-4">
-                <Field label={t('fin.imp.account')}>
-                  <select className="input py-2 text-xs" value={accountId} onChange={(e) => setAccountId(e.target.value)}>
-                    {accounts.filter((a) => !a.archivedAt).map((a) => (
-                      <option key={a.id} value={a.id}>
-                        {a.name}
-                      </option>
-                    ))}
-                  </select>
-                </Field>
-                <Field label={t('fin.imp.dateOrder')}>
-                  <select
-                    className={`input py-2 text-xs ${dateAmbiguous ? 'border-warning' : ''}`}
-                    value={dateOrder}
-                    onChange={(e) => setDateOrder(e.target.value as DateOrder)}
-                  >
-                    <option value="dmy">{t('fin.imp.dmy')}</option>
-                    <option value="mdy">{t('fin.imp.mdy')}</option>
-                    <option value="ymd">{t('fin.imp.ymd')}</option>
-                  </select>
-                </Field>
-                <Field label={t('fin.imp.decimal')}>
-                  <select
-                    className="input py-2 text-xs"
-                    value={decimal}
-                    onChange={(e) => setDecimal(e.target.value as DecimalSeparator)}
-                  >
-                    <option value=".">{t('fin.imp.decDot')}</option>
-                    <option value=",">{t('fin.imp.decComma')}</option>
-                  </select>
-                </Field>
+                <PickerField
+                  label={t('fin.imp.account')}
+                  value={accountId}
+                  onChange={setAccountId}
+                  options={accounts.filter((a) => !a.archivedAt).map((a) => ({ value: a.id, label: a.name }))}
+                />
+                <PickerField
+                  label={t('fin.imp.dateOrder')}
+                  value={dateOrder}
+                  onChange={(v) => setDateOrder(v as DateOrder)}
+                  options={[
+                    { value: 'dmy', label: t('fin.imp.dmy') },
+                    { value: 'mdy', label: t('fin.imp.mdy') },
+                    { value: 'ymd', label: t('fin.imp.ymd') },
+                  ]}
+                />
+                <PickerField
+                  label={t('fin.imp.decimal')}
+                  value={decimal}
+                  onChange={(v) => setDecimal(v as DecimalSeparator)}
+                  options={[
+                    { value: '.', label: t('fin.imp.decDot') },
+                    { value: ',', label: t('fin.imp.decComma') },
+                  ]}
+                />
                 <Field label={t('fin.imp.delimiter')}>
                   <div className="input py-2 text-xs text-text-muted">
                     {delimiter === '\t' ? t('fin.imp.tab') : delimiter}

@@ -1,8 +1,5 @@
-import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import Dexie from 'dexie';
-
-// See database.test.ts for why this seam is stubbed.
-vi.mock('../lib/entitlement', () => ({ clearEntitlement: vi.fn() }));
 
 // v1.16, limecore#7.
 //
@@ -68,7 +65,7 @@ describe('clearAllLocalData', () => {
   // person's life profile or onboarded flag (both back-fill into its cloud)
   // or their manual fitness values. Device settings stay.
   it('removes the per-person values kept outside Dexie, and keeps device settings', async () => {
-    const personal = ['ncc.lifeProfile', 'ncc.onboarded', 'nexus.referralAsked', 'fitness.manualWeightKg', 'fitness.manualSteps', 'fitness.stepHistory'];
+    const personal = ['ncc.lifeProfile', 'ncc.onboarded', 'nexus.referralAsked', 'fitness.manualWeightKg', 'fitness.manualSteps', 'fitness.stepHistory', 'apikey_finnhub', 'apikey_finnhub2', 'apikey_gemini'];
     const device = ['nexus.theme', 'limecore_lang', 'settings.baseCurrency', 'settings.notif.master'];
     for (const k of [...personal, ...device]) localStorage.setItem(k, 'x');
     await clearAllLocalData();

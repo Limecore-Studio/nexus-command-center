@@ -17,7 +17,6 @@ import { useSessionStore } from './useSessionStore';
 import {
   type LifeProfile,
   STUDENT_PROFILE,
-  presetKeepingTargets,
   sanitiseLifeProfile,
   validateLifeProfile,
   writtenBeforeBreaks,
@@ -70,8 +69,6 @@ interface LifeProfileStore {
   /** Validate, persist (local + cloud), and update the in-memory copy.
    *  Returns false (and does NOT persist) if the profile is invalid. */
   setProfile: (profile: LifeProfile) => Promise<boolean>;
-  /** Reset to a built-in preset and persist. */
-  resetToPreset: (preset: 'student' | 'professional') => Promise<void>;
 }
 
 export const useLifeProfileStore = create<LifeProfileStore>((set, get) => ({
@@ -146,8 +143,4 @@ export const useLifeProfileStore = create<LifeProfileStore>((set, get) => ({
     return true;
   },
 
-  async resetToPreset(preset) {
-    // NCC#363 — a preset changes the domain mix, not the user's targets.
-    await get().setProfile(presetKeepingTargets(preset, get().profile));
-  },
 }));

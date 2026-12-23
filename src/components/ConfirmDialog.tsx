@@ -21,13 +21,16 @@ import { useTranslation } from 'react-i18next';
 import { haptic } from '../lib/haptic';
 import { whenLocked } from '../store/useAuthStore';
 import { pushBack } from './kit/overlayStore';
+import { splitQuestion } from './kit/splitQuestion';
+import './kit/kit.css';
 
 interface ConfirmOptions {
   message: string;
-  /** Optional heading above the message. */
+  /** The question. Without it, the message is split at its first question
+   *  mark: the question is the heading, what follows is the body. */
   title?: string;
-  /** Defaults to common.confirm. */
-  confirmLabel?: string;
+  /** The verb from the question ("Delete"), never "OK" or "Confirm". */
+  confirmLabel: string;
   /** Defaults to common.cancel. */
   cancelLabel?: string;
   /** Renders the confirm button in the danger colour. Default true — every
@@ -123,34 +126,38 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo(() => confirm, [confirm]);
 
+  // A notice has no question: it is read as it is.
+  const { heading, body } = !pending
+    ? { heading: '', body: '' }
+    : pending.title
+      ? { heading: pending.title, body: pending.message }
+      : pending.alert
+        ? { heading: '', body: pending.message }
+        : splitQuestion(pending.message);
+
   return (
     <ConfirmContext.Provider value={value}>
       {children}
       {pending && (
         <div
-          className="fixed inset-0 bg-bg/90 z-[60] flex items-end sm:items-center justify-center p-4"
-          role="dialog"
+          className="kit-confirm-scrim z-[60]"
+          role="alertdialog"
           aria-modal="true"
-          aria-labelledby={pending.title ? titleId : undefined}
-          aria-label={pending.title ? undefined : pending.message}
-          aria-describedby={pending.title ? messageId : undefined}
+          aria-labelledby={heading ? titleId : undefined}
+          aria-label={heading ? undefined : body}
+          aria-describedby={heading && body ? messageId : undefined}
           onKeyDown={onKeyDown}
           // Dismissing by backdrop is a cancel, matching the native dialog.
           onClick={() => settle(false)}
         >
-          <div
-            ref={panel}
-            className="card-elevated w-full max-w-sm"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {pending.title && (
-              <h2 id={titleId} className="font-heading font-bold text-base mb-2">{pending.title}</h2>
-            )}
-            <p id={messageId} className="text-sm text-text mb-4 whitespace-pre-line">{pending.message}</p>
-            <div className="flex gap-2 justify-end">
+          <div ref={panel} className="kit-confirm" onClick={(e) => e.stopPropagation()}>
+            {heading && <h2 id={titleId}>{heading}</h2>}
+            {body && <p id={messageId}>{body}</p>}
+            <div className={'kit-confirm-bar' + (pending.alert ? ' kit-confirm-bar--one' : '')}>
               {!pending.alert && (
                 <button
-                  className="btn-ghost px-4 py-2 text-sm"
+                  type="button"
+                  className="kit-btn"
                   onClick={() => settle(false)}
                   // v1.24 polish (B4): focus starts on the safe answer, so a
                   // stray Enter never confirms a delete or a discard.
@@ -160,11 +167,8 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
                 </button>
               )}
               <button
-                className={`px-4 py-2 text-sm rounded-md font-medium ${
-                  pending.destructive === false
-                    ? 'bg-primary text-bg'
-                    : 'bg-danger-fill text-white'
-                }`}
+                type="button"
+                className={`kit-btn ${pending.destructive === false ? 'kit-btn--primary' : 'kit-btn--danger'}`}
                 onClick={() => {
                   // v1.22 (limecore#130): confirming a destructive action.
                   if (!pending.alert && pending.destructive !== false) haptic.warning();
@@ -173,7 +177,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
                 // A notice has no Cancel: its one button takes focus.
                 autoFocus={!!pending.alert}
               >
-                {pending.confirmLabel ?? t('common.confirm')}
+                {pending.confirmLabel}
               </button>
             </div>
           </div>

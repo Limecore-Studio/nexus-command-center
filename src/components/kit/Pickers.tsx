@@ -203,9 +203,12 @@ interface DateFieldProps {
   helper?: string;
   error?: string;
   onBlur?: () => void;
+  /** For a date that may be left empty: a button that empties it again. */
+  onClear?: () => void;
+  clearLabel?: string;
 }
 
-export function DateField({ label, value, onChange, quick = true, min, max, helper, error, onBlur }: DateFieldProps) {
+export function DateField({ label, value, onChange, quick = true, min, max, helper, error, onBlur, onClear, clearLabel }: DateFieldProps) {
   const { t } = useTranslation();
   const tier = useShellTier();
   const ref = useRef<HTMLButtonElement>(null);
@@ -216,6 +219,14 @@ export function DateField({ label, value, onChange, quick = true, min, max, help
     setOpen(false);
     onBlur?.();
   };
+  const clear = onClear && value && (
+    <button type="button" className="kit-btn kit-btn--text" onClick={() => {
+      onClear();
+      close();
+    }}>
+      {clearLabel}
+    </button>
+  );
   return (
     <Field label={label} helper={helper} error={error}>
       {(a) => (
@@ -244,6 +255,7 @@ export function DateField({ label, value, onChange, quick = true, min, max, help
               </>
             }>
               <Calendar value={draft} onPick={setDraft} min={min} max={max} quick={quick} />
+              {clear}
             </Sheet>
           )}
           {open && tier !== 'phone' && (
@@ -253,6 +265,7 @@ export function DateField({ label, value, onChange, quick = true, min, max, help
                   onChange(iso);
                   close();
                 }} />
+              {clear}
             </Popover>
           )}
         </>

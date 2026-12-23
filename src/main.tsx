@@ -9,15 +9,14 @@ import './index.css';
 // v1.15 (Item 13) — additive: every rule is scoped to [data-theme='rack'],
 // so without the attribute the app renders the free theme unchanged.
 import './themes/rack.css';
-import { syncTheme } from './lib/theme';
-import { ENTITLEMENT_EVENT } from './lib/entitlement';
+import { dropLegacyEntitlementCache, syncTheme } from './lib/theme';
 import ErrorBoundary from './components/ErrorBoundary';
 import { installGlobalErrorHandlers } from './lib/errorReports';
 import { notePolicyBaseline } from './lib/policyNotice';
 import { installStaleChunkReload } from './lib/staleChunkReload';
 
+dropLegacyEntitlementCache();
 syncTheme();
-window.addEventListener(ENTITLEMENT_EVENT, () => syncTheme());
 
 // No-op unless this bundle was built by Vercel — see webAnalytics.ts.
 initWebAnalytics();

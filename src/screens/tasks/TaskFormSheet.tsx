@@ -3,15 +3,19 @@ import { useTranslation } from 'react-i18next';
 import TemplateChips from '../../components/TemplateChips';
 import { FormSheet } from '../../components/kit/Overlay';
 import { TextField, ChipGroup } from '../../components/kit/Fields';
-import { DateField, TimeField } from '../../components/kit/Pickers';
-import { deleteWithUndo } from '../../store/useUndoStore';
+import { DateField, PickerField, TimeField } from '../../components/kit/Pickers';
+import { deleteWithUndo, showNotice } from '../../store/useUndoStore';
 import { useTaskStore } from '../../store/useTaskStore';
+import { useGoalsStore } from '../../store/useGoalsStore';
+import { formatTags, parseTags } from '../../lib/taskTags';
 import { useTemplatesStore } from '../../store/useTemplatesStore';
 import { useShellTier } from '../../lib/useShell';
 import { joinDue, splitDue } from '../../lib/taskDue';
 import { priorityOptions } from '../../lib/priority';
 import type { TaskCategory, TaskPriority } from '../../types/tasks';
 import '../../i18n/lazy/forms'; // frm.*
+import '../../i18n/lazy/roadmaps'; // roadmaps.*
+import { useQueuesNow } from '../../lib/useQueuesNow';
 
 const CATEGORIES: { value: TaskCategory; key: string }[] = [
   { value: 'study', key: 'addtask.catStudy' },
@@ -28,11 +32,13 @@ const CATEGORIES: { value: TaskCategory; key: string }[] = [
  */
 export default function TaskFormSheet({ editId, onClose }: { editId: string | null; onClose: () => void }) {
   const { t } = useTranslation();
+  const queuesNow = useQueuesNow();
   const tier = useShellTier();
   const task = useTaskStore((s) => (editId ? s.tasks.find((x) => x.id === editId) : undefined));
   const addTask = useTaskStore((s) => s.addTask);
   const updateTask = useTaskStore((s) => s.updateTask);
   const deleteTask = useTaskStore((s) => s.deleteTask);
+  const goals = useGoalsStore((s) => s.goals);
   const templates = useTemplatesStore((s) => s.tasks);
   const refreshTemplates = useTemplatesStore((s) => s.refresh);
 
@@ -45,6 +51,8 @@ export default function TaskFormSheet({ editId, onClose }: { editId: string | nu
       priority: (task?.priority ?? 'medium') as TaskPriority,
       category: (task?.category ?? 'personal') as TaskCategory,
       notes: task?.notes ?? '',
+      goalId: task?.goalId ?? '',
+      tags: formatTags(task?.tags),
     };
   }, [task]);
   const [form, setForm] = useState(initial);
@@ -62,6 +70,18 @@ export default function TaskFormSheet({ editId, onClose }: { editId: string | nu
     void refreshTemplates();
   }, [refreshTemplates]);
 
+  // v2 (NCC#450, #129): only goals a task can count towards, and the one it is
+  // already linked to even when that has been completed since.
+  const goalOptions = useMemo(
+    () => [
+      { value: '', label: t('roadmaps.noGoal') },
+      ...goals
+        .filter((g) => (g.goalType === 'task_checklist' || g.goalType === 'task_count') && (!g.completed || g.id === form.goalId))
+        .map((g) => ({ value: g.id, label: g.title })),
+    ],
+    [goals, form.goalId, t],
+  );
+
   const titleError = tried && !form.title.trim() ? t('frm.enterTitle') : undefined;
 
   const submit = async () => {
@@ -73,9 +93,16 @@ export default function TaskFormSheet({ editId, onClose }: { editId: string | nu
       priority: form.priority,
       category: form.category,
       notes: form.notes.trim() || undefined,
+      // undefined = never set, so the push leaves the column out; clearing a
+      // link or the tags the task had is pushed (null / []), see Task.goalId.
+      goalId: form.goalId || (task?.goalId ? null : task?.goalId),
+      tags: parseTags(form.tags).length ? parseTags(form.tags) : task?.tags?.length ? [] : task?.tags,
     };
     if (editId) await updateTask(editId, payload);
-    else await addTask(payload);
+    else {
+      await addTask(payload);
+      showNotice(t('frm.taskAdded'));
+    }
     onClose();
   };
 
@@ -96,7 +123,7 @@ export default function TaskFormSheet({ editId, onClose }: { editId: string | nu
             }
           : undefined
       }
-      deleteConfirm={{ message: t('tasks.deleteConfirm', { title: form.title }) }}
+      deleteConfirm={false}
     >
       <div className="flex flex-col gap-4">
         {!editId && templates.length > 0 && (
@@ -132,13 +159,30 @@ export default function TaskFormSheet({ editId, onClose }: { editId: string | nu
           options={CATEGORIES.map((c) => ({ value: c.value, label: t(c.key) }))}
         />
         <TextField
+          label={t('roadmaps.tagsField')}
+          placeholder={t('roadmaps.tagsPlaceholder')}
+          helper={t('roadmaps.tagsHelper')}
+          value={form.tags}
+          onChange={(v) => set('tags', v)}
+        />
+        {goalOptions.length > 1 && (
+          <PickerField
+            label={t('roadmaps.goalField')}
+            // A link to a deleted goal reads as none (NCC#481).
+            value={goalOptions.some((o) => o.value === form.goalId) ? form.goalId : ''}
+            options={goalOptions}
+            onChange={(v) => set('goalId', v)}
+            helper={t('roadmaps.goalHelper')}
+          />
+        )}
+        <TextField
           label={t('addtask.notes')}
           placeholder={t('addtask.notesPlaceholder')}
           multiline
           value={form.notes}
           onChange={(v) => set('notes', v)}
         />
-        <p className="text-xs text-text-muted">{t('addtask.queued')}</p>
+        {queuesNow && <p className="text-xs text-text-muted">{t('addtask.queued')}</p>}
       </div>
     </FormSheet>
   );

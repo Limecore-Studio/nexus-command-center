@@ -32,7 +32,7 @@ import { fileURLToPath } from 'node:url';
 // alert ticks moved out of the startup chunk, 983.1 -> 959.7 KiB. The budget
 // is set at the measured size so that headroom is not spent by default.
 // v1.21 (NCC#248): the account-currency check added 0.7 KiB to startup, paid for
-// by loading Health Connect on first use (-2.5 KiB).
+// by loading a reader (removed in 2.0.0) on first use (-2.5 KiB).
 // v1.21 (NCC#266): the conversion rollback added 0.5 KiB, paid for by loading
 // the crash screen's data export on demand (-1.9 KiB).
 // v1.22 (limecore#126): the sync engine (cloudSync with its push handlers and
@@ -48,7 +48,10 @@ import { fileURLToPath } from 'node:url';
 // v1.23.0 release: the v1.23 work used 1.0 KiB of that headroom (937.8 ->
 // 938.8 KiB, 961311 B), and the budget returns to the measured size, rounded
 // up to the next 0.1 KiB.
-const BUDGET_KIB = 938.8; // measured 961311 B on release/v1.23-prep (2026-12-06)
+// v2 (NCC#462): the Rack theme's meters load only when that theme is active
+// (-4.7 KiB). The home widgets' sizes used 0.8 KiB of it, and the budget goes
+// back down to the measured size, rounded up to the next 0.1 KiB.
+const BUDGET_KIB = 935.0; // measured 957351 B on feature/462-widget-sizes (2026-12-19)
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');

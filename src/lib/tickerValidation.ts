@@ -27,6 +27,9 @@
 // Case folded via /i so the crypto (lowercase) path through
 // `ticker.trim().toLowerCase()` continues to validate identically.
 
+import i18n from '../i18n';
+import '../i18n/lazy/portfolio'; // fin.ticker.*
+
 const TICKER_RE = /^[A-Z0-9.^:=-]{1,20}$/i;
 
 interface TickerValidationResult {
@@ -48,20 +51,20 @@ interface TickerValidationResult {
 export function validateTicker(raw: string): TickerValidationResult {
   const trimmed = (raw ?? '').trim();
   if (!trimmed) {
-    return { ok: false, normalised: '', error: 'Ticker is required.' };
+    return { ok: false, normalised: '', error: i18n.t('fin.ticker.required') };
   }
   if (trimmed.length > 20) {
     return {
       ok: false,
       normalised: trimmed,
-      error: 'Ticker is too long (max 20 chars).',
+      error: i18n.t('fin.ticker.tooLong'),
     };
   }
   if (!TICKER_RE.test(trimmed)) {
     return {
       ok: false,
       normalised: trimmed,
-      error: 'Ticker can only contain letters, digits, and . ^ : = -',
+      error: i18n.t('fin.ticker.chars'),
     };
   }
   return { ok: true, normalised: trimmed, error: '' };

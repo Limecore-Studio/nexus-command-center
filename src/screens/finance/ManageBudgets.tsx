@@ -1,9 +1,14 @@
 import { useState } from 'react';
+import { PickerField } from '../../components/kit/Pickers';
 import { useTranslation } from 'react-i18next';
 import AppHeader from '../../components/AppHeader';
-import RowActions from '../../components/RowActions';
+import { RowActions } from '../../components/kit/Menu';
+import { useConfirm } from '../../components/ConfirmDialog';
+import { deleteWithUndo, useUndoStore } from '../../store/useUndoStore';
+import '../../i18n/lazy/del'; // del.*
 import ShareModal from '../../components/ShareModal';
 import { useFinanceStore } from '../../store/useFinanceStore';
+import { limitInBase } from '../../lib/budgetLimit';
 import { useSessionStore } from '../../store/useSessionStore';
 import { useSettingsStore } from '../../store/useSettingsStore';
 import { currencySymbol, formatMoney } from '../../lib/currencies';
@@ -28,7 +33,12 @@ const ICONS = CATEGORY_ICON_KEYS;
 export default function ManageBudgets() {
   const { t } = useTranslation();
   const baseCurrency = useSettingsStore((s) => s.baseCurrency);
-  const categories = useFinanceStore((s) => s.budgetCategories);
+  const allCategories = useFinanceStore((s) => s.budgetCategories);
+  const undoHidden = useUndoStore((s) => s.hidden);
+  const categories = allCategories.filter((c) => !undoHidden.has(c.id));
+  const transactions = useFinanceStore((s) => s.transactions);
+  const confirm = useConfirm();
+  const fxRates = useFinanceStore((s) => s.fxRates);
   const addCategory = useFinanceStore((s) => s.addBudgetCategory);
   const updateCategory = useFinanceStore((s) => s.updateBudgetCategory);
   const deleteCategory = useFinanceStore((s) => s.deleteBudgetCategory);
@@ -39,6 +49,15 @@ export default function ManageBudgets() {
   const manualAssets = useFinanceStore((s) => s.manualAssets);
 
   const currentUserId = useSessionStore((s) => s.user?.id);
+
+  // NCC#526: deleting a category untags its transactions, so one with any
+  // asks and says how many; an unused one goes at once, with Undo.
+  const removeCategory = async (c: BudgetCategory) => {
+    const count = transactions.filter((x) => x.categoryId === c.id).length;
+    if (!count) deleteWithUndo(c.id, c.name, () => deleteCategory(c.id));
+    else if (await confirm({ title: t('del.title', { name: c.name }), message: t('del.budgetBody', { count }), confirmLabel: t('common.delete') }))
+      await deleteCategory(c.id);
+  };
 
   const [editing, setEditing] = useState<BudgetCategory | null>(null);
   const [name, setName] = useState('');
@@ -113,6 +132,7 @@ export default function ManageBudgets() {
         action={
           !editingNow && (
             <button
+              data-add
               onClick={startAdd}
               className="chip press-spring"
             >
@@ -166,19 +186,15 @@ export default function ManageBudgets() {
                 budget module to net worth so the user doesn't have to
                 hand-update bank balances after every transaction. */}
             <div>
-              <div className="sec mb-1">{t('fin.budg.linkedAccount')}</div>
-              <select
-                className="input w-full"
+              <PickerField
+                label={t('fin.budg.linkedAccount')}
                 value={linkedAssetId}
-                onChange={(e) => setLinkedAssetId(e.target.value)}
-              >
-                <option value="">{t('fin.budg.none')}</option>
-                {manualAssets.map((a) => (
-                  <option key={a.id} value={a.id}>
-                    {a.name} ({a.currency})
-                  </option>
-                ))}
-              </select>
+                onChange={setLinkedAssetId}
+                options={[
+                  { value: '', label: t('fin.budg.none') },
+                  ...manualAssets.map((a) => ({ value: a.id, label: `${a.name} (${a.currency})` })),
+                ]}
+              />
               <div className="text-[0.625rem] text-text-muted mt-1">
                 {linkedAssetId
                   ? t('fin.budg.linkedOn')
@@ -233,13 +249,13 @@ export default function ManageBudgets() {
                       </span>
                     )}
                   </div>
-                  <div className="text-[0.625rem] text-text-muted">{t('fin.budg.perMonth', { amount: formatMoney(c.monthlyLimit, baseCurrency, { locale: formatLocale() }) })}</div>
+                  <div className="text-[0.625rem] text-text-muted">{t('fin.budg.perMonth', { amount: formatMoney(limitInBase(c, baseCurrency, fxRates, currentUserId), baseCurrency, { locale: formatLocale() }) })}</div>
                 </div>
                 <RowActions
+                  label={c.name}
                   onShare={SHARING_ENABLED && !sharedFromOther ? () => setSharing(c) : undefined}
                   onEdit={() => startEdit(c)}
-                  onDelete={!sharedFromOther ? () => deleteCategory(c.id) : undefined}
-                  confirmMsg={t('fin.budg.deleteConfirm', { name: c.name })}
+                  onDelete={!sharedFromOther ? () => void removeCategory(c) : undefined}
                 />
               </div>
             );

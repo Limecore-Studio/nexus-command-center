@@ -88,7 +88,7 @@ export default function ShareModal({
   };
 
   const onRevoke = async (userId: string, name: string) => {
-    if (!(await confirm({ message: t('common.revokeAccess', { name: name || t('common.thisUser') }) }))) return;
+    if (!(await confirm({ message: t('common.revokeAccess', { name: name || t('common.thisUser') }), confirmLabel: t('common.remove') }))) return;
     setWorking(true);
     setError(null);
     setSuccess(null);

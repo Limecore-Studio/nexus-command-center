@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { PickerField } from '../../components/kit/Pickers';
 import { useConfirm } from '../../components/ConfirmDialog';
 import { formatMoney } from '../../lib/currencies';
 import { formatLocale, parseDateLocal, formatPercent } from '../../utils/formatters';
@@ -320,6 +321,7 @@ export default function SavingsGoals() {
                   void (async () => {
                     const ok = await confirm({
                       message: t('fin.sg.deleteConfirm', { title: g.title, amount: fmtCompact(g.allocatedAmount, g.currency) }),
+                      confirmLabel: t('common.delete'),
                     });
                     if (ok) await deleteGoal(g.id);
                   })();
@@ -363,16 +365,12 @@ export default function SavingsGoals() {
               />
             </div>
             <div className="w-24">
-              <div className="sec mb-2">{t('fin.sg.currency')}</div>
-              <select
-                className="input"
+              <PickerField
+                label={t('fin.sg.currency')}
                 value={currency}
-                onChange={(e) => setCurrency(e.target.value)}
-              >
-                {['EUR', 'USD', 'GBP', 'SEK', 'NOK', 'DKK', 'CHF', 'JPY'].map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
-              </select>
+                onChange={setCurrency}
+                options={['EUR', 'USD', 'GBP', 'SEK', 'NOK', 'DKK', 'CHF', 'JPY'].map((c) => ({ value: c, label: c }))}
+              />
             </div>
           </div>
           <div>
@@ -443,28 +441,24 @@ export default function SavingsGoals() {
             />
           </div>
           <div>
-            <div className="sec mb-2">{t('fin.sg.source')}</div>
-            <select
-              className="input"
+            <PickerField
+              label={t('fin.sg.source')}
               value={investSourceId}
-              onChange={(e) => setInvestSourceId(e.target.value)}
-            >
-              {liquidAssets.length === 0 ? (
-                <option value="">{t('fin.sg.noCashAssets')}</option>
-              ) : (
-                liquidAssets.map((a) => {
-                  const inBase = convertSync(a.balance, a.currency, baseCurrency, fxRates);
-                  return (
-                    <option key={a.id} value={a.id}>
-                      {a.name} · {fmtCompact(a.balance, a.currency)}
-                      {inBase != null && a.currency !== baseCurrency
-                        ? ` (≈ ${fmtCompact(inBase, baseCurrency)})`
-                        : ''}
-                    </option>
-                  );
-                })
-              )}
-            </select>
+              onChange={setInvestSourceId}
+              options={
+                liquidAssets.length === 0
+                  ? [{ value: '', label: t('fin.sg.noCashAssets') }]
+                  : liquidAssets.map((a) => {
+                      const inBase = convertSync(a.balance, a.currency, baseCurrency, fxRates);
+                      return {
+                        value: a.id,
+                        label: `${a.name} · ${fmtCompact(a.balance, a.currency)}${
+                          inBase != null && a.currency !== baseCurrency ? ` (≈ ${fmtCompact(inBase, baseCurrency)})` : ''
+                        }`,
+                      };
+                    })
+              }
+            />
           </div>
           <label className="flex items-center gap-2 cursor-pointer">
             <input

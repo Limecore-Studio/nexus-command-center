@@ -1,8 +1,5 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect } from 'vitest';
 
-// syncQueue imports database.ts, which reaches lib/supabase (window at module
-// scope) through lib/entitlement. Same seam as database.test.ts.
-vi.mock('../lib/entitlement', () => ({ clearEntitlement: vi.fn() }));
 const { nextQueueTime } = await import('./syncQueue');
 
 // Queue stamps must be strictly increasing within a session, even when the

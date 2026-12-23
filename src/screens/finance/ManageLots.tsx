@@ -5,15 +5,21 @@
 // aggregates in sync via recomputeHoldingAggregates() on every CRUD call.
 
 import { useMemo, useState } from 'react';
+import { PickerField } from '../../components/kit/Pickers';
+import { TextField } from '../../components/kit/Fields';
+import '../../i18n/lazy/forms'; // frm.currency
 import { currencyOptions } from '../../lib/currencies';
 import { formatLocale, localDateKey } from '../../utils/formatters';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import AppHeader from '../../components/AppHeader';
-import RowActions from '../../components/RowActions';
+import { RowActions } from '../../components/kit/Menu';
+import { useConfirm } from '../../components/ConfirmDialog';
+import { commitPendingDelete, deleteWithUndo, useUndoStore } from '../../store/useUndoStore';
 import { useFinanceStore } from '../../store/useFinanceStore';
-import { computeSale, totalRemainingShares, saleCostBasisInCurrency } from '../../lib/stockSaleFifo';
+import { computeSale, totalRemainingShares, saleCostBasisInCurrency, soldLotIds } from '../../lib/stockSaleFifo';
 import { convertSync } from '../../api/fxRates';
+import '../../i18n/lazy/portfolio'; // fin.pfCash.soldNotReturned
 import { isRewardLot } from '../../lib/recurringMaterialize';
 import type { PortfolioLot } from '../../types/finance';
 import Glyph from '../../components/Glyph';
@@ -28,6 +34,7 @@ function formatNumber(n: number, max = 4): string {
 
 export default function ManageLots() {
   const { t } = useTranslation();
+  const currencyPickerOptions = currencyOptions(formatLocale()).map((c) => ({ value: c.code, label: c.label }));
   const { id: holdingId } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const holding = useFinanceStore((s) => s.holdings.find((h) => h.id === holdingId));
@@ -35,9 +42,12 @@ export default function ManageLots() {
   const addLot = useFinanceStore((s) => s.addLot);
   const updateLot = useFinanceStore((s) => s.updateLot);
   const deleteLot = useFinanceStore((s) => s.deleteLot);
+  const stockSales = useFinanceStore((s) => s.stockSales);
   const addStockSale = useFinanceStore((s) => s.addStockSale);
   const refreshPortfolio = useFinanceStore((s) => s.refreshPortfolio);
   const fxRates = useFinanceStore((s) => s.fxRates);
+  const confirm = useConfirm();
+  const undoHidden = useUndoStore((s) => s.hidden);
 
   const lots = useMemo(
     () =>
@@ -52,6 +62,7 @@ export default function ManageLots() {
   // reward lot is one a rule wrote at cost 0; a recurring buy always has a
   // price, and this still holds after the yield rule itself is deleted.
   const isReward = isRewardLot;
+  const sold = useMemo(() => soldLotIds(stockSales), [stockSales]);
   const rewardUnits = useMemo(() => lots.filter(isRewardLot).reduce((s, l) => s + l.quantity, 0), [lots]);
 
   // Per-currency totals for the summary card. Hoisted above the `!holding`
@@ -159,12 +170,25 @@ export default function ManageLots() {
     cancel();
   };
 
-  const onDelete = async (lotId: string) => {
-    await deleteLot(lotId);
-    await refreshPortfolio();
+  const lotName = (lot: (typeof lots)[number]) =>
+    isRewardLot(lot)
+      ? t('fin.ml.rewardUnits', { qty: formatNumber(lot.quantity) })
+      : t('fin.ml.unitsAt', { qty: formatNumber(lot.quantity), price: formatNumber(lot.costPerUnit), cur: lot.costCurrency });
+
+  // NCC#526: a purchase goes at once, with Undo. One with sold shares asks,
+  // because its money does not come back to portfolio cash.
+  const onDelete = async (lot: (typeof lots)[number], name: string) => {
+    const run = async () => {
+      await deleteLot(lot.id);
+      await refreshPortfolio();
+    };
+    if (!sold.has(lot.id)) deleteWithUndo(lot.id, name, run);
+    else if (await confirm({ title: t('fin.ml.deletePurchase'), message: t('fin.pfCash.soldNotReturned'), confirmLabel: t('common.delete') })) await run();
   };
 
   const startSell = () => {
+    // A purchase waiting for its Undo window must not be sold from.
+    void commitPendingDelete();
     setAdding(false);
     setEditingId(null);
     setSelling(true);
@@ -262,6 +286,7 @@ export default function ManageLots() {
                 </button>
               )}
               <button
+                data-add
                 onClick={startAdd}
                 className="chip press-spring"
               >
@@ -323,41 +348,22 @@ export default function ManageLots() {
             <div className="font-heading font-semibold text-sm">
               {editingId ? t('fin.ml.editPurchase') : t('fin.ml.newPurchase')}
             </div>
-            <div className="flex gap-2">
-              <input
-                className="input flex-1"
-                placeholder={t('fin.ml.quantity')}
-                inputMode="decimal"
-                value={qty}
-                onChange={(e) => setQty(e.target.value)}
-                autoFocus
-              />
-              <input
-                className="input flex-1"
-                placeholder={t('fin.ml.pricePerUnit')}
-                inputMode="decimal"
-                value={price}
-                onChange={(e) => setPrice(e.target.value)}
-              />
-              <select
-                className="input max-w-[88px]"
-                value={currency}
-                onChange={(e) => setCurrency(e.target.value)}
-              >
-                {currencyOptions(formatLocale()).map((c) => (
-                  <option key={c.code} value={c.code}>{c.label}</option>
-                ))}
-              </select>
+            <div className="grid grid-cols-2 gap-2">
+              <TextField label={t('fin.ml.quantity')} inputMode="decimal" value={qty} onChange={setQty} data-autofocus />
+              <TextField label={t('fin.ml.pricePerUnit')} inputMode="decimal" value={price} onChange={setPrice} />
             </div>
+            <PickerField label={t('frm.currency')} value={currency} onChange={setCurrency} options={currencyPickerOptions} />
             <input
               className="input"
               type="date"
+              aria-label={t('frm.date')}
               value={date}
               onChange={(e) => setDate(e.target.value)}
             />
             <input
               className="input"
               placeholder={t('fin.ml.notesPh')}
+              aria-label={t('fin.ml.notesPh')}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
             />
@@ -382,35 +388,15 @@ export default function ManageLots() {
             <div className="text-[0.625rem] text-text-muted">
               {t('fin.ml.unitsAvailable', { units: formatNumber(remainingShares) })}
             </div>
-            <div className="flex gap-2">
-              <input
-                className="input flex-1"
-                placeholder={t('fin.ml.sharesToSell')}
-                inputMode="decimal"
-                value={sellShares}
-                onChange={(e) => setSellShares(e.target.value)}
-                autoFocus
-              />
-              <input
-                className="input flex-1"
-                placeholder={t('fin.ml.salePrice')}
-                inputMode="decimal"
-                value={sellPrice}
-                onChange={(e) => setSellPrice(e.target.value)}
-              />
-              <select
-                className="input max-w-[88px]"
-                value={sellCurrency}
-                onChange={(e) => setSellCurrency(e.target.value)}
-              >
-                {currencyOptions(formatLocale()).map((c) => (
-                  <option key={c.code} value={c.code}>{c.label}</option>
-                ))}
-              </select>
+            <div className="grid grid-cols-2 gap-2">
+              <TextField label={t('fin.ml.sharesToSell')} inputMode="decimal" value={sellShares} onChange={setSellShares} data-autofocus />
+              <TextField label={t('fin.ml.salePrice')} inputMode="decimal" value={sellPrice} onChange={setSellPrice} />
             </div>
+            <PickerField label={t('frm.currency')} value={sellCurrency} onChange={setSellCurrency} options={currencyPickerOptions} />
             <input
               className="input"
               type="date"
+              aria-label={t('frm.date')}
               value={sellDate}
               onChange={(e) => setSellDate(e.target.value)}
             />
@@ -451,7 +437,7 @@ export default function ManageLots() {
               {t('fin.ml.noPurchases')}
             </div>
           )}
-          {lots.map((lot) => (
+          {lots.filter((l) => !undoHidden.has(l.id)).map((lot) => (
             <div key={lot.id} className="flex items-center gap-2 py-2 border-b border-border/40 last:border-0">
               <div className="flex-1 min-w-0">
                 <div className="text-sm font-medium flex items-center gap-1.5">
@@ -473,9 +459,9 @@ export default function ManageLots() {
                 </div>
               </div>
               <RowActions
+                label={lotName(lot)}
                 onEdit={() => startEdit(lot)}
-                onDelete={() => onDelete(lot.id)}
-                confirmMsg={t('fin.ml.deletePurchase')}
+                onDelete={() => void onDelete(lot, lotName(lot))}
               />
             </div>
           ))}

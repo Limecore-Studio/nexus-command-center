@@ -1,0 +1,10 @@
+.type-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.25rem, 1fr)); gap: 8px; }
+:lang(de) .type-grid, :lang(fi) .type-grid { grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
+.type-opt { min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 4px 10px; border: 1px solid rgb(var(--c-border)); border-radius: 2px; background: transparent; color: rgb(var(--c-text-muted)); font-size: 0.8125rem; text-align: start; }
+.type-opt svg { flex: none; width: 16px; height: 16px; }
+.type-opt span { min-width: 0; overflow-wrap: break-word; }
+.type-opt[aria-checked='true'] { background: rgb(var(--c-surface2)); color: rgb(var(--c-text)); font-weight: 500; box-shadow: inset 0 -3px 0 rgb(var(--c-primary)); }
+.type-opt:focus-visible { outline: 2px solid rgb(var(--c-focus)); outline-offset: 2px; }
+.type-grid--short { grid-template-columns: repeat(auto-fit, minmax(4.125rem, 1fr)); }
+.type-grid--short .type-opt { justify-content: center; padding: 4px 6px; }
+:lang(de) .type-grid--short, :lang(fi) .type-grid--short { grid-template-columns: repeat(auto-fill, minmax(7.25rem, 1fr)); }

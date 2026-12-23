@@ -23,6 +23,7 @@
 //
 // This is enough for our usage pattern (occasional cross-device edits, no
 // real concurrent collaboration). Full CRDT is overkill.
+import { forgetOwnWrite, noteOwnWrite } from './ownWrites';
 import { readBaseCurrency } from '../store/useSettingsStore';
 import { supabase } from './supabase';
 import { selectAll } from './selectAll';
@@ -35,7 +36,7 @@ import type { Transaction, BudgetCategory, PortfolioHolding, PortfolioLot, Manua
 import { legacyAssetTypeToAccountType } from '../types/finance';
 import type { WorkoutSession, WorkoutSet } from '../types/fitness';
 import type { Task } from '../types/tasks';
-import type { Goal, GoalType } from '../types/goals';
+import type { Goal, GoalType, Roadmap } from '../types/goals';
 import type { RecurringRule } from '../types/recurring';
 import { selectRequeue, selectPrunable, REQUEUE_TAG, PRUNE_AFTER_DAYS } from './requeueDropped';
 import { hydrateBodyMetricsFromCloud, hydrateBraindumpFromCloud, hydrateHabitsFromCloud, hydratePortfolioCashFromCloud, hydrateStockSalesFromCloud, hydrateStudiesTables, hydrateWorkQualityFromCloud, putFromCloud, removeTombstoned } from './cloudSyncHydrate';
@@ -94,6 +95,8 @@ const ENTITY_PRIORITY: Record<SyncQueueItem['entityType'], number> = {
   // v1.19 (NCC#202): no FK either way (generated rows keep only a plain
   // recurring_rule_id), so any tier works; with the other parents.
   recurring_rule: 1,
+  // v2 (NCC#450): goals.roadmap_id is a plain reference, no foreign key.
+  roadmap: 1,
   // v1.22 (NCC#247): after the row they update has been inserted. A holding's
   // aggregates follow its lots (tier 2), so they go with them.
   recurring_rule_progress: 1,
@@ -199,6 +202,8 @@ export async function pushQueue(userId: string): Promise<PushResult> {
       result.failed++;
       continue;
     }
+    const rowId = legacyIdToUuid(item.entityId);
+    noteOwnWrite(rowId);
     try {
       await handler(item, { userId, baseCurrency });
       await db.syncQueue.update(item.id, { syncedAt: now, lastError: undefined });
@@ -206,6 +211,7 @@ export async function pushQueue(userId: string): Promise<PushResult> {
       const table = ENTITY_TABLES[item.entityType];
       if (table) pushedTables.add(table);
     } catch (e) {
+      forgetOwnWrite(rowId);
       const msg = (e as Error).message ?? String(e);
       const code = (e as { code?: string } | null)?.code;
       const priority = ENTITY_PRIORITY[item.entityType] ?? 99;
@@ -269,6 +275,7 @@ export interface PullResult {
   workQualityLogs: number;
   braindumpEntries: number;
   recurringRules: number;
+  roadmaps: number;
   errors: string[];
 }
 
@@ -281,8 +288,13 @@ export interface PullResult {
  * their completions) runs when any of them is named. Counts for skipped tables
  * stay 0.
  */
-export async function pullAll(_userId: string, only?: ReadonlySet<string>): Promise<PullResult> {
-  const want = (...tables: string[]) => !only || tables.some((t) => only.has(t));
+export async function pullAll(
+  _userId: string,
+  only?: ReadonlySet<string>,
+  skip?: ReadonlySet<string>,
+): Promise<PullResult> {
+  const want = (...tables: string[]) =>
+    only ? tables.some((t) => only.has(t)) : !skip || tables.some((t) => !skip.has(t));
   const errors: string[] = [];
   const result: PullResult = {
     transactions: 0,
@@ -306,6 +318,7 @@ export async function pullAll(_userId: string, only?: ReadonlySet<string>): Prom
     workQualityLogs: 0,
     braindumpEntries: 0,
     recurringRules: 0,
+    roadmaps: 0,
     errors,
   };
 
@@ -371,6 +384,10 @@ export async function pullAll(_userId: string, only?: ReadonlySet<string>): Prom
         date: r.date,
         type: (isTransfer ? 'transfer' : r.type) as Transaction['type'],
         recurringRuleId: r.recurring_rule_id ?? undefined,
+        // v2 (NCC#222)
+        ...(r.original_currency != null && r.original_amount != null
+          ? { originalAmount: Number(r.original_amount), originalCurrency: r.original_currency as string }
+          : {}),
         syncStatus: 'synced',
         createdAt: r.created_at,
       };
@@ -393,6 +410,7 @@ export async function pullAll(_userId: string, only?: ReadonlySet<string>): Prom
       id: r.id,
       name: r.name,
       monthlyLimit: Number(r.monthly_limit ?? 0),
+      currency: r.currency ?? undefined,
       icon: r.color ?? undefined,
       createdAt: r.created_at,
       ownerId: r.user_id,
@@ -533,13 +551,17 @@ export async function pullAll(_userId: string, only?: ReadonlySet<string>): Prom
       priority: (r.priority === 'normal' ? 'medium' : r.priority) as Task['priority'],
       completed: r.status === 'done',
       notes: r.description ?? undefined,
+      // v2 (NCC#450): the link and tags exist server-side only after the
+      // migration. A row without the columns keeps this device's own values.
+      ...('goal_id' in r ? { goalId: r.goal_id ?? null, tags: r.tags ?? null } : {}),
       syncStatus: 'synced',
       createdAt: r.created_at,
       updatedAt: r.updated_at,
       ownerId: r.user_id,
     }),
     async (rows) => {
-      await putPulled(db.tasks, rows, ['category']);
+      const serverHasLinks = rows.length > 0 && 'goalId' in rows[0];
+      await putPulled(db.tasks, rows, serverHasLinks ? ['category'] : ['category', 'goalId', 'tags']);
       if (!SHARING_ENABLED) await dropForeignRows(db.tasks, _userId);
     },
     db.tasks
@@ -617,12 +639,17 @@ export async function pullAll(_userId: string, only?: ReadonlySet<string>): Prom
       currency: r.currency ?? undefined,
       completed: !!r.completed,
       completedAt: r.completed_at ?? undefined,
+      // v2 (NCC#450): only when the server has the columns (see tasks).
+      ...('roadmap_id' in r ? { roadmapId: r.roadmap_id ?? null, position: r.position ?? null } : {}),
       syncStatus: 'synced',
       createdAt: r.created_at,
       updatedAt: r.updated_at,
     }),
     async (rows) => {
-      await putPulled(db.goals, rows);
+      // Before the roadmaps migration the rows carry no roadmap columns and
+      // this device's own values must survive the pull.
+      const serverHasRoadmaps = rows.length > 0 && 'roadmapId' in rows[0];
+      await putPulled(db.goals, rows, serverHasRoadmaps ? [] : ['roadmapId', 'position']);
     },
     db.goals
   );
@@ -674,6 +701,24 @@ export async function pullAll(_userId: string, only?: ReadonlySet<string>): Prom
       await putPulled(db.recurringRules, rows, ['waitingSince']);
     },
     db.recurringRules
+  );
+
+  // v2 (NCC#450, #131) — roadmaps, with tombstones.
+  result.roadmaps = await pullTable<any, Roadmap>(
+    'roadmaps',
+    [],
+    (r) => ({
+      id: r.id,
+      title: r.title,
+      notes: r.notes ?? undefined,
+      syncStatus: 'synced',
+      createdAt: r.created_at,
+      updatedAt: r.updated_at,
+    }),
+    async (rows) => {
+      await putPulled(db.roadmaps, rows);
+    },
+    db.roadmaps
   );
 
   // v1.3 AUDIT-FSG-5b — extend pullAll coverage so cross-device habit edits
@@ -825,6 +870,7 @@ export async function adoptLocalData(userId: string, onServer?: ServerIds): Prom
   await enqueueAll('braindump_entry', await db.braindumpEntries.filter((r) => r.syncStatus === 'pending').toArray());
   // v1.19 (NCC#202): unsynced recurring rules, like the rows above.
   await enqueueAll('recurring_rule', await db.recurringRules.filter((r) => r.syncStatus === 'pending').toArray());
+  await enqueueAll('roadmap', await db.roadmaps.filter((r) => r.syncStatus === 'pending').toArray());
 
   // v1.18.1 (limecore#59 §2): "Keep" is the guest's queued edits' release.
   // Until now they were held back (see syncQueue.ts pushableFor); from here
@@ -869,9 +915,20 @@ export async function dropSyncedRows(): Promise<void> {
 // ============================================================================
 // Full sync: push then pull. Returns combined stats.
 // ============================================================================
+// NCC#525: what the cold start has just pulled cleanly, so the sync that follows
+// does not download it a second time. Used once, and only while fresh.
+let justPulled: { userId: string; tables: string[]; at: number } | null = null;
+export function notePulled(userId: string, tables: string[]): void {
+  justPulled = { userId, tables, at: Date.now() };
+}
+
 export async function fullSync(userId: string): Promise<{ push: PushResult; pull: PullResult }> {
   const push = await pushQueue(userId);
-  const pull = await pullAll(userId);
+  const fresh = justPulled;
+  justPulled = null;
+  // After a push the server may hold something else than what was pulled.
+  const skip = push.attempted === 0 && fresh?.userId === userId && Date.now() - fresh.at < 60_000;
+  const pull = await pullAll(userId, undefined, skip ? new Set(fresh.tables) : undefined);
   return { push, pull };
 }
 

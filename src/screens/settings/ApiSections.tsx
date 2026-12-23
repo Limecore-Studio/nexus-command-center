@@ -11,7 +11,6 @@ import { Row } from './rows';
 const SOURCES: [name: string, tag: string][] = [
   ['CoinGecko', 'settings.tagFree'],
   ['Yahoo Finance', 'settings.tagFreeFallback'],
-  ['Health Connect', 'settings.tagSamsung'],
 ];
 
 // Settings > API keys and Settings > API usage today. Split out of
@@ -52,7 +51,7 @@ export function ApiKeysSection() {
   };
 
   const onClearKey = async (slot: 'finnhub' | 'finnhub2') => {
-    if (!(await confirm({ message: t('settings.clearKeyConfirm') }))) return;
+    if (!(await confirm({ message: t('settings.clearKeyConfirm'), confirmLabel: t('common.remove') }))) return;
     await clearApiKey(slot);
     if (slot === 'finnhub') setFinnhubKey('');
     else setFinnhubKey2('');

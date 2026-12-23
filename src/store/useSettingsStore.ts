@@ -131,7 +131,6 @@ interface SettingsStore {
   setNotifWatchlistEnabled: (on: boolean) => Promise<void>;
   setNotifMacroKeywordsEnabled: (on: boolean) => Promise<void>;
   setNotifIntroSeen: (seen: boolean) => Promise<void>;
-  setSavingsBufferAmount: (amount: number) => Promise<void>;
   setInsightsTab: (tab: InsightsTab) => Promise<void>;
   setAiEnabled: (on: boolean) => Promise<void>;
   setUiScale: (s: UiScale) => Promise<void>;
@@ -329,12 +328,6 @@ export const useSettingsStore = create<SettingsStore>((set) => ({
   async setNotifIntroSeen(seen) {
     await writePref(NOTIF_INTRO_SEEN_KEY, seen ? '1' : '0');
     set({ notifIntroSeen: seen });
-  },
-
-  async setSavingsBufferAmount(amount) {
-    const clamped = Math.max(0, isFinite(amount) ? amount : 0);
-    await writePref(SAVINGS_BUFFER_KEY, String(clamped));
-    set({ savingsBufferAmount: clamped });
   },
 
   async setInsightsTab(tab) {

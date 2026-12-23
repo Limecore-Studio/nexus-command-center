@@ -13,12 +13,17 @@
 // reserve on the Savings screen; this card mirrors it.
 
 import { useMemo, useState } from 'react';
+import { PickerField } from '../../components/kit/Pickers';
+import '../../i18n/lazy/forms'; // frm.currency
 import { currencyOptions, formatMoney } from '../../lib/currencies';
 import { formatLocale, localDateKey, formatNumber } from '../../utils/formatters';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import AppHeader from '../../components/AppHeader';
-import RowActions from '../../components/RowActions';
+import { RowActions } from '../../components/kit/Menu';
+import { useConfirm } from '../../components/ConfirmDialog';
+import { deleteWithUndo, useUndoStore } from '../../store/useUndoStore';
+import '../../i18n/lazy/del'; // del.*
 import { useFinanceStore } from '../../store/useFinanceStore';
 import { useSettingsStore } from '../../store/useSettingsStore';
 import { convertSync } from '../../api/fxRates';
@@ -88,6 +93,19 @@ export default function NetWorth() {
   const portfolioValueBase = usePortfolioValueBase(baseCurrency);
   // v1.3.2 — portfolio cash is part of the portfolio's net-worth contribution.
   const cashEntries = useFinanceStore((s) => s.portfolioCashEntries);
+  const confirm = useConfirm();
+  const undoHidden = useUndoStore((s) => s.hidden);
+
+  // NCC#526: an account with entries asks and says how many stay; an empty one
+  // goes at once, with Undo.
+  const removeAsset = async (a: ManualAsset) => {
+    const count =
+      transactions.filter((x) => x.accountId === a.id || x.destinationAccountId === a.id).length +
+      cashEntries.filter((e) => e.accountId === a.id).length;
+    if (!count) deleteWithUndo(a.id, a.name, () => deleteAsset(a.id));
+    else if (await confirm({ title: t('del.title', { name: a.name }), message: t('del.accountBody', { count }), confirmLabel: t('common.delete') }))
+      await deleteAsset(a.id);
+  };
   const portfolioCashBase = useMemo(
     () => portfolioCashBalance(cashEntries, baseCurrency, fxRates),
     [cashEntries, baseCurrency, fxRates],
@@ -335,11 +353,11 @@ export default function NetWorth() {
     type Row = ManualAsset & { balanceNative: number; base: number | null };
     const byType: Record<ManualAssetType, Row[]> = {} as Record<ManualAssetType, Row[]>;
     for (const a of inBase) {
-      if (a.archivedAt) continue;
+      if (a.archivedAt || undoHidden.has(a.id)) continue;
       (byType[a.accountType] ??= []).push(a);
     }
     return byType;
-  }, [inBase]);
+  }, [inBase, undoHidden]);
 
   return (
     <>
@@ -358,6 +376,7 @@ export default function NetWorth() {
                 {t('fin.nw.whatIf')}
               </button>
               <button
+                data-add
                 onClick={startAdd}
                 className="chip press-spring"
               >
@@ -391,33 +410,22 @@ export default function NetWorth() {
           <div className="card">
             <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
               <span className="font-heading font-semibold text-sm">{t('fin.nwt.title')}</span>
-              <div className="flex items-center gap-1.5">
-                {[6, 12, 24].map((m) => (
-                  <button
-                    key={m}
-                    type="button"
-                    onClick={() => setTrendMonths(m)}
-                    className={`text-[0.625rem] uppercase tracking-wider px-1.5 py-0.5 rounded-sm border ${
-                      trendMonths === m
-                        ? 'border-primary/40 bg-primary/5 text-primary'
-                        : 'border-border text-text-muted'
-                    }`}
-                  >
-                    {t('fin.nwt.months', { count: m })}
-                  </button>
-                ))}
-                <select
-                  aria-label={t('fin.nwt.currency')}
-                  value={effectiveTrendCurrency}
-                  onChange={(e) => setTrendCurrency(e.target.value)}
-                  className="text-[0.625rem] uppercase tracking-wider bg-surface2 border border-field-border rounded-sm px-1.5 py-0.5 text-text-muted focus:outline-none focus:border-focus"
-                >
-                  {currencyOptions(formatLocale()).map((c) => (
-                    <option key={c.code} value={c.code}>
-                      {c.code}
-                    </option>
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <div className="kit-seg" role="radiogroup" aria-label={t('fin.nwt.title')}>
+                  {[6, 12, 24].map((m) => (
+                    <button key={m} type="button" role="radio" aria-checked={trendMonths === m} onClick={() => setTrendMonths(m)}>
+                      {t('fin.nwt.months', { count: m })}
+                    </button>
                   ))}
-                </select>
+                </div>
+                <div className="w-[150px]">
+                  <PickerField
+                    label={t('fin.nwt.currency')}
+                    value={effectiveTrendCurrency}
+                    onChange={setTrendCurrency}
+                    options={currencyOptions(formatLocale()).map((c) => ({ value: c.code, label: c.label }))}
+                  />
+                </div>
               </div>
             </div>
 
@@ -545,7 +553,7 @@ export default function NetWorth() {
               <div className="sec mb-1">
                 {editing ? t('fin.nw.currentBalance') : t('fin.nw.startingBalance')}
               </div>
-              <div className="flex gap-2">
+              <div className="flex items-end gap-2">
                 <input
                   className="input flex-1"
                   placeholder={editing ? t('fin.nw.currentBalance') : t('fin.nw.startingBalance')}
@@ -553,15 +561,14 @@ export default function NetWorth() {
                   value={value}
                   onChange={(e) => setValue(e.target.value)}
                 />
-                <select
-                  className="input max-w-[88px]"
-                  value={currency}
-                  onChange={(e) => setCurrency(e.target.value)}
-                >
-                  {currencyOptions(formatLocale()).map((c) => (
-                    <option key={c.code} value={c.code}>{c.label}</option>
-                  ))}
-                </select>
+                <div className="w-[140px] flex-shrink-0">
+                  <PickerField
+                    label={t('frm.currency')}
+                    value={currency}
+                    onChange={setCurrency}
+                    options={currencyOptions(formatLocale()).map((c) => ({ value: c.code, label: c.label }))}
+                  />
+                </div>
               </div>
               {editing && (
                 <div className="text-[0.625rem] text-text-muted mt-1">
@@ -629,11 +636,7 @@ export default function NetWorth() {
                       {a.notes && ` · ${a.notes}`}
                     </div>
                   </button>
-                  <RowActions
-                    onEdit={() => startEdit(a)}
-                    onDelete={() => deleteAsset(a.id)}
-                    confirmMsg={t('fin.nw.removeConfirm', { name: a.name })}
-                  />
+                  <RowActions label={a.name} onEdit={() => startEdit(a)} onDelete={() => void removeAsset(a)} />
                 </div>
               ))}
             </div>

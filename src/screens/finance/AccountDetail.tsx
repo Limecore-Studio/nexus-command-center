@@ -28,7 +28,7 @@ import AppHeader from '../../components/AppHeader';
 import { Pill } from '../../components/ui/Pill';
 import { useFinanceStore } from '../../store/useFinanceStore';
 import { useSettingsStore } from '../../store/useSettingsStore';
-import { computeAccountBalance } from '../../lib/accountBalance';
+import { computeAccountBalance, transactionInAccountCurrency } from '../../lib/accountBalance';
 import {
   compareStatementRows,
   portfolioMoveRows,
@@ -36,7 +36,6 @@ import {
   statementRunningBalances,
   type StatementRow,
 } from '../../lib/accountStatement';
-import { convertSync } from '../../api/fxRates';
 import type { PortfolioCashEntry, Transaction } from '../../types/finance';
 import { LIABILITY_TYPES } from '../../types/finance';
 
@@ -108,29 +107,27 @@ export default function AccountDetail() {
     // Helper — convert a baseCurrency amount into account.currency. Returns
     // null on missing FX rate (we just skip the row from the running
     // balance — same convention as computeAccountBalance).
-    const toAccountCcy = (amount: number): number | null => {
-      if (baseCurrency === account.currency) return amount;
-      return convertSync(amount, baseCurrency, account.currency, fxRates);
-    };
+    const toAccountCcy = (t: Transaction): number | null =>
+      transactionInAccountCurrency(t, account.currency, baseCurrency, fxRates);
 
     // Filter + classify in one pass.
     const matched: Array<{ txn: Transaction; delta: number; kind: RowEntry['kind'] }> = [];
     for (const t of allTransactions) {
       if (t.type === 'expense' && t.accountId === account.id) {
-        const c = toAccountCcy(t.amount);
+        const c = toAccountCcy(t);
         if (c == null) continue;
         matched.push({ txn: t, delta: -c, kind: 'expense' });
       } else if (t.type === 'income' && t.accountId === account.id) {
-        const c = toAccountCcy(t.amount);
+        const c = toAccountCcy(t);
         if (c == null) continue;
         matched.push({ txn: t, delta: c, kind: 'income' });
       } else if (t.type === 'transfer') {
         if (t.accountId === account.id) {
-          const c = toAccountCcy(t.amount);
+          const c = toAccountCcy(t);
           if (c == null) continue;
           matched.push({ txn: t, delta: -c, kind: 'transfer_out' });
         } else if (t.destinationAccountId === account.id) {
-          const c = toAccountCcy(t.amount);
+          const c = toAccountCcy(t);
           if (c == null) continue;
           matched.push({ txn: t, delta: c, kind: 'transfer_in' });
         }

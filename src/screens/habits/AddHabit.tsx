@@ -110,7 +110,7 @@ export default function AddHabit() {
 
   const onDelete = async () => {
     if (!editId) return;
-    if (!(await confirm({ message: t('addhabit.deleteConfirm', { title }) }))) return;
+    if (!(await confirm({ message: t('addhabit.deleteConfirm', { title }), confirmLabel: t('common.delete') }))) return;
     await deleteHabit(editId);
     navigate('/habits');
   };

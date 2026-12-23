@@ -2,7 +2,9 @@
 // stored in it, at today's rate, after the user confirms (Settings).
 //
 // What is in the base currency, with no currency of its own: every
-// transaction's `amount`, every budget's `monthlyLimit`, and the amount of a
+// transaction's `amount` (kept as its original where an account is in the old
+// currency, NCC#507, NCC#518), every
+// budget's `monthlyLimit`, and the amount of a
 // recurring `transaction` or `cash_deposit` rule (it generates transactions /
 // cash deposits in the base currency). Everything else (accounts, holdings,
 // lots, portfolio cash, savings goals) carries its own currency and is left
@@ -18,7 +20,8 @@
 import { db } from '../db/database';
 import { enqueue } from '../db/syncQueue';
 import { convertSync } from '../api/fxRates';
-import type { BudgetCategory, Transaction } from '../types/finance';
+import { transactionInAccountCurrency } from './accountBalance';
+import type { Account, BudgetCategory, Transaction } from '../types/finance';
 import type { RecurringRule } from '../types/recurring';
 
 export interface CurrencyRebasePlan {
@@ -43,6 +46,8 @@ export function planCurrencyRebase(input: {
   from: string;
   to: string;
   rates: Record<string, number> | null;
+  /** Every account, archived ones too: their history must not move either. */
+  accounts: Pick<Account, 'id' | 'currency'>[];
   transactions: Transaction[];
   budgets: BudgetCategory[];
   rules: RecurringRule[];
@@ -55,9 +60,33 @@ export function planCurrencyRebase(input: {
   const conv = (n: number) => round2(n * rate);
   const now = input.now ?? new Date().toISOString();
 
-  const transactions = input.transactions.map(
-    (t): Transaction => ({ ...t, amount: conv(t.amount), syncStatus: 'pending' }),
-  );
+  // NCC#518: a row keeps one original beside `amount`, and an account moves by
+  // exactly that only when it is in the account's currency. So the accounts a
+  // row moves decide which figure it is.
+  const currencyOf = new Map(input.accounts.map((a) => [a.id, a.currency]));
+
+  const transactions = input.transactions.map((t): Transaction => {
+    const { originalAmount, originalCurrency, ...rest } = t;
+    const typed = originalCurrency && originalAmount != null ? { originalAmount, originalCurrency } : null;
+    // NCC#507: `amount` is in `from`. (The server takes no negative original;
+    // nothing should be negative.)
+    const old = t.amount >= 0 ? { originalAmount: t.amount, originalCurrency: from } : null;
+    const ids = t.type === 'transfer' ? [t.accountId, t.destinationAccountId] : [t.accountId];
+    const held = ids.map((id) => currencyOf.get(id ?? ''));
+    // NCC#479: typed in what becomes the base currency, so it is that amount
+    // again. An account in another currency keeps what it shows right now: in
+    // `from` that is the old amount exactly.
+    if (typed?.originalCurrency === to) {
+      const other = held.includes(from) ? from : held.find((c) => c && c !== to);
+      const shows = other && old ? transactionInAccountCurrency(t, other, from, rates) : null;
+      const kept = shows == null ? null : { originalAmount: round2(shows), originalCurrency: other! };
+      return { ...rest, ...kept, amount: typed.originalAmount, syncStatus: 'pending' };
+    }
+    // The typed figure stays, unless only the old one is an account's own.
+    // (A transfer between two such accounts can keep just one: the typed one.)
+    const original = typed && (held.includes(typed.originalCurrency) || !held.includes(from)) ? typed : old;
+    return { ...rest, ...original, amount: conv(t.amount), syncStatus: 'pending' };
+  });
 
   let sharedSkipped = 0;
   const budgets: BudgetCategory[] = [];

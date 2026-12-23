@@ -79,7 +79,7 @@ export default function AdoptionPrompt() {
   };
 
   const onDiscard = async () => {
-    if (!(await confirm({ message: t('common.wipeTestData') }))) return;
+    if (!(await confirm({ message: t('common.wipeTestData'), confirmLabel: t('common.wipe') }))) return;
     setBusy(true);
     setFailed(false);
     try {

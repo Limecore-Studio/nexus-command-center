@@ -27,7 +27,7 @@ contextBridge.exposeInMainWorld('nexusDesktop', {
 
   // Hand an https provider URL to the system browser. Returns false if the
   // main process refused it.
-  beginOAuth: (url) => ipcRenderer.invoke('auth:begin', url),
+  beginOAuth: (url, page) => ipcRenderer.invoke('auth:begin', url, page),
 
   // Subscribe to the loopback callback. Returns an unsubscriber.
   onCallback: (fn) => {

@@ -29,12 +29,26 @@ export interface Transaction {
   destinationAccountId?: string;
   /** v1.19 (NCC#202): the recurring rule that generated this row. */
   recurringRuleId?: string;
+  /**
+   * v2 (NCC#222): set when the transaction was entered in a currency other
+   * than the base. `amount` stays the base-currency amount (converted at the
+   * rate of the day it was entered, and kept), so budgets, the forecast and
+   * net worth need no change; these two keep what was typed. An account in
+   * `originalCurrency` is moved by exactly `originalAmount`, not by a
+   * round trip through the base. Both unset for a base-currency transaction.
+   */
+  originalAmount?: number;
+  originalCurrency?: string;
 }
 
 export interface BudgetCategory {
   id: string;
   name: string;
   monthlyLimit: number;
+  /** v2 (NCC#243): the currency `monthlyLimit` is in, as the server holds it.
+   *  Read on pull and used only to show ANOTHER user's shared budget in your
+   *  base currency; your own rows are always in your base (lib/budgetLimit). */
+  currency?: string;
   icon?: string;
   createdAt: string;
   // Populated by cloud pull. When set and != current user's id, this row is

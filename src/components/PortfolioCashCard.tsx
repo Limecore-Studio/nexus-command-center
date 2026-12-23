@@ -7,6 +7,12 @@
 // deposit to cover. Self-contained: reads + writes the finance store directly.
 
 import { useMemo, useState } from 'react';
+import { PickerField } from './kit/Pickers';
+import { RowActions } from './kit/Menu';
+import { useConfirm } from './ConfirmDialog';
+import { deleteWithUndo, useUndoStore } from '../store/useUndoStore';
+import '../i18n/lazy/del'; // del.*
+import '../i18n/lazy/forms'; // frm.account
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import '../i18n/lazy/portfolio'; // fin.pfCash.* (NCC#355, loaded with this card)
@@ -15,7 +21,8 @@ import { formatLocale } from '../utils/formatters';
 import { useFinanceStore } from '../store/useFinanceStore';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { portfolioCashBalance } from '../lib/portfolioCash';
-import type { ManualAssetType } from '../types/finance';
+import { removableCashEntries } from '../lib/cashEntryRemoval';
+import type { ManualAssetType, PortfolioCashEntry } from '../types/finance';
 // v1.18.1 (NCC#144): typed amounts accept a decimal comma.
 import { numberInput } from '@/lib/numberInput';
 
@@ -35,6 +42,19 @@ export default function PortfolioCashCard() {
   const baseCurrency = useSettingsStore((s) => s.baseCurrency);
   const navigate = useNavigate();
   const { t } = useTranslation();
+  // NCC#485: the moves (and leftovers of older builds) can be deleted one by one.
+  const lots = useFinanceStore((s) => s.portfolioLots);
+  const sales = useFinanceStore((s) => s.stockSales);
+  const holdings = useFinanceStore((s) => s.holdings);
+  const transactions = useFinanceStore((s) => s.transactions);
+  const deleteEntry = useFinanceStore((s) => s.deletePortfolioMove);
+  const [showEntries, setShowEntries] = useState(false);
+  const confirm = useConfirm();
+  const undoHidden = useUndoStore((s) => s.hidden);
+  const removable = useMemo(
+    () => removableCashEntries(cashEntries, lots, sales, holdings).filter((e) => !undoHidden.has(e.id)),
+    [cashEntries, lots, sales, holdings, undoHidden],
+  );
 
   const cash = useMemo(
     () => portfolioCashBalance(cashEntries, baseCurrency, fxRates),
@@ -77,6 +97,26 @@ export default function PortfolioCashCard() {
 
   const negative = cash < -1e-9;
 
+  const entryLabel: Record<PortfolioCashEntry['type'], string> = {
+    deposit: t('fin.pfCash.depositBtn'),
+    withdrawal: t('fin.pfCash.withdraw'),
+    buy: t('fin.pfDetail.buy'),
+    sell: t('fin.pfDetail.sell'),
+    adjust: t('fin.pfCash.title'),
+    dividend: t('fin.pfCash.title'),
+  };
+  // NCC#526: an entry that takes its transfer with it asks, and so does an old
+  // account move, whose delete leaves the account balance as it is.
+  const removeEntry = async (e: PortfolioCashEntry, name: string) => {
+    const body = e.accountId
+      ? t('del.balanceBody')
+      : transactions.some((x) => x.id === e.relatedId)
+        ? t('del.linkedBody')
+        : null;
+    if (!body) deleteWithUndo(e.id, name, () => deleteEntry(e.id));
+    else if (await confirm({ title: t('del.entryTitle'), message: body, confirmLabel: t('common.delete') })) await deleteEntry(e.id);
+  };
+
   return (
     <div className="card">
       <div className="flex items-center justify-between">
@@ -91,6 +131,7 @@ export default function PortfolioCashCard() {
         {mode === null && (
           <div className="flex gap-2">
             <button
+              data-add
               onClick={() => open('deposit')}
               className="text-xs px-2.5 py-1 rounded-sm border border-primary text-primary active:bg-primary/10"
             >
@@ -118,7 +159,7 @@ export default function PortfolioCashCard() {
           <div className="text-[0.6875rem] uppercase tracking-wider text-text-muted">
             {mode === 'deposit' ? t('fin.pfCash.depositHead') : t('fin.pfCash.withdrawHead')}
           </div>
-          <div className="flex gap-2">
+          <div className="flex items-end gap-2">
             <input
               className="input flex-1"
               placeholder={t('fin.pfCash.amount', { currency: baseCurrency })}
@@ -127,16 +168,18 @@ export default function PortfolioCashCard() {
               onChange={(e) => setAmount(e.target.value)}
               autoFocus
             />
-            <select
-              className="input flex-1"
-              value={accountId}
-              onChange={(e) => setAccountId(e.target.value)}
-            >
-              {liquidAccounts.length === 0 && <option value="">{t('fin.pfCash.noAccount')}</option>}
-              {liquidAccounts.map((a) => (
-                <option key={a.id} value={a.id}>{a.name}</option>
-              ))}
-            </select>
+            <div className="flex-1 min-w-0">
+              <PickerField
+                label={t('frm.account')}
+                value={accountId}
+                onChange={setAccountId}
+                options={
+                  liquidAccounts.length === 0
+                    ? [{ value: '', label: t('fin.pfCash.noAccount') }]
+                    : liquidAccounts.map((a) => ({ value: a.id, label: a.name }))
+                }
+              />
+            </div>
           </div>
           {error && <div className="text-[0.6875rem] text-danger">{error}</div>}
           <div className="flex gap-2">
@@ -158,6 +201,37 @@ export default function PortfolioCashCard() {
             >
               {t('recurring.addRecurring')}
             </button>
+          )}
+        </div>
+      )}
+
+      {removable.length > 0 && (
+        <div className="mt-3">
+          <button
+            type="button"
+            className="text-[0.6875rem] text-text-muted active:text-text"
+            aria-expanded={showEntries}
+            onClick={() => setShowEntries((v) => !v)}
+          >
+            {t('fin.pfCash.history')} ({removable.length})
+          </button>
+          {showEntries && (
+            <ul className="mt-1 max-h-60 overflow-y-auto divide-y divide-border">
+              {removable.map((e) => (
+                <li key={e.id} className="flex items-center justify-between gap-2 py-1.5 text-xs">
+                  <span className="min-w-0 truncate text-text-muted">
+                    {new Date(e.createdAt).toLocaleDateString(formatLocale())} · {entryLabel[e.type]}
+                  </span>
+                  <span className="flex items-center gap-2 flex-shrink-0">
+                    {fmt(e.amount, e.currency)}
+                    <RowActions
+                      label={`${new Date(e.createdAt).toLocaleDateString(formatLocale())} · ${entryLabel[e.type]}`}
+                      onDelete={() => void removeEntry(e, `${entryLabel[e.type]} ${fmt(e.amount, e.currency)}`)}
+                    />
+                  </span>
+                </li>
+              ))}
+            </ul>
           )}
         </div>
       )}

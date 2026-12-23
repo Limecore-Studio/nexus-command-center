@@ -34,6 +34,7 @@ const ENTITY_TABLE: Partial<Record<string, string>> = {
   braindump_entry: 'braindump_entries',
   work_quality_log: 'work_quality_logs',
   recurring_rule: 'recurring_rules',
+  roadmap: 'roadmaps',
 };
 
 const lastSeen = new Map<string, number>();

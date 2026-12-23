@@ -1,5 +1,5 @@
 import { queueDeepLink } from './lib/deepLinks';
-import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode, useSyncExternalStore } from 'react';
 import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import { App as CapacitorApp } from '@capacitor/app';
 import { Browser } from '@capacitor/browser';
@@ -17,14 +17,15 @@ import { startLive, stopLive } from './lib/liveSync';
 // before it, so it loads on first use instead of in the startup bundle.
 const cloudSync = () => import('./lib/cloudSync');
 import { setConsentOwner } from './lib/consentOwner';
-import { isEntitled, refreshEntitlement } from './lib/entitlement';
 import { useStudiesStore } from './store/useStudiesStore';
 import { useBraindumpStore } from './store/useBraindumpStore';
 import { isGuestMode } from './lib/guestMode';
+import { isRecoveryPending, subscribeRecovery } from './lib/passwordRecovery';
 import { GUEST_ID, setAdoptionStatus, useAdoptionGate } from './lib/adoptionGate';
 import { evaluateAdoption, evaluateGuestAdoption } from './lib/adoptionChoice';
 import LockScreen from './screens/LockScreen';
-import AppShell, { SheetBoundary } from './components/AppShell';
+import AppShell from './components/AppShell';
+import { SheetBoundary } from './components/SheetBoundary';
 import Dashboard from './screens/Dashboard';
 import { onNotificationTap, scheduleWeeklyReview } from './lib/weeklyNotification';
 import { onNotificationAction } from './lib/notifications';
@@ -48,6 +49,7 @@ import { checkForDesktopUpdate } from './lib/desktopUpdate';
 // assets in a frame. So do the once-only prompts, which decide for themselves
 // whether to render and usually render nothing.
 const Login = lazy(() => import('./screens/auth/Login'));
+const SetPasswordScreen = lazy(() => import('./screens/auth/SetPasswordScreen').then((m) => ({ default: m.SetPasswordScreen })));
 const ReferralPrompt = lazy(() => import('./components/ReferralPrompt'));
 const NotificationsExplainerModal = lazy(() => import('./components/NotificationsExplainerModal'));
 const Signup = lazy(() => import('./screens/auth/Signup'));
@@ -91,7 +93,11 @@ export default function App() {
   const initAuth = useAuthStore((s) => s.init);
   const authReady = useAuthStore((s) => s.ready);
   const initSync = useSyncStore((s) => s.init);
-  const session = useSessionStore((s) => s.session);
+  // limecore#147 — signed in by a password reset, new password not set yet. The
+  // app treats that as signed out: nothing syncs or opens until it is.
+  const recovering = useSyncExternalStore(subscribeRecovery, isRecoveryPending);
+  const restored = useSessionStore((s) => s.session);
+  const session = recovering ? null : restored;
   const sessionLoading = useSessionStore((s) => s.loading);
   const initSession = useSessionStore((s) => s.init);
   const syncNow = useSyncStore((s) => s.syncNow);
@@ -276,25 +282,6 @@ export default function App() {
   const consentOwner = session?.user.id ?? null;
   useEffect(() => setConsentOwner(consentOwner), [consentOwner]);
 
-  // v1.12 Item 5 — supporter entitlement. Keyed on the user id rather than the
-  // session object so a token refresh does not re-ask; the module additionally
-  // serves from cache for six hours, so this is close to free on an ordinary
-  // launch. A network failure keeps the cached answer rather than stripping a
-  // supporter's perk.
-  useEffect(() => {
-    const uid = session?.user?.id;
-    if (!uid) return;
-    void refreshEntitlement(uid);
-    // v1.22 (NCC#263): Android keeps the process while the user pays on
-    // Ko-fi in the browser, so coming back is the moment to ask again. Only
-    // while the perk is locked: a supporter's answer keeps its 6-hour cache.
-    const onVisible = () => {
-      if (document.visibilityState === 'visible' && !isEntitled()) void refreshEntitlement(uid, { force: true });
-    };
-    document.addEventListener('visibilitychange', onVisible);
-    return () => document.removeEventListener('visibilitychange', onVisible);
-  }, [session?.user?.id]);
-
   useEffect(() => {
     // v1.18.1 — nothing is pulled, loaded or armed for this account before it
     // has answered the adoption question (Keep and Discard work on the
@@ -305,9 +292,16 @@ export default function App() {
       return;
     }
     const userId = session.user.id;
+    // NCC#525: what pulls cleanly below is left out of the sync at the end.
+    const pulled: string[] = [];
     (async () => {
+      // Listening first, so a change made while these pull is not missed.
+      // v1.2.1 — AUDIT-FSG-5: pass userId so per-table subscriptions can
+      // scope to `user_id=eq.<uid>` on tables without a sharing surface.
+      startLive(userId);
       try {
         const result = await (await cloudSync()).hydrateStudiesFromCloud(userId);
+        if (result.errors.length === 0) pulled.push('subjects', 'grades', 'study_sessions');
         console.log(
           `[app-init] studies hydrated: subjects=${result.subjects}, grades=${result.grades}, study_sessions=${result.studySessions}, errors=${result.errors.length}`,
         );
@@ -326,6 +320,7 @@ export default function App() {
       // failure here doesn't block the rest of app-init.
       try {
         const habitsResult = await (await cloudSync()).hydrateHabitsFromCloud(userId);
+        if (habitsResult.errors.length === 0) pulled.push('habits', 'habit_completions');
         console.log(
           `[app-init] habits hydrated: habits=${habitsResult.habits}, completions=${habitsResult.completions}, errors=${habitsResult.errors.length}`,
         );
@@ -345,6 +340,7 @@ export default function App() {
       // block app-init.
       try {
         const bodyResult = await (await cloudSync()).hydrateBodyMetricsFromCloud(userId);
+        if (bodyResult.errors.length === 0) pulled.push('body_metrics');
         console.log(
           `[app-init] body metrics hydrated: rows=${bodyResult.bodyMetrics}, errors=${bodyResult.errors.length}`,
         );
@@ -361,6 +357,7 @@ export default function App() {
       // shape; fire-and-forget so a failure doesn't block app-init.
       try {
         const workResult = await (await cloudSync()).hydrateWorkQualityFromCloud(userId);
+        if (workResult.errors.length === 0) pulled.push('work_quality_logs');
         console.log(
           `[app-init] work quality hydrated: rows=${workResult.workQualityLogs}, errors=${workResult.errors.length}`,
         );
@@ -377,6 +374,7 @@ export default function App() {
       // app-init.
       try {
         const bdResult = await (await cloudSync()).hydrateBraindumpFromCloud(userId);
+        if (bdResult.errors.length === 0) pulled.push('braindump_entries');
         console.log(
           `[app-init] braindump hydrated: rows=${bdResult.braindumpEntries}, errors=${bdResult.errors.length}`,
         );
@@ -410,12 +408,9 @@ export default function App() {
       } catch (e) {
         console.warn('[app-init] life profile load threw:', e);
       }
-      // Now open the realtime channel for future deltas.
-      // v1.2.1 — AUDIT-FSG-5: pass userId so per-table subscriptions can
-      // scope to `user_id=eq.<uid>` on tables without a sharing surface.
-      startLive(userId);
       // Fire-and-forget the full sync for everything else (push pending
       // queue + pull transactions/portfolio/tasks/etc.).
+      (await cloudSync()).notePulled(userId, pulled);
       void syncNow();
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- deliberately narrowed to the user id: the `session` object is recreated on every token refresh, and re-running this hydration+sync chain on that churn (rather than on an actual user change) is the bug this narrowing prevents. syncNow is a stable Zustand action.
@@ -498,6 +493,8 @@ export default function App() {
   );
   const splash = screen(<div className="text-text-muted text-xs uppercase tracking-wider">{t('common.loading')}</div>);
   if (sessionLoading || guestMode === null) return splash;
+
+  if (recovering && restored) return <Suspense fallback={splash}><SetPasswordScreen /></Suspense>;
 
   // 2. No Supabase session AND not in guest mode → show auth screens.
   // Guest-mode users skip this gate and land directly in the app; their

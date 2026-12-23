@@ -81,6 +81,7 @@ async function enqueueRow(
     // v1.16 (limecore#27, registry P6): stamped here, at the edit — never at
     // push time, when a later pull could lift a stale edit past a newer one.
     stamp: stampFor(entityType, entityId, operation),
+    ...(entityType === 'transaction' ? { originals: true } : {}),
     ...(queueOwner !== undefined ? { owner: queueOwner } : {}),
   });
 }

@@ -16,6 +16,8 @@ import {
   toCsv,
   type ColumnMapping,
 } from './csvImport';
+import { transactionInAccountCurrency } from './accountBalance';
+import { convertSync } from '../api/fxRates';
 import type { Transaction } from '../types/finance';
 
 // Characterization tests (v1.16, limecore#11). These pin what the bank-statement
@@ -430,16 +432,44 @@ describe('amountsInBase', () => {
   // 1 USD = 0.9 EUR
   const convert = (a: number, from: string, to: string) => (from === 'USD' && to === 'EUR' ? a * 0.9 : null);
 
-  it('converts every amount from the account currency to the base', () => {
-    expect(amountsInBase([1000, 12.5], 'USD', 'EUR', convert)).toEqual([900, 11.25]);
+  // NCC#478: the statement's own amount goes along, as the form stores it.
+  it('converts every amount to the base and keeps the statement amount as the original', () => {
+    expect(amountsInBase([1000, 12.5], 'USD', 'EUR', convert)).toEqual([
+      { amount: 900, originalAmount: 1000, originalCurrency: 'USD' },
+      { amount: 11.25, originalAmount: 12.5, originalCurrency: 'USD' },
+    ]);
   });
 
   it('leaves amounts alone when the account is in the base currency', () => {
-    expect(amountsInBase([1000], 'EUR', 'EUR', () => null)).toEqual([1000]);
+    expect(amountsInBase([1000], 'EUR', 'EUR', () => null)).toEqual([{ amount: 1000 }]);
   });
 
   it('imports nothing when a rate is missing', () => {
     expect(amountsInBase([1000], 'SEK', 'EUR', convert)).toBeNull();
+  });
+
+  it('the account moves by exactly what the statement says, also after the rate moves (NCC#478)', () => {
+    const statement = [10.0, 19.99, 3.33, 7.77, 12.34, 0.05, 1234.56];
+    const rates = (eur: number) => ({ USD: 1, EUR: eur });
+    const rows = amountsInBase(statement, 'USD', 'EUR', (x, f, t) => convertSync(x, f, t, rates(0.9227)))!;
+    for (const later of [0.9227, 0.87]) {
+      expect(rows.map((r) => transactionInAccountCurrency(r, 'USD', 'EUR', rates(later)))).toEqual(statement);
+    }
+  });
+
+  it('a statement already imported that way is flagged as a duplicate (NCC#478)', () => {
+    const existing = [
+      { id: 'x', type: 'expense', amount: 17.99, originalAmount: 19.99, originalCurrency: 'USD', date: '2026-12-01', description: 'Shop' },
+    ] as unknown as Transaction[];
+    const [row] = buildRows({
+      rows: [['2026-12-01', 'Shop', '-19.99']],
+      mapping: ['date', 'description', 'amount'],
+      dateOrder: 'ymd',
+      decimal: '.',
+      invertSign: false,
+      existing,
+    });
+    expect(row.duplicate).toBe('existing');
   });
 });
 
@@ -456,5 +486,13 @@ describe('toCsv formula neutralisation (limecore#99)', () => {
 
   it('leaves ordinary text and the numeric amount alone', () => {
     expect(toCsv([tx('Coffee')], () => 'Food').split('\n')[1]).toBe('2026-11-01,Coffee,-12.00,Food,');
+  });
+});
+
+describe('a very long cell', () => {
+  it('does not stall the date detection', () => {
+    const started = Date.now();
+    detectDateOrder([`2026-01-01${'T'.repeat(100_000)}`]);
+    expect(Date.now() - started).toBeLessThan(1000);
   });
 });

@@ -1,9 +1,9 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import AppHeader from '../../components/AppHeader';
 import StatCard from '../../components/StatCard';
-import RowActions from '../../components/RowActions';
+import { RowActions } from '../../components/kit/Menu';
 import ShareModal from '../../components/ShareModal';
 import HeatmapCalendar from '../../components/HeatmapCalendar';
 import { deleteWithUndo, useUndoStore } from '../../store/useUndoStore';
@@ -114,6 +114,7 @@ export default function TasksOverview() {
         title={t('nav.tasks')}
         action={
           <button
+            data-add
             onClick={() => openForm(null)}
             className="chip press-spring"
           >
@@ -137,6 +138,15 @@ export default function TasksOverview() {
             tone={overdueCount > 0 ? 'danger' : 'success'}
           />
         </div>
+
+        {/* v2 (NCC#463): the Braindump has no tab; it used to open only from its Home widget. */}
+        <nav className="panel desk-span">
+          <Link to="/braindump" className="flex items-center gap-3 px-4 py-3 press-spring">
+            <Glyph name="sparkle" size={15} className="text-text-muted" />
+            <span className="flex-1 text-sm font-heading font-semibold">{t('domains.braindump')}</span>
+            <span className="text-text-faint rtl:rotate-180" aria-hidden>›</span>
+          </Link>
+        </nav>
 
         {tasks.some((t) => t.completed) && (
           <div className="card desk-span">
@@ -275,20 +285,33 @@ function TaskItem({
   };
 
   return (
-    <div className="flex items-center gap-2 py-1.5">
+    <div className="flex items-center gap-2 min-h-12">
       <button
+        type="button"
+        role="checkbox"
+        aria-checked={task.completed}
         onClick={() => onToggle(task.id)}
-        className={`w-4 h-4 rounded-sm border flex-shrink-0 flex items-center justify-center text-[0.625rem] ${
-          task.completed
-            ? 'bg-success border-success text-bg'
-            : 'border-border bg-surface2'
-        }`}
-        aria-label={task.completed ? t('tasks.markIncomplete') : t('tasks.completeTask')}
+        className="tick"
+        aria-label={task.title}
       >
-        {task.completed && <Glyph name="check" size={12} />}
+        <Glyph name="check" size={14} />
       </button>
-      <span className={`flex-1 text-sm truncate ${task.completed ? 'line-through text-text-muted' : ''}`}>
-        {task.title}
+      {/* A phone puts the tags on a second line (NCC#526); wider screens keep them beside the title. */}
+      <span className="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center gap-x-2 gap-y-0.5 py-1">
+        <span className={`sm:flex-1 min-w-0 text-sm truncate ${task.completed ? 'line-through text-text-muted' : ''}`}>
+          {task.title}
+        </span>
+        {/* v2 (NCC#450, #130): the task's own tags, as typed. */}
+        {task.tags && task.tags.length > 0 && (
+          <span className="flex items-center gap-1 min-w-0 sm:shrink-0">
+            {task.tags.slice(0, 2).map((tag) => (
+              <span key={tag} className="text-[0.625rem] px-1.5 py-0.5 rounded-sm bg-surface2 text-text-muted border border-border max-w-[7rem] truncate">
+                {tag}
+              </span>
+            ))}
+            {task.tags.length > 2 && <span className="text-[0.625rem] text-text-muted">+{task.tags.length - 2}</span>}
+          </span>
+        )}
       </span>
       {sharedFromOther && (
         <span className="text-[0.5625rem] px-1.5 py-0.5 rounded-sm bg-primary/15 text-primary border border-primary/30 whitespace-nowrap">
@@ -301,11 +324,10 @@ function TaskItem({
         </span>
       )}
       <RowActions
+        label={task.title}
         onShare={SHARING_ENABLED && !sharedFromOther ? () => onShare(task) : undefined}
         onEdit={() => onEdit(task.id)}
         onDelete={!sharedFromOther ? () => onDelete(task.id) : undefined}
-        noConfirm
-        confirmMsg={t('tasks.deleteConfirm', { title: task.title })}
       />
     </div>
   );

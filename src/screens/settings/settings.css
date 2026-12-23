@@ -18,8 +18,6 @@ html[lang='ar'] .set-group-label, html[lang='hi'] .set-group-label, html[lang='z
 .set-card { background: rgb(var(--c-surface)); border: 1px solid rgb(var(--c-border)); border-radius: 2px; }
 .set-card > * + * { border-top: 1px solid rgb(var(--c-border)); }
 .set-card--raised { background: rgb(var(--c-surface2)); }
-.set-card--pad { padding: 0.75rem 1rem; }
-.set-card--pad > * + * { border-top: none; }
 .set-foot { margin: 0.5rem 0 0; padding: 0 0.25rem; font-size: 0.8125rem; line-height: 1.45; color: rgb(var(--c-text-muted)); }
 
 /* One row: icon · text · value · trailing. min-height, never height. */
@@ -51,9 +49,11 @@ button.set-row:active, a.set-row:active, label.set-row:active { background: var(
   flex: 0 1 auto; max-width: 60%; font-size: 0.875rem; line-height: 1.4; color: rgb(var(--c-text-muted));
   text-align: end; overflow-wrap: anywhere;
 }
+/* Beside a value, the title keeps its words whole and the value wraps first. */
+.set-text:has(+ .set-value) { min-width: min-content; }
+.set-text:has(+ .set-value) .set-title { overflow-wrap: break-word; }
 .set-mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; unicode-bidi: isolate; direction: ltr; }
 .set-email { word-break: break-all; }
-.set-trail { flex: none; display: flex; align-items: center; color: rgb(var(--c-text-muted)); }
 .set-chev { flex: none; color: rgb(var(--c-text-muted)); }
 html[dir='rtl'] .set-chev { transform: scaleX(-1); }
 
@@ -111,7 +111,7 @@ html[dir='rtl'] .set-chev { transform: scaleX(-1); }
   font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.625rem; letter-spacing: 0.12em; text-transform: uppercase;
   color: rgb(var(--c-text-muted));
 }
-html[lang='ar'] :is(.set-tag, .set-del-tag), html[lang='hi'] :is(.set-tag, .set-del-tag), html[lang='zh'] :is(.set-tag, .set-del-tag) {
+html[lang='ar'] .set-tag, html[lang='hi'] .set-tag, html[lang='zh'] .set-tag {
   text-transform: none; letter-spacing: 0; font-family: inherit;
 }
 
@@ -126,11 +126,9 @@ html[lang='ar'] :is(.set-tag, .set-del-tag), html[lang='hi'] :is(.set-tag, .set-
 
 /* Delete dialog: the tag, then the title and body; buttons stack when they
    don't fit side by side. */
-.set-del-tag {
-  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase;
-  color: rgb(var(--c-danger-ink));
-}
 .set-del-body { margin: 0; font-size: 0.9375rem; line-height: 1.55; }
+.set-del-page { display: flex; flex-direction: column; gap: 0.75rem; }
+.set-del-page .kit-btn { min-height: 3rem; justify-content: center; }
 .set-del-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: flex-end; }
 .set-del-bar .kit-btn--text { margin-inline-end: auto; }
 

@@ -10,8 +10,6 @@
 // it mounts or when told. Signed out, the shell is not mounted, so the link
 // waits through sign-in (or Continue as guest) and opens its target after.
 
-export const DEEP_LINK_SCHEME = 'com.limecore.nexus';
-
 export type DeepLinkTarget = { kind: 'route'; path: string } | { kind: 'quickLog' };
 
 const ROUTES: Record<string, DeepLinkTarget> = {

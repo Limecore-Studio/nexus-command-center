@@ -296,20 +296,23 @@ function TaskItem({
       >
         <Glyph name="check" size={14} />
       </button>
-      <span className={`flex-1 text-sm truncate ${task.completed ? 'line-through text-text-muted' : ''}`}>
-        {task.title}
-      </span>
-      {/* v2 (NCC#450, #130): the task's own tags, as typed. */}
-      {task.tags && task.tags.length > 0 && (
-        <span className="hidden sm:inline-flex items-center gap-1 min-w-0 shrink-0">
-          {task.tags.slice(0, 2).map((tag) => (
-            <span key={tag} className="text-[0.625rem] px-1.5 py-0.5 rounded-sm bg-surface2 text-text-muted border border-border max-w-[7rem] truncate">
-              {tag}
-            </span>
-          ))}
-          {task.tags.length > 2 && <span className="text-[0.625rem] text-text-muted">+{task.tags.length - 2}</span>}
+      {/* A phone puts the tags on a second line (NCC#526); wider screens keep them beside the title. */}
+      <span className="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center gap-x-2 gap-y-0.5 py-1">
+        <span className={`sm:flex-1 min-w-0 text-sm truncate ${task.completed ? 'line-through text-text-muted' : ''}`}>
+          {task.title}
         </span>
-      )}
+        {/* v2 (NCC#450, #130): the task's own tags, as typed. */}
+        {task.tags && task.tags.length > 0 && (
+          <span className="flex items-center gap-1 min-w-0 sm:shrink-0">
+            {task.tags.slice(0, 2).map((tag) => (
+              <span key={tag} className="text-[0.625rem] px-1.5 py-0.5 rounded-sm bg-surface2 text-text-muted border border-border max-w-[7rem] truncate">
+                {tag}
+              </span>
+            ))}
+            {task.tags.length > 2 && <span className="text-[0.625rem] text-text-muted">+{task.tags.length - 2}</span>}
+          </span>
+        )}
+      </span>
       {sharedFromOther && (
         <span className="text-[0.5625rem] px-1.5 py-0.5 rounded-sm bg-primary/15 text-primary border border-primary/30 whitespace-nowrap">
           {t('tasks.shared')}

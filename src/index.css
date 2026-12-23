@@ -673,3 +673,11 @@ html:is(:lang(ar), :lang(hi), :lang(zh)) :is(.sec, .chip-micro, .font-mono.upper
   text-transform: none;
   font-family: inherit;
 }
+
+/* NCC#526 (NCC-11): --c-danger is for meters and fills (4.07:1 as text on a
+   panel); error TEXT takes the ink. Outside the layers, so it wins over the
+   utility and the @apply'd classes. */
+.text-danger,
+.text-danger\/80,
+.alert-danger,
+.pill-danger { color: rgb(var(--c-danger-ink)); }

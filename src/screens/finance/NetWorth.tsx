@@ -410,21 +410,14 @@ export default function NetWorth() {
           <div className="card">
             <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
               <span className="font-heading font-semibold text-sm">{t('fin.nwt.title')}</span>
-              <div className="flex items-center gap-1.5">
-                {[6, 12, 24].map((m) => (
-                  <button
-                    key={m}
-                    type="button"
-                    onClick={() => setTrendMonths(m)}
-                    className={`text-[0.625rem] uppercase tracking-wider px-1.5 py-0.5 rounded-sm border ${
-                      trendMonths === m
-                        ? 'border-primary/40 bg-primary/5 text-primary'
-                        : 'border-border text-text-muted'
-                    }`}
-                  >
-                    {t('fin.nwt.months', { count: m })}
-                  </button>
-                ))}
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <div className="kit-seg" role="radiogroup" aria-label={t('fin.nwt.title')}>
+                  {[6, 12, 24].map((m) => (
+                    <button key={m} type="button" role="radio" aria-checked={trendMonths === m} onClick={() => setTrendMonths(m)}>
+                      {t('fin.nwt.months', { count: m })}
+                    </button>
+                  ))}
+                </div>
                 <div className="w-[150px]">
                   <PickerField
                     label={t('fin.nwt.currency')}

@@ -152,7 +152,7 @@ export default function Signup() {
           <Field label={t('auth.emailLabel')} type="email" name="email" autoComplete="email" value={email} {...field('email', (v) => setEmail(v.trim()))} />
           <div className="si-group">
             <Field label={t('auth.passwordLabel')} type="password" name="password" autoComplete="new-password" value={password}
-              rules="signup-pw-rules" {...field('password', setPassword)} aria-invalid={bad.password ? true : undefined} />
+              rules="signup-pw-rules" {...field('password', setPassword)} aria-invalid={pwFlag && !meetsPasswordRule(password) ? true : undefined} />
             <PasswordChecklist id="signup-pw-rules" password={password} flagMissing={pwFlag} />
           </div>
         </div>

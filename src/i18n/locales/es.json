@@ -193,7 +193,7 @@
     "signOut": "Cerrar sesión",
     "status": "Estado",
     "guestStatus": "Invitado — solo local",
-    "guestBlurb": "Estás usando NCC sin cuenta. Los datos locales permanecen en este dispositivo, pero no se sincronizan entre dispositivos ni sobreviven a una desinstalación. Inicia sesión para activar la sincronización con Supabase y el SSO entre apps con LimeLog + StudyDesk.",
+    "guestBlurb": "Estás usando Nexus sin cuenta. Tus datos se quedan en este dispositivo y no tienen copia de seguridad. Inicia sesión para usarlos en tus otros dispositivos, con StudyDesk y LimeLog.",
     "signIn": "Iniciar sesión",
     "security": "Seguridad",
     "biometricUnlock": "Desbloqueo biométrico",

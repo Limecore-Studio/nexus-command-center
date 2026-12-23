@@ -193,7 +193,7 @@
     "signOut": "Kirjaudu ulos",
     "status": "Tila",
     "guestStatus": "Vieras — vain paikallinen",
-    "guestBlurb": "Käytät NCC:tä ilman tiliä. Paikalliset tiedot pysyvät tällä laitteella, mutta eivät synkronoidu laitteiden välillä eivätkä säily asennuksen poiston jälkeen. Kirjaudu sisään ottaaksesi käyttöön Supabase-synkronoinnin ja sovellusten välisen SSO:n LimeLogin + StudyDeskin kanssa.",
+    "guestBlurb": "Käytät Nexusta ilman tiliä. Tietosi pysyvät tällä laitteella, eikä niistä ole varmuuskopiota. Kirjaudu sisään, niin voit käyttää niitä muilla laitteillasi sekä StudyDeskin ja LimeLogin kanssa.",
     "signIn": "Kirjaudu sisään",
     "security": "Turvallisuus",
     "biometricUnlock": "Biometrinen avaus",

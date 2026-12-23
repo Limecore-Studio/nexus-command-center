@@ -245,7 +245,7 @@
     "signOut": "Keluar",
     "status": "Status",
     "guestStatus": "Tamu — hanya lokal",
-    "guestBlurb": "Kamu memakai NCC tanpa akun. Data lokal tetap di perangkat ini, tapi tidak tersinkron antar perangkat dan hilang saat aplikasi dicopot. Masuk untuk mengaktifkan sinkronisasi Supabase dan SSO dengan LimeLog + StudyDesk.",
+    "guestBlurb": "Kamu memakai Nexus tanpa akun. Datamu tetap di perangkat ini dan tidak dicadangkan. Masuk untuk memakainya di perangkatmu yang lain, bersama StudyDesk dan LimeLog.",
     "signIn": "Masuk",
     "security": "Keamanan",
     "biometricUnlock": "Buka dengan biometrik",

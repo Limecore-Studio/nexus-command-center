@@ -53,7 +53,8 @@
       "grpAi": "AI",
       "grpPrivacy": "Privacy",
       "grpTheme": "Theme",
-      "grpCurrency": "Currency"
+      "grpCurrency": "Currency",
+      "notSignedIn": "Not signed in"
     }
   },
   "fi": {
@@ -110,7 +111,8 @@
       "grpAi": "Tekoäly",
       "grpPrivacy": "Yksityisyys",
       "grpTheme": "Teema",
-      "grpCurrency": "Valuutta"
+      "grpCurrency": "Valuutta",
+      "notSignedIn": "Et ole kirjautunut"
     }
   },
   "de": {
@@ -167,7 +169,8 @@
       "grpAi": "KI",
       "grpPrivacy": "Datenschutz",
       "grpTheme": "Design",
-      "grpCurrency": "Währung"
+      "grpCurrency": "Währung",
+      "notSignedIn": "Nicht angemeldet"
     }
   },
   "es": {
@@ -224,7 +227,8 @@
       "grpAi": "IA",
       "grpPrivacy": "Privacidad",
       "grpTheme": "Tema",
-      "grpCurrency": "Moneda"
+      "grpCurrency": "Moneda",
+      "notSignedIn": "Sin iniciar sesión"
     }
   },
   "fr": {
@@ -281,7 +285,8 @@
       "grpAi": "IA",
       "grpPrivacy": "Confidentialité",
       "grpTheme": "Thème",
-      "grpCurrency": "Devise"
+      "grpCurrency": "Devise",
+      "notSignedIn": "Non connecté"
     }
   },
   "pt": {
@@ -338,7 +343,8 @@
       "grpAi": "IA",
       "grpPrivacy": "Privacidade",
       "grpTheme": "Tema",
-      "grpCurrency": "Moeda"
+      "grpCurrency": "Moeda",
+      "notSignedIn": "Sem login"
     }
   },
   "id": {
@@ -395,7 +401,8 @@
       "grpAi": "AI",
       "grpPrivacy": "Privasi",
       "grpTheme": "Tema",
-      "grpCurrency": "Mata uang"
+      "grpCurrency": "Mata uang",
+      "notSignedIn": "Belum masuk"
     }
   },
   "hi": {
@@ -452,7 +459,8 @@
       "grpAi": "AI",
       "grpPrivacy": "गोपनीयता",
       "grpTheme": "थीम",
-      "grpCurrency": "मुद्रा"
+      "grpCurrency": "मुद्रा",
+      "notSignedIn": "साइन इन नहीं है"
     }
   },
   "zh": {
@@ -509,7 +517,8 @@
       "grpAi": "AI",
       "grpPrivacy": "隐私",
       "grpTheme": "主题",
-      "grpCurrency": "货币"
+      "grpCurrency": "货币",
+      "notSignedIn": "未登录"
     }
   },
   "ar": {
@@ -566,7 +575,8 @@
       "grpAi": "الذكاء الاصطناعي",
       "grpPrivacy": "الخصوصية",
       "grpTheme": "المظهر",
-      "grpCurrency": "العملة"
+      "grpCurrency": "العملة",
+      "notSignedIn": "لم تسجّل الدخول"
     }
   }
 }

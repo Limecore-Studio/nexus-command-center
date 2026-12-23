@@ -193,7 +193,7 @@
     "signOut": "退出登录",
     "status": "状态",
     "guestStatus": "访客 — 仅本地",
-    "guestBlurb": "你正在不使用账户的情况下使用 NCC。本地数据保留在此设备上，但不会在设备间同步，也无法在卸载后保留。登录以启用 Supabase 同步以及与 LimeLog + StudyDesk 的跨应用 SSO。",
+    "guestBlurb": "你正在未登录账号的情况下使用 Nexus。数据只保存在本设备上，且没有备份。登录后即可在其他设备上使用，并与 StudyDesk 和 LimeLog 互通。",
     "signIn": "登录",
     "security": "安全",
     "biometricUnlock": "生物识别解锁",

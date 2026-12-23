@@ -9,7 +9,7 @@
 import { useEffect, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Activity, Bell, ChartCandlestick, Database, Info, KeyRound, LifeBuoy, Monitor, Palette, RefreshCw, Sparkles } from 'lucide-react';
+import { Activity, Bell, ChartCandlestick, Database, Globe, Info, LifeBuoy, Monitor, Palette, RefreshCw, ShieldCheck, User } from 'lucide-react';
 import pkg from '../../package.json';
 import { useConfirm } from '../components/ConfirmDialog';
 import { ListDetail, PageHeader } from '../components/kit/Layout';
@@ -39,9 +39,7 @@ import '../i18n/lazy/dataRights'; // settings.yourData, deleteAccount…
 const PAGES = ['account', 'notifications', 'appearance', 'language', 'markets', 'sync', 'privacy', 'data', 'computer', 'help', 'about'] as const;
 type PageId = (typeof PAGES)[number];
 const isPage = (p: string | undefined): p is PageId => !!p && (PAGES as readonly string[]).includes(p);
-/** A page that lives under another one in the list. */
-const PARENT: Partial<Record<PageId, PageId>> = { language: 'appearance' };
-const ICON = 22;
+const ICON = 20;
 
 export default function Settings() {
   const { t } = useTranslation();
@@ -62,11 +60,7 @@ export default function Settings() {
   // still says scrollTo lands on the same page.
   const legacy = (location.state as { scrollTo?: string } | null)?.scrollTo;
   const asked = isPage(params.page) ? params.page : legacy === 'computer' ? 'computer' : undefined;
-  const page: PageId | null = asked && offered(asked) ? asked : wide ? 'account' : null;
-  // The language list is a phone page; the wider tiers pick from a menu on
-  // Appearance, so a /settings/language link opens Appearance there.
-  const shown: PageId | null = wide && page === 'language' ? 'appearance' : page;
-
+  const shown: PageId | null = asked && offered(asked) ? asked : wide ? 'account' : null;
   useEffect(() => {
     void refreshPending();
   }, [refreshPending]);
@@ -75,7 +69,7 @@ export default function Settings() {
   const fromList = (location.state as { fromList?: boolean } | null)?.fromList;
   const back = () => {
     if (fromList) navigate(-1);
-    else navigate(shown && PARENT[shown] ? `/settings/${PARENT[shown]}` : '/settings', { replace: true });
+    else navigate('/settings', { replace: true });
   };
   const leave = () => {
     // React Router keeps the history index; with nothing behind this screen
@@ -114,8 +108,8 @@ export default function Settings() {
     switch (p) {
       case 'account': return <AccountPage />;
       case 'notifications': return <NotificationsSection />;
-      case 'appearance': return <AppearancePage onLanguage={() => open('language')} />;
-      case 'language': return <LanguagePage onDone={back} />;
+      case 'appearance': return <AppearancePage />;
+      case 'language': return <LanguagePage onDone={wide ? undefined : back} />;
       case 'markets': return <MarketsPage />;
       case 'sync': return <SyncPage onForceResync={() => void onForceResync()} />;
       case 'privacy': return <PrivacyPage />;
@@ -126,7 +120,7 @@ export default function Settings() {
     }
   };
 
-  const list = <TopList current={wide ? (shown && (PARENT[shown] ?? shown)) : null} onOpen={open} accountTitle={accountTitle} computer={offered('computer')} />;
+  const list = <TopList current={wide ? shown : null} onOpen={open} accountTitle={accountTitle} computer={offered('computer')} />;
 
   if (!wide) {
     return shown ? (
@@ -226,22 +220,19 @@ function TopList({
     <div className="set-page" onKeyDown={listKeys}>
       <AccountCard />
       <Group label={t('setx.grpYou')}>
-        {row('account', <KeyRound size={ICON} />, accountTitle, accountValue)}
+        {row('account', <User size={ICON} />, accountTitle, accountValue)}
+        {row(
+          'appearance',
+          <Palette size={ICON} />,
+          t('settings.appearance'),
+          join(t(`settings.themeName.${theme}`), s.uiScale === 'auto' ? t('settings.textAuto') : formatPercent(Math.round(Number(s.uiScale) * 100), 0)),
+        )}
+        {row('language', <Globe size={ICON} />, t('settings.language'), <span lang={lang}>{LANGUAGE_NAMES[lang] ?? LANGUAGE_NAMES.en}</span>)}
         {row(
           'notifications',
           <Bell size={ICON} />,
           t('settings.notifications'),
           s.notifMasterEnabled ? t('setx.notifOn', { on: alerts.filter(Boolean).length, total: alerts.length }) : t('setx.notifOff'),
-        )}
-        {row(
-          'appearance',
-          <Palette size={ICON} />,
-          t('settings.appearance'),
-          join(
-            t(`settings.themeName.${theme}`),
-            LANGUAGE_NAMES[lang] ?? LANGUAGE_NAMES.en,
-            s.uiScale === 'auto' ? t('settings.textAuto') : formatPercent(Math.round(Number(s.uiScale) * 100), 0),
-          ),
         )}
         <Row
           icon={<Activity size={ICON} />}
@@ -260,7 +251,7 @@ function TopList({
           hasKey === null ? s.baseCurrency : join(s.baseCurrency, hasKey ? FINNHUB : t('setx.noKey')),
         )}
         {row('sync', <RefreshCw size={ICON} />, t('setx.sync'), <StatusValue tone={sync.tone} value={sync.text} />)}
-        {row('privacy', <Sparkles size={ICON} />, t('settings.privacy'), s.aiEnabled ? t('setx.aiOn') : t('setx.aiOff'))}
+        {row('privacy', <ShieldCheck size={ICON} />, t('settings.privacy'), s.aiEnabled ? t('setx.aiOn') : t('setx.aiOff'))}
         {row('data', <Database size={ICON} />, t('settings.yourData'), t('setx.dataSum'))}
       </Group>
       <Group label={t('setx.grpMore')}>
@@ -283,7 +274,7 @@ function AccountCard() {
       <Group foot={t('settings.guestBlurb')}>
         <div className="set-acct">
           <span className="set-avatar rounded-full" aria-hidden="true">
-            {userInitials(null)}
+            <User size={ICON} />
           </span>
           <span className="set-text">
             <span className="set-acct-name">{t('settings.guestStatus')}</span>

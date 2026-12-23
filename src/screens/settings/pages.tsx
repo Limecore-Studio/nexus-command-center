@@ -9,7 +9,7 @@ import { Capacitor } from '@capacitor/core';
 import { Coffee, MessageCircle, MessageSquarePlus, RefreshCw, Upload } from 'lucide-react';
 import pkg from '../../../package.json';
 import ThemePicker from '../../components/ThemePicker';
-import { LANGUAGE_NAMES, SUPPORTED_LANGS, setLanguage, type Lang } from '../../i18n';
+import { LANGUAGE_NAMES, SUPPORTED_LANGS, setLanguage } from '../../i18n';
 import { useShellTier } from '../../lib/useShell';
 import { formatLocale, formatPercent } from '../../utils/formatters';
 import { useSettingsStore, UI_SCALES } from '../../store/useSettingsStore';
@@ -24,7 +24,7 @@ import { setErrorReportsEnabled, useErrorReportsEnabled } from '../../lib/errorR
 import { computerAppsOffered, DESKTOP_DOWNLOAD_URL, WEB_APP_URL } from '../../lib/computerApps';
 import AiSection from './AiSection';
 import FeedbackSheet from './FeedbackSection';
-import { Group, PickerRow, Row, StatusRow, StatusValue, SwitchRow, type Tone } from './rows';
+import { Group, Row, StatusRow, StatusValue, SwitchRow, type Tone } from './rows';
 import { useSyncSummary } from './status';
 import '../../i18n/lazy/consent'; // settings.appOpens* (loaded with this screen)
 
@@ -55,12 +55,13 @@ export function SyncPage({ onForceResync }: { onForceResync: () => void }) {
         {user && <StatusRow title={t('settings.liveUpdates')} tone={LIVE_TONE[liveState]} value={t(`settings.liveState.${liveState}`)} />}
         <StatusRow title={t('settings.offlineMode')} tone="ok" value={t('setx.alwaysOn')} />
         <Row title={t('settings.lastSync')} value={lastSync} mono />
-        {lastError && (
+        {!user && <p className="set-msg">{t('setx.notSignedIn')}</p>}
+        {user && lastError && (
           <p className="set-msg set-msg--alert" role="alert">
             {lastError}
           </p>
         )}
-        {itemErrors.length > 0 && (
+        {user && itemErrors.length > 0 && (
           <ul className="set-msg set-mono">
             {itemErrors.map((e, i) => (
               <li key={i} className="truncate">
@@ -86,10 +87,9 @@ export function SyncPage({ onForceResync }: { onForceResync: () => void }) {
 
 // ── Appearance and language ─────────────────────────────────────────────────
 
-export function AppearancePage({ onLanguage }: { onLanguage: () => void }) {
-  const { t, i18n } = useTranslation();
+export function AppearancePage() {
+  const { t } = useTranslation();
   const tier = useShellTier();
-  const lang = ((i18n.language || 'en').split('-')[0] as Lang) ?? 'en';
   // v1.9 — text size. `autoScale` mirrors the tier default in index.css, so
   // the Auto swatch previews what Auto will actually give you here.
   const uiScale = useSettingsStore((s) => s.uiScale);
@@ -102,20 +102,6 @@ export function AppearancePage({ onLanguage }: { onLanguage: () => void }) {
         <div className="set-pad">
           <ThemePicker />
         </div>
-      </Group>
-      <Group>
-        {/* Phone: a full-screen list, each name in its own script. Wider
-            tiers: an anchored menu under the row. */}
-        {tier === 'phone' ? (
-          <Row title={t('settings.language')} value={<span lang={lang}>{LANGUAGE_NAMES[lang]}</span>} onClick={onLanguage} nav />
-        ) : (
-          <PickerRow
-            title={t('settings.language')}
-            value={lang}
-            options={SUPPORTED_LANGS.map((c) => ({ value: c, label: LANGUAGE_NAMES[c], lang: c }))}
-            onChange={(c) => void setLanguage(c)}
-          />
-        )}
       </Group>
       {/* v1.9 — text size. Each option previews itself at its own scale,
           because a row of identical labels reading "Larger" tells you
@@ -152,7 +138,8 @@ export function AppearancePage({ onLanguage }: { onLanguage: () => void }) {
   );
 }
 
-export function LanguagePage({ onDone }: { onDone: () => void }) {
+/** `onDone` leaves the page on the phone; beside the list it stays open. */
+export function LanguagePage({ onDone }: { onDone?: () => void }) {
   const { i18n, t } = useTranslation();
   const lang = (i18n.language || 'en').split('-')[0];
   return (
@@ -167,7 +154,7 @@ export function LanguagePage({ onDone }: { onDone: () => void }) {
             className="set-row"
             onClick={() => {
               void setLanguage(c);
-              onDone();
+              onDone?.();
             }}
           >
             <span className={'set-radio rounded-full' + (c === lang ? ' set-radio--on' : '')} aria-hidden="true" />

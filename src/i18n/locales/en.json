@@ -193,7 +193,7 @@
     "signOut": "Sign out",
     "status": "Status",
     "guestStatus": "Guest — local only",
-    "guestBlurb": "You're using NCC without an account. Local data stays on this device, but won't sync across devices and won't survive uninstall. Sign in to enable Supabase sync and cross-app SSO with LimeLog + StudyDesk.",
+    "guestBlurb": "You’re using Nexus without an account. Your data stays on this device and isn’t backed up. Sign in to use it on your other devices, with StudyDesk and LimeLog.",
     "signIn": "Sign in",
     "security": "Security",
     "biometricUnlock": "Biometric unlock",

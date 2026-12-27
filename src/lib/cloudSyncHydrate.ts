@@ -2,7 +2,8 @@
 // (StudyDesk-owned studies tables, habits, body metrics, work quality,
 // braindump, stock sales, portfolio cash). Moved out of cloudSync.ts
 // unchanged (limecore#12).
-import { cleanKind, cleanKindWeights } from './courseAverage';
+import { cleanKind, cleanKindWeights, cleanTermWeights } from './courseAverage';
+import { cleanCourseScale } from './courseScale';
 import { supabase } from './supabase';
 import { selectAll } from './selectAll';
 import type { Table } from 'dexie';
@@ -181,6 +182,9 @@ export async function hydrateStudiesTables(userId: string): Promise<StudiesHydra
         // v2 (NCC#457): read-only; the column only exists once StudyDesk's
         // grade-kinds migration is live, and a row without it reads as none.
         kindWeights: cleanKindWeights(s.kind_weights),
+        // v2.1 (StudyDesk#261, #225): read-only too, and absent until then.
+        termWeights: cleanTermWeights(s.term_weights),
+        gradeScale: cleanCourseScale(s.grade_scale),
         createdAt: s.created_at,
       }));
       await putFromCloud(db.courses, courses);

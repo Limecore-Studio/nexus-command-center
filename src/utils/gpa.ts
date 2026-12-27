@@ -1,7 +1,8 @@
 import { Course, Grade } from '../types/studies';
 import { overallReport, subjectReport } from '../lib/reportGrade';
-import type { GradeScale } from '../lib/gradeScale';
+import { inferredScale, type GradeScale } from '../lib/gradeScale';
 import { courseAverage } from '../lib/courseAverage';
+import { convertedGrade, courseScale } from '../lib/courseScale';
 
 // v1.18.1 (NCC#165): 'custom' is a points scale that is neither 1–7/0–10 nor
 // a percentage — in practice 0–20 (France, Belgium, Portugal …). StudyDesk has
@@ -17,14 +18,14 @@ export type GradeMode = 'us' | 'ib' | 'custom';
 // that weighs by kind of grade (`kindWeights`) takes the kind-weighted mean of
 // the kinds' means. Returns null when nothing in the course counts (no grades,
 // or every grade has weight 0), so callers skip it instead of treating it as
-// zero.
-function subjectScore(grades: Grade[], kindWeights?: Course['kindWeights']): number | null {
-  return courseAverage(grades, kindWeights ?? null);
+// zero. v2.1: a course that combines terms averages them first (StudyDesk#261).
+function subjectScore(grades: Grade[], course: Course): number | null {
+  return courseAverage(grades, course.kindWeights, course.termWeights);
 }
 
 /** v2 (NCC#457): does this course have an average, i.e. does any grade count? */
 export function courseHasAverage(course: Course, grades: Grade[] | undefined): boolean {
-  return subjectScore(grades ?? [], course.kindWeights) !== null;
+  return subjectScore(grades ?? [], course) !== null;
 }
 
 // ─── Overall GPA ────────────────────────────────────────────────────────
@@ -38,6 +39,8 @@ export function courseHasAverage(course: Course, grades: Grade[] | undefined): b
 //     `gradeToPoints(...)` before being weighted
 //   - For 'ib' mode, the score is already on the 1–7 scale; we weight it
 //     directly. 'custom' (e.g. 0–20) is weighted directly too
+//   - v2.1 (StudyDesk#225): a course on its own scale is converted to
+//     `scale`, the account's, first (lib/courseScale.ts)
 //
 // Returns 0 when no subject has any grades — that's the displayed "blank
 // state" GPA (UI also has a separate "no courses yet" empty state).
@@ -45,6 +48,7 @@ export function calculateGPA(
   courses: Course[],
   gradesBySubject: Map<string, Grade[]>,
   mode: GradeMode = 'us',
+  scale: Pick<GradeScale, 'mode'> = inferredScale(mode),
 ): number {
   // v1.18.1 (NCC#160): matches StudyDesk (StudyDesk#147). A course set to 0
   // credits (pass/fail) counts for nothing; `c.credits || 1` counted it as 1,
@@ -54,7 +58,8 @@ export function calculateGPA(
   const scored: { points: number; credits: number }[] = [];
   for (const c of courses) {
     const grades = gradesBySubject.get(c.id) ?? [];
-    const score = subjectScore(grades, c.kindWeights);
+    const own = courseScale(c);
+    const score = own ? convertedGrade(c, grades, own, scale)?.value ?? null : subjectScore(grades, c);
     if (score == null) continue;
     scored.push({ points: mode === 'us' ? gradeToPoints(score) : score, credits: gpaCredits(c.credits) });
   }
@@ -78,11 +83,18 @@ export function calculateScaleGPA(
   scale: Pick<GradeScale, 'mode' | 'report'>,
 ): { gpa: number; projection: boolean } {
   const report = scale.mode === 'custom' ? scale.report ?? null : null;
-  if (!report) return { gpa: calculateGPA(courses, gradesBySubject, scale.mode), projection: false };
-  const { value, projection } = overallReport(courses.map((c) => ({
-    report: subjectReport(gradesBySubject.get(c.id) ?? [], report, c.kindWeights),
-    credits: gpaCredits(c.credits),
-  })));
+  if (!report) return { gpa: calculateGPA(courses, gradesBySubject, scale.mode, scale), projection: false };
+  const { value, projection } = overallReport(courses.map((c) => {
+    const grades = gradesBySubject.get(c.id) ?? [];
+    const own = courseScale(c);
+    const other = own && convertedGrade(c, grades, own, scale);
+    return {
+      report: own
+        ? other && { fine: other.value, value: other.value, whole: other.between ? null : other.value, between: null }
+        : subjectReport(grades, report, c.kindWeights, c.termWeights),
+      credits: gpaCredits(c.credits),
+    };
+  }));
   return { gpa: value, projection };
 }
 

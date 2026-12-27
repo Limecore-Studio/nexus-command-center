@@ -228,7 +228,13 @@ export async function hydrateStudiesTables(userId: string): Promise<StudiesHydra
       errors.push(`study_sessions: ${error}`);
       console.warn('[studies-hydrate] study_sessions failed:', error);
     } else {
-      const sessions: StudySession[] = live.map((r: any) => ({
+      // StudyDesk#415 (v2.1): 'work' is time the user recorded but does not
+      // count as study, so no study signal here may see it. A session marked
+      // later is removed like a deleted one. No column, or any other value, is
+      // study.
+      const study = live.filter((r: any) => r.activity !== 'work');
+      const notStudy = live.filter((r: any) => r.activity === 'work').map((r: any) => r.id);
+      const sessions: StudySession[] = study.map((r: any) => ({
         id: r.id,
         startedAt: r.started_at,
         durationMinutes: Number(r.duration_minutes),
@@ -239,7 +245,7 @@ export async function hydrateStudiesTables(userId: string): Promise<StudiesHydra
         updatedAt: r.updated_at,
       }));
       await putFromCloud(db.studySessions, sessions);
-      const removed = await removeTombstoned(db.studySessions, deletedIds);
+      const removed = await removeTombstoned(db.studySessions, [...deletedIds, ...notStudy]);
       sessionCount = sessions.length;
       console.log(`[studies-hydrate] study_sessions=${sessionCount} removed=${removed}`);
     }

@@ -79,6 +79,28 @@ describe('hydrateStudiesFromCloud — tombstones', () => {
     expect((await db.studySessions.toArray()).map((s) => s.id)).toEqual([s2]);
   });
 
+  // StudyDesk#415
+  it('leaves out sessions marked as work, also one that was study when it was last pulled', async () => {
+    const [study, marked, isNew, later] = [uuid(), uuid(), uuid(), uuid()];
+    await db.studySessions.put({ id: marked, startedAt: T0, durationMinutes: 30, syncStatus: 'synced', createdAt: T0 } as any);
+    const rows = [
+      session(study),
+      { ...session(marked), activity: 'work' },
+      { ...session(isNew), activity: 'work' },
+      { ...session(later), activity: null },
+    ];
+    holder.client = fakeClient({ study_sessions: rows });
+    const r = await hydrateStudiesFromCloud(USER);
+    expect(r.errors).toEqual([]);
+    expect(r.studySessions).toBe(2);
+    expect((await db.studySessions.toArray()).map((s) => s.id).sort()).toEqual([study, later].sort());
+
+    // Marked as study again, it comes back.
+    holder.client = fakeClient({ study_sessions: [session(study), { ...session(marked), activity: null }] });
+    await hydrateStudiesFromCloud(USER);
+    expect(await db.studySessions.get(marked)).toBeDefined();
+  });
+
   it('never writes a tombstoned row into the local table', async () => {
     // A device that never had the course must not gain it from the pull.
     const gone = uuid();

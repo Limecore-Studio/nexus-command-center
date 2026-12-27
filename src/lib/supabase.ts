@@ -12,6 +12,7 @@ import { Preferences } from '@capacitor/preferences';
 import { App as CapacitorApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { DESKTOP_REDIRECT_URL } from './desktop';
+import { keepSessionOnOutage } from './authRefresh';
 
 export const SUPABASE_URL = 'https://hkktorzhaqnfqsnlstda.supabase.co';
 export const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_ykHLJ4QuFm2HKXACygwezw_c_cvR_yf';
@@ -74,7 +75,7 @@ export function fetchWithTimeout(
 const SESSION_STORAGE_KEY = 'nexus-supabase-session';
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-  global: { fetch: fetchWithTimeout },
+  global: { fetch: async (input, init) => keepSessionOnOutage(input, await fetchWithTimeout(input, init)) },
   auth: {
     storage: capacitorStorage,
     storageKey: SESSION_STORAGE_KEY,

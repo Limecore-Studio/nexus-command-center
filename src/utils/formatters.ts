@@ -1,4 +1,5 @@
 import i18n from '../i18n';
+import { currencyDecimals } from '../lib/currencies';
 
 /** The formatting locale, deliberately not the same value as the i18n resource
  *  language. i18n resolves to a bare code ('en'); the device reports a region
@@ -39,7 +40,7 @@ export function monthNames(style: 'long' | 'short' | 'narrow'): string[] {
 // budget showed € to a user on INR). The compiler now names each such call.
 export function formatCurrency(amount: number, currency: string): string {
   return new Intl.NumberFormat(formatLocale(), {
-    style: 'currency', currency, minimumFractionDigits: 2,
+    style: 'currency', currency, minimumFractionDigits: currencyDecimals(currency),
   }).format(amount);
 }
 

@@ -76,9 +76,9 @@ public class NotificationAlarmReceiver extends BroadcastReceiver {
         );
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, channelId)
-            // ic_stat_nexus is the white-on-transparent silhouette derived from
-            // the launcher icon (see derive_notification_icons.py in the
-            // limecore registry repo). Status-bar icons MUST be monochrome per
+            // ic_stat_nexus is NCC-mark-mono-white.svg from the logo kit
+            // (LimeLog-NCC-Logo-Kit.zip in the limecore registry repo) at
+            // 24 dp, 1 dp clear each side. Status-bar icons MUST be monochrome per
             // Material guidelines or Android renders a generic exclamation
             // triangle in their place. Color tint applied below.
             .setSmallIcon(R.drawable.ic_stat_nexus)

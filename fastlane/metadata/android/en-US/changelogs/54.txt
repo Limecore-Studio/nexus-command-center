@@ -1,0 +1,5 @@
+Grades follow StudyDesk 2.1: combined terms and a course's own grade scale give the same average in both apps. Sessions marked as work in StudyDesk don't count as study time or in your Life score.
+
+You can pick CFA francs (XOF and XAF). Currencies used without decimals, such as yen and won, are shown without them.
+
+Server errors no longer sign you out. Notifications show the new logo.

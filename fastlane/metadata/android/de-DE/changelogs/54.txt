@@ -1,0 +1,5 @@
+Noten folgen StudyDesk 2.1: Verrechnete Abschnitte und die eigene Skala eines Kurses ergeben in beiden Apps denselben Schnitt. In StudyDesk als Arbeit markierte Sitzungen zählen nicht zur Lernzeit und nicht zum Life Score.
+
+CFA-Francs (XOF und XAF) sind wählbar. Währungen ohne Nachkommastellen, etwa Yen und Won, stehen jetzt ohne sie da.
+
+Serverfehler melden dich nicht mehr ab. Benachrichtigungen zeigen das neue Logo.

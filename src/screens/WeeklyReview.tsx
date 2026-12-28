@@ -317,16 +317,13 @@ export default function WeeklyReview() {
           </div>
           {/* v1.22 (NCC#278): hours per course. */}
           {extras.studyByCourse.length > 0 && (
-            <div className="mt-2 space-y-0.5">
+            <div className="card-foot">
+              {/* v1.22 (limecore#131): each line opens that course in StudyDesk. */}
               {extras.studyByCourse.slice(0, 4).map((c) => (
-                <div key={c.courseId} className="flex justify-between items-center gap-2 text-[0.625rem] text-text-muted">
-                  <span dir="auto" className="user-text truncate">{c.name}</span>
-                  <span className="flex items-center gap-2">
-                    <span className="font-mono">{formatMinutes(c.minutes)}</span>
-                    {/* v1.22 (limecore#131): that course in StudyDesk. */}
-                    <SuiteAppLink app="studydesk" route={`course/${c.courseId}`} />
-                  </span>
-                </div>
+                <SuiteAppLink key={c.courseId} app="studydesk" route={`course/${c.courseId}`}>
+                  <span dir="auto" className="user-text truncate flex-1 text-start">{c.name}</span>
+                  <span className="font-mono">{formatMinutes(c.minutes)}</span>
+                </SuiteAppLink>
               ))}
             </div>
           )}
@@ -362,10 +359,6 @@ export default function WeeklyReview() {
               {t('weeklyReview.mostTrained', { name: data.fitness.topExercise, sets: data.fitness.topExerciseSets })}
             </div>
           )}
-          {/* v1.22 (limecore#131): progress in LimeLog. */}
-          <div className="mt-2">
-            <SuiteAppLink app="limelog" route="progress" />
-          </div>
           {/* v1.22 (NCC#278): heaviest sets that beat every earlier one. */}
           {extras.newBests.length > 0 && (
             <div className="text-[0.625rem] text-success mt-1">
@@ -373,6 +366,10 @@ export default function WeeklyReview() {
               {extras.newBests.map((b) => `${b.exercise} ${b.weightKg.toLocaleString(formatLocale())} kg`).join(' · ')}
             </div>
           )}
+          {/* v1.22 (limecore#131): progress in LimeLog. */}
+          <div className="card-foot">
+            <SuiteAppLink app="limelog" route="progress" />
+          </div>
         </div>
 
         {/* v1.22 (NCC#278): habits kept this week. */}

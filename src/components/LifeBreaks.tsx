@@ -27,6 +27,7 @@ import { studyDeskBreakFor, type StudyDeskBreak } from '../lib/studyBreaks';
 import { dateKey } from '../lib/habitStreaks';
 import { DOMAIN } from '../lib/themeColors';
 import { formatShortDate } from '../utils/formatters';
+import { DateField } from './kit/Pickers';
 
 const DOT: Record<BreakDomain, string> = {
   studies: DOMAIN.study,
@@ -144,25 +145,9 @@ export default function LifeBreaks({ profile, studyDesk = [], domains, onChange 
 
               {adding === d && (
                 <div className="mt-2 space-y-2" role="group" aria-label={t('life.breakAddAria', { domain: name })}>
-                  <div className="grid grid-cols-2 gap-2">
-                    <label className="min-w-0">
-                      <span className="block text-[0.625rem] uppercase tracking-wider text-text-muted mb-1">
-                        {t('life.breakFrom')}
-                      </span>
-                      <input type="date" className="input py-2" value={from} onChange={(e) => setFrom(e.target.value)} />
-                    </label>
-                    <label className="min-w-0">
-                      <span className="block text-[0.625rem] uppercase tracking-wider text-text-muted mb-1">
-                        {t('life.breakTo')}
-                      </span>
-                      <input
-                        type="date"
-                        className="input py-2"
-                        value={to}
-                        min={from || undefined}
-                        onChange={(e) => setTo(e.target.value)}
-                      />
-                    </label>
+                  <div className="kit-pair">
+                    <DateField label={t('life.breakFrom')} value={from} onChange={setFrom} />
+                    <DateField label={t('life.breakTo')} value={to} min={from || undefined} onChange={setTo} />
                   </div>
                   <div className="flex justify-end gap-2">
                     <button type="button" className="btn-ghost btn-sm" onClick={() => setAdding(null)}>

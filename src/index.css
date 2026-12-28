@@ -513,6 +513,17 @@
     @apply w-full bg-surface2 border border-field-border rounded-sm px-3 py-3 text-sm text-text placeholder:text-text-faint focus:outline-none focus:border-focus;
   }
 
+  /* v2.1: the foot of a .stat-box or .card, edge to edge under a hairline. In a
+     row of tiles mt-auto keeps the feet level. */
+  .card-foot { @apply mt-auto -mx-3 -mb-3; }
+  .card-foot::before { content: ''; display: block; height: 0.625rem; }
+  .app-link {
+    @apply flex w-full items-center justify-between gap-2 px-3 py-2 border-t border-border
+           text-start text-xs text-text-muted transition-colors active:bg-surface2;
+    min-height: 44px;
+  }
+  @media (hover: hover) { .app-link:hover { @apply text-text bg-surface2; } }
+
   .stat-box {
     @apply bg-surface border border-border rounded-md p-3 flex flex-col gap-0.5;
     /* NCC#393 — a grid item's min-width is its content by default, so a long

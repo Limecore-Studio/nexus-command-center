@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { PickerField } from '../../components/kit/Pickers';
+import { TextField } from '../../components/kit/Fields';
+import { DateField, PickerField } from '../../components/kit/Pickers';
 import { useConfirm } from '../../components/ConfirmDialog';
 import { currencyOptions, formatMoney } from '../../lib/currencies';
 import { formatLocale, parseDateLocal, formatPercent } from '../../utils/formatters';
@@ -343,67 +344,20 @@ export default function SavingsGoals() {
         title={editing ? t('fin.sg.editGoal') : t('fin.sg.newGoal')}
       >
         <div className="space-y-3">
-          <div>
-            <div className="sec mb-2">{t('fin.sg.gTitle')}</div>
-            <input
-              className="input"
-              placeholder={t('fin.sg.titlePh')}
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              autoFocus
+          <TextField label={t('fin.sg.gTitle')} placeholder={t('fin.sg.titlePh')} value={title} onChange={setTitle} autoFocus />
+          <div className="kit-pair">
+            <TextField label={t('fin.sg.gTarget')} inputMode="decimal" placeholder="0" value={target} onChange={setTarget} />
+            <PickerField
+              label={t('fin.sg.currency')}
+              value={currency}
+              onChange={setCurrency}
+              options={currencyOptions(formatLocale()).map((c) => ({ value: c.code, label: c.label }))}
             />
           </div>
-          <div className="flex gap-2">
-            <div className="flex-1">
-              <div className="sec mb-2">{t('fin.sg.gTarget')}</div>
-              <input
-                className="input"
-                inputMode="decimal"
-                placeholder="0"
-                value={target}
-                onChange={(e) => setTarget(e.target.value)}
-              />
-            </div>
-            <div className="w-24">
-              <PickerField
-                label={t('fin.sg.currency')}
-                value={currency}
-                onChange={setCurrency}
-                options={currencyOptions(formatLocale()).map((c) => ({ value: c.code, label: c.label }))}
-              />
-            </div>
-          </div>
-          <div>
-            <div className="sec mb-2">{t('fin.sg.allocatedSoFar')}</div>
-            <input
-              className="input"
-              inputMode="decimal"
-              placeholder="0"
-              value={allocated}
-              onChange={(e) => setAllocatedInput(e.target.value)}
-            />
-            <div className="text-[0.625rem] text-text-muted mt-1">
-              {t('fin.sg.allocatedHint')}
-            </div>
-          </div>
-          <div>
-            <div className="sec mb-2">{t('fin.sg.deadlineOpt')}</div>
-            <input
-              type="date"
-              className="input"
-              value={deadline}
-              onChange={(e) => setDeadline(e.target.value)}
-            />
-          </div>
-          <div>
-            <div className="sec mb-2">{t('fin.sg.notes')}</div>
-            <textarea
-              className="input min-h-[60px]"
-              placeholder={t('fin.sg.notesPh')}
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-            />
-          </div>
+          <TextField label={t('fin.sg.allocatedSoFar')} helper={t('fin.sg.allocatedHint')} inputMode="decimal" placeholder="0"
+            value={allocated} onChange={setAllocatedInput} />
+          <DateField label={t('fin.sg.deadlineOpt')} value={deadline} onChange={setDeadline} onClear={() => setDeadline('')} />
+          <TextField multiline label={t('fin.sg.notes')} placeholder={t('fin.sg.notesPh')} value={notes} onChange={setNotes} />
           <div className="flex gap-2">
             <button
               className="btn flex-1"

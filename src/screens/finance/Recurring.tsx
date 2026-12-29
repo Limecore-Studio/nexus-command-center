@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { PickerField } from '../../components/kit/Pickers';
+import { DateField, PickerField } from '../../components/kit/Pickers';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 import AppHeader from '../../components/AppHeader';
@@ -444,16 +444,10 @@ export default function Recurring() {
                 />
               </div>
             </div>}
-            <div className="grid grid-cols-2 gap-2">
-              <label className="block">
-                <span className="sec mb-1 block">{t('recurring.starts')}</span>
-                <input className="input w-full" type="date" value={draft.startDate} onChange={(e) => set({ startDate: e.target.value })} />
-              </label>
-              <label className="block">
-                <span className="sec mb-1 block">{t('recurring.endsOptional')}</span>
-                <input className="input w-full" type="date" value={draft.endDate} min={draft.startDate}
-                  onChange={(e) => set({ endDate: e.target.value })} />
-              </label>
+            <div className="kit-pair">
+              <DateField label={t('recurring.starts')} value={draft.startDate} onChange={(startDate) => set({ startDate })} />
+              <DateField label={t('recurring.endsOptional')} value={draft.endDate} min={draft.startDate || undefined}
+                onChange={(endDate) => set({ endDate })} onClear={() => set({ endDate: '' })} placeholder="–" />
             </div>
 
             {preview && (

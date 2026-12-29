@@ -5,7 +5,7 @@
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import TypeGrid from '../../components/TypeGrid';
-import { Field, TextField } from '../../components/kit/Fields';
+import { TextField } from '../../components/kit/Fields';
 import { FormSheet } from '../../components/kit/Overlay';
 import { DateField, PickerField } from '../../components/kit/Pickers';
 import { useShellTier } from '../../lib/useShell';
@@ -165,10 +165,7 @@ export default function HoldingForm({ initial, onClose }: { initial: PortfolioHo
               onChange={(v) => set('couponFreq', Number(v) as BondTerms['couponFrequency'])}
               options={([1, 2, 4] as const).map((n) => ({ value: String(n), label: t(`bonds.freq_${n}`) }))}
             />
-            {/* The platform's own date picker: a maturity is years away. */}
-            <Field label={t('bonds.maturity')} error={shown('maturity')}>
-              <input className="kit-input" type="date" value={form.maturity} onChange={(e) => set('maturity', e.target.value)} />
-            </Field>
+            <DateField label={t('bonds.maturity')} value={form.maturity} quick={false} onChange={(v) => set('maturity', v)} error={shown('maturity')} />
             <TextField label={t('bonds.isinOptional')} maxLength={12} value={form.isin} onChange={(v) => set('isin', v.toUpperCase())} />
             <p className="kit-helper">{t('bonds.bookHint')}</p>
           </div>
@@ -207,7 +204,6 @@ export default function HoldingForm({ initial, onClose }: { initial: PortfolioHo
               value={form.firstDate}
               onChange={(v) => set('firstDate', v)}
               onClear={() => set('firstDate', '')}
-              clearLabel={t('holdingForm.clearDate')}
             />
           </>
         )}

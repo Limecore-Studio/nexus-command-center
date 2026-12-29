@@ -218,6 +218,7 @@ export default function GoalForm({
               error={shown('end')}
               onClear={() => set('targetDate', '')}
               clearLabel={t('goalForm.clearEnd')}
+              placeholder="–"
             />
           </div>
           {startHelp && <p className="kit-helper mt-1">{startHelp}</p>}

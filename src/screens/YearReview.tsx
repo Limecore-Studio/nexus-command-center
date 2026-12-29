@@ -12,6 +12,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import AppHeader from '../components/AppHeader';
 import HeatmapCalendar from '../components/HeatmapCalendar';
+import PeriodStepper from '../components/PeriodStepper';
 import { useFinanceStore } from '../store/useFinanceStore';
 import { useStudiesStore } from '../store/useStudiesStore';
 import { useFitnessStore } from '../store/useFitnessStore';
@@ -19,6 +20,7 @@ import { useTaskStore } from '../store/useTaskStore';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { buildYearReview } from '../lib/yearReview';
 import Glyph from '../components/Glyph';
+import '../i18n/lazy/kit';
 
 const TONE_STYLES = {
   positive: 'border-success/40 bg-success/5 text-success',
@@ -29,7 +31,7 @@ const TONE_STYLES = {
 function formatDateRange(start: Date, end: Date): string {
   const fmt = (d: Date) =>
     new Intl.DateTimeFormat(formatLocale(), { day: '2-digit', month: 'short', year: 'numeric' }).format(d);
-  return `${fmt(start)} → ${fmt(end)}`;
+  return `${fmt(start)} – ${fmt(end)}`;
 }
 
 export default function YearReview() {
@@ -52,7 +54,12 @@ export default function YearReview() {
   const anchor = useMemo(() => {
     const d = new Date();
     d.setHours(23, 59, 59, 999);
+    // From the 1st, then back to the day: the 31st minus a month has no 31st to
+    // land on, and setMonth would roll it into the month after.
+    const day = d.getDate();
+    d.setDate(1);
     d.setMonth(d.getMonth() - monthsBack);
+    d.setDate(Math.min(day, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate()));
     return d;
   }, [monthsBack]);
 
@@ -89,27 +96,15 @@ export default function YearReview() {
       <AppHeader title={t('yearReview.title')} back="/review" backLabel={t('weeklyReview.title')} showAvatar={false} />
       <div className="space-y-3">
         {/* Anchor stepper */}
-        <div className="card flex items-center justify-between">
-          <button
-            onClick={() => setMonthsBack((m) => m + 1)}
-            className="text-xs px-2 py-1 rounded-sm border border-border text-text-muted active:text-text active:border-border"
-          >
-            {t('yearReview.step1Back')}
-          </button>
-          <div className="text-center">
-            <div className="text-[0.5625rem] uppercase tracking-[0.2em] text-text-muted">{t('yearReview.trailing12')}</div>
-            <div className="font-heading font-semibold text-sm">
-              {formatDateRange(data.rangeStart, data.rangeEnd)}
-            </div>
-          </div>
-          <button
-            onClick={() => setMonthsBack((m) => Math.max(0, m - 1))}
-            disabled={monthsBack <= 0}
-            className="text-xs px-2 py-1 rounded-sm border border-border text-text-muted active:text-text active:border-border disabled:opacity-30"
-          >
-            {t('yearReview.step1Fwd')}
-          </button>
-        </div>
+        <PeriodStepper
+          label={t('yearReview.trailing12')}
+          period={formatDateRange(data.rangeStart, data.rangeEnd)}
+          prevLabel={t('kit.prevMonth')}
+          nextLabel={t('kit.nextMonth')}
+          onPrev={() => setMonthsBack((m) => m + 1)}
+          onNext={() => setMonthsBack((m) => Math.max(0, m - 1))}
+          nextDisabled={monthsBack <= 0}
+        />
 
         {/* Highlights */}
         <div className="card">

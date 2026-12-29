@@ -133,14 +133,14 @@ export default function PortfolioCashCard() {
             <button
               data-add
               onClick={() => open('deposit')}
-              className="text-xs px-2.5 py-1 rounded-sm border border-primary text-primary active:bg-primary/10"
+              className="chip press-spring border-primary text-primary"
             >
               {t('fin.pfCash.deposit')}
             </button>
             <button
               onClick={() => open('withdraw')}
               disabled={cash <= 0}
-              className="text-xs px-2.5 py-1 rounded-sm border border-border text-text-muted active:text-text active:border-border disabled:opacity-40"
+              className="chip press-spring disabled:opacity-40"
             >
               {t('fin.pfCash.withdraw')}
             </button>

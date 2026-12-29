@@ -17,6 +17,7 @@ import { formatLocale, formatShortDate, localDateKey, formatMinutes, formatNumbe
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import AppHeader from '../components/AppHeader';
+import PeriodStepper from '../components/PeriodStepper';
 import { useFinanceStore } from '../store/useFinanceStore';
 import { useStudiesStore } from '../store/useStudiesStore';
 import { useFitnessStore } from '../store/useFitnessStore';
@@ -183,29 +184,15 @@ export default function WeeklyReview() {
       <AppHeader title={t('weeklyReview.title')} back="/" backLabel={t('nav.home')} showAvatar={false} />
       <div className="space-y-3">
         {/* Week stepper */}
-        <div className="card flex items-center justify-between">
-          <button
-            onClick={() => setWeekOffset((w) => w - 1)}
-            className="text-xs px-2 py-1 rounded-sm border border-border text-text-muted active:text-text active:border-border"
-          >
-            {t('weeklyReview.prev')}
-          </button>
-          <div className="text-center">
-            <div className="text-[0.5625rem] uppercase tracking-[0.2em] text-text-muted">
-              {t('weeklyReview.week')}
-            </div>
-            <div className="font-heading font-semibold text-sm">
-              {formatRange(data.weekStart, data.weekEnd)}
-            </div>
-          </div>
-          <button
-            onClick={() => setWeekOffset((w) => Math.min(0, w + 1))}
-            disabled={weekOffset >= 0}
-            className="text-xs px-2 py-1 rounded-sm border border-border text-text-muted active:text-text active:border-border disabled:opacity-30"
-          >
-            {t('weeklyReview.next')}
-          </button>
-        </div>
+        <PeriodStepper
+          label={t('weeklyReview.week')}
+          period={formatRange(data.weekStart, data.weekEnd)}
+          prevLabel={t('weeklyReview.prev')}
+          nextLabel={t('weeklyReview.next')}
+          onPrev={() => setWeekOffset((w) => w - 1)}
+          onNext={() => setWeekOffset((w) => Math.min(0, w + 1))}
+          nextDisabled={weekOffset >= 0}
+        />
 
         {rack && prior && (() => {
           const pct = (v: number, p: number) =>

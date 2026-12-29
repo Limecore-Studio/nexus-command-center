@@ -260,7 +260,7 @@ export default function ManageLots() {
               {holding.quantity > 0 && (
                 <button
                   onClick={startSell}
-                  className="text-xs px-2 py-1 rounded-sm border border-border text-text-muted active:text-text active:border-border"
+                  className="chip press-spring"
                 >
                   {t('fin.ml.sell')}
                 </button>
@@ -268,7 +268,7 @@ export default function ManageLots() {
               {/* v1.19 — NCC#202: a recurring buy of this holding. */}
               <button
                 onClick={() => navigate(`/finance/recurring?new=buy&holding=${encodeURIComponent(holding.id)}`)}
-                className="text-xs px-2 py-1 rounded-sm border border-border text-text-muted active:text-text active:border-border"
+                className="chip press-spring"
                 aria-label={t('recurring.addRecurring')}
                 title={t('recurring.addRecurring')}
               >
@@ -278,7 +278,7 @@ export default function ManageLots() {
               {holding.assetType === 'crypto' && (
                 <button
                   onClick={() => navigate(`/finance/recurring?new=yield&holding=${encodeURIComponent(holding.id)}`)}
-                  className="text-xs px-2 py-1 rounded-sm border border-border text-text-muted active:text-text active:border-border"
+                  className="chip press-spring"
                   aria-label={t('recurring.addYield')}
                   title={t('recurring.addYield')}
                 >

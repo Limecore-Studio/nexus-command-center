@@ -461,6 +461,7 @@
 
   .chip {
     @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border border-border bg-surface text-xs text-text-muted transition-colors;
+    min-height: calc(1.5rem + 2px); /* icon-only chips as tall as the ones with text */
   }
   /* Selected, not live. A selection is structural information — "you are
      here" — so it reads as a fill step plus a 2px index mark on the bottom
@@ -533,6 +534,8 @@
     min-height: 44px;
   }
   @media (hover: hover) { .app-link:hover { @apply text-text bg-surface2; } }
+
+  .period-stepper { @apply flex items-center justify-between gap-1 px-1 py-1.5; }
 
   .stat-box {
     @apply bg-surface border border-border rounded-md p-3 flex flex-col gap-0.5;

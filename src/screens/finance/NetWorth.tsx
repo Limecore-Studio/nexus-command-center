@@ -371,7 +371,7 @@ export default function NetWorth() {
             <>
               <button
                 onClick={() => navigate('/finance/whatif')}
-                className="text-xs px-2 py-1 rounded-sm border border-border text-text-muted active:text-text active:border-border"
+                className="chip press-spring"
               >
                 {t('fin.nw.whatIf')}
               </button>

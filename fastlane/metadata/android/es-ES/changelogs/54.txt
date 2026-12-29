@@ -1,0 +1,5 @@
+Las notas siguen a StudyDesk 2.1: los periodos combinados y la escala propia de una asignatura dan la misma media en ambas apps. Las sesiones marcadas como trabajo en StudyDesk no cuentan como tiempo de estudio ni en la puntuación de vida.
+
+Puedes elegir francos CFA (XOF y XAF). Las monedas sin decimales, como el yen y el won, se muestran sin ellos.
+
+Los errores del servidor ya no cierran tu sesión. Las notificaciones llevan el nuevo logo.

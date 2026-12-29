@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { fakeClient } from '../test/fakePostgrest';
-import { cleanKind, cleanKindWeights, gradeByKind, averagePairs, courseAverage, gradeWeight, countedGrades, KIND_IDS } from './courseAverage';
+import { cleanKind, cleanKindWeights, gradeByKind, averagePairs, courseAverage, gradeWeight, countedGrades, KIND_IDS, cleanTermWeights, gradesByTerm } from './courseAverage';
 import { calculateGPA, calculateScaleGPA, courseHasAverage } from '../utils/gpa';
 import { subjectReport, DE15_REPORT } from './reportGrade';
 import type { Course, Grade } from '../types/studies';
@@ -211,7 +211,7 @@ describe('hydration reads kind and kind_weights, and tolerates their absence', (
   it('keeps well-formed kinds and weights, drops junk, reads absent columns as none', async () => {
     holder.client = fakeClient({
       subjects: [
-        { id: SUBJECT, user_id: 'u', name: 'Maths', credits: 1, created_at: '', kind_weights: { exam: 6, test: 4, 'Bad Id': 9 } },
+        { id: SUBJECT, user_id: 'u', name: 'Maths', credits: 1, created_at: '', kind_weights: { exam: 6, test: 4, 'Bad Id': 9 }, term_weights: [{ id: 't', name: 'T', from: '2026-09-01', weight: 2 }, { from: 'x' }], grade_scale: { min: 0, max: 20, passMark: 10 } },
         { id: '22222222-2222-4222-8222-222222222222', user_id: 'u', name: 'Old server', credits: 1, created_at: '' },
       ],
       grades: [
@@ -225,6 +225,8 @@ describe('hydration reads kind and kind_weights, and tolerates their absence', (
     const courses = await db.courses.toArray();
     expect(courses.find((c) => c.name === 'Maths')!.kindWeights).toEqual({ exam: 6, test: 4 });
     expect(courses.find((c) => c.name === 'Old server')!.kindWeights).toBeNull();
+    expect(courses.find((c) => c.name === 'Maths')).toMatchObject({ termWeights: [{ id: 't', name: 'T', from: '2026-09-01', weight: 2 }], gradeScale: { min: 0, max: 20, passMark: 10 } });
+    expect(courses.find((c) => c.name === 'Old server')).toMatchObject({ termWeights: null, gradeScale: null });
     const kinds = (await db.grades.toArray()).map((x) => x.kind ?? null).sort((a, b) => String(a).localeCompare(String(b)));
     expect(kinds).toEqual(['exam', null, null]);
   });
@@ -244,7 +246,7 @@ describe('hydration reads kind and kind_weights, and tolerates their absence', (
         return q;
       },
     };
-    const course = { id: SUBJECT, importId: 'x', name: 'M', credits: 1, kindWeights: { exam: 1 }, createdAt: '' };
+    const course = { id: SUBJECT, importId: 'x', name: 'M', credits: 1, kindWeights: { exam: 1 }, termWeights: [{ id: 't', name: 'T', from: '2026-09-01', weight: 1 }], gradeScale: { min: 0, max: 20 }, createdAt: '' };
     const grade = { id: '33333333-3333-4333-8333-333333333333', subjectId: SUBJECT, grade: 8, weight: 1, kind: 'exam', syncStatus: 'pending', createdAt: '', updatedAt: '' };
     await db.courses.put(course as any);
     await db.grades.put(grade as any);
@@ -256,6 +258,52 @@ describe('hydration reads kind and kind_weights, and tolerates their absence', (
     for (const w of sent) {
       expect(w.row).not.toHaveProperty('kind');
       expect(w.row).not.toHaveProperty('kind_weights');
+      expect(w.row).not.toHaveProperty('term_weights');
+      expect(w.row).not.toHaveProperty('grade_scale');
     }
+  });
+});
+
+// StudyDesk#261 — rule 6. StudyDesk's cases, copied.
+describe('term weights (#261)', () => {
+  const T = (weights: number[]) => ['2026-09-01', '2027-01-07', '2027-04-01'].map((from, i) => ({ id: `t${i + 1}`, name: `T${i + 1}`, from, weight: weights[i] }));
+  const on = (grade: number, date?: string, kind: string | null = null, weight = 1) => ({ id: `${grade}@${date}`, grade, date, kind, weight });
+  const YEAR = [on(10, '2026-10-01'), on(14, '2026-11-01'), on(16, '2027-02-01'), on(8, '2027-05-01')];
+
+  it('averages each term and then combines them, equally or by weight', () => {
+    expect(courseAverage(YEAR, null, T([1, 1, 1]))).toBe(12); // (12 + 16 + 8) / 3
+    expect(courseAverage(YEAR, null, T([1, 1, 2]))).toBe(11);
+    expect(courseAverage(YEAR)).toBe(12); // (10 + 14 + 16 + 8) / 4
+    expect(courseAverage([...YEAR, on(20, '2026-12-01')], null, T([1, 1, 1]))).toBeCloseTo((44 / 3 + 16 + 8) / 3, 12);
+  });
+  it('the request: 30 / 60 / 10 inside each trimester, then the trimesters together', () => {
+    const W = { homework: 30, exam: 60, oral: 10 };
+    const t1 = [on(10, '2026-10-01', 'homework'), on(15, '2026-11-01', 'exam'), on(20, '2026-12-01', 'oral')];
+    const t2 = [on(12, '2027-02-01', 'exam')];
+    expect(courseAverage(t1, W, T([1, 1, 1]))).toBe(14);
+    expect(courseAverage([...t1, ...t2], W, T([1, 1, 1]))).toBe(13);
+  });
+  it('leaves out a term with nothing in it yet, and never counts a term set to 0', () => {
+    expect(courseAverage(YEAR.slice(0, 3), null, T([1, 1, 1]))).toBe(14);
+    expect(courseAverage(YEAR, null, T([1, 1, 0]))).toBe(14);
+    expect(courseAverage(YEAR.slice(3), null, T([1, 1, 0]))).toBeNull();
+  });
+  it('a grade goes to the last term that had started; before the first, or undated, to the first', () => {
+    const edge = [on(1, '2026-08-01'), on(2, undefined), on(3, '2027-01-06'), on(4, '2027-01-07'), on(5, '2028-01-01')];
+    expect(gradesByTerm(edge, T([1, 1, 1])).map((x) => x.grades.map((g) => g.grade))).toEqual([[1, 2, 3], [4], [5]]);
+  });
+  it('sorts and cleans what is stored, and is off without a weight above 0', () => {
+    const [a, b] = T([1, 2, 3]);
+    expect(cleanTermWeights([b, { ...a, weight: '1' }, { id: 'x', from: 'soon', weight: 1 }, { ...a, weight: -1 }, null])).toEqual([a, b]);
+    expect(cleanTermWeights(T([0, 0, 0]))).toBeNull();
+    expect(cleanTermWeights({ a: 1 })).toBeNull();
+    expect(courseAverage(YEAR, null, T([0, 0, 0]))).toBe(12);
+  });
+  it('a report grade is worked out per term, not rounded in between', () => {
+    const g15 = [on(13, '2026-10-01'), on(12, '2026-11-01'), on(9, '2027-02-01')]; // 1, 2 | 3
+    const r = subjectReport(g15, DE15_REPORT, null, T([1, 1, 1]));
+    expect(r).toMatchObject({ fine: 10.75, value: 2.25, whole: 2 });
+    expect(subjectReport(g15, { ...DE15_REPORT, method: 'averageThenConvert' }, null, T([1, 1, 1]))).toMatchObject({ fine: 10.75, whole: 2 });
+    expect(subjectReport(g15, DE15_REPORT, null, null)).toMatchObject({ value: 2 });
   });
 });

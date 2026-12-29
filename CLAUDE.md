@@ -1,11 +1,10 @@
-# NCC
-Ecosystem: D:\emilh\Projects\CLAUDE.md
-Extras: `npm run icons` · `cd android && ./gradlew-quiet assembleDebug`
+# Nexus Command Center (NCC)
 
-## Logging — MANDATORY (owner rule, 2026-09-18)
-The ecosystem file above is on the owner's machine, and cloud agents cannot read it. This is the part they must not miss:
-- **Open work lives in GitHub Issues** (board: **#2 "Limecore Suite"**, https://github.com/users/Limekana/projects/2. Always cite boards by number. #1 "Limecore OS Suite" is a separate public project with no assigned purpose. Never add items to it). Non-sensitive items for this app go here. Ops, security and business items go in private `Limecore-Studio/limecore`. Run `gh issue list` before starting.
-- Open an issue for every new bug, follow-up or deferral as soon as you find it. Never leave one only in chat or a plan.
-- PRs say `Closes #N` (cross-repo: `Closes Limecore-Studio/limecore#N`). Touched issues get a comment or are closed.
-- If a version, status or decision changed, update `Limecore-Studio/limecore` → `Nexus_Version_Status.md` (pull it first, then push). If you cannot push, put the outcome in an issue comment instead.
-- A task is not done until this is done.
+The suite's hub, in TypeScript. It shares one Supabase project with StudyDesk and LimeLog, has real users, and old versions stay installed from F-Droid.
+
+- PRs go into `develop`. Merges, `main` and tags are the owner's call.
+- Outside its own tables, NCC writes only StudyDesk's `subjects` and `grades`. Everything else from StudyDesk and LimeLog is read-only: skip rows with `deleted_at`, and keep working when a table is missing or a read fails. Reading another table of theirs needs the owner's OK first.
+- `planned_sessions` and `timetable_entries` are plans, not study, and never feed the Life score. Course averages have to match StudyDesk's `src/lib/courseAverage.js`.
+- Migrations only add columns and tables, ship RLS with every new table, and need the owner's OK before they're applied: put the SQL file in the PR.
+- Android build: `cd android && ./gradlew-quiet assembleDebug`.
+- Work is tracked in this repo's issues. File bugs and follow-ups as you find them and put `Closes #N` in the PR. Security, ops and business go in the private `Limekana/limecore`, never here.

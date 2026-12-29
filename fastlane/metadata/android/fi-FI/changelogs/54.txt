@@ -1,0 +1,5 @@
+Arvosanat seuraavat StudyDesk 2.1:tä: yhdistetyt jaksot ja kurssin oma asteikko antavat saman keskiarvon molemmissa sovelluksissa. StudyDeskissä työksi merkityt istunnot eivät kerrytä opiskeluaikaa eivätkä vaikuta elämäpisteisiin.
+
+Voit valita CFA-frangin (XOF ja XAF). Valuutat, joissa ei käytetä desimaaleja, kuten jeni ja won, näkyvät ilman niitä.
+
+Palvelinvirheet eivät enää kirjaa sinua ulos. Ilmoituksissa on uusi logo.

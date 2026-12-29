@@ -1,0 +1,5 @@
+Les notes suivent StudyDesk 2.1 : périodes combinées et échelle propre à un cours donnent la même moyenne dans les deux applis. Les sessions marquées comme travail dans StudyDesk ne comptent ni dans le temps d’étude ni dans le score de vie.
+
+Vous pouvez choisir les francs CFA (XOF et XAF). Les devises sans décimales, comme le yen et le won, s’affichent sans.
+
+Une erreur du serveur ne vous déconnecte plus. Les notifications affichent le nouveau logo.

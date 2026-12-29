@@ -5,7 +5,7 @@
 // aggregates in sync via recomputeHoldingAggregates() on every CRUD call.
 
 import { useMemo, useState } from 'react';
-import { PickerField } from '../../components/kit/Pickers';
+import { DateField, PickerField } from '../../components/kit/Pickers';
 import { TextField } from '../../components/kit/Fields';
 import '../../i18n/lazy/forms'; // frm.currency
 import { currencyOptions } from '../../lib/currencies';
@@ -260,7 +260,7 @@ export default function ManageLots() {
               {holding.quantity > 0 && (
                 <button
                   onClick={startSell}
-                  className="text-xs px-2 py-1 rounded-sm border border-border text-text-muted active:text-text active:border-border"
+                  className="chip press-spring"
                 >
                   {t('fin.ml.sell')}
                 </button>
@@ -268,7 +268,7 @@ export default function ManageLots() {
               {/* v1.19 — NCC#202: a recurring buy of this holding. */}
               <button
                 onClick={() => navigate(`/finance/recurring?new=buy&holding=${encodeURIComponent(holding.id)}`)}
-                className="text-xs px-2 py-1 rounded-sm border border-border text-text-muted active:text-text active:border-border"
+                className="chip press-spring"
                 aria-label={t('recurring.addRecurring')}
                 title={t('recurring.addRecurring')}
               >
@@ -278,7 +278,7 @@ export default function ManageLots() {
               {holding.assetType === 'crypto' && (
                 <button
                   onClick={() => navigate(`/finance/recurring?new=yield&holding=${encodeURIComponent(holding.id)}`)}
-                  className="text-xs px-2 py-1 rounded-sm border border-border text-text-muted active:text-text active:border-border"
+                  className="chip press-spring"
                   aria-label={t('recurring.addYield')}
                   title={t('recurring.addYield')}
                 >
@@ -353,13 +353,7 @@ export default function ManageLots() {
               <TextField label={t('fin.ml.pricePerUnit')} inputMode="decimal" value={price} onChange={setPrice} />
             </div>
             <PickerField label={t('frm.currency')} value={currency} onChange={setCurrency} options={currencyPickerOptions} />
-            <input
-              className="input"
-              type="date"
-              aria-label={t('frm.date')}
-              value={date}
-              onChange={(e) => setDate(e.target.value)}
-            />
+            <DateField label={t('frm.date')} value={date} quick={false} onChange={setDate} />
             <input
               className="input"
               placeholder={t('fin.ml.notesPh')}
@@ -393,13 +387,7 @@ export default function ManageLots() {
               <TextField label={t('fin.ml.salePrice')} inputMode="decimal" value={sellPrice} onChange={setSellPrice} />
             </div>
             <PickerField label={t('frm.currency')} value={sellCurrency} onChange={setSellCurrency} options={currencyPickerOptions} />
-            <input
-              className="input"
-              type="date"
-              aria-label={t('frm.date')}
-              value={sellDate}
-              onChange={(e) => setSellDate(e.target.value)}
-            />
+            <DateField label={t('frm.date')} value={sellDate} quick={false} onChange={setSellDate} />
             {saleError && <div className="text-[0.6875rem] text-danger">{saleError}</div>}
             {salePreview && (
               <div className="text-xs rounded-sm border border-border/60 bg-surface2/30 px-2.5 py-2 space-y-0.5">

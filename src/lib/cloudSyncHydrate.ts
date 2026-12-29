@@ -2,7 +2,8 @@
 // (StudyDesk-owned studies tables, habits, body metrics, work quality,
 // braindump, stock sales, portfolio cash). Moved out of cloudSync.ts
 // unchanged (limecore#12).
-import { cleanKind, cleanKindWeights } from './courseAverage';
+import { cleanKind, cleanKindWeights, cleanTermWeights } from './courseAverage';
+import { cleanCourseScale } from './courseScale';
 import { supabase } from './supabase';
 import { selectAll } from './selectAll';
 import type { Table } from 'dexie';
@@ -181,6 +182,9 @@ export async function hydrateStudiesTables(userId: string): Promise<StudiesHydra
         // v2 (NCC#457): read-only; the column only exists once StudyDesk's
         // grade-kinds migration is live, and a row without it reads as none.
         kindWeights: cleanKindWeights(s.kind_weights),
+        // v2.1 (StudyDesk#261, #225): read-only too, and absent until then.
+        termWeights: cleanTermWeights(s.term_weights),
+        gradeScale: cleanCourseScale(s.grade_scale),
         createdAt: s.created_at,
       }));
       await putFromCloud(db.courses, courses);
@@ -228,7 +232,13 @@ export async function hydrateStudiesTables(userId: string): Promise<StudiesHydra
       errors.push(`study_sessions: ${error}`);
       console.warn('[studies-hydrate] study_sessions failed:', error);
     } else {
-      const sessions: StudySession[] = live.map((r: any) => ({
+      // StudyDesk#415 (v2.1): 'work' is time the user recorded but does not
+      // count as study, so no study signal here may see it. A session marked
+      // later is removed like a deleted one. No column, or any other value, is
+      // study.
+      const study = live.filter((r: any) => r.activity !== 'work');
+      const notStudy = live.filter((r: any) => r.activity === 'work').map((r: any) => r.id);
+      const sessions: StudySession[] = study.map((r: any) => ({
         id: r.id,
         startedAt: r.started_at,
         durationMinutes: Number(r.duration_minutes),
@@ -239,7 +249,7 @@ export async function hydrateStudiesTables(userId: string): Promise<StudiesHydra
         updatedAt: r.updated_at,
       }));
       await putFromCloud(db.studySessions, sessions);
-      const removed = await removeTombstoned(db.studySessions, deletedIds);
+      const removed = await removeTombstoned(db.studySessions, [...deletedIds, ...notStudy]);
       sessionCount = sessions.length;
       console.log(`[studies-hydrate] study_sessions=${sessionCount} removed=${removed}`);
     }

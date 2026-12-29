@@ -449,22 +449,24 @@ export default function Portfolio() {
           <>
             <button
               onClick={() => navigate('/finance/portfolio/watchlist')}
-              className="text-xs px-2 py-1 rounded-sm border border-border text-text-muted active:text-text active:border-border"
+              aria-label={t('fin.ov.watchlist')}
+              className="chip press-spring"
             >
               <Glyph name="watch" size={13} />
             </button>
             <button
               onClick={() => navigate('/finance/portfolio/manage')}
-              className="text-xs px-2 py-1 rounded-sm border border-border text-text-muted active:text-text active:border-border"
+              className="chip press-spring"
             >
               {t('fin.ov.manage')}
             </button>
             <button
               onClick={() => refreshPortfolio()}
               className="chip press-spring"
+              aria-label={t('fin.ins.refresh')}
               disabled={refreshing}
             >
-              {refreshing ? '…' : '↻'}
+              <Glyph name="refresh" size={13} className={refreshing ? 'animate-spin' : ''} />
             </button>
           </>
         }

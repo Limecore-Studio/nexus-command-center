@@ -17,6 +17,7 @@ import { formatLocale, formatShortDate, localDateKey, formatMinutes, formatNumbe
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import AppHeader from '../components/AppHeader';
+import PeriodStepper from '../components/PeriodStepper';
 import { useFinanceStore } from '../store/useFinanceStore';
 import { useStudiesStore } from '../store/useStudiesStore';
 import { useFitnessStore } from '../store/useFitnessStore';
@@ -183,29 +184,15 @@ export default function WeeklyReview() {
       <AppHeader title={t('weeklyReview.title')} back="/" backLabel={t('nav.home')} showAvatar={false} />
       <div className="space-y-3">
         {/* Week stepper */}
-        <div className="card flex items-center justify-between">
-          <button
-            onClick={() => setWeekOffset((w) => w - 1)}
-            className="text-xs px-2 py-1 rounded-sm border border-border text-text-muted active:text-text active:border-border"
-          >
-            {t('weeklyReview.prev')}
-          </button>
-          <div className="text-center">
-            <div className="text-[0.5625rem] uppercase tracking-[0.2em] text-text-muted">
-              {t('weeklyReview.week')}
-            </div>
-            <div className="font-heading font-semibold text-sm">
-              {formatRange(data.weekStart, data.weekEnd)}
-            </div>
-          </div>
-          <button
-            onClick={() => setWeekOffset((w) => Math.min(0, w + 1))}
-            disabled={weekOffset >= 0}
-            className="text-xs px-2 py-1 rounded-sm border border-border text-text-muted active:text-text active:border-border disabled:opacity-30"
-          >
-            {t('weeklyReview.next')}
-          </button>
-        </div>
+        <PeriodStepper
+          label={t('weeklyReview.week')}
+          period={formatRange(data.weekStart, data.weekEnd)}
+          prevLabel={t('weeklyReview.prev')}
+          nextLabel={t('weeklyReview.next')}
+          onPrev={() => setWeekOffset((w) => w - 1)}
+          onNext={() => setWeekOffset((w) => Math.min(0, w + 1))}
+          nextDisabled={weekOffset >= 0}
+        />
 
         {rack && prior && (() => {
           const pct = (v: number, p: number) =>
@@ -317,16 +304,13 @@ export default function WeeklyReview() {
           </div>
           {/* v1.22 (NCC#278): hours per course. */}
           {extras.studyByCourse.length > 0 && (
-            <div className="mt-2 space-y-0.5">
+            <div className="card-foot">
+              {/* v1.22 (limecore#131): each line opens that course in StudyDesk. */}
               {extras.studyByCourse.slice(0, 4).map((c) => (
-                <div key={c.courseId} className="flex justify-between items-center gap-2 text-[0.625rem] text-text-muted">
-                  <span dir="auto" className="user-text truncate">{c.name}</span>
-                  <span className="flex items-center gap-2">
-                    <span className="font-mono">{formatMinutes(c.minutes)}</span>
-                    {/* v1.22 (limecore#131): that course in StudyDesk. */}
-                    <SuiteAppLink app="studydesk" route={`course/${c.courseId}`} />
-                  </span>
-                </div>
+                <SuiteAppLink key={c.courseId} app="studydesk" route={`course/${c.courseId}`}>
+                  <span dir="auto" className="user-text truncate flex-1 text-start">{c.name}</span>
+                  <span className="font-mono">{formatMinutes(c.minutes)}</span>
+                </SuiteAppLink>
               ))}
             </div>
           )}
@@ -362,10 +346,6 @@ export default function WeeklyReview() {
               {t('weeklyReview.mostTrained', { name: data.fitness.topExercise, sets: data.fitness.topExerciseSets })}
             </div>
           )}
-          {/* v1.22 (limecore#131): progress in LimeLog. */}
-          <div className="mt-2">
-            <SuiteAppLink app="limelog" route="progress" />
-          </div>
           {/* v1.22 (NCC#278): heaviest sets that beat every earlier one. */}
           {extras.newBests.length > 0 && (
             <div className="text-[0.625rem] text-success mt-1">
@@ -373,6 +353,10 @@ export default function WeeklyReview() {
               {extras.newBests.map((b) => `${b.exercise} ${b.weightKg.toLocaleString(formatLocale())} kg`).join(' · ')}
             </div>
           )}
+          {/* v1.22 (limecore#131): progress in LimeLog. */}
+          <div className="card-foot">
+            <SuiteAppLink app="limelog" route="progress" />
+          </div>
         </div>
 
         {/* v1.22 (NCC#278): habits kept this week. */}

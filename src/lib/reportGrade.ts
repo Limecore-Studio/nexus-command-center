@@ -16,7 +16,7 @@
 // A subject exactly on x.5 is between two grades; it counts at x.5 and the
 // overall average is then a projection.
 
-import { averagePairs } from './courseAverage';
+import { averagePairs, gradesByTerm } from './courseAverage';
 
 export type ReportMethod = 'convertThenAverage' | 'averageThenConvert';
 
@@ -140,26 +140,36 @@ const EPS = 1e-9;
 
 /** A subject's report grade from its grade rows; null with no grades. */
 export function subjectReport(
-  grades: { grade: unknown; weight?: unknown; deletedAt?: unknown }[] | null | undefined,
+  grades: { grade: unknown; weight?: unknown; date?: unknown; deletedAt?: unknown }[] | null | undefined,
   report: ReportRule | null,
   kindWeights: unknown = null,
+  termWeights: unknown = null,
 ): SubjectReport | null {
   const live = (grades || []).filter((g) => !g.deletedAt && finite(g.grade) !== null);
   if (!live.length || !report) return null;
   // v2 (NCC#457, StudyDesk#412): grades with weight 0 do not count, and with kind
   // weights there is one pair per kind (its mean, at the kind's weight) in place
   // of one per grade row. Same pairs as StudyDesk's reportGrade.js.
-  const pairs = averagePairs(live, kindWeights);
-  if (!pairs) return null;
-  const fine = weightedMean(pairs) as number;
+  // v2.1 (StudyDesk#261): with term weights each term is worked out on its own
+  // and the terms are combined; without them there is one "term", the course.
+  const fines: [number, number][] = [];
+  const values: [number, number][] = [];
+  for (const term of gradesByTerm(live, termWeights)) {
+    const pairs = term.weight > 0 ? averagePairs(term.grades, kindWeights) : null;
+    if (!pairs) continue;
+    fines.push([weightedMean(pairs) as number, term.weight]);
+    // A value in a gap between bands counts as 0, as it does in StudyDesk's
+    // JS (null * weight). No preset has gaps; this only keeps the two equal.
+    values.push([weightedMean(pairs.map(([v, w]) => [bandOf(v, report) ?? 0, w])) as number, term.weight]);
+  }
+  if (!fines.length) return null;
+  const fine = weightedMean(fines) as number;
 
   let value: number | null;
   if (report.method === 'averageThenConvert') {
     value = bandOf(fine, report);
   } else {
-    // A value in a gap between bands counts as 0, as it does in StudyDesk's
-    // JS (null * weight). No preset has gaps; this only keeps the two equal.
-    value = weightedMean(pairs.map(([v, w]) => [bandOf(v, report) ?? 0, w]));
+    value = weightedMean(values);
   }
   if (value === null) return null;
 

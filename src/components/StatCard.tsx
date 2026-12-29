@@ -40,7 +40,7 @@ export default function StatCard({ value, label, sub, highlight, tone = 'default
       </div>
       <div className="sec mt-1.5">{label}</div>
       {sub && <div className={`text-[0.625rem] mt-0.5 ${toneClass[tone]}`}>{sub}</div>}
-      {action && <div className="mt-1.5">{action}</div>}
+      {action && <div className="card-foot">{action}</div>}
     </div>
   );
 }

@@ -160,7 +160,8 @@ export const useSessionStore = create<SessionState>((set) => ({
       // the stored one, if the failure came back inside the head start)
       // rather than signing the user out offline. Anything else — nobody
       // stored, or a refresh token the server rejected — is a real answer.
-      if (error && isAuthRetryableFetchError(error)) {
+      // StudyDesk#410: so is another tab taking auth-js's lock over.
+      if (error && (isAuthRetryableFetchError(error) || (error as { isAcquireTimeout?: boolean }).isAcquireTimeout)) {
         const shown = useSessionStore.getState().session ?? (await readStoredSession());
         set({
           session: shown,

@@ -30,6 +30,13 @@ export interface Course {
    *  by NCC (its course upsert omits the column). Absent until StudyDesk's
    *  grade-kinds migration is live. */
   kindWeights?: Record<string, number> | null;
+  /** v2.1 (StudyDesk#261) — `subjects.term_weights`: the terms combined into the
+   *  course grade, or null/absent. READ-ONLY here, like kindWeights. */
+  termWeights?: { id: string; name: string; from: string; weight: number }[] | null;
+  /** v2.1 (StudyDesk#225) — `subjects.grade_scale`: the course's own scale, or
+   *  null/absent for the account's. As stored; lib/courseScale.ts reads it.
+   *  READ-ONLY here. */
+  gradeScale?: Record<string, unknown> | null;
   createdAt: string;
 }
 

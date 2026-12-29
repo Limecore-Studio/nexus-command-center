@@ -22,6 +22,7 @@ export const SUPPORTED_CURRENCIES = [
   'PKR', 'BDT', 'LKR', 'NPR', 'AUD', 'NZD',
   // Middle East & Africa
   'AED', 'SAR', 'QAR', 'ILS', 'EGP', 'NGN', 'GHS', 'KES', 'TZS', 'UGX', 'ZAR', 'MAD',
+  'XOF', 'XAF',
 ] as const;
 
 export type BaseCurrency = (typeof SUPPORTED_CURRENCIES)[number];
@@ -73,6 +74,17 @@ function currencyName(code: string, locale = 'en'): string {
   }
 }
 
+/** 2, or 0 for a currency with no smaller unit in use (CFA franc, yen, won):
+ *  "12 500 F CFA", not "12 500,00 F CFA". */
+export function currencyDecimals(currency: string): number {
+  try {
+    const { maximumFractionDigits } = new Intl.NumberFormat('en', { style: 'currency', currency }).resolvedOptions();
+    return maximumFractionDigits === 0 ? 0 : 2;
+  } catch {
+    return 2;
+  }
+}
+
 /** A money amount with its currency, placed and spaced per locale.
  *
  *  Replaces nine near-identical hand-rolled helpers that decided placement with
@@ -89,7 +101,10 @@ export function formatMoney(
   currency: string,
   opts: { locale?: string; min?: number; max?: number; signed?: boolean } = {},
 ): string {
-  const { locale = 'en', min = 2, max = 2, signed = true } = opts;
+  const { locale = 'en', signed = true } = opts;
+  const digits = currencyDecimals(currency);
+  const min = Math.min(opts.min ?? 2, digits);
+  const max = Math.min(opts.max ?? 2, digits);
   const value = signed ? amount : Math.abs(amount);
   try {
     return new Intl.NumberFormat(locale, {

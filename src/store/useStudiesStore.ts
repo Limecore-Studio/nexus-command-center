@@ -31,6 +31,13 @@ function indexGradesBySubject(grades: Grade[]): Map<string, Grade[]> {
   return map;
 }
 
+// v2.1 (StudyDesk#225) — grades of a course with its own scale say nothing
+// about the account's, so the guess leaves them out.
+function onAccountScale(grades: Grade[], courses: Course[]): Grade[] {
+  const other = new Set(courses.filter((c) => c.gradeScale).map((c) => c.id));
+  return grades.filter((g) => !other.has(g.subjectId));
+}
+
 // v1.19 (NCC#213) — the GPA fields of the synthetic currentImport, on the
 // account's scale (whole report grades when StudyDesk's report rule is on).
 function gpaOf(courses: Course[], idx: Map<string, Grade[]>, scale: GradeScale): Pick<GradeImport, 'calculatedGpa' | 'gpaProjection' | 'noGrades'> {
@@ -136,7 +143,7 @@ export const useStudiesStore = create<StudiesStore>((set, get) => ({
     // floors everything under 60 — so synced StudyDesk grades rendered as
     // GPA 0.00. See inferGradeMode.
     const fallbackMode: GradeMode =
-      stored === 'ib' || stored === 'us' ? stored : inferGradeMode(allGrades);
+      stored === 'ib' || stored === 'us' ? stored : inferGradeMode(onAccountScale(allGrades, allCoursesIncludingArchived));
     // v1.18.2 — StudyDesk's scale, as last read for this account, wins over
     // both. The fresh read follows below, without holding up the first paint.
     const cachedScale = await readCachedAccountScale(useSessionStore.getState().user?.id ?? null);
@@ -178,7 +185,7 @@ export const useStudiesStore = create<StudiesStore>((set, get) => ({
     let next = fetched;
     if (!next) {
       const stored = await getPref(GRADE_MODE_KEY);
-      next = inferredScale(stored === 'ib' || stored === 'us' ? stored : inferGradeMode(get().grades));
+      next = inferredScale(stored === 'ib' || stored === 'us' ? stored : inferGradeMode(onAccountScale(get().grades, get().courses)));
     }
     if (JSON.stringify(next) === JSON.stringify(get().gradeScale)) return;
     set({ gradeScale: next, gradeMode: next.mode });

@@ -174,7 +174,7 @@ export default function NetWorth() {
   const tier = useShellTier();
   const snapshots = useFinanceStore((s) => s.portfolioSnapshots);
   const [trendMonths, setTrendMonths] = useState(12);
-  // `string`, not the currency union: the <select> hands back a plain string
+  // `string`, not the currency union: the picker hands back a plain string
   // and the trend builder takes any code the FX table can resolve.
   const [trendCurrency, setTrendCurrency] = useState<string>(baseCurrency);
   const [selectedMonth, setSelectedMonth] = useState<string | null>(null);
@@ -371,7 +371,7 @@ export default function NetWorth() {
             <>
               <button
                 onClick={() => navigate('/finance/whatif')}
-                className="text-xs px-2 py-1 rounded-sm border border-border text-text-muted active:text-text active:border-border"
+                className="chip press-spring"
               >
                 {t('fin.nw.whatIf')}
               </button>

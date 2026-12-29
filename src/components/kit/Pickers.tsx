@@ -105,13 +105,18 @@ interface CalendarProps {
   quick?: boolean;
 }
 
-/** The month grid with quick chips. `onPick` gets a YYYY-MM-DD string. */
+/** The month grid with quick chips. `onPick` gets a YYYY-MM-DD string. The month's
+ *  name opens a list of years, for a date that is years away (a bond's maturity). */
 export function Calendar({ value, onPick, min, max, quick = true }: CalendarProps) {
   const { t } = useTranslation();
   const locale = formatLocale();
   const today = localDateKey(new Date());
   const anchor = parseDateLocal(value || today);
   const [view, setView] = useState({ y: anchor.getFullYear(), m: anchor.getMonth() });
+  const [years, setYears] = useState(false);
+  const thisYear = new Date().getFullYear();
+  const firstYear = Math.min(view.y, min ? Number(min.slice(0, 4)) : thisYear - 30);
+  const lastYear = Math.max(view.y, max ? Number(max.slice(0, 4)) : thisYear + 50);
   const cells = monthGrid(view.y, view.m, weekStartFor(locale));
   const dows = cells.slice(0, 7).map((c) => ({
     short: parseDateLocal(c.iso).toLocaleDateString(locale, { weekday: 'narrow' }),
@@ -126,6 +131,7 @@ export function Calendar({ value, onPick, min, max, quick = true }: CalendarProp
   const pick = (iso: string) => {
     const p = parseDateLocal(iso);
     setView({ y: p.getFullYear(), m: p.getMonth() });
+    setYears(false);
     onPick(iso);
   };
   return (
@@ -141,17 +147,32 @@ export function Calendar({ value, onPick, min, max, quick = true }: CalendarProp
         </div>
       )}
       <div className="kit-cal-head">
-        <button type="button" className="kit-ic-btn" onClick={() => shift(-1)} aria-label={t('kit.prevMonth')}>
+        <button type="button" className="kit-ic-btn" disabled={years} onClick={() => shift(-1)} aria-label={t('kit.prevMonth')}>
           <ChevronLeft size={20} className="kit-flip" aria-hidden="true" />
         </button>
-        <span className="kit-cal-month" aria-live="polite">
-          {title}
-        </span>
-        <button type="button" className="kit-ic-btn" onClick={() => shift(1)} aria-label={t('kit.nextMonth')}>
+        <button type="button" className="kit-cal-month" aria-expanded={years} onClick={() => setYears((o) => !o)}>
+          <span aria-live="polite">{title}</span>
+          <ChevronDown size={18} aria-hidden="true" />
+        </button>
+        <button type="button" className="kit-ic-btn" disabled={years} onClick={() => shift(1)} aria-label={t('kit.nextMonth')}>
           <ChevronRight size={20} className="kit-flip" aria-hidden="true" />
         </button>
       </div>
-      <div className="kit-cal-grid" role="group" aria-label={title}>
+      {years && (
+        <div className="kit-cal-years" role="group" aria-label={title}>
+          {Array.from({ length: lastYear - firstYear + 1 }, (_, i) => firstYear + i).map((y) => (
+            <button key={y} type="button" className="kit-cal-day" aria-pressed={y === view.y}
+              ref={y === view.y ? (n) => n?.scrollIntoView?.({ block: 'center' }) : undefined}
+              onClick={() => {
+                setView(({ m }) => ({ y, m }));
+                setYears(false);
+              }}>
+              {new Date(y, 0, 1).toLocaleDateString(locale, { year: 'numeric' })}
+            </button>
+          ))}
+        </div>
+      )}
+      {!years && <div className="kit-cal-grid" role="group" aria-label={title}>
         {dows.map((d, i) => (
           <abbr key={i} className="kit-cal-dow" title={d.long}>
             {d.short}
@@ -165,7 +186,7 @@ export function Calendar({ value, onPick, min, max, quick = true }: CalendarProp
             {c.day}
           </button>
         ))}
-      </div>
+      </div>}
     </div>
   );
 }
@@ -206,9 +227,11 @@ interface DateFieldProps {
   /** For a date that may be left empty: a button that empties it again. */
   onClear?: () => void;
   clearLabel?: string;
+  /** Shown while empty, where "Choose a date" is too long for the field. */
+  placeholder?: string;
 }
 
-export function DateField({ label, value, onChange, quick = true, min, max, helper, error, onBlur, onClear, clearLabel }: DateFieldProps) {
+export function DateField({ label, value, onChange, quick = true, min, max, helper, error, onBlur, onClear, clearLabel, placeholder }: DateFieldProps) {
   const { t } = useTranslation();
   const tier = useShellTier();
   const ref = useRef<HTMLButtonElement>(null);
@@ -224,7 +247,7 @@ export function DateField({ label, value, onChange, quick = true, min, max, help
       onClear();
       close();
     }}>
-      {clearLabel}
+      {clearLabel ?? t('kit.clearDate')}
     </button>
   );
   return (
@@ -237,7 +260,7 @@ export function DateField({ label, value, onChange, quick = true, min, max, help
               setOpen(true);
             }}>
             <CalendarIcon size={20} aria-hidden="true" />
-            <span className={'kit-box-value' + (value ? '' : ' kit-box-value--empty')}>{value ? fieldDate(value, locale) : t('kit.chooseDate')}</span>
+            <span className={'kit-box-value' + (value ? '' : ' kit-box-value--empty')}>{value ? fieldDate(value, locale) : placeholder ?? t('kit.chooseDate')}</span>
           </button>
           {open && tier === 'phone' && (
             <Sheet title={label} onClose={close} actions={

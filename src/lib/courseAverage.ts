@@ -42,13 +42,28 @@
 //     negative or not a number are dropped; 0 is kept (rule 4b), also when
 //     every entry is 0. A course with no valid entry has no kind weights.
 //
-// NCC only READS `grades.kind` and `subjects.kind_weights`. It never writes
-// them (its grade and course upserts send named columns and omit both).
+//  6. TERM WEIGHTS (v2.1, #261). `termWeights` is null, or the course's terms
+//     as [{ id, name, from, weight }], `from` being the day the term starts
+//     (`term_weights` in the database). The dates are saved with the course, so
+//     the average needs nothing but the course and its grades.
+//     a. A grade belongs to the last listed term that had started on its date;
+//        one dated before the first term, or not dated, belongs to the first.
+//        No grade falls between two terms.
+//     b. Each term is averaged on its own by rules 1-5 (kind weights included).
+//     c. The course average is the weighted mean of the terms' averages. A term
+//        in which nothing counts yet is left out and the others share its
+//        weight. A term listed with weight 0 never counts.
+//     d. No listed term with a weight above 0 means term weights are off.
+//
+// NCC only READS `grades.kind`, `subjects.kind_weights` and
+// `subjects.term_weights`. It never writes them (its grade and course upserts send named columns and omit them).
 
 export const KIND_IDS = ['exam', 'test', 'quiz', 'oral', 'homework', 'project', 'other'] as const;
 
 const ID = /^[a-z][a-z0-9_-]{0,23}$/;
 const MAX_WEIGHT = 1000;
+const MAX_TERMS = 12;
+const DAY = /^\d{4}-\d\d-\d\d$/;
 
 export type KindWeights = Record<string, number>;
 
@@ -58,7 +73,16 @@ export interface AverageGrade {
   value?: unknown;
   weight?: unknown;
   kind?: unknown;
+  date?: unknown;
   deletedAt?: unknown;
+}
+
+/** One of a course's terms (rule 6); `from` is the day it starts. */
+export interface TermWeight {
+  id: string;
+  name: string;
+  from: string;
+  weight: number;
 }
 
 interface Counted<G> {
@@ -178,8 +202,57 @@ export function gradeByKind(grades: AverageGrade[] | null | undefined, kindWeigh
   return { value, used: true, noKind, zeroWeight, byKind };
 }
 
-/** THE COURSE AVERAGE (rules 1-5): a number, or null when nothing counts. */
-export function courseAverage(grades: AverageGrade[] | null | undefined, kindWeights: unknown = null): number | null {
+/** Stored term weights, oldest term first, or null when they are off (rule 6d).
+ *  Bad entries are dropped one by one. */
+export function cleanTermWeights(raw: unknown): TermWeight[] | null {
+  if (!Array.isArray(raw)) return null;
+  const out: TermWeight[] = [];
+  for (const r of raw.slice(0, MAX_TERMS) as (Record<string, unknown> | null)[]) {
+    const w = finite(r?.weight);
+    if (!r || w === null || w < 0 || typeof r.from !== 'string' || !DAY.test(r.from)) continue;
+    out.push({
+      id: String(r.id ?? ''),
+      name: String(r.name ?? '').slice(0, 60),
+      from: r.from,
+      weight: Math.min(MAX_WEIGHT, Math.round(w * 100) / 100),
+    });
+  }
+  out.sort((a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : 0));
+  return out.some((t) => t.weight > 0) ? out : null;
+}
+
+/** Rule 6a: the grades of each term, with its weight. Without term weights, one
+ *  entry holding every grade. */
+export function gradesByTerm<G extends AverageGrade>(
+  grades: G[] | null | undefined, termWeights: unknown = null,
+): { weight: number; grades: G[] }[] {
+  const terms = cleanTermWeights(termWeights);
+  if (!terms) return [{ weight: 1, grades: grades || [] }];
+  const out = terms.map((t) => ({ ...t, grades: [] as G[] }));
+  for (const g of grades || []) {
+    if (!g) continue;
+    let i = out.length - 1;
+    while (i > 0 && !(g.date && out[i].from <= String(g.date).slice(0, 10))) i--;
+    out[i].grades.push(g);
+  }
+  return out;
+}
+
+/** THE COURSE AVERAGE (rules 1-6): a number, or null when nothing counts. */
+export function courseAverage(
+  grades: AverageGrade[] | null | undefined, kindWeights: unknown = null, termWeights: unknown = null,
+): number | null {
+  if (!cleanTermWeights(termWeights)) return oneTerm(grades, kindWeights);
+  const pairs: [number, number][] = [];
+  for (const term of gradesByTerm(grades, termWeights)) {
+    const value = term.weight > 0 ? oneTerm(term.grades, kindWeights) : null;
+    if (value !== null) pairs.push([value, term.weight]);
+  }
+  return mean(pairs);
+}
+
+// Rules 1-5: the average of one term, or of a course without term weights.
+function oneTerm(grades: AverageGrade[] | null | undefined, kindWeights: unknown): number | null {
   const weights = cleanKindWeights(kindWeights);
   const k = weights && gradeByKind(grades, weights);
   if (k && k.used) return k.value;

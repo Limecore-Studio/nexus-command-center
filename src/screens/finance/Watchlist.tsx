@@ -13,6 +13,7 @@ import { formatMoney } from '../../lib/currencies';
 import { formatLocale, formatPercent } from '../../utils/formatters';
 import { useTranslation } from 'react-i18next';
 import AppHeader from '../../components/AppHeader';
+import Glyph from '../../components/Glyph';
 import { RowActions } from '../../components/kit/Menu';
 import { deleteWithUndo, useUndoStore } from '../../store/useUndoStore';
 import SparkLine from '../../components/SparkLine';
@@ -180,10 +181,11 @@ export default function Watchlist() {
             <>
               <button
                 onClick={() => refreshPortfolio()}
-                className="text-xs px-2 py-1 rounded-sm border border-border text-text-muted active:text-text active:border-border"
+                className="chip press-spring"
+                aria-label={t('fin.ins.refresh')}
                 disabled={refreshing}
               >
-                {refreshing ? '…' : '↻'}
+                <Glyph name="refresh" size={13} className={refreshing ? 'animate-spin' : ''} />
               </button>
               <button
                 data-add

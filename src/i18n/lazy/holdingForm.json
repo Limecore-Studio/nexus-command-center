@@ -18,8 +18,7 @@
       "errMaturity": "Enter the maturity date.",
       "errFace": "Enter a face value above 0.",
       "errCoupon": "Enter a coupon from 0 to 100.",
-      "added": "Holding added. Add more purchases under Purchases.",
-      "clearDate": "Clear date"
+      "added": "Holding added. Add more purchases under Purchases."
     }
   },
   "fi": {
@@ -41,8 +40,7 @@
       "errMaturity": "Anna eräpäivä.",
       "errFace": "Anna nimellisarvo, joka on suurempi kuin 0.",
       "errCoupon": "Anna kuponki väliltä 0–100.",
-      "added": "Omistus lisätty. Lisää ostoja kohdassa Ostot.",
-      "clearDate": "Poista päivämäärä"
+      "added": "Omistus lisätty. Lisää ostoja kohdassa Ostot."
     }
   },
   "de": {
@@ -64,8 +62,7 @@
       "errMaturity": "Gib das Fälligkeitsdatum ein.",
       "errFace": "Gib einen Nennwert über 0 ein.",
       "errCoupon": "Gib einen Kupon von 0 bis 100 ein.",
-      "added": "Bestand hinzugefügt. Weitere Käufe fügst du unter Käufe hinzu.",
-      "clearDate": "Datum entfernen"
+      "added": "Bestand hinzugefügt. Weitere Käufe fügst du unter Käufe hinzu."
     }
   },
   "es": {
@@ -87,8 +84,7 @@
       "errMaturity": "Introduce la fecha de vencimiento.",
       "errFace": "Introduce un valor nominal mayor que 0.",
       "errCoupon": "Introduce un cupón entre 0 y 100.",
-      "added": "Posición añadida. Añade más compras en Compras.",
-      "clearDate": "Quitar la fecha"
+      "added": "Posición añadida. Añade más compras en Compras."
     }
   },
   "fr": {
@@ -110,8 +106,7 @@
       "errMaturity": "Saisissez la date d’échéance.",
       "errFace": "Saisissez une valeur nominale supérieure à 0.",
       "errCoupon": "Saisissez un coupon entre 0 et 100.",
-      "added": "Position ajoutée. Ajoutez d’autres achats dans Achats.",
-      "clearDate": "Effacer la date"
+      "added": "Position ajoutée. Ajoutez d’autres achats dans Achats."
     }
   },
   "pt": {
@@ -133,8 +128,7 @@
       "errMaturity": "Informe a data de vencimento.",
       "errFace": "Informe um valor nominal maior que 0.",
       "errCoupon": "Informe um cupom de 0 a 100.",
-      "added": "Ativo adicionado. Adicione outras compras em Compras.",
-      "clearDate": "Limpar data"
+      "added": "Ativo adicionado. Adicione outras compras em Compras."
     }
   },
   "id": {
@@ -156,8 +150,7 @@
       "errMaturity": "Masukkan tanggal jatuh tempo.",
       "errFace": "Masukkan nilai nominal di atas 0.",
       "errCoupon": "Masukkan kupon antara 0 dan 100.",
-      "added": "Kepemilikan ditambahkan. Tambahkan pembelian lain di Pembelian.",
-      "clearDate": "Hapus tanggal"
+      "added": "Kepemilikan ditambahkan. Tambahkan pembelian lain di Pembelian."
     }
   },
   "hi": {
@@ -179,8 +172,7 @@
       "errMaturity": "परिपक्वता तिथि डालें।",
       "errFace": "0 से बड़ा अंकित मूल्य डालें।",
       "errCoupon": "0 से 100 के बीच कूपन डालें।",
-      "added": "होल्डिंग जुड़ गई। और ख़रीदें ख़रीद में जोड़ें।",
-      "clearDate": "तारीख़ हटाएँ"
+      "added": "होल्डिंग जुड़ गई। और ख़रीदें ख़रीद में जोड़ें।"
     }
   },
   "zh": {
@@ -202,8 +194,7 @@
       "errMaturity": "请输入到期日。",
       "errFace": "请输入大于 0 的面值。",
       "errCoupon": "请输入 0 到 100 之间的票息。",
-      "added": "持仓已添加。可在「买入记录」中添加更多买入。",
-      "clearDate": "清除日期"
+      "added": "持仓已添加。可在「买入记录」中添加更多买入。"
     }
   },
   "ar": {
@@ -225,8 +216,7 @@
       "errMaturity": "أدخل تاريخ الاستحقاق.",
       "errFace": "أدخل قيمة اسمية أكبر من 0.",
       "errCoupon": "أدخل قسيمة من 0 إلى 100.",
-      "added": "أُضيف الممتلك. أضف عمليات شراء أخرى من «المشتريات».",
-      "clearDate": "مسح التاريخ"
+      "added": "أُضيف الممتلك. أضف عمليات شراء أخرى من «المشتريات»."
     }
   }
 }

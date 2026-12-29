@@ -200,6 +200,16 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* v2.1: a soft dim while pressed, for controls without a press style. */
+  :where(button, a, summary, select, [role='button'], [role='option'], [role='tab']):where(:not(:disabled)):active { opacity: 0.75; }
+  img { -webkit-user-drag: none; }
+  :root { accent-color: rgb(var(--c-primary)); }
+  ::selection { background: rgb(var(--c-primary) / 0.35); }
+  /* The browser's own tint on a filled-in email or password never arrives. */
+  input:-webkit-autofill {
+    transition: background-color 0s 600000s, color 0s 600000s;
+  }
+
   /* Form controls keep normal selection so the user can highlight/copy text. */
   input, textarea, [contenteditable="true"] {
     -webkit-user-select: text;
@@ -451,6 +461,7 @@
 
   .chip {
     @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border border-border bg-surface text-xs text-text-muted transition-colors;
+    min-height: calc(1.5rem + 2px); /* icon-only chips as tall as the ones with text */
   }
   /* Selected, not live. A selection is structural information — "you are
      here" — so it reads as a fill step plus a 2px index mark on the bottom
@@ -523,6 +534,8 @@
     min-height: 44px;
   }
   @media (hover: hover) { .app-link:hover { @apply text-text bg-surface2; } }
+
+  .period-stepper { @apply flex items-center justify-between gap-1 px-1 py-1.5; }
 
   .stat-box {
     @apply bg-surface border border-border rounded-md p-3 flex flex-col gap-0.5;

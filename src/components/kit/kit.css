@@ -261,10 +261,15 @@
 .kit-switch input:focus-visible + .kit-switch-track { outline: 2px solid rgb(var(--c-focus)); outline-offset: 2px; }
 
 /* Date sheet and popover */
+/* Two short fields side by side, stacked on a very narrow or enlarged screen. */
+.kit-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 0.75rem; align-items: start; }
 .kit-cal { display: flex; flex-direction: column; gap: 0.75rem; }
 .kit-cal-quick { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .kit-cal-head { display: flex; align-items: center; justify-content: space-between; }
-.kit-cal-month { font-weight: 600; font-size: 1rem; }
+.kit-cal-month { display: inline-flex; align-items: center; gap: 0.25rem; min-height: 44px; padding: 0 0.75rem; font-weight: 600; font-size: 1rem; }
+.kit-cal-month svg { transition: transform 0.15s; }
+.kit-cal-month[aria-expanded='true'] svg { transform: rotate(180deg); }
+.kit-cal-years { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; max-height: 17rem; overflow-y: auto; overscroll-behavior: contain; }
 .kit-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
 .kit-cal-dow {
   height: 2rem; display: grid; place-items: center; text-decoration: none;

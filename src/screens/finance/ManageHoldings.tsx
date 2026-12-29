@@ -90,9 +90,9 @@ export default function ManageHoldings() {
         </div>
         <button
           onClick={() => navigate(`/finance/portfolio/lots/${h.id}`)}
-          className="text-[0.625rem] uppercase tracking-wider px-1.5 py-0.5 rounded-sm border border-border text-text-muted active:border-border active:text-text flex-shrink-0"
+          className="chip-micro flex-shrink-0"
         >
-          <Glyph name="lots" size={11} className="inline-block align-[-1px] me-1" />{lotCount}
+          <Glyph name="lots" size={11} />{lotCount}
         </button>
         <RowActions label={h.ticker.toUpperCase()} onEdit={() => startEdit(h)} onDelete={() => void onDelete(h)} />
       </div>

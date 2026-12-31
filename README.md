@@ -1,3 +1,19 @@
+# Nexus Command Center
+
+<img src="fastlane/metadata/android/en-US/images/featureGraphic.png" alt="Nexus Command Center banner" width="720">
+
+Your habits, tasks, money, training and studies in one place, with one Life Score for the week.
+
+Free and open source, for Android, Windows, Linux and the web.
+
+- **Use it in your browser:** [nexus.limecore.dev](https://nexus.limecore.dev)
+- **Android:** [F-Droid](https://f-droid.org/packages/com.limecore.nexus/)
+- **Windows and Linux:** [latest release](https://github.com/Limecore-Studio/nexus-command-center/releases/latest)
+- **Screenshots and more:** [limecore.dev/nexus](https://limecore.dev/nexus/)
+- **Questions and ideas:** [Discord](https://discord.gg/g8VuB4yXHY), or open an issue
+
+---
+
 # Limecore Nexus OS
 
 A three-app personal life-OS suite by [Limecore](https://github.com/Limecore-Studio). Independent

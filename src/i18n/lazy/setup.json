@@ -1,0 +1,202 @@
+{
+  "en": {
+    "firstThing": {
+      "title": "Start with one thing",
+      "body": "Tap a habit, or type one task.",
+      "bodyTaskOnly": "Type one thing you want to get done.",
+      "taskLabel": "A task",
+      "taskPlaceholder": "Something to get done today",
+      "addTask": "Add task",
+      "later": "Later",
+      "habits": {
+        "study": "Study for 20 minutes",
+        "mainTask": "Pick the day's main task",
+        "read": "Read for 10 minutes",
+        "walk": "Take a short walk",
+        "stretch": "Stretch for 5 minutes",
+        "tidy": "Tidy up for 5 minutes",
+        "spending": "Write down spending"
+      }
+    }
+  },
+  "fi": {
+    "firstThing": {
+      "title": "Aloita yhdestä asiasta",
+      "body": "Napauta tapaa tai kirjoita yksi tehtävä.",
+      "bodyTaskOnly": "Kirjoita yksi asia, jonka haluat saada tehtyä.",
+      "taskLabel": "Tehtävä",
+      "taskPlaceholder": "Jotain, mitä teet tänään",
+      "addTask": "Lisää tehtävä",
+      "later": "Myöhemmin",
+      "habits": {
+        "study": "Opiskele 20 minuuttia",
+        "mainTask": "Valitse päivän tärkein tehtävä",
+        "read": "Lue 10 minuuttia",
+        "walk": "Käy pienellä kävelyllä",
+        "stretch": "Venyttele 5 minuuttia",
+        "tidy": "Siivoa 5 minuuttia",
+        "spending": "Kirjaa menot ylös"
+      }
+    }
+  },
+  "fr": {
+    "firstThing": {
+      "title": "Commencez par une chose",
+      "body": "Touchez une habitude ou saisissez une tâche.",
+      "bodyTaskOnly": "Saisissez une chose que vous voulez faire.",
+      "taskLabel": "Une tâche",
+      "taskPlaceholder": "Quelque chose à faire aujourd’hui",
+      "addTask": "Ajouter la tâche",
+      "later": "Plus tard",
+      "habits": {
+        "study": "Étudier 20 minutes",
+        "mainTask": "Choisir la tâche du jour",
+        "read": "Lire 10 minutes",
+        "walk": "Faire une petite marche",
+        "stretch": "S’étirer 5 minutes",
+        "tidy": "Ranger 5 minutes",
+        "spending": "Noter ses dépenses"
+      }
+    }
+  },
+  "de": {
+    "firstThing": {
+      "title": "Fang mit einer Sache an",
+      "body": "Tippe eine Gewohnheit an oder gib eine Aufgabe ein.",
+      "bodyTaskOnly": "Gib eine Sache ein, die du erledigen willst.",
+      "taskLabel": "Eine Aufgabe",
+      "taskPlaceholder": "Etwas, das du heute erledigst",
+      "addTask": "Aufgabe hinzufügen",
+      "later": "Später",
+      "habits": {
+        "study": "20 Minuten lernen",
+        "mainTask": "Wichtigste Aufgabe des Tages wählen",
+        "read": "10 Minuten lesen",
+        "walk": "Kurz spazieren gehen",
+        "stretch": "5 Minuten dehnen",
+        "tidy": "5 Minuten aufräumen",
+        "spending": "Ausgaben notieren"
+      }
+    }
+  },
+  "es": {
+    "firstThing": {
+      "title": "Empieza con una cosa",
+      "body": "Toca un hábito o escribe una tarea.",
+      "bodyTaskOnly": "Escribe una cosa que quieras hacer.",
+      "taskLabel": "Una tarea",
+      "taskPlaceholder": "Algo que hacer hoy",
+      "addTask": "Añadir tarea",
+      "later": "Más tarde",
+      "habits": {
+        "study": "Estudiar 20 minutos",
+        "mainTask": "Elegir la tarea principal del día",
+        "read": "Leer 10 minutos",
+        "walk": "Dar un paseo corto",
+        "stretch": "Estirar 5 minutos",
+        "tidy": "Ordenar 5 minutos",
+        "spending": "Anotar los gastos"
+      }
+    }
+  },
+  "pt": {
+    "firstThing": {
+      "title": "Comece com uma coisa",
+      "body": "Toque em um hábito ou digite uma tarefa.",
+      "bodyTaskOnly": "Digite uma coisa que você quer fazer.",
+      "taskLabel": "Uma tarefa",
+      "taskPlaceholder": "Algo para fazer hoje",
+      "addTask": "Adicionar tarefa",
+      "later": "Depois",
+      "habits": {
+        "study": "Estudar 20 minutos",
+        "mainTask": "Escolher a tarefa principal do dia",
+        "read": "Ler 10 minutos",
+        "walk": "Fazer uma caminhada curta",
+        "stretch": "Alongar 5 minutos",
+        "tidy": "Arrumar por 5 minutos",
+        "spending": "Anotar os gastos"
+      }
+    }
+  },
+  "id": {
+    "firstThing": {
+      "title": "Mulai dari satu hal",
+      "body": "Ketuk satu kebiasaan, atau ketik satu tugas.",
+      "bodyTaskOnly": "Ketik satu hal yang ingin kamu selesaikan.",
+      "taskLabel": "Tugas",
+      "taskPlaceholder": "Sesuatu untuk diselesaikan hari ini",
+      "addTask": "Tambah tugas",
+      "later": "Nanti",
+      "habits": {
+        "study": "Belajar 20 menit",
+        "mainTask": "Pilih tugas utama hari ini",
+        "read": "Membaca 10 menit",
+        "walk": "Jalan kaki sebentar",
+        "stretch": "Peregangan 5 menit",
+        "tidy": "Beres-beres 5 menit",
+        "spending": "Catat pengeluaran"
+      }
+    }
+  },
+  "zh": {
+    "firstThing": {
+      "title": "从一件小事开始",
+      "body": "点选一个习惯，或输入一个任务。",
+      "bodyTaskOnly": "输入一件你想完成的事。",
+      "taskLabel": "任务",
+      "taskPlaceholder": "今天要完成的事",
+      "addTask": "添加任务",
+      "later": "以后再说",
+      "habits": {
+        "study": "学习 20 分钟",
+        "mainTask": "选定今天最重要的任务",
+        "read": "阅读 10 分钟",
+        "walk": "散一会儿步",
+        "stretch": "拉伸 5 分钟",
+        "tidy": "整理 5 分钟",
+        "spending": "记下花销"
+      }
+    }
+  },
+  "hi": {
+    "firstThing": {
+      "title": "एक काम से शुरू करें",
+      "body": "कोई आदत चुनें या एक कार्य लिखें।",
+      "bodyTaskOnly": "कोई एक काम लिखें जिसे आप पूरा करना चाहते हैं।",
+      "taskLabel": "कार्य",
+      "taskPlaceholder": "आज पूरा करने वाला कोई काम",
+      "addTask": "कार्य जोड़ें",
+      "later": "बाद में",
+      "habits": {
+        "study": "20 मिनट पढ़ाई करें",
+        "mainTask": "दिन का मुख्य काम चुनें",
+        "read": "10 मिनट किताब पढ़ें",
+        "walk": "थोड़ी देर टहलें",
+        "stretch": "5 मिनट स्ट्रेच करें",
+        "tidy": "5 मिनट सफ़ाई करें",
+        "spending": "खर्च लिख लें"
+      }
+    }
+  },
+  "ar": {
+    "firstThing": {
+      "title": "ابدأ بشيء واحد",
+      "body": "المس عادة، أو اكتب مهمة واحدة.",
+      "bodyTaskOnly": "اكتب شيئًا واحدًا تريد إنجازه.",
+      "taskLabel": "مهمة",
+      "taskPlaceholder": "شيء تنجزه اليوم",
+      "addTask": "إضافة المهمة",
+      "later": "لاحقًا",
+      "habits": {
+        "study": "ادرس 20 دقيقة",
+        "mainTask": "حدّد مهمة اليوم الرئيسية",
+        "read": "اقرأ 10 دقائق",
+        "walk": "تمشَّ قليلًا",
+        "stretch": "تمدّد 5 دقائق",
+        "tidy": "رتّب 5 دقائق",
+        "spending": "دوّن مصاريفك"
+      }
+    }
+  }
+}

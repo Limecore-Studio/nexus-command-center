@@ -166,13 +166,7 @@
     "domainStudies": "Sessões do StudyDesk",
     "domainWork": "Autoavaliação diária de trabalho",
     "domainHabits": "Rastreador de hábitos do NCC",
-    "goalTitle": "Definir sua primeira meta?",
-    "goalBody": "As metas dão à sua Pontuação de Vida algo concreto para acompanhar — um alvo de patrimônio, uma contagem de treinos, um GPA. É opcional; você pode adicioná-las quando quiser.",
-    "setGoal": "Definir uma meta",
-    "goalLater": "Configurar depois nas Configurações",
-    "skip": "Pular",
-    "languageTitle": "Escolha seu idioma",
-    "languageBody": "Você pode mudar isso a qualquer momento nas Configurações."
+    "skip": "Pular"
   },
   "lifeProfile": {
     "title": "Perfil de Vida",

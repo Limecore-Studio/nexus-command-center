@@ -166,13 +166,7 @@
     "domainStudies": "StudyDesk-Sitzungen",
     "domainWork": "Tägliche Arbeits-Selbsteinschätzung",
     "domainHabits": "NCC-Gewohnheitstracker",
-    "goalTitle": "Erstes Ziel festlegen?",
-    "goalBody": "Ziele geben deinem Lebenswert einen Maßstab — ein Vermögensziel, eine Trainingszahl, einen Notenschnitt. Optional; du kannst sie jederzeit hinzufügen.",
-    "setGoal": "Ziel festlegen",
-    "goalLater": "Später in den Einstellungen einrichten",
-    "skip": "Überspringen",
-    "languageTitle": "Wähle deine Sprache",
-    "languageBody": "Du kannst dies jederzeit in den Einstellungen ändern."
+    "skip": "Überspringen"
   },
   "settings": {
     "computerTitle": "NCC am Computer nutzen",

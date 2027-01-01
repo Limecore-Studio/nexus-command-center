@@ -166,13 +166,7 @@
     "domainStudies": "StudyDesk sessions",
     "domainWork": "Daily work self-assessment",
     "domainHabits": "NCC habit tracker",
-    "goalTitle": "Set your first goal?",
-    "goalBody": "Goals give your Life Score something to track against — a net-worth target, a workout count, a GPA. Optional; you can add them anytime.",
-    "setGoal": "Set a goal",
-    "goalLater": "Set up later in Settings",
-    "skip": "Skip",
-    "languageTitle": "Choose your language",
-    "languageBody": "You can change this anytime in Settings."
+    "skip": "Skip"
   },
   "settings": {
     "computerTitle": "Use NCC on your computer",

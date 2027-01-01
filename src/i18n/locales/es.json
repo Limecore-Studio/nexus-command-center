@@ -166,13 +166,7 @@
     "domainStudies": "Sesiones de StudyDesk",
     "domainWork": "Autoevaluación diaria del trabajo",
     "domainHabits": "Seguimiento de hábitos de NCC",
-    "goalTitle": "¿Establecer tu primer objetivo?",
-    "goalBody": "Los objetivos dan a tu puntuación de vida una referencia: un patrimonio meta, un número de entrenamientos, una nota media. Opcional; puedes añadirlos cuando quieras.",
-    "setGoal": "Establecer un objetivo",
-    "goalLater": "Configurar luego en Ajustes",
-    "skip": "Omitir",
-    "languageTitle": "Elige tu idioma",
-    "languageBody": "Puedes cambiarlo cuando quieras en Ajustes."
+    "skip": "Omitir"
   },
   "settings": {
     "computerTitle": "Usa NCC en tu ordenador",

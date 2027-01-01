@@ -166,13 +166,7 @@
     "domainStudies": "Sesi StudyDesk",
     "domainWork": "Penilaian diri harian atas pekerjaan",
     "domainHabits": "Pelacak kebiasaan NCC",
-    "goalTitle": "Tetapkan target pertamamu?",
-    "goalBody": "Target memberi Skor Hidupmu sesuatu untuk diukur — target kekayaan bersih, jumlah latihan, GPA. Opsional; kamu bisa menambahkannya kapan saja.",
-    "setGoal": "Tetapkan target",
-    "goalLater": "Atur nanti di Pengaturan",
-    "skip": "Lewati",
-    "languageTitle": "Pilih bahasamu",
-    "languageBody": "Kamu bisa mengubahnya kapan saja di Pengaturan."
+    "skip": "Lewati"
   },
   "lifeProfile": {
     "title": "Profil Hidup",

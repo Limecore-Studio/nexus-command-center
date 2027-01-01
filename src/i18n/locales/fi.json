@@ -166,13 +166,7 @@
     "domainStudies": "StudyDesk-istunnot",
     "domainWork": "Päivittäinen työn itsearviointi",
     "domainHabits": "NCC:n tapaseuranta",
-    "goalTitle": "Asetetaanko ensimmäinen tavoite?",
-    "goalBody": "Tavoitteet antavat elämäpisteillesi mittapuun — nettovarallisuustavoite, treenimäärä, keskiarvo. Vapaaehtoinen; voit lisätä ne milloin tahansa.",
-    "setGoal": "Aseta tavoite",
-    "goalLater": "Tee myöhemmin asetuksissa",
-    "skip": "Ohita",
-    "languageTitle": "Valitse kielesi",
-    "languageBody": "Voit vaihtaa tämän milloin tahansa asetuksissa."
+    "skip": "Ohita"
   },
   "settings": {
     "computerTitle": "Käytä NCC:tä tietokoneella",

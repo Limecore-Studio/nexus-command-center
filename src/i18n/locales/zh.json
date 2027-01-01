@@ -166,13 +166,7 @@
     "domainStudies": "StudyDesk 学习记录",
     "domainWork": "每日工作自评",
     "domainHabits": "NCC 习惯追踪",
-    "goalTitle": "设定你的第一个目标？",
-    "goalBody": "目标为你的生活评分提供参照——净资产目标、训练次数、绩点。可选；你可以随时添加。",
-    "setGoal": "设定目标",
-    "goalLater": "稍后在设置中配置",
-    "skip": "跳过",
-    "languageTitle": "选择你的语言",
-    "languageBody": "你可以随时在设置中更改。"
+    "skip": "跳过"
   },
   "settings": {
     "computerTitle": "在电脑上使用 NCC",

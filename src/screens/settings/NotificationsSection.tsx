@@ -134,7 +134,7 @@ export default function NotificationsSection() {
             // fires after the user has explicitly turned the master switch
             // off. Sub-toggles keep their bool state.
             // v1.18.1 (NCC#186) — the same helper sign-out uses, so the two
-            // can't drift; the list it replaced had missed habits + insights.
+            // can't drift; the list it replaced had missed some.
             await cancelAllReminders();
           }
         }}

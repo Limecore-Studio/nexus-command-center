@@ -56,8 +56,8 @@ afterEach(() => {
 
 describe('cancelAllReminders (NCC#186)', () => {
   it('cancels a reminder in every category, in one call', async () => {
-    // One live ID in each category's range, including habits and insights,
-    // which the master switch's hand-written list used to miss.
+    // One live ID in each category's range, including the ones
+    // that the master switch's hand-written list used to miss.
     plugin.pending = Object.values(ID_RANGES).map((r) => r.base + 1);
     expect(plugin.pending.length).toBe(Object.keys(ID_RANGES).length);
     await expect(cancelAllReminders()).resolves.toBe(true);

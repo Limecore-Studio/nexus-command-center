@@ -29,7 +29,6 @@ import { SheetBoundary } from './components/SheetBoundary';
 import Dashboard from './screens/Dashboard';
 import { onNotificationTap, scheduleWeeklyReview } from './lib/weeklyNotification';
 import { onNotificationAction } from './lib/notifications';
-import { installRatingHistory } from './lib/ratingHistory';
 import { useTaskStore } from './store/useTaskStore';
 import { useSettingsStore } from './store/useSettingsStore';
 import { useHabitsStore, rearmHabitsWhenNotificationsOn } from './store/useHabitsStore';
@@ -66,7 +65,6 @@ const NetWorth = lazy(() => import('./screens/finance/NetWorth'));
 const AccountDetail = lazy(() => import('./screens/finance/AccountDetail'));
 const WhatIf = lazy(() => import('./screens/finance/WhatIf'));
 const Watchlist = lazy(() => import('./screens/finance/Watchlist'));
-const Insights = lazy(() => import('./screens/finance/Insights'));
 const SavingsGoals = lazy(() => import('./screens/finance/SavingsGoals'));
 const TasksOverview = lazy(() => import('./screens/tasks/TasksOverview'));
 // v1.24 polish kit gallery: dev builds only (import.meta.env.DEV is false in
@@ -221,11 +219,10 @@ export default function App() {
       // their dashboard card would read empty while their entries sat on disk.
       await useBraindumpStore.getState().load();
       initSync();
-      // v1.2 — install the Insights rating-history observer. Runs once;
-      // subsequent installs replace the same singleton observer. Must be
-      // installed BEFORE any recomputeAll call so the very first batch
-      // populates the history table + fires tier-change pushes correctly.
-      installRatingHistory();
+      // NCC#599: what the stock ratings left on the device, once.
+      void import('./lib/clearStockRatings')
+        .then((m) => m.clearStockRatings())
+        .catch((e) => console.warn('[ratings] clean-up failed:', (e as Error).message));
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- deliberate mount-only bootstrap sequence; store actions are stable Zustand references, re-running this on their identity would re-fire the whole app-init chain
   }, []);
@@ -635,7 +632,9 @@ export default function App() {
           <Route path="/finance/portfolio/manage" element={<ManageHoldings />} />
           <Route path="/finance/portfolio/lots/:id" element={<ManageLots />} />
           <Route path="/finance/portfolio/watchlist" element={<Watchlist />} />
-          <Route path="/finance/insights" element={<Insights />} />
+          {/* The stock ratings are gone (NCC#599); an old link or notification
+              opens the portfolio. */}
+          <Route path="/finance/insights" element={<Navigate to="/finance/portfolio" replace />} />
           <Route path="/finance/savings" element={<SavingsGoals />} />
           <Route path="/finance/networth" element={<NetWorth />} />
           {/* v1.2 follow-up — CTO Account refactor. Per-account statement

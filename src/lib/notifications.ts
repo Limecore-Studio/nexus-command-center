@@ -27,7 +27,8 @@
 //   4000-4099  Portfolio end-of-day (4001 = 4:05pm primary, 4002 = 4:35pm backup)
 //   5000-5999  News alerts (one ID per news item, derived from item ID)
 //   6000-6099  Watchlist price targets (one ID per item × side, v1.15)
-//   7000-7999  Insights tier changes (one ID per ticker, v1.2)
+//   7000-7999  Not in use. Held the stock rating changes until v2.2 (NCC#599);
+//              an older version may still have some showing.
 //   8000-11099 Habits (v1.2): 8000-8899 daily reminders (3 per slot),
 //              8990-8998 milestones, 9000-11099 weekday reminders of a
 //              specific-days habit (7 per slot, v1.18.1 NCC#168). See
@@ -54,7 +55,6 @@ export type NotificationCategory =
   | 'budgets'
   | 'portfolio-eod'
   | 'news'
-  | 'insights'
   | 'habits'
   | 'watchlist';
 
@@ -75,16 +75,14 @@ export async function refusal(why: 'unavailable' | 'denied' | 'off' | 'notGrante
 //
 // News and end-of-day are LOW so they don't startle during work hours, and the
 // weekly review is a soft nudge. Tasks, budgets and watchlist targets are
-// action items. Insights tier changes are DEFAULT so a Buy to Sell flip is
-// noticed (48h cooldown per ticker). Habit reminders are DEFAULT: there may be
-// many a day, and each one was opted into with a reminder time.
+// action items. Habit reminders are DEFAULT: there may be many a day, and each
+// one was opted into with a reminder time.
 const CHANNEL_IMPORTANCE: Record<NotificationCategory, 2 | 3> = {
   'weekly-review': 2,
   tasks: 3,
   budgets: 3,
   'portfolio-eod': 2,
   news: 2,
-  insights: 3,
   habits: 3,
   watchlist: 3,
 };
@@ -96,8 +94,6 @@ export const ID_RANGES: Record<NotificationCategory, { base: number; size: numbe
   budgets: { base: 3000, size: 100 },
   'portfolio-eod': { base: 4000, size: 100 },
   news: { base: 5000, size: 1000 },
-  // v1.2 — one ID per ticker. Hash-derived (see ratingHistory.ts).
-  insights: { base: 7000, size: 1000 },
   // v1.2 — one ID per habit. Hash-derived (see habitReminders.ts).
   // v1.18.1 (NCC#178): per-device assigned slots now, not the hash.
   // v1.18.1 (NCC#168): up to 11099, for one alarm per chosen weekday.
@@ -273,8 +269,8 @@ export async function scheduleNotification(opts: ScheduleOptions): Promise<Notif
     return refusal('unavailable');
   }
   // v1.18.1 (NCC#151): the master switch, checked here so no scheduler can
-  // miss it. Habit reminders, habit milestones and insights tier alerts never
-  // checked it, so they kept firing for users who had turned notifications off.
+  // miss it. Habit reminders and habit milestones never checked it, so they
+  // kept firing for users who had turned notifications off.
   if (!(await masterSwitchOn())) {
     return refusal('off');
   }
@@ -342,6 +338,23 @@ export async function pendingIdsIn(category: NotificationCategory): Promise<numb
   }
 }
 
+/** NCC#599: the stock rating changes are gone. Takes down the ones still
+ *  showing and their entry in Android's notification settings. False when the
+ *  plugin failed, so the caller can try again at the next start. */
+export async function retireRatingNotifications(): Promise<boolean> {
+  if (!Capacitor.isNativePlatform()) return true;
+  try {
+    const { ids } = await NexusNotifications.getPending();
+    const old = ids.filter((id) => id >= 7000 && id < 8000);
+    if (old.length > 0) await NexusNotifications.cancel({ ids: old });
+    await NexusNotifications.deleteChannel({ id: 'insights' });
+    return true;
+  } catch (e) {
+    console.warn('[notifications] retireRatingNotifications', (e as Error).message);
+    return false;
+  }
+}
+
 /** Cancel every pending notification in a category by enumerating the
  *  plugin's tracked-ID list and filtering by ID range. Used by the master
  *  Settings toggle and per-category off-switches. */
@@ -395,7 +408,7 @@ export function reminderEpoch(): number {
  *  tracks was scheduled through scheduleNotification, which only accepts IDs
  *  inside ID_RANGES. Taking them all means a category added later is covered
  *  without anyone editing a list (the Settings master switch used to name six
- *  of the eight categories and missed habits and insights). The plugin has no
+ *  of the eight categories and missed two). The plugin has no
  *  cancelAll of its own (NexusNotificationsPlugin.java has cancel/getPending).
  *
  *  Used by sign-out, by the involuntary SIGNED_OUT, by clearAllLocalData and by

@@ -71,8 +71,7 @@ interface YahooChartResponse {
       indicators?: {
         quote?: Array<{
           close?: (number | null)[];
-          // v1.2 — volume series for Insights' volume-pressure signal. Yahoo
-          // emits null gaps for missing bars; the consumer filters them out.
+          // Yahoo emits null gaps for missing bars; the consumer filters them out.
           volume?: (number | null)[];
         }>;
       };
@@ -306,16 +305,7 @@ export async function getYahooSparkline(
   }
 }
 
-// ─── v1.2 — extended history for Insights signal engine ────────────────────
-//
-// 6 months at 1d interval gives us enough runway for every signal we compute:
-//   - RSI(14) needs 15 closes minimum, comfortable with ~30
-//   - 50-day SMA needs 50, comfortable with 60+
-//   - 14d + 30d momentum need 30
-//   - 20-session volume pressure needs 20
-// 6mo / 1d = ~126 bars on US schedules, ample. We cache for 4h since these
-// signals are slower-moving than intraday quotes — bursting through Yahoo's
-// implicit rate limit on every Insights tab open would be wasteful.
+// ─── Longer daily history (Markets uses it for the 10-year yield) ──────────
 
 export interface YahooHistoryBar {
   /** Unix seconds (Yahoo's native bar timestamp). */
@@ -324,19 +314,15 @@ export interface YahooHistoryBar {
   volume: number | null;
 }
 
-// v1.2 — promoted to Daily tier under the Insights cache architecture
-// (`lib/insightsCache.ts`). 24h cache means the technical-signal recompute
-// hits the Yahoo chart endpoint at most once per ticker per calendar day,
-// regardless of how often the user opens the app.
 const HISTORY_TTL_MS = 24 * 60 * 60 * 1000;
 const HISTORY_DEXIE_KEY = (ticker: string) => `yh_history_${ticker.toUpperCase()}`;
 
 /**
- * Fetch 6mo of daily history for one ticker — closes + volumes — for the
- * Insights signal engine. Returns null on transport / parse failure or when
- * Yahoo gives us too little data to compute signals (<15 bars).
+ * Fetch 6mo of daily history for one ticker: closes and volumes. Returns
+ * null on transport / parse failure or when Yahoo gives us too little data
+ * (<15 bars).
  *
- * Cache: 4h TTL via Dexie's apiCache table. Subsequent calls within the
+ * Cache: 24h TTL via Dexie's apiCache table. Subsequent calls within the
  * window return the cached series without a network round-trip.
  */
 export async function getYahooHistory(

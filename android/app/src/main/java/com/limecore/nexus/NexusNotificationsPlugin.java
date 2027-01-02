@@ -225,6 +225,21 @@ public class NexusNotificationsPlugin extends Plugin {
         call.resolve();
     }
 
+    /** NCC#599 — removes a channel the app no longer uses, so it leaves the
+     *  system's notification settings. Unknown ids are a no-op. */
+    @PluginMethod
+    public void deleteChannel(PluginCall call) {
+        String id = call.getString("id");
+        if (id == null || id.isEmpty()) {
+            call.reject("Missing channel id");
+            return;
+        }
+        NotificationManager nm = (NotificationManager)
+            getContext().getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm != null) nm.deleteNotificationChannel(id);
+        call.resolve();
+    }
+
     // ─── Schedule / cancel ──────────────────────────────────────────────
 
     @PluginMethod

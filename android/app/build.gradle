@@ -30,6 +30,13 @@ android {
         }
     }
 
+    // NCC#595: the libraries carry their texts in about 85 languages. Keep the
+    // app's ten ('in' is Android's code for Indonesian). A new app language
+    // goes here too; src/i18n/androidLocales.test.ts checks it.
+    androidResources {
+        localeFilters += ['en', 'fi', 'fr', 'de', 'es', 'zh', 'hi', 'pt', 'in', 'ar']
+    }
+
     // The Android Gradle Plugin injects a Google-encrypted "Dependency
     // metadata" blob into the APK signing block by default. It is
     // non-reproducible and F-Droid's `check apk` scan rejects it
@@ -46,11 +53,9 @@ android {
                 keyPassword keystoreProperties['keyPassword']
                 storeFile file(keystoreProperties['storeFile'])
                 storePassword keystoreProperties['storePassword']
-                // Enable both v1 (jar signing) and v2 (APK Signature Scheme).
-                // v2 is required for Android 7.0+, v1 is required so Android
-                // 6.0 and earlier (minSdk 26 here means we're fine without v1,
-                // but enabling it costs nothing and broadens compatibility).
-                v1SigningEnabled true
+                // v1 (jar signing) is only for Android 6 and older, and minSdk
+                // is 26 (NCC#595).
+                v1SigningEnabled false
                 v2SigningEnabled true
             }
         }
@@ -78,6 +83,12 @@ repositories {
     flatDir{
         dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
     }
+}
+
+// NCC#595: only @aparajita/capacitor-biometric-auth asks for Google's Material
+// library, and its code never uses it.
+configurations.all {
+    exclude group: 'com.google.android.material', module: 'material'
 }
 
 dependencies {

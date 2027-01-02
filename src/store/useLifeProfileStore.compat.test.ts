@@ -109,7 +109,7 @@ describe('a profile saved while the first load was still fetching (NCC#594)', ()
     await useLifeProfileStore.getState().setProfile(presetProfile('professional'));
     await loading;
     expect(useLifeProfileStore.getState().profile.preset).toBe('professional');
-    expect((h.upserts.at(-1) as { preset: string }).preset).toBe('professional');
+    expect((h.upserts[h.upserts.length - 1] as { preset: string }).preset).toBe('professional');
   });
 });
 

@@ -76,9 +76,7 @@ export async function markOnboardedCloud(): Promise<void> {
 /** Has this user onboarded anywhere? True only on a definite yes. Also
  *  back-fills a device that says done while the account does not know yet, so
  *  the first run of this version is the last time the wizard ever appears. */
-export async function hydrateOnboardedFromCloud(): Promise<boolean> {
-  const userId = await currentUserId();
-  if (!userId) return false;
+export async function hydrateOnboardedFromCloud(userId: string): Promise<boolean> {
   try {
     const { data, error } = await supabase
       .from('user_preferences')
@@ -95,4 +93,19 @@ export async function hydrateOnboardedFromCloud(): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+/** How long a signed-in start waits on the loading screen to learn whether the
+ *  setup is needed. Only a device that has never been set up waits at all. */
+export const SETUP_WAIT_MS = 8000;
+
+/** Calls `known` when both answers are in, or after SETUP_WAIT_MS without them
+ *  (offline, a very slow connection). Then the local answer stands, as it does
+ *  when a read fails. Answers that come later call it again: a late "done" can
+ *  still close the setup. */
+export async function untilSetupKnown(answers: Promise<unknown>[], known: () => void): Promise<void> {
+  const limit = setTimeout(known, SETUP_WAIT_MS);
+  await Promise.allSettled(answers);
+  clearTimeout(limit);
+  known();
 }

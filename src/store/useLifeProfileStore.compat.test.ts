@@ -31,7 +31,7 @@ vi.mock('./useSessionStore', () => ({
 }));
 
 const { useLifeProfileStore, LOCAL_OWNER_KEY } = await import('./useLifeProfileStore');
-const { sanitiseLifeProfile, writtenBeforeBreaks, STUDENT_PROFILE } = await import('../lib/lifeProfile');
+const { sanitiseLifeProfile, writtenBeforeBreaks, presetProfile, STUDENT_PROFILE } = await import('../lib/lifeProfile');
 
 const SUMMER = { domain: 'studies' as const, from: '2027-06-01', to: '2027-08-15' };
 
@@ -99,6 +99,17 @@ describe('load() after a v1.23 device wrote the profile (NCC#412)', () => {
     await useLifeProfileStore.getState().load();
     expect(useLifeProfileStore.getState().profile.breaks).toEqual([]);
     expect(h.upserts).toHaveLength(0);
+  });
+});
+
+describe('a profile saved while the first load was still fetching (NCC#594)', () => {
+  it('is what goes up, not the one read before it', async () => {
+    const loading = useLifeProfileStore.getState().load();
+    // The setup, finished before the account answered.
+    await useLifeProfileStore.getState().setProfile(presetProfile('professional'));
+    await loading;
+    expect(useLifeProfileStore.getState().profile.preset).toBe('professional');
+    expect((h.upserts.at(-1) as { preset: string }).preset).toBe('professional');
   });
 });
 

@@ -47,6 +47,10 @@
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- NCC#588: added to an iPhone's home screen, the page opens as an app.
+         The manifest says so too; older iOS versions only read these. -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta property="og:site_name" content="Limecore" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://nexus.limecore.dev/" />

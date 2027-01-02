@@ -18,7 +18,6 @@ import { RowActions } from '../../components/kit/Menu';
 import { deleteWithUndo, useUndoStore } from '../../store/useUndoStore';
 import SparkLine from '../../components/SparkLine';
 import HoldingDetailSheet from '../../components/HoldingDetailSheet';
-import RatingPill from '../../components/RatingPill';
 import { useFinanceStore } from '../../store/useFinanceStore';
 import { useSettingsStore } from '../../store/useSettingsStore';
 import { resolveWatchPrice, targetHit } from '../../lib/watchlistAlerts';
@@ -182,7 +181,7 @@ export default function Watchlist() {
               <button
                 onClick={() => refreshPortfolio()}
                 className="chip press-spring"
-                aria-label={t('fin.ins.refresh')}
+                aria-label={t('fin.refresh')}
                 disabled={refreshing}
               >
                 <Glyph name="refresh" size={13} className={refreshing ? 'animate-spin' : ''} />
@@ -317,13 +316,6 @@ export default function Watchlist() {
                   <span className="text-[0.5625rem] uppercase tracking-wider text-text-muted truncate">
                     {t(`fin.assetAbbr.${r.item.assetType}`, { defaultValue: r.item.assetType.toUpperCase() })}
                   </span>
-                  {/* v1.2 — Insights tier pill. Stock + ETF only (crypto/fx
-                      out of scope for the signal engine today). */}
-                  {(r.item.assetType === 'stock' || r.item.assetType === 'etf') && (
-                    <span className="mt-1">
-                      <RatingPill ticker={r.item.ticker} compact />
-                    </span>
-                  )}
                 </div>
                 <div className="flex-1 min-w-0 px-1">
                   {r.sparkline && r.sparkline.length >= 2 ? (

@@ -22,10 +22,6 @@
           "name": "Market News",
           "desc": "Stories about tickers you own plus major market moves"
         },
-        "insights": {
-          "name": "Insights Tier Changes",
-          "desc": "Notifies when a holding crosses a Buy/Sell threshold"
-        },
         "habits": {
           "name": "Habit Reminders",
           "desc": "Daily reminders for habits with a set time"
@@ -65,10 +61,6 @@
         "news": {
           "name": "Markkinauutiset",
           "desc": "Uutiset omistamistasi osakkeista ja suurista markkinaliikkeistä"
-        },
-        "insights": {
-          "name": "Arvioluokan muutokset",
-          "desc": "Ilmoittaa, kun omistus ylittää osta- tai myy-rajan"
         },
         "habits": {
           "name": "Tapamuistutukset",
@@ -110,10 +102,6 @@
           "name": "Marktnachrichten",
           "desc": "Meldungen zu deinen Titeln und großen Marktbewegungen"
         },
-        "insights": {
-          "name": "Änderungen der Einstufung",
-          "desc": "Meldet sich, wenn eine Position eine Kauf- oder Verkaufsschwelle überschreitet"
-        },
         "habits": {
           "name": "Gewohnheitserinnerungen",
           "desc": "Tägliche Erinnerungen an Gewohnheiten mit fester Uhrzeit"
@@ -153,10 +141,6 @@
         "news": {
           "name": "Noticias del mercado",
           "desc": "Noticias sobre tus valores y los grandes movimientos del mercado"
-        },
-        "insights": {
-          "name": "Cambios de valoración",
-          "desc": "Avisa cuando una posición cruza un umbral de compra o venta"
         },
         "habits": {
           "name": "Recordatorios de hábitos",
@@ -198,10 +182,6 @@
           "name": "Actualités des marchés",
           "desc": "Actualités sur vos titres et les grands mouvements du marché"
         },
-        "insights": {
-          "name": "Changements d’évaluation",
-          "desc": "Vous prévient quand une position franchit un seuil d’achat ou de vente"
-        },
         "habits": {
           "name": "Rappels d’habitudes",
           "desc": "Rappels quotidiens des habitudes ayant une heure définie"
@@ -241,10 +221,6 @@
         "news": {
           "name": "Notícias do mercado",
           "desc": "Notícias sobre os seus ativos e os grandes movimentos do mercado"
-        },
-        "insights": {
-          "name": "Mudanças de classificação",
-          "desc": "Avisa quando uma posição cruza um limite de compra ou venda"
         },
         "habits": {
           "name": "Lembretes de hábitos",
@@ -286,10 +262,6 @@
           "name": "Berita pasar",
           "desc": "Berita tentang saham milikmu dan pergerakan besar pasar"
         },
-        "insights": {
-          "name": "Perubahan peringkat",
-          "desc": "Memberi tahu saat kepemilikan melewati ambang beli atau jual"
-        },
         "habits": {
           "name": "Pengingat kebiasaan",
           "desc": "Pengingat harian untuk kebiasaan yang punya jam"
@@ -329,10 +301,6 @@
         "news": {
           "name": "बाज़ार समाचार",
           "desc": "आपके शेयरों और बाज़ार की बड़ी हलचल की ख़बरें"
-        },
-        "insights": {
-          "name": "रेटिंग में बदलाव",
-          "desc": "जब कोई होल्डिंग ख़रीद या बिक्री की सीमा पार करे तब सूचना"
         },
         "habits": {
           "name": "आदत रिमाइंडर",
@@ -374,10 +342,6 @@
           "name": "市场新闻",
           "desc": "与你持有的股票及市场重大变动相关的消息"
         },
-        "insights": {
-          "name": "评级变化",
-          "desc": "持仓越过买入或卖出界限时通知"
-        },
         "habits": {
           "name": "习惯提醒",
           "desc": "为设定了时间的习惯每天提醒"
@@ -417,10 +381,6 @@
         "news": {
           "name": "أخبار السوق",
           "desc": "أخبار عن أسهمك وتحركات السوق الكبرى"
-        },
-        "insights": {
-          "name": "تغيّر التقييم",
-          "desc": "تنبيه عندما يتجاوز أحد الأصول حد الشراء أو البيع"
         },
         "habits": {
           "name": "تذكيرات العادات",

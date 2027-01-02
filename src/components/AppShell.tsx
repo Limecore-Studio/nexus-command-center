@@ -22,7 +22,6 @@ import { useAuthStore } from '../store/useAuthStore';
 import { APP_LOCK_APPLIES } from '../lib/isDesktop';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { useTemplatesStore } from '../store/useTemplatesStore';
-import { useInsightsStore } from '../store/useInsightsStore';
 import { useSavingsGoalsStore } from '../store/useSavingsGoalsStore';
 import { useHabitsStore } from '../store/useHabitsStore';
 
@@ -156,17 +155,6 @@ export default function AppShell() {
   const refreshPortfolio = useFinanceStore((s) => s.refreshPortfolio);
   const holdingsCount = useFinanceStore((s) => s.holdings.length);
   const watchlistCount = useFinanceStore((s) => s.watchlist.length);
-  const recomputeInsights = useInsightsStore((s) => s.recomputeAll);
-  // v1.2 — Fundamental sweep runs on a weekly cadence; we kick it from the
-  // same cold-start path the technical sweep uses. The store's own tier
-  // guard short-circuits when the weekly window hasn't elapsed.
-  const recomputeFundamentals = useInsightsStore((s) => s.recomputeFundamentalsAll);
-  // v1.2 follow-up — BUG-9. Hydrate persisted Insights ratings from disk
-  // BEFORE the cold-start refresh effect kicks the recompute pipelines.
-  // Without this, the tier-sweep guard correctly short-circuits "still
-  // fresh, skip" but the in-memory ratings map is empty → blank pills
-  // until the daily/weekly window opens or the user manually refreshes.
-  const hydrateInsights = useInsightsStore((s) => s.hydrate);
   const bumpActivity = useAuthStore((s) => s.bumpActivity);
   const lock = useAuthStore((s) => s.lock);
   const autoLockMin = useAuthStore((s) => s.autoLockMinutes);
@@ -206,13 +194,6 @@ export default function AppShell() {
         // renders synchronously on first paint. load() also re-arms all
         // active habits' reminders on cold start.
         loadHabits(),
-        // v1.2 follow-up — BUG-9. Hydrate persisted Insights ratings before
-        // the cold-start refresh effect runs. By the time the second
-        // useEffect (gated on holdingsCount becoming non-zero from
-        // loadFinance) fires, the maps will already carry the last
-        // successful per-ticker scores so RatingPill renders immediately
-        // even when the sweep guard short-circuits as "still fresh".
-        hydrateInsights(),
         refreshPending(),
       ]);
       // v1.19 (NCC#202): write recurring rules' due occurrences (missed days
@@ -273,17 +254,8 @@ export default function AppShell() {
     if (didColdStartRefreshRef.current) return;
     if (holdingsCount === 0 && watchlistCount === 0) return;
     didColdStartRefreshRef.current = true;
-    void refreshPortfolio({ force: false }).then(() => {
-      // v1.2 — kick BOTH Insights tiers after the portfolio refresh. The
-      // technical pass is gated daily by lib/insightsCache.ts; the
-      // fundamental pass is gated weekly. Inputs are read from Dexie caches
-      // (24h technicals, 7d fundamentals) so neither hits the network on a
-      // warm-cache cold start. Both run sequentially per ticker and
-      // fire-and-forget so navigation isn't blocked.
-      void recomputeInsights();
-      void recomputeFundamentals();
-    });
-  }, [holdingsCount, watchlistCount, refreshPortfolio, recomputeInsights, recomputeFundamentals]);
+    void refreshPortfolio({ force: false });
+  }, [holdingsCount, watchlistCount, refreshPortfolio]);
 
   // ─── Portfolio auto-refresh on resume after long background ──────────
   //
@@ -309,15 +281,7 @@ export default function AppShell() {
           lastBackgroundedAt > 0 &&
           Date.now() - lastBackgroundedAt > RESUME_REFRESH_THRESHOLD_MS
         ) {
-          void refreshPortfolio({ force: false }).then(() => {
-            // v1.2 — re-tick Insights on the same long-resume path. The
-            // technical-tier guard means this only actually iterates once
-            // per calendar day; the fundamental-tier guard once per week.
-            // Both calls are still cheap on subsequent resumes because the
-            // sweep timestamps short-circuit before any signal math runs.
-            void recomputeInsights();
-            void recomputeFundamentals();
-          });
+          void refreshPortfolio({ force: false });
         }
         // Reset so we don't re-fire on a subsequent quick resume.
         lastBackgroundedAt = 0;
@@ -331,7 +295,7 @@ export default function AppShell() {
       // safe even if the component is unmounted in between.
       subPromise.then((s) => s.remove()).catch(() => {});
     };
-  }, [refreshPortfolio, recomputeInsights, recomputeFundamentals, bumpActivity]);
+  }, [refreshPortfolio, bumpActivity]);
 
   // Auto-lock timer. Never armed off Android (desktop, and web since
   // 2026-09-18): with the lock screen gone there,

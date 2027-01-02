@@ -166,6 +166,8 @@ export interface NexusNotificationsPlugin {
   checkPermission(): Promise<PermissionResult>;
   requestPermission(): Promise<PermissionResult>;
   createChannel(spec: ChannelSpec): Promise<void>;
+  /** NCC#599: removes a channel the app no longer uses. */
+  deleteChannel(spec: { id: string }): Promise<void>;
   schedule(spec: ScheduleSpec): Promise<ScheduleResult>;
   cancel(spec: CancelSpec): Promise<void>;
   getPending(): Promise<PendingResult>;

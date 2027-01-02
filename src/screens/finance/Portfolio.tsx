@@ -15,7 +15,6 @@ import { isHoldingClosed } from '../../lib/positionStatus';
 import { allocationBase, portfolioCashBalance } from '../../lib/portfolioCash';
 import MacroStrip from '../../components/MacroStrip';
 import InsightsCard from '../../components/InsightsCard';
-import RatingPill from '../../components/RatingPill';
 import RealizedPnLSection from '../../components/RealizedPnLSection';
 import PortfolioCashCard from '../../components/PortfolioCashCard';
 import { useFinanceStore } from '../../store/useFinanceStore';
@@ -463,7 +462,7 @@ export default function Portfolio() {
             <button
               onClick={() => refreshPortfolio()}
               className="chip press-spring"
-              aria-label={t('fin.ins.refresh')}
+              aria-label={t('fin.refresh')}
               disabled={refreshing}
             >
               <Glyph name="refresh" size={13} className={refreshing ? 'animate-spin' : ''} />
@@ -822,14 +821,6 @@ function HoldingRow({
               </>
             )}
           </span>
-          {/* v1.2 — Insights tier pill. Only for stock/ETF (no crypto/cash
-              ratings yet). RatingPill renders an unobtrusive placeholder when
-              no rating has been computed. Compact mode keeps the row tight. */}
-          {(holding.assetType === 'stock' || holding.assetType === 'etf') && (
-            <span className="mt-1">
-              <RatingPill ticker={holding.ticker} compact />
-            </span>
-          )}
         </div>
         <div className="flex-1 min-w-0 px-1">
           {sparkline && sparkline.length >= 2 ? (

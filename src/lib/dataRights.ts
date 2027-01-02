@@ -25,7 +25,8 @@ const EXPORT_SCHEMA_VERSION = 1;
 const EXCLUDED: Record<string, string> = {
   apiCache: 'Cached third-party market data (prices, FX). Not your data, and it '
     + 'is re-fetched on demand.',
-  insightsScores: 'Derived scores recomputed from the data below.',
+  insightsScores: 'Not used since version 2.2. Always empty.',
+  ratingHistory: 'Not used since version 2.2. Always empty.',
   // v1.21.1 (limecore#114): pending uploads are copies of rows already in the
   // export, and an account switch can leave another account's items here.
   syncQueue: 'Changes waiting to upload. Copies of rows already in this export.',

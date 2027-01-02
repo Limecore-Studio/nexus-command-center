@@ -629,12 +629,6 @@ export default function FinanceOverview() {
               sub={t('fin.ov.watchlistSub')}
               onClick={() => navigate('/finance/portfolio/watchlist')}
             />
-            <EntryCard
-              icon="inflation"
-              title={t('fin.ov.insights')}
-              sub={t('fin.ov.insightsSub')}
-              onClick={() => navigate('/finance/insights')}
-            />
 
             {/* Market news — the standalone /finance/news screen was retired
                 in the v1.3 scope reduction (BUG-17); this card is now its

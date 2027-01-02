@@ -47,12 +47,6 @@ const NOTIF_INTRO_SEEN_KEY = 'settings.notif.introSeen';
 // existing users see the new feature with all their cash labeled as
 // allocatable until they explicitly set a reserve.
 const SAVINGS_BUFFER_KEY = 'settings.savings.bufferAmount';
-// v1.2 — Insights two-tab toggle. Persisted choice between Technical and
-// Fundamental tabs so the user's view + row pills follow them across
-// cold starts. Defaults to 'technical' (the v1.0 behaviour) so existing
-// users see the same rating they were already looking at.
-const INSIGHTS_TAB_KEY = 'settings.insights.tab';
-export type InsightsTab = 'technical' | 'fundamental';
 // v1.8 — master switch for the cloud AI features. Off by default, and that
 // default is deliberate: the Life-tab narrative used to generate itself the
 // moment the tab had a ready report, with no user action anywhere in the path.
@@ -108,10 +102,6 @@ interface SettingsStore {
    *  baseCurrency. Excluded from Savings Goals' available-to-allocate
    *  computation. */
   savingsBufferAmount: number;
-  /** v1.2 — which Insights tab the user has active. Drives both the
-   *  Insights screen content and which composite the RatingPill on
-   *  portfolio + watchlist rows displays. */
-  insightsTab: InsightsTab;
   /** v1.8 — whether the cloud AI features may run. Gates the Life-tab
    *  narrative; when false (or no key is set) nothing is sent to Gemini. */
   /** 'auto' follows the tier default (1.0 phone/tablet, 1.2 desktop); any
@@ -131,7 +121,6 @@ interface SettingsStore {
   setNotifWatchlistEnabled: (on: boolean) => Promise<void>;
   setNotifMacroKeywordsEnabled: (on: boolean) => Promise<void>;
   setNotifIntroSeen: (seen: boolean) => Promise<void>;
-  setInsightsTab: (tab: InsightsTab) => Promise<void>;
   setAiEnabled: (on: boolean) => Promise<void>;
   setUiScale: (s: UiScale) => Promise<void>;
 }
@@ -189,7 +178,6 @@ async function readSettings(set: StoreApi<SettingsStore>['setState']): Promise<v
     notifMacroKeywords,
     notifIntroSeen,
     savingsBuffer,
-    insightsTab,
     aiEnabled,
     uiScale,
   ] = await Promise.all([
@@ -204,7 +192,6 @@ async function readSettings(set: StoreApi<SettingsStore>['setState']): Promise<v
     readBoolPref(NOTIF_MACRO_KEYS_KEY),
     readBoolPref(NOTIF_INTRO_SEEN_KEY),
     readPref(SAVINGS_BUFFER_KEY),
-    readPref(INSIGHTS_TAB_KEY),
     readBoolPref(AI_ENABLED_KEY),
     readPref(UI_SCALE_KEY),
   ]);
@@ -227,7 +214,6 @@ async function readSettings(set: StoreApi<SettingsStore>['setState']): Promise<v
     notifMacroKeywordsEnabled: notifMacroKeywords,
     notifIntroSeen,
     savingsBufferAmount: savingsBuffer ? Math.max(0, parseFloat(savingsBuffer) || 0) : 0,
-    insightsTab: insightsTab === 'fundamental' ? 'fundamental' : 'technical',
     // An unrecognised stored value (hand-edited, or written by a future
     // version) falls back to auto rather than being applied verbatim to a
     // CSS property that would silently break every size in the app.
@@ -259,7 +245,6 @@ export const useSettingsStore = create<SettingsStore>((set) => ({
   notifMacroKeywordsEnabled: false,
   notifIntroSeen: false,
   savingsBufferAmount: 0,
-  insightsTab: 'technical',
   uiScale: 'auto',
   aiEnabled: false,
   loaded: false,
@@ -330,10 +315,6 @@ export const useSettingsStore = create<SettingsStore>((set) => ({
     set({ notifIntroSeen: seen });
   },
 
-  async setInsightsTab(tab) {
-    await writePref(INSIGHTS_TAB_KEY, tab);
-    set({ insightsTab: tab });
-  },
 
   async setAiEnabled(on) {
     await writePref(AI_ENABLED_KEY, on ? '1' : '0');

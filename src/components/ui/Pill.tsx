@@ -7,8 +7,8 @@ import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
  * chip had stopped distinguishing anything and so had stopped meaning
  * anything. Shape is now reserved for round things that are genuinely round.
  *
- * Use for: filter chips, sort selectors, segmented controls, signal/rating
- * badges in Insights, status indicators.
+ * Use for: filter chips, sort selectors, segmented controls, status
+ * indicators.
  *
  * Don't use for: large primary CTAs (use .btn).
  *
@@ -16,8 +16,8 @@ import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
  * chip on a screen reporting a current selection — if several chips are `on`
  * at once, they are probably a set of filters and want a neutral treatment.
  *
- * `tone` controls semantic color — `danger`/`success`/`warning` are reserved
- * for signal/rating use (Strong Sell is danger, Strong Buy is success).
+ * `tone` controls semantic color — `danger`/`success`/`warning` are for
+ * status only.
  */
 type PillTone = 'neutral' | 'danger' | 'success' | 'warning';
 type PillSize = 'sm' | 'md' | 'lg';

@@ -269,7 +269,7 @@ export default function App() {
     let current = true;
     // Listening first, so a change made while these pull is not missed.
     // v1.2.1 — AUDIT-FSG-5: pass userId so per-table subscriptions can
-    // scope to `user_id=eq.<uid>` on tables without a sharing surface.
+    // scope to `user_id=eq.<uid>`.
     startLive(userId);
     // NCC#594: the two answers that decide whether the setup is needed go out
     // with the other fetches, and nothing but the setup waits for them.

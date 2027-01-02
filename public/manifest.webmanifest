@@ -1,7 +1,11 @@
 {
+  "id": "/",
   "name": "Nexus Command Center",
   "short_name": "NCC",
   "description": "Study, training, spending and tasks in one place.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
   "theme_color": "#0B0C0E",
   "background_color": "#141F33",
   "icons": [

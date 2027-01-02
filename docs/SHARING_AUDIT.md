@@ -3,6 +3,9 @@
 **Date:** 2026-09-14 · **Asked by:** v1.14 plan, "Revive task sharing and
 budget-category sharing", step 1 — *audit first, before writing new code.*
 
+> **Removed (v2.2, NCC#601).** The sharing code left the app. The tables and
+> their rules stay in the database, and both tables stay in the data export.
+>
 > **Out of date (2026-10-12, v1.18.1, NCC#157).** Sharing does not work
 > today. After this audit, `share_task`, `share_budget_category` and
 > `get_public_profiles` were made non-executable for signed-in users, so

@@ -22,7 +22,7 @@ export interface Task {
   syncStatus: SyncStatus;
   createdAt: string;
   updatedAt: string;
-  // Populated by cloud pull. When set and != current user's id, this row is
-  // shared *to* us by another user.
+  // The account the row belongs to, set by the cloud pull. The next pull drops
+  // rows of another account (lib/cloudSync.ts, dropForeignRows).
   ownerId?: string;
 }

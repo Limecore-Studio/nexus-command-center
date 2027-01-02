@@ -13,7 +13,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import { Check, EllipsisVertical, Pencil, Share2, Trash2, Search } from 'lucide-react';
+import { Check, EllipsisVertical, Pencil, Trash2, Search } from 'lucide-react';
 import { filterOptions, moveIndex } from './logic';
 import { rowKeyHandler, useSwipeDelete } from './hooks';
 import { isComposing } from '../../lib/imeSubmit';
@@ -213,7 +213,6 @@ interface RowActionsProps {
   label: string;
   onEdit?: () => void;
   onDelete?: () => void;
-  onShare?: () => void;
   /** Further actions, between Edit and Delete. */
   extra?: MenuItem[];
   editLabel?: string;
@@ -223,7 +222,7 @@ interface RowActionsProps {
 /** The ⋯ on a row: Edit and Delete… (always visible on a phone, on hover or
  *  focus on desktop). Delete is last, in the danger colour; the caller decides
  *  whether it asks or offers Undo. */
-export function RowActions({ label, onEdit, onDelete, onShare, extra, editLabel, deleteLabel }: RowActionsProps) {
+export function RowActions({ label, onEdit, onDelete, extra, editLabel, deleteLabel }: RowActionsProps) {
   const { t } = useTranslation();
   const ref = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
@@ -231,7 +230,6 @@ export function RowActions({ label, onEdit, onDelete, onShare, extra, editLabel,
   useFocusNextRow(ref, deleting);
   const items: MenuItem[] = [
     ...(onEdit ? [{ label: editLabel || t('common.edit'), onSelect: onEdit, mark: <Pencil size={18} aria-hidden="true" /> }] : []),
-    ...(onShare ? [{ label: t('common.share'), onSelect: onShare, mark: <Share2 size={18} aria-hidden="true" /> }] : []),
     ...(extra ?? []),
     ...(onDelete
       ? [{
@@ -245,7 +243,7 @@ export function RowActions({ label, onEdit, onDelete, onShare, extra, editLabel,
         }]
       : []),
   ];
-  if (!onEdit && !onShare && !onDelete && !extra?.length) return null;
+  if (!onEdit && !onDelete && !extra?.length) return null;
   return (
     <>
       <button

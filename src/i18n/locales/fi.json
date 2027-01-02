@@ -36,10 +36,7 @@
     "retry": "Yritä uudelleen",
     "loading": "Ladataan…",
     "wipeTestData": "Poistetaanko kaikki paikalliset testitiedot? Tätä ei voi kumota.",
-    "revokeAccess": "Poistetaanko käyttäjän {{name}} käyttöoikeus?",
-    "thisUser": "tämä käyttäjä",
     "deleteItem": "Poistetaanko tämä?",
-    "share": "Jaa",
     "remove": "Poista",
     "wipe": "Tyhjennä",
     "resync": "Synkronoi"
@@ -226,7 +223,6 @@
     "currencyConvertBody": "Summasi on tallennettu valuutassa {{from}}. Ne muunnetaan tämän päivän kurssilla, 1 {{from}} = {{rate}} {{to}}, ja pyöristetään senttiin.",
     "currencyConvertCounts": "Tapahtumat: {{tx}} · Budjetit: {{budgets}} · Toistuvat säännöt: {{rules}}",
     "currencyConvertTargets": "Seurantalistan tavoitehinnat: {{n}}",
-    "currencyConvertShared": "Kanssasi jaetut budjetit ({{n}}) pysyvät sellaisina kuin omistaja ne asetti.",
     "currencyConvertConfirm": "Muunna",
     "currencyRateMissing": "Tämän päivän kurssia {{from}} → {{to}} ei voitu ladata, joten valuuttaa ei vaihdettu. Yritä uudelleen, kun olet verkossa.",
     "currencyConvertOtherDevices": "Muut laitteesi vaihtavat valuuttaan {{to}}, kun ne seuraavan kerran synkronoivat.",
@@ -483,9 +479,7 @@
     "days365": "365 päivää",
     "upcoming": "Tulevat",
     "completed": "Valmiit",
-    "shared": "Jaettu",
     "done": "Valmis",
-    "shareTitle": "Jaa \"{{title}}\"",
     "emptyAll": "Ei avoimia tehtäviä. Kaikki mitä lisäät, täällä tai pikakirjauksesta, näkyy tässä listassa.",
     "emptyFilter": "Tässä näkymässä ei ole mitään.",
     "newTask": "Uusi tehtävä"
@@ -661,10 +655,8 @@
       "linkedOff": "Ei automaattista päivitystä. Nettovarallisuuden saldot pysyvät manuaalisina.",
       "categories": "Kategoriat",
       "empty": "Ei vielä kategorioita — lisää napauttamalla + Uusi",
-      "shared": "Jaettu",
       "autoUpdates": "Päivittää automaattisesti {{name}}",
-      "perMonth": "{{amount}} / kk",
-      "shareTitle": "Jaa “{{name}}”"
+      "perMonth": "{{amount}} / kk"
     },
     "ov": {
       "addTransaction": "Lisää tapahtuma",
@@ -1494,11 +1486,6 @@
     "alreadyGranted": "Olen jo sallinut ilmoitukset",
     "denied": "NCC:n ilmoituksia ei ole sallittu. Voit sallia ne puhelimen asetuksista.",
     "failed": "Ilmoituksia ei saatu käyttöön. Yritä uudelleen tai käytä kohtaa Asetukset → Ilmoitukset."
-  },
-  "share": {
-    "none": "Ei vielä jaettu kenellekään.",
-    "canEdit": "Voi muokata",
-    "readOnly": "Vain luku"
   },
   "sync": {
     "status": "Synkronoinnin tila",

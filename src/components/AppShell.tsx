@@ -235,7 +235,6 @@ export default function AppShell() {
       void checkBudgetThresholds(
         useFinanceStore.getState().transactions,
         useFinanceStore.getState().budgetCategories,
-        useFinanceStore.getState().fxRates,
       );
       // App-start task reminder reconcile. Cancels orphan alarms for tasks
       // that were deleted while the app was closed, then re-arms every

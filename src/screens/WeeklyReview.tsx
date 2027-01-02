@@ -139,7 +139,6 @@ export default function WeeklyReview() {
         weekStart: currentWeekStart,
         transactions,
         budgets: budgetCategories,
-        userId,
         courses,
         sessions: studySessions,
         workouts,
@@ -147,7 +146,7 @@ export default function WeeklyReview() {
         completions,
         rules,
       }),
-    [currentWeekStart, transactions, budgetCategories, userId, courses, studySessions, workouts, habits, completions, rules],
+    [currentWeekStart, transactions, budgetCategories, courses, studySessions, workouts, habits, completions, rules],
   );
 
   // v1.15 (Item 13) — Rack's held peak is simply last week's report.

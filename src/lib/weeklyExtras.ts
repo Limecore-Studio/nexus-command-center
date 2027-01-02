@@ -81,7 +81,6 @@ export function buildWeeklyExtras(args: {
   weekStart: Date;
   transactions: Transaction[];
   budgets: BudgetCategory[];
-  userId?: string;
   courses: Course[];
   sessions: StudySession[];
   workouts: (WorkoutSession & { sets: WorkoutSet[] })[];
@@ -93,7 +92,7 @@ export function buildWeeklyExtras(args: {
   const weekEnd = endOfWeek(weekStart);
   const habitWeek = bucketHabitsByWeek(args.habits, args.completions, [weekStart])[0];
   return {
-    budgetUsed: bucketFinanceByWeek(args.transactions, args.budgets, [weekStart], args.userId)[0].budgetAdherence,
+    budgetUsed: bucketFinanceByWeek(args.transactions, args.budgets, [weekStart])[0].budgetAdherence,
     habitsKept: habitWeek && habitWeek.eligibleCount > 0 ? { hit: habitWeek.hitCount, due: habitWeek.eligibleCount } : null,
     studyByCourse: studyByCourse(args.courses, args.sessions, weekStart, weekEnd),
     newBests: newBests(args.workouts, weekStart, weekEnd),

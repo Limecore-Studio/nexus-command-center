@@ -68,7 +68,7 @@ export default function MarketsPage() {
         setCurrencyError(t('settings.currencyChangedElsewhere', { to: read.code }));
         return;
       }
-      const probe = planCurrencyRebase({ from, to, rates: { [from]: 1, [to]: 1 }, accounts, transactions, budgets, rules, watchlist, userId });
+      const probe = planCurrencyRebase({ from, to, rates: { [from]: 1, [to]: 1 }, accounts, transactions, budgets, rules, watchlist });
       if (!probe || planSize(probe) === 0) {
         // Nothing to convert. If the account already has a currency, move it
         // too, or the next sync would switch this device straight back.
@@ -83,7 +83,7 @@ export default function MarketsPage() {
         return;
       }
       const fx = await ensureFxRates();
-      const plan = planCurrencyRebase({ from, to, rates: fx?.rates ?? null, accounts, transactions, budgets, rules, watchlist, userId });
+      const plan = planCurrencyRebase({ from, to, rates: fx?.rates ?? null, accounts, transactions, budgets, rules, watchlist });
       if (!plan) {
         setCurrencyError(t('settings.currencyRateMissing', { from, to }));
         return;
@@ -97,7 +97,6 @@ export default function MarketsPage() {
           rules: plan.rules.length,
         }),
         plan.watchlist.length > 0 ? t('settings.currencyConvertTargets', { n: plan.watchlist.length }) : null,
-        plan.sharedSkipped > 0 ? t('settings.currencyConvertShared', { n: plan.sharedSkipped }) : null,
         // v1.21 (NCC#266): net-worth goals are not converted yet (NCC#255).
         t('settings.currencyConvertGoals'),
         userId ? t('settings.currencyConvertOtherDevices', { to }) : null,
@@ -130,7 +129,6 @@ export default function MarketsPage() {
         budgets: budgetsNow,
         rules: rulesNow,
         watchlist: watchlistNow,
-        userId,
       });
       if (!finalPlan) {
         setCurrencyError(t('settings.currencyRateMissing', { from, to }));

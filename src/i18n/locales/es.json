@@ -36,10 +36,7 @@
     "retry": "Reintentar",
     "loading": "Cargando…",
     "wipeTestData": "¿Borrar todos los datos de prueba locales? Esto no se puede deshacer.",
-    "revokeAccess": "¿Quitar el acceso de {{name}}?",
-    "thisUser": "este usuario",
     "deleteItem": "¿Eliminar este elemento?",
-    "share": "Compartir",
     "remove": "Quitar",
     "wipe": "Borrar",
     "resync": "Resincronizar"
@@ -226,7 +223,6 @@
     "currencyConvertBody": "Tus importes están guardados en {{from}}. Se convertirán al tipo de hoy, 1 {{from}} = {{rate}} {{to}}, redondeados al céntimo.",
     "currencyConvertCounts": "Transacciones: {{tx}} · Presupuestos: {{budgets}} · Reglas recurrentes: {{rules}}",
     "currencyConvertTargets": "Precios objetivo de la lista de seguimiento: {{n}}",
-    "currencyConvertShared": "Los presupuestos compartidos contigo ({{n}}) se quedan como los fijó su propietario.",
     "currencyConvertConfirm": "Convertir",
     "currencyRateMissing": "No se pudo cargar el tipo de hoy {{from}} → {{to}}, así que la divisa no se cambió. Inténtalo de nuevo cuando tengas conexión.",
     "currencyConvertOtherDevices": "Tus otros dispositivos cambiarán a {{to}} la próxima vez que se sincronicen.",
@@ -485,9 +481,7 @@
     "days365": "365 días",
     "upcoming": "Próximas",
     "completed": "Completadas",
-    "shared": "Compartida",
     "done": "Hecho",
-    "shareTitle": "Compartir \"{{title}}\"",
     "emptyAll": "No hay tareas abiertas. Todo lo que añadas, aquí o desde Registro rápido, aparece en esta lista.",
     "emptyFilter": "No hay nada en esta vista.",
     "newTask": "Nueva tarea"
@@ -664,10 +658,8 @@
       "linkedOff": "Sin actualización automática. Los saldos del patrimonio siguen siendo manuales.",
       "categories": "Categorías",
       "empty": "Aún no hay categorías — toca + Nueva para añadir una",
-      "shared": "Compartida",
       "autoUpdates": "Actualiza automáticamente {{name}}",
-      "perMonth": "{{amount}} / mes",
-      "shareTitle": "Compartir “{{name}}”"
+      "perMonth": "{{amount}} / mes"
     },
     "ov": {
       "addTransaction": "Añadir transacción",
@@ -1522,11 +1514,6 @@
     "alreadyGranted": "Ya he permitido las notificaciones",
     "denied": "Las notificaciones de NCC no están permitidas. Puedes permitirlas en los ajustes del teléfono.",
     "failed": "No se pudieron activar las notificaciones. Inténtalo de nuevo o usa Ajustes → Notificaciones."
-  },
-  "share": {
-    "none": "Aún no se ha compartido con nadie.",
-    "canEdit": "Puede editar",
-    "readOnly": "Solo lectura"
   },
   "sync": {
     "status": "Estado de sincronización",

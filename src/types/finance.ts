@@ -45,15 +45,10 @@ export interface BudgetCategory {
   id: string;
   name: string;
   monthlyLimit: number;
-  /** v2 (NCC#243): the currency `monthlyLimit` is in, as the server holds it.
-   *  Read on pull and used only to show ANOTHER user's shared budget in your
-   *  base currency; your own rows are always in your base (lib/budgetLimit). */
-  currency?: string;
   icon?: string;
   createdAt: string;
-  // Populated by cloud pull. When set and != current user's id, this row is
-  // shared *to* us by another user — the Sharing UI uses this to render a
-  // "Shared by …" tag and gate destructive actions.
+  // The account the row belongs to, set by the cloud pull. The next pull drops
+  // rows of another account (lib/cloudSync.ts, dropForeignRows).
   ownerId?: string;
   /**
    * v1.2 follow-up — CTO Account refactor. PRE-SELECTED account for new

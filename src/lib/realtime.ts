@@ -73,18 +73,9 @@ export const USER_SCOPED_TABLES = [
   'body_metrics',
 ] as const;
 
-// Tables that intentionally surface rows BEYOND the current user (sharing).
-// `budget_categories` and `tasks` can carry rows owned by another user when
-// that user granted the current user a share — adding a `user_id=eq.<uid>`
-// filter would suppress those events. The share-link tables (`*_shares`)
-// have the same property by design. Leave these unfiltered; RLS handles
-// scope correctly.
-export const SHARING_AWARE_TABLES = [
-  'budget_categories',
-  'budget_category_shares',
-  'tasks',
-  'task_shares',
-] as const;
+// Bound without a `user_id` filter; RLS decides which events arrive, and the
+// pull they start takes only this account's own rows.
+export const UNFILTERED_TABLES = ['budget_categories', 'tasks'] as const;
 
 // ── live sync (v1.20, NCC#221) ──────────────────────────────────────────────
 //
@@ -210,7 +201,7 @@ function joinChanges(session: LiveSession): void {
       (event: unknown) => onChange(event)
     );
   }
-  for (const table of SHARING_AWARE_TABLES) {
+  for (const table of UNFILTERED_TABLES) {
     c.on(
       'postgres_changes' as any,
       { event: '*', schema: 'public', table },

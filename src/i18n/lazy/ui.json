@@ -36,16 +36,6 @@
         "refreshing": "Refreshing…",
         "failed": "Couldn't generate a summary. Tap to retry.",
         "badge": "AI"
-      },
-      "share": {
-        "intro": "People you invite see this when they sign in. Invite limit: 50 per day.",
-        "enterEmail": "Enter an email address.",
-        "invited": "Invited.",
-        "user": "User",
-        "revoke": "Revoke access",
-        "emailPh": "name@example.com",
-        "working": "Working…",
-        "invite": "Invite"
       }
     }
   },
@@ -86,16 +76,6 @@
         "refreshing": "Päivitetään…",
         "failed": "Yhteenvetoa ei voitu luoda. Yritä uudelleen napauttamalla.",
         "badge": "AI"
-      },
-      "share": {
-        "intro": "Kutsumasi henkilöt näkevät tämän kirjautuessaan. Kutsuraja: 50 päivässä.",
-        "enterEmail": "Anna sähköpostiosoite.",
-        "invited": "Kutsuttu.",
-        "user": "Käyttäjä",
-        "revoke": "Poista käyttöoikeus",
-        "emailPh": "nimi@esimerkki.fi",
-        "working": "Käsitellään…",
-        "invite": "Kutsu"
       }
     }
   },
@@ -136,16 +116,6 @@
         "refreshing": "Wird aktualisiert…",
         "failed": "Zusammenfassung konnte nicht erstellt werden. Zum Wiederholen tippen.",
         "badge": "KI"
-      },
-      "share": {
-        "intro": "Eingeladene Personen sehen dies, wenn sie sich anmelden. Limit: 50 Einladungen pro Tag.",
-        "enterEmail": "Gib eine E-Mail-Adresse ein.",
-        "invited": "Eingeladen.",
-        "user": "Nutzer",
-        "revoke": "Zugriff entziehen",
-        "emailPh": "name@beispiel.de",
-        "working": "Wird bearbeitet…",
-        "invite": "Einladen"
       }
     }
   },
@@ -186,16 +156,6 @@
         "refreshing": "Actualizando…",
         "failed": "No se pudo generar el resumen. Toca para reintentar.",
         "badge": "IA"
-      },
-      "share": {
-        "intro": "Las personas que invites lo verán al iniciar sesión. Límite: 50 invitaciones al día.",
-        "enterEmail": "Introduce una dirección de correo.",
-        "invited": "Invitación enviada.",
-        "user": "Usuario",
-        "revoke": "Revocar acceso",
-        "emailPh": "nombre@ejemplo.com",
-        "working": "Procesando…",
-        "invite": "Invitar"
       }
     }
   },
@@ -236,16 +196,6 @@
         "refreshing": "Actualisation…",
         "failed": "Impossible de générer le résumé. Touchez pour réessayer.",
         "badge": "IA"
-      },
-      "share": {
-        "intro": "Les personnes invitées le voient à leur connexion. Limite : 50 invitations par jour.",
-        "enterEmail": "Saisissez une adresse e-mail.",
-        "invited": "Invitation envoyée.",
-        "user": "Utilisateur",
-        "revoke": "Retirer l'accès",
-        "emailPh": "nom@exemple.fr",
-        "working": "En cours…",
-        "invite": "Inviter"
       }
     }
   },
@@ -286,16 +236,6 @@
         "refreshing": "Atualizando…",
         "failed": "Não foi possível gerar o resumo. Toque para tentar novamente.",
         "badge": "IA"
-      },
-      "share": {
-        "intro": "As pessoas que você convidar veem isto ao entrar. Limite: 50 convites por dia.",
-        "enterEmail": "Introduza um endereço de e-mail.",
-        "invited": "Convite enviado.",
-        "user": "Usuário",
-        "revoke": "Revogar acesso",
-        "emailPh": "nome@exemplo.com",
-        "working": "Processando…",
-        "invite": "Convidar"
       }
     }
   },
@@ -336,16 +276,6 @@
         "refreshing": "Menyegarkan…",
         "failed": "Ringkasan gagal dibuat. Ketuk untuk mencoba lagi.",
         "badge": "AI"
-      },
-      "share": {
-        "intro": "Orang yang kamu undang melihat ini saat masuk. Batas undangan: 50 per hari.",
-        "enterEmail": "Masukkan alamat email.",
-        "invited": "Undangan terkirim.",
-        "user": "Pengguna",
-        "revoke": "Cabut akses",
-        "emailPh": "nama@contoh.com",
-        "working": "Memproses…",
-        "invite": "Undang"
       }
     }
   },
@@ -386,16 +316,6 @@
         "refreshing": "रीफ़्रेश हो रहा है…",
         "failed": "सारांश नहीं बन सका। फिर से कोशिश करने के लिए टैप करें।",
         "badge": "AI"
-      },
-      "share": {
-        "intro": "आप जिन्हें आमंत्रित करते हैं वे साइन इन करने पर इसे देखते हैं। सीमा: प्रतिदिन 50 आमंत्रण।",
-        "enterEmail": "ईमेल पता दर्ज करें।",
-        "invited": "आमंत्रण भेजा गया।",
-        "user": "उपयोगकर्ता",
-        "revoke": "पहुँच हटाएँ",
-        "emailPh": "naam@example.com",
-        "working": "काम जारी है…",
-        "invite": "आमंत्रित करें"
       }
     }
   },
@@ -436,16 +356,6 @@
         "refreshing": "正在刷新…",
         "failed": "无法生成摘要，点按重试。",
         "badge": "AI"
-      },
-      "share": {
-        "intro": "你邀请的人登录后即可看到。邀请上限：每天 50 个。",
-        "enterEmail": "请输入电子邮件地址。",
-        "invited": "已邀请。",
-        "user": "用户",
-        "revoke": "撤销访问权限",
-        "emailPh": "name@example.com",
-        "working": "处理中…",
-        "invite": "邀请"
       }
     }
   },
@@ -486,16 +396,6 @@
         "refreshing": "جارٍ التحديث…",
         "failed": "تعذّر إنشاء الملخص. انقر لإعادة المحاولة.",
         "badge": "ذكاء"
-      },
-      "share": {
-        "intro": "يرى من تدعوهم هذا عند تسجيل الدخول. الحد: 50 دعوة يوميًا.",
-        "enterEmail": "أدخل عنوان بريد إلكتروني.",
-        "invited": "تمت الدعوة.",
-        "user": "مستخدم",
-        "revoke": "إلغاء الوصول",
-        "emailPh": "name@example.com",
-        "working": "جارٍ العمل…",
-        "invite": "دعوة"
       }
     }
   }

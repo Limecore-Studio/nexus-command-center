@@ -80,10 +80,7 @@
     "retry": "Coba lagi",
     "loading": "Memuat…",
     "wipeTestData": "Hapus semua data uji lokal? Tindakan ini tidak dapat dibatalkan.",
-    "revokeAccess": "Cabut akses {{name}}?",
-    "thisUser": "pengguna ini",
     "deleteItem": "Hapus item ini?",
-    "share": "Bagikan",
     "remove": "Hapus",
     "wipe": "Hapus",
     "resync": "Sinkronkan ulang"
@@ -278,7 +275,6 @@
     "currencyConvertBody": "Jumlah kamu disimpan dalam {{from}}. Jumlah akan dikonversi dengan kurs hari ini, 1 {{from}} = {{rate}} {{to}}, dan dibulatkan ke sen.",
     "currencyConvertCounts": "Transaksi: {{tx}} · Anggaran: {{budgets}} · Aturan berulang: {{rules}}",
     "currencyConvertTargets": "Target harga watchlist: {{n}}",
-    "currencyConvertShared": "Anggaran yang dibagikan kepada kamu ({{n}}) tetap seperti yang diatur pemiliknya.",
     "currencyConvertConfirm": "Konversi",
     "currencyRateMissing": "Kurs hari ini {{from}} → {{to}} tidak dapat dimuat, jadi mata uang tidak diubah. Coba lagi saat kamu online.",
     "currencyConvertOtherDevices": "Perangkat kamu yang lain beralih ke {{to}} saat sinkronisasi berikutnya.",
@@ -438,9 +434,7 @@
     "days365": "365 hari",
     "upcoming": "Akan datang",
     "completed": "Selesai",
-    "shared": "Dibagikan",
     "done": "Selesai",
-    "shareTitle": "Bagikan \"{{title}}\"",
     "emptyAll": "Tidak ada tugas terbuka. Apa pun yang kamu tambahkan, di sini atau dari Catat cepat, muncul di daftar ini.",
     "emptyFilter": "Tidak ada apa pun di tampilan ini.",
     "newTask": "Tugas baru"
@@ -792,10 +786,8 @@
       "linkedOff": "Tanpa pembaruan otomatis. Saldo kekayaan bersih tetap manual untuk kategori ini.",
       "categories": "Kategori",
       "empty": "Belum ada kategori — ketuk + Baru untuk menambah",
-      "shared": "Dibagikan",
       "autoUpdates": "Memperbarui {{name}} otomatis",
-      "perMonth": "{{amount}} / bulan",
-      "shareTitle": "Bagikan “{{name}}”"
+      "perMonth": "{{amount}} / bulan"
     },
     "ov": {
       "addTransaction": "Tambah transaksi",
@@ -1466,11 +1458,6 @@
     "alreadyGranted": "Saya sudah mengizinkan notifikasi",
     "denied": "Notifikasi untuk NCC tidak diizinkan. Kamu bisa mengizinkannya di pengaturan ponsel.",
     "failed": "Notifikasi tidak bisa diaktifkan. Coba lagi, atau gunakan Pengaturan → Notifikasi."
-  },
-  "share": {
-    "none": "Belum dibagikan dengan siapa pun.",
-    "canEdit": "Bisa mengedit",
-    "readOnly": "Hanya baca"
   },
   "sync": {
     "status": "Status sinkronisasi",

@@ -14,7 +14,7 @@ import { describe, it, expect, vi } from 'vitest';
 vi.mock('./supabase', () => ({ supabase: {} }));
 vi.mock('../store/useSyncStore', () => ({ useSyncStore: { getState: () => ({}) } }));
 
-const { USER_SCOPED_TABLES, SHARING_AWARE_TABLES } = await import('./realtime');
+const { USER_SCOPED_TABLES, UNFILTERED_TABLES } = await import('./realtime');
 
 const PUBLISHED = new Set([
   'subjects', 'grades', 'study_sessions', 'assignments', 'exams', 'study_actions',
@@ -28,7 +28,7 @@ const PUBLISHED = new Set([
 
 describe('realtime channel (limecore#24)', () => {
   it('binds only published tables', () => {
-    const bound = [...USER_SCOPED_TABLES, ...SHARING_AWARE_TABLES];
+    const bound = [...USER_SCOPED_TABLES, ...UNFILTERED_TABLES];
     expect(bound.filter((t) => !PUBLISHED.has(t))).toEqual([]);
   });
 });

@@ -10,11 +10,12 @@
 //     less actionable for a single user).
 //   - Heatmaps + per-day series matter here; weekly review is just totals.
 
+import type { TFunction } from 'i18next';
 import type { Transaction, BudgetCategory, ManualAsset, PortfolioHolding } from '../types/finance';
 import type { Course, StudySession } from '../types/studies';
 import type { WorkoutSession, WorkoutSet } from '../types/fitness';
 import type { Task } from '../types/tasks';
-import { localDateKey, parseDateLocal } from '../utils/formatters';
+import { formatNumber, localDateKey, parseDateLocal } from '../utils/formatters';
 
 function inRange(iso: string | undefined, start: Date, end: Date): boolean {
   if (!iso) return false;
@@ -66,7 +67,28 @@ interface YearReviewData {
     completedByDay: Map<string, number>;
   };
 
-  highlights: Array<{ text: string; tone: 'positive' | 'warn' | 'neutral' }>;
+  highlights: Highlight[];
+}
+
+/** NCC#597: what a highlight says, without the words. `highlightText` writes it
+ *  in the app's language when the page renders. */
+export type Highlight = { tone: 'positive' | 'neutral' } & (
+  | { kind: 'workoutsMany'; count: number; perWeek: number }
+  | { kind: 'workouts' | 'study' | 'tasks'; count: number }
+  | { kind: 'topExercise'; count: number; exercise: string }
+  | { kind: 'quiet' }
+);
+
+export function highlightText(t: TFunction, h: Highlight): string {
+  if (h.kind === 'quiet') return t('yearReview.hl.quiet');
+  // `count` picks the plural form; `n` is the number as the locale writes it.
+  return t(`yearReview.hl.${h.kind}`, {
+    count: h.count,
+    n: formatNumber(h.count, 0),
+    ...(h.kind === 'workoutsMany' && { avg: formatNumber(h.perWeek, 1) }),
+    // Isolated, so a Latin name does not reorder an Arabic sentence.
+    ...(h.kind === 'topExercise' && { exercise: `\u2068${h.exercise}\u2069` }),
+  });
 }
 
 // ───────────────────────────────────────────────────────────────────────────
@@ -171,44 +193,28 @@ export function buildYearReview(args: {
 
   // Highlights — short, declarative, no overstating. Threshold-driven so
   // a slow year doesn't produce hyperbole.
-  const highlights: YearReviewData['highlights'] = [];
+  const highlights: Highlight[] = [];
   if (workoutCount >= 100) {
-    highlights.push({
-      text: `${workoutCount} workouts — averaging ~${(workoutCount / 52).toFixed(1)} per week.`,
-      tone: 'positive',
-    });
+    highlights.push({ kind: 'workoutsMany', count: workoutCount, perWeek: workoutCount / 52, tone: 'positive' });
   } else if (workoutCount > 0) {
-    highlights.push({
-      text: `${workoutCount} workouts in the last 12 months.`,
-      tone: 'neutral',
-    });
+    highlights.push({ kind: 'workouts', count: workoutCount, tone: 'neutral' });
   }
-  if (totalStudyMinutes >= 6000) {
-    highlights.push({
-      text: `Studied ${Math.round(totalStudyMinutes / 60)} hours — serious investment.`,
-      tone: 'positive',
-    });
-  } else if (totalStudyMinutes > 0) {
-    highlights.push({
-      text: `${Math.round(totalStudyMinutes / 60)} hours of focused study.`,
-      tone: 'neutral',
-    });
+  const studyHours = Math.round(totalStudyMinutes / 60);
+  if (studyHours > 0) {
+    highlights.push({ kind: 'study', count: studyHours, tone: studyHours >= 100 ? 'positive' : 'neutral' });
   }
   if (tasksCompleted >= 100) {
-    highlights.push({ text: `${tasksCompleted} tasks completed.`, tone: 'positive' });
+    highlights.push({ kind: 'tasks', count: tasksCompleted, tone: 'positive' });
   }
   if (topExercises[0] && topExercises[0].sets >= 50) {
     highlights.push({
-      text: `Most-trained lift: ${topExercises[0].exercise} (${topExercises[0].sets} sets).`,
+      kind: 'topExercise',
+      exercise: topExercises[0].exercise,
+      count: topExercises[0].sets,
       tone: 'neutral',
     });
   }
-  if (highlights.length === 0) {
-    highlights.push({
-      text: 'Quiet 12 months. The app remembers what you logged — pick a goal for the next stretch.',
-      tone: 'neutral',
-    });
-  }
+  if (highlights.length === 0) highlights.push({ kind: 'quiet', tone: 'neutral' });
 
   return {
     rangeStart,

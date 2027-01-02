@@ -1,0 +1,182 @@
+{
+  "en": {
+    "yearReview": {
+      "hl": {
+        "workoutsMany_one": "{{n}} workout, about {{avg}} per week.",
+        "workoutsMany_other": "{{n}} workouts, about {{avg}} per week.",
+        "workouts_one": "{{n}} workout in 12 months.",
+        "workouts_other": "{{n}} workouts in 12 months.",
+        "study_one": "{{n}} hour of study.",
+        "study_other": "{{n}} hours of study.",
+        "tasks_one": "{{n}} task completed.",
+        "tasks_other": "{{n}} tasks completed.",
+        "topExercise_one": "Most trained: {{exercise}}, {{n}} set.",
+        "topExercise_other": "Most trained: {{exercise}}, {{n}} sets.",
+        "quiet": "A quiet 12 months. What you log shows up here."
+      }
+    }
+  },
+  "fi": {
+    "yearReview": {
+      "hl": {
+        "workoutsMany_one": "{{n}} treeni, noin {{avg}} viikossa.",
+        "workoutsMany_other": "{{n}} treeniä, noin {{avg}} viikossa.",
+        "workouts_one": "{{n}} treeni 12 kuukaudessa.",
+        "workouts_other": "{{n}} treeniä 12 kuukaudessa.",
+        "study_one": "{{n}} tunti opiskelua.",
+        "study_other": "{{n}} tuntia opiskelua.",
+        "tasks_one": "{{n}} tehtävä valmiina.",
+        "tasks_other": "{{n}} tehtävää valmiina.",
+        "topExercise_one": "Eniten treenattu: {{exercise}}, {{n}} sarja.",
+        "topExercise_other": "Eniten treenattu: {{exercise}}, {{n}} sarjaa.",
+        "quiet": "Hiljaiset 12 kuukautta. Kirjaamasi asiat näkyvät täällä."
+      }
+    }
+  },
+  "fr": {
+    "yearReview": {
+      "hl": {
+        "workoutsMany_one": "{{n}} séance, environ {{avg}} par semaine.",
+        "workoutsMany_other": "{{n}} séances, environ {{avg}} par semaine.",
+        "workouts_one": "{{n}} séance en 12 mois.",
+        "workouts_other": "{{n}} séances en 12 mois.",
+        "study_one": "{{n}} heure d’étude.",
+        "study_other": "{{n}} heures d’étude.",
+        "tasks_one": "{{n}} tâche terminée.",
+        "tasks_other": "{{n}} tâches terminées.",
+        "topExercise_one": "Le plus travaillé : {{exercise}}, {{n}} série.",
+        "topExercise_other": "Le plus travaillé : {{exercise}}, {{n}} séries.",
+        "quiet": "12 mois calmes. Ce que vous enregistrez apparaît ici."
+      }
+    }
+  },
+  "de": {
+    "yearReview": {
+      "hl": {
+        "workoutsMany_one": "{{n}} Workout, etwa {{avg}} pro Woche.",
+        "workoutsMany_other": "{{n}} Workouts, etwa {{avg}} pro Woche.",
+        "workouts_one": "{{n}} Workout in 12 Monaten.",
+        "workouts_other": "{{n}} Workouts in 12 Monaten.",
+        "study_one": "{{n}} Stunde gelernt.",
+        "study_other": "{{n}} Stunden gelernt.",
+        "tasks_one": "{{n}} Aufgabe erledigt.",
+        "tasks_other": "{{n}} Aufgaben erledigt.",
+        "topExercise_one": "Am meisten trainiert: {{exercise}}, {{n}} Satz.",
+        "topExercise_other": "Am meisten trainiert: {{exercise}}, {{n}} Sätze.",
+        "quiet": "Ruhige 12 Monate. Was du einträgst, erscheint hier."
+      }
+    }
+  },
+  "es": {
+    "yearReview": {
+      "hl": {
+        "workoutsMany_one": "{{n}} entreno, unos {{avg}} por semana.",
+        "workoutsMany_other": "{{n}} entrenos, unos {{avg}} por semana.",
+        "workouts_one": "{{n}} entreno en 12 meses.",
+        "workouts_other": "{{n}} entrenos en 12 meses.",
+        "study_one": "{{n}} hora de estudio.",
+        "study_other": "{{n}} horas de estudio.",
+        "tasks_one": "{{n}} tarea completada.",
+        "tasks_other": "{{n}} tareas completadas.",
+        "topExercise_one": "Más entrenado: {{exercise}}, {{n}} serie.",
+        "topExercise_other": "Más entrenado: {{exercise}}, {{n}} series.",
+        "quiet": "12 meses tranquilos. Lo que registres aparecerá aquí."
+      }
+    }
+  },
+  "pt": {
+    "yearReview": {
+      "hl": {
+        "workoutsMany_one": "{{n}} treino, cerca de {{avg}} por semana.",
+        "workoutsMany_other": "{{n}} treinos, cerca de {{avg}} por semana.",
+        "workouts_one": "{{n}} treino em 12 meses.",
+        "workouts_other": "{{n}} treinos em 12 meses.",
+        "study_one": "{{n}} hora de estudo.",
+        "study_other": "{{n}} horas de estudo.",
+        "tasks_one": "{{n}} tarefa concluída.",
+        "tasks_other": "{{n}} tarefas concluídas.",
+        "topExercise_one": "Mais treinado: {{exercise}}, {{n}} série.",
+        "topExercise_other": "Mais treinado: {{exercise}}, {{n}} séries.",
+        "quiet": "12 meses tranquilos. O que você registrar aparece aqui."
+      }
+    }
+  },
+  "id": {
+    "yearReview": {
+      "hl": {
+        "workoutsMany_other": "{{n}} latihan, sekitar {{avg}} per minggu.",
+        "workouts_other": "{{n}} latihan dalam 12 bulan.",
+        "study_other": "{{n}} jam belajar.",
+        "tasks_other": "{{n}} tugas selesai.",
+        "topExercise_other": "Paling sering dilatih: {{exercise}}, {{n}} set.",
+        "quiet": "12 bulan yang tenang. Yang kamu catat akan muncul di sini."
+      }
+    }
+  },
+  "hi": {
+    "yearReview": {
+      "hl": {
+        "workoutsMany_one": "{{n}} वर्कआउट, हर हफ़्ते करीब {{avg}}।",
+        "workoutsMany_other": "{{n}} वर्कआउट, हर हफ़्ते करीब {{avg}}।",
+        "workouts_one": "12 महीनों में {{n}} वर्कआउट।",
+        "workouts_other": "12 महीनों में {{n}} वर्कआउट।",
+        "study_one": "{{n}} घंटा पढ़ाई।",
+        "study_other": "{{n}} घंटे पढ़ाई।",
+        "tasks_one": "{{n}} काम पूरा।",
+        "tasks_other": "{{n}} काम पूरे।",
+        "topExercise_one": "सबसे ज़्यादा किया: {{exercise}}, {{n}} सेट।",
+        "topExercise_other": "सबसे ज़्यादा किया: {{exercise}}, {{n}} सेट।",
+        "quiet": "12 शांत महीने। आप जो दर्ज करेंगे, वह यहाँ दिखेगा।"
+      }
+    }
+  },
+  "zh": {
+    "yearReview": {
+      "hl": {
+        "workoutsMany_other": "{{n}} 次训练，平均每周约 {{avg}} 次。",
+        "workouts_other": "12 个月内训练 {{n}} 次。",
+        "study_other": "学习 {{n}} 小时。",
+        "tasks_other": "完成 {{n}} 项任务。",
+        "topExercise_other": "训练最多：{{exercise}}，{{n}} 组。",
+        "quiet": "这 12 个月比较平静。你记录的内容会显示在这里。"
+      }
+    }
+  },
+  "ar": {
+    "yearReview": {
+      "hl": {
+        "workoutsMany_zero": "لا تمارين، نحو {{avg}} في الأسبوع.",
+        "workoutsMany_one": "تمرين واحد، نحو {{avg}} في الأسبوع.",
+        "workoutsMany_two": "تمرينان، نحو {{avg}} في الأسبوع.",
+        "workoutsMany_few": "{{n}} تمارين، نحو {{avg}} في الأسبوع.",
+        "workoutsMany_many": "{{n}} تمرينًا، نحو {{avg}} في الأسبوع.",
+        "workoutsMany_other": "{{n}} تمرين، نحو {{avg}} في الأسبوع.",
+        "workouts_zero": "لا تمارين خلال 12 شهرًا.",
+        "workouts_one": "تمرين واحد خلال 12 شهرًا.",
+        "workouts_two": "تمرينان خلال 12 شهرًا.",
+        "workouts_few": "{{n}} تمارين خلال 12 شهرًا.",
+        "workouts_many": "{{n}} تمرينًا خلال 12 شهرًا.",
+        "workouts_other": "{{n}} تمرين خلال 12 شهرًا.",
+        "study_zero": "لا ساعات دراسة.",
+        "study_one": "ساعة دراسة واحدة.",
+        "study_two": "ساعتا دراسة.",
+        "study_few": "{{n}} ساعات دراسة.",
+        "study_many": "{{n}} ساعة دراسة.",
+        "study_other": "{{n}} ساعة دراسة.",
+        "tasks_zero": "لا مهام منجزة.",
+        "tasks_one": "مهمة واحدة منجزة.",
+        "tasks_two": "مهمتان منجزتان.",
+        "tasks_few": "{{n}} مهام منجزة.",
+        "tasks_many": "{{n}} مهمة منجزة.",
+        "tasks_other": "{{n}} مهمة منجزة.",
+        "topExercise_zero": "الأكثر تدريبًا: {{exercise}}، دون مجموعات.",
+        "topExercise_one": "الأكثر تدريبًا: {{exercise}}، مجموعة واحدة.",
+        "topExercise_two": "الأكثر تدريبًا: {{exercise}}، مجموعتان.",
+        "topExercise_few": "الأكثر تدريبًا: {{exercise}}، {{n}} مجموعات.",
+        "topExercise_many": "الأكثر تدريبًا: {{exercise}}، {{n}} مجموعة.",
+        "topExercise_other": "الأكثر تدريبًا: {{exercise}}، {{n}} مجموعة.",
+        "quiet": "12 شهرًا هادئة. ما تسجّله يظهر هنا."
+      }
+    }
+  }
+}

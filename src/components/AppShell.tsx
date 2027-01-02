@@ -138,6 +138,15 @@ export default function AppShell() {
     }, 2000);
     return () => window.clearTimeout(id);
   }, [tier]);
+  // NCC#598: once a day, after the start.
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      void import('../lib/deviceCache')
+        .then((m) => m.cleanDeviceCache())
+        .catch((e) => console.warn('[cache] clean-up failed:', (e as Error).message));
+    }, 10_000);
+    return () => window.clearTimeout(id);
+  }, []);
   const loadFinance = useFinanceStore((s) => s.load);
   const loadStudies = useStudiesStore((s) => s.load);
   const loadFitness = useFitnessStore((s) => s.load);

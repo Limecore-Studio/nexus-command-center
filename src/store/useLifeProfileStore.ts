@@ -108,8 +108,9 @@ export const useLifeProfileStore = create<LifeProfileStore>((set, get) => ({
           // never reaching the cloud). Push the local value up now so it
           // propagates cross-device. Guarded to a configured local profile —
           // we never overwrite cloud with the untouched Student default.
+          // Read again: the setup may have saved one while this was fetching.
           if (localStorage.getItem(LOCAL_KEY)) {
-            await get().setProfile(local);
+            await get().setProfile(readLocal());
           }
         }
       } catch (e) {

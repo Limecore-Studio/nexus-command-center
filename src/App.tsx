@@ -17,7 +17,6 @@ import { startLive, stopLive } from './lib/liveSync';
 // before it, so it loads on first use instead of in the startup bundle.
 const cloudSync = () => import('./lib/cloudSync');
 import { setConsentOwner } from './lib/consentOwner';
-import { useStudiesStore } from './store/useStudiesStore';
 import { useBraindumpStore } from './store/useBraindumpStore';
 import { isGuestMode } from './lib/guestMode';
 import { isRecoveryPending, subscribeRecovery } from './lib/passwordRecovery';
@@ -32,12 +31,9 @@ import { onNotificationAction } from './lib/notifications';
 import { installRatingHistory } from './lib/ratingHistory';
 import { useTaskStore } from './store/useTaskStore';
 import { useSettingsStore } from './store/useSettingsStore';
-import { useHabitsStore, rearmHabitsWhenNotificationsOn } from './store/useHabitsStore';
-import { useBodyMetricsStore } from './store/useBodyMetricsStore';
-import { useWorkQualityStore } from './store/useWorkQualityStore';
+import { rearmHabitsWhenNotificationsOn } from './store/useHabitsStore';
 import { useLifeProfileStore } from './store/useLifeProfileStore';
-import { useFinanceStore } from './store/useFinanceStore';
-import { isOnboarded, setOnboarded, hydrateOnboardedFromCloud, markOnboardedCloud } from './lib/onboarding';
+import { isOnboarded, setOnboarded, hydrateOnboardedFromCloud, markOnboardedCloud, untilSetupKnown } from './lib/onboarding';
 import { desktop } from './lib/desktop';
 import { checkForDesktopUpdate } from './lib/desktopUpdate';
 
@@ -114,28 +110,10 @@ export default function App() {
   // v1.6 — first-run onboarding gate. `onboarded` flips when the wizard
   // finishes/skips; seeded from the local flag (or a pre-1.6 saved profile).
   const [onboarded, setOnboardedState] = useState<boolean>(() => isOnboarded());
-  const [onboardChecked, setOnboardChecked] = useState(false);
-
-  // v1.10 - ask the ACCOUNT whether onboarding is already done, not just this
-  // device. Gated behind `onboardChecked` so a signed-in user never sees a
-  // frame of the wizard before the answer arrives; a guest resolves instantly
-  // because there is no account to ask.
-  useEffect(() => {
-    // HYG-4: The synchronous set is the point: a guest has no account to ask, so the
-    // gate has to resolve in this same commit or the wizard shows a frame
-    // before the answer arrives — the exact bug the v1.10 note above fixed.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (!session) { setOnboardChecked(true); return; }
-    let cancelled = false;
-    setOnboardChecked(false);
-    void hydrateOnboardedFromCloud().then((done) => {
-      if (cancelled) return;
-      if (done) setOnboardedState(true);
-      setOnboardChecked(true);
-    });
-    return () => { cancelled = true; };
-  }, [session]);
-  const lifeProfileLoaded = useLifeProfileStore((s) => s.loaded);
+  // The account whose answer to "is the setup needed?" is in, or has been waited
+  // for long enough. Kept per account, not per session object: a token refresh
+  // makes a new one, and used to start the setup over (NCC#592).
+  const [setupKnownFor, setSetupKnownFor] = useState<string | null>(null);
 
   // v1.18.1 — account switch: the adoption choice comes first. Until the
   // account on screen has answered "Existing data found" (or has nothing to
@@ -248,16 +226,12 @@ export default function App() {
   // valid session) and the adoption question is answered. Keep also starts a
   // sync of its own; useSyncStore folds the two into one.
   //
-  // Critical ordering for StudyDesk hydration:
-  //   1. Run an explicit fetch on subjects/grades/study_sessions (StudyDesk
-  //      owns these tables in the shared Supabase project) and write the
-  //      results to Dexie. Realtime ONLY delivers deltas from the moment you
-  //      subscribe — any pre-existing rows would otherwise be invisible to
-  //      NCC until the user edited them in StudyDesk.
-  //   2. Reload the studies store so the UI reflects the hydrated rows.
-  //   3. THEN open the Realtime subscription so future deltas merge cleanly.
-  //   4. Kick the full background syncNow() afterward for the other tables
-  //      (transactions, portfolio, etc.) — non-blocking.
+  // The order that matters:
+  //   1. Live sync opens. It only delivers changes from then on, so a change
+  //      made while the rows below are on their way is not missed.
+  //   2. What the first screens show is fetched into Dexie, all at once, and
+  //      each store reloads as its rows arrive (lib/startPull.ts).
+  //   3. The full sync, for everything else. It skips what 2 got cleanly.
   // v1.12 Item 0 — retention. Session-gated rather than mount-only: an open
   // recorded before the session is restored has no user to attribute it to and
   // would be skipped. The visibilitychange listener installed here covers the
@@ -292,127 +266,36 @@ export default function App() {
       return;
     }
     const userId = session.user.id;
-    // NCC#525: what pulls cleanly below is left out of the sync at the end.
-    const pulled: string[] = [];
-    (async () => {
-      // Listening first, so a change made while these pull is not missed.
-      // v1.2.1 — AUDIT-FSG-5: pass userId so per-table subscriptions can
-      // scope to `user_id=eq.<uid>` on tables without a sharing surface.
-      startLive(userId);
-      try {
-        const result = await (await cloudSync()).hydrateStudiesFromCloud(userId);
-        if (result.errors.length === 0) pulled.push('subjects', 'grades', 'study_sessions');
-        console.log(
-          `[app-init] studies hydrated: subjects=${result.subjects}, grades=${result.grades}, study_sessions=${result.studySessions}, errors=${result.errors.length}`,
-        );
-        if (result.errors.length > 0) {
-          console.warn('[app-init] hydration errors:', result.errors);
-        }
-        // Refresh the studies store from Dexie so the just-written rows
-        // surface immediately. Other stores get refreshed by syncNow() below.
-        await useStudiesStore.getState().load();
-      } catch (e) {
-        console.warn('[app-init] studies hydration threw:', e);
-      }
-      // v1.2 — habits hydration runs as a sibling of studies. Same shape:
-      // pull all rows for the user into Dexie, refresh the store, then let
-      // the realtime channel handle subsequent deltas. Fire-and-forget; a
-      // failure here doesn't block the rest of app-init.
-      try {
-        const habitsResult = await (await cloudSync()).hydrateHabitsFromCloud(userId);
-        if (habitsResult.errors.length === 0) pulled.push('habits', 'habit_completions');
-        console.log(
-          `[app-init] habits hydrated: habits=${habitsResult.habits}, completions=${habitsResult.completions}, errors=${habitsResult.errors.length}`,
-        );
-        if (habitsResult.errors.length > 0) {
-          console.warn('[app-init] habits hydration errors:', habitsResult.errors);
-        }
-        await useHabitsStore.getState().load();
-      } catch (e) {
-        console.warn('[app-init] habits hydration threw:', e);
-      }
-      // v1.3 — body metrics hydration. Read-only consumption of LimeLog's
-      // body_metrics table. The dedicated Fitness screen was removed in the
-      // v1.3 scope reduction (BUG-15); this stays as the Dexie landing zone
-      // for the body_metrics realtime subscription + a future life-signal
-      // input, so the table + store are kept warm even without a UI surface.
-      // Same sibling-of-habits shape; fire-and-forget so a failure doesn't
-      // block app-init.
-      try {
-        const bodyResult = await (await cloudSync()).hydrateBodyMetricsFromCloud(userId);
-        if (bodyResult.errors.length === 0) pulled.push('body_metrics');
-        console.log(
-          `[app-init] body metrics hydrated: rows=${bodyResult.bodyMetrics}, errors=${bodyResult.errors.length}`,
-        );
-        if (bodyResult.errors.length > 0) {
-          console.warn('[app-init] body metrics hydration errors:', bodyResult.errors);
-        }
-        await useBodyMetricsStore.getState().load();
-      } catch (e) {
-        console.warn('[app-init] body metrics hydration threw:', e);
-      }
-      // v1.5 — Work domain self-assessment hydration. NCC-native; pull the
-      // user's logs from the cloud so the Home WorkRatingCard + Life Work
-      // score reflect ratings made on another device. Sibling-of-habits
-      // shape; fire-and-forget so a failure doesn't block app-init.
-      try {
-        const workResult = await (await cloudSync()).hydrateWorkQualityFromCloud(userId);
-        if (workResult.errors.length === 0) pulled.push('work_quality_logs');
-        console.log(
-          `[app-init] work quality hydrated: rows=${workResult.workQualityLogs}, errors=${workResult.errors.length}`,
-        );
-        if (workResult.errors.length > 0) {
-          console.warn('[app-init] work quality hydration errors:', workResult.errors);
-        }
-        await useWorkQualityStore.getState().load();
-      } catch (e) {
-        console.warn('[app-init] work quality hydration threw:', e);
-      }
-      // v1.12 Item 10 - Braindump hydration. Same fire-and-forget shape as the
-      // siblings above: an idea captured on the phone should be on the desktop
-      // without waiting for a manual sync, and a failure here must not block
-      // app-init.
-      try {
-        const bdResult = await (await cloudSync()).hydrateBraindumpFromCloud(userId);
-        if (bdResult.errors.length === 0) pulled.push('braindump_entries');
-        console.log(
-          `[app-init] braindump hydrated: rows=${bdResult.braindumpEntries}, errors=${bdResult.errors.length}`,
-        );
-        if (bdResult.errors.length > 0) {
-          console.warn('[app-init] braindump hydration errors:', bdResult.errors);
-        }
-        await useBraindumpStore.getState().load();
-      } catch (e) {
-        console.warn('[app-init] braindump hydration threw:', e);
-      }
-      // v1.6 — Finance store load. Finance (transactions + budget categories)
-      // is NCC-native and pulled by fullSync below, but the in-memory finance
-      // store starts empty and is only refreshed by reloadDataStores() inside
-      // syncNow — which is gated on a clean pull. On a cold start the Life tab
-      // computes its report (incl. the Finance domain's "ever used" flag from
-      // budgets) before that lands, so Finance reads "Not counted yet" despite
-      // budgets existing. Loading from Dexie here — the local source of truth,
-      // persisted across launches — makes the Finance domain count immediately
-      // for any user who has ever synced budgets to this device. Cheap (no
-      // network); fire-and-forget so a failure doesn't block app-init.
-      try {
-        await useFinanceStore.getState().load();
-      } catch (e) {
-        console.warn('[app-init] finance load threw:', e);
-      }
-      // v1.5 — Life Profile. Reads the local cache instantly at store
-      // creation; load() pulls the cross-device value from
-      // user_preferences.life_profile now that we have a session.
-      try {
-        await useLifeProfileStore.getState().load();
-      } catch (e) {
-        console.warn('[app-init] life profile load threw:', e);
-      }
-      // Fire-and-forget the full sync for everything else (push pending
-      // queue + pull transactions/portfolio/tasks/etc.).
+    let current = true;
+    // Listening first, so a change made while these pull is not missed.
+    // v1.2.1 — AUDIT-FSG-5: pass userId so per-table subscriptions can
+    // scope to `user_id=eq.<uid>`.
+    startLive(userId);
+    // NCC#594: the two answers that decide whether the setup is needed go out
+    // with the other fetches, and nothing but the setup waits for them.
+    const profile = useLifeProfileStore.getState().load();
+    // A yes from the account opens the app without waiting for the profile.
+    const account = hydrateOnboardedFromCloud(userId).then((done) => {
+      if (done && current) setOnboardedState(true);
+    });
+    void untilSetupKnown([account, profile], () => {
+      if (!current) return;
+      if (isOnboarded()) setOnboardedState(true);
+      setSetupKnownFor(userId);
+    });
+    void (async () => {
+      // NCC#525: what pulls cleanly here is left out of the sync at the end.
+      const pulled = await (await import('./lib/startPull')).startPull(userId);
+      await profile;
       (await cloudSync()).notePulled(userId, pulled);
-      void syncNow();
-    })();
+    })()
+      .catch((e) => console.warn('[app-init] start fetches failed:', e))
+      // The full sync for everything else (push what is queued, pull money,
+      // tasks and the rest).
+      .then(() => syncNow());
+    return () => {
+      current = false;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- deliberately narrowed to the user id: the `session` object is recreated on every token refresh, and re-running this hydration+sync chain on that churn (rather than on an actual user change) is the bug this narrowing prevents. syncNow is a stable Zustand action.
   }, [session?.user?.id, adoptionClear]);
 
@@ -582,16 +465,15 @@ export default function App() {
     );
   }
 
-  // 3.5 First-run onboarding. Show the wizard once on a fresh setup — no
-  // Life Profile configured and the onboarding flag unset. For a signed-in
-  // user we wait for the cloud life_profile load to resolve (so a returning
-  // user whose profile lives only in the cloud isn't flashed the wizard);
-  // guests have no cloud load, so the local check stands alone. Re-checking
-  // isOnboarded() here catches the case where the cloud load just wrote a
-  // profile into local storage.
-  if (!onboarded && (!session || (lifeProfileLoaded && onboardChecked)) && !isOnboarded()) {
+  // 3.5 First-run setup, once, on a device and account that have not done it.
+  // A signed-in user waits on the loading screen until the account has answered,
+  // so a new one never sees the empty app first (NCC#594) and a returning one
+  // never sees the setup. A guest has no account to ask. isOnboarded() is read
+  // here as well: the profile that just arrived counts as done.
+  if (!onboarded && !isOnboarded()) {
+    if (session && setupKnownFor !== session.user.id) return splash;
     return (
-      <Suspense fallback={null}>
+      <Suspense fallback={splash}>
         <Onboarding
           onDone={() => {
             setOnboarded();

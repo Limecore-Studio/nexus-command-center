@@ -83,7 +83,24 @@
       "dist/**/*",
       "electron/**/*",
       "resources/icon.png",
-      "!**/node_modules/**/{android,ios}/**"
+      "!**/node_modules/**/{android,ios}/**",
+      "!**/node_modules/!(argparse|builder-util-runtime|debug|electron-updater|fs-extra|graceful-fs|js-yaml|jsonfile|lazy-val|lodash.escaperegexp|lodash.isequal|ms|sax|semver|tiny-typed-emitter|universalify)/**/!(LICEN[CS]E*|licen[cs]e*|NOTICE*)"
+    ],
+    "electronLanguages": [
+      "en-US",
+      "en-GB",
+      "fi",
+      "de",
+      "es",
+      "es-419",
+      "fr",
+      "pt-BR",
+      "pt-PT",
+      "id",
+      "hi",
+      "zh-CN",
+      "zh-TW",
+      "ar"
     ],
     "toolsets": {
       "appimage": "1.0.3"

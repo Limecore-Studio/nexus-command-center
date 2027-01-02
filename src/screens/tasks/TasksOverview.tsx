@@ -1,18 +1,15 @@
-import { lazy, Suspense, useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router-dom';
 import AppHeader from '../../components/AppHeader';
 import StatCard from '../../components/StatCard';
 import { RowActions } from '../../components/kit/Menu';
-import ShareModal from '../../components/ShareModal';
 import HeatmapCalendar from '../../components/HeatmapCalendar';
 import { deleteWithUndo, useUndoStore } from '../../store/useUndoStore';
 import { haptic } from '../../lib/haptic';
 import { useTaskStore, TaskFilter } from '../../store/useTaskStore';
-import { useSessionStore } from '../../store/useSessionStore';
 import { isOverdue, isToday, formatShortDate, localDateKey, formatLocale } from '../../utils/formatters';
 import { Task } from '../../types/tasks';
-import { SHARING_ENABLED, listTaskShares, shareTaskByEmail, revokeTaskShare } from '../../lib/sharing';
 import Glyph from '../../components/Glyph';
 import { Check, ListChecks } from 'lucide-react';
 import { EmptyState } from '../../components/kit/Layout';
@@ -39,8 +36,6 @@ export default function TasksOverview() {
     return toggleCompleteRaw(id);
   };
   const deleteTask = useTaskStore((s) => s.deleteTask);
-  const currentUserId = useSessionStore((s) => s.user?.id);
-  const [sharing, setSharing] = useState<Task | null>(null);
 
   // v1.22 (NCC#293): a deleted task is hidden while its Undo waits.
   const undoHidden = useUndoStore((s) => s.hidden);
@@ -96,15 +91,12 @@ export default function TasksOverview() {
   const openForm = (id: string | null) => setParams({ task: id ?? 'new' });
   const closeForm = () => setParams({}, { replace: true });
   const onEdit = (id: string) => openForm(id);
-  const onShare = (task: Task) => setSharing(task);
 
   const itemProps = (t: Task) => ({
     task: t,
     onToggle: toggleComplete,
     onEdit,
     onDelete: (id: string) => deleteWithUndo(id, tasks.find((x) => x.id === id)?.title ?? '', () => deleteTask(id)),
-    onShare,
-    sharedFromOther: !!(t.ownerId && currentUserId && t.ownerId !== currentUserId),
   });
 
   return (
@@ -236,16 +228,6 @@ export default function TasksOverview() {
           <TaskFormSheet key={formFor} editId={formFor === 'new' ? null : formFor} onClose={closeForm} />
         </Suspense>
       )}
-      {sharing && (
-        <ShareModal
-          title={t('tasks.shareTitle', { title: sharing.title })}
-          subjectId={sharing.id}
-          onClose={() => setSharing(null)}
-          list={listTaskShares}
-          invite={shareTaskByEmail}
-          revoke={revokeTaskShare}
-        />
-      )}
     </div>
   );
 }
@@ -255,15 +237,11 @@ function TaskItem({
   onToggle,
   onEdit,
   onDelete,
-  onShare,
-  sharedFromOther,
 }: {
   task: Task;
   onToggle: (id: string) => void;
   onEdit: (id: string) => void;
   onDelete: (id: string) => void;
-  onShare: (t: Task) => void;
-  sharedFromOther: boolean;
 }) {
   const { t } = useTranslation();
   const tagText =
@@ -313,11 +291,6 @@ function TaskItem({
           </span>
         )}
       </span>
-      {sharedFromOther && (
-        <span className="text-[0.5625rem] px-1.5 py-0.5 rounded-sm bg-primary/15 text-primary border border-primary/30 whitespace-nowrap">
-          {t('tasks.shared')}
-        </span>
-      )}
       {tagText && (
         <span className={`text-[0.625rem] px-1.5 py-0.5 rounded-sm border whitespace-nowrap ${toneClasses[tagText.tone]}`}>
           {tagText.text}
@@ -325,9 +298,8 @@ function TaskItem({
       )}
       <RowActions
         label={task.title}
-        onShare={SHARING_ENABLED && !sharedFromOther ? () => onShare(task) : undefined}
         onEdit={() => onEdit(task.id)}
-        onDelete={!sharedFromOther ? () => onDelete(task.id) : undefined}
+        onDelete={() => onDelete(task.id)}
       />
     </div>
   );

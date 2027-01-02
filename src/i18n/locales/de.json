@@ -36,10 +36,7 @@
     "retry": "Erneut versuchen",
     "loading": "Wird geladen…",
     "wipeTestData": "Alle lokalen Testdaten löschen? Das lässt sich nicht rückgängig machen.",
-    "revokeAccess": "Zugriff von {{name}} entfernen?",
-    "thisUser": "diese Person",
     "deleteItem": "Dieses Element löschen?",
-    "share": "Teilen",
     "remove": "Entfernen",
     "wipe": "Löschen",
     "resync": "Neu synchronisieren"
@@ -226,7 +223,6 @@
     "currencyConvertBody": "Deine Beträge sind in {{from}} gespeichert. Sie werden zum heutigen Kurs umgerechnet, 1 {{from}} = {{rate}} {{to}}, und auf den Cent gerundet.",
     "currencyConvertCounts": "Transaktionen: {{tx}} · Budgets: {{budgets}} · Wiederkehrende Regeln: {{rules}}",
     "currencyConvertTargets": "Kursziele auf der Watchlist: {{n}}",
-    "currencyConvertShared": "Mit dir geteilte Budgets ({{n}}) bleiben so, wie ihr Eigentümer sie festgelegt hat.",
     "currencyConvertConfirm": "Umrechnen",
     "currencyRateMissing": "Der heutige Kurs {{from}} → {{to}} konnte nicht geladen werden, daher wurde die Währung nicht geändert. Versuche es erneut, wenn du online bist.",
     "currencyConvertOtherDevices": "Deine anderen Geräte wechseln beim nächsten Synchronisieren zu {{to}}.",
@@ -483,9 +479,7 @@
     "days365": "365 Tage",
     "upcoming": "Anstehend",
     "completed": "Abgeschlossen",
-    "shared": "Geteilt",
     "done": "Fertig",
-    "shareTitle": "\"{{title}}\" teilen",
     "emptyAll": "Keine offenen Aufgaben. Alles, was du hier oder über Schnell erfassen hinzufügst, erscheint in dieser Liste.",
     "emptyFilter": "In dieser Ansicht ist nichts.",
     "newTask": "Neue Aufgabe"
@@ -661,10 +655,8 @@
       "linkedOff": "Keine automatische Aktualisierung. Vermögenssalden bleiben manuell.",
       "categories": "Kategorien",
       "empty": "Noch keine Kategorien — tippe auf + Neu zum Hinzufügen",
-      "shared": "Geteilt",
       "autoUpdates": "Aktualisiert automatisch {{name}}",
-      "perMonth": "{{amount}} / Monat",
-      "shareTitle": "„{{name}}“ teilen"
+      "perMonth": "{{amount}} / Monat"
     },
     "ov": {
       "addTransaction": "Transaktion hinzufügen",
@@ -1494,11 +1486,6 @@
     "alreadyGranted": "Ich habe Benachrichtigungen schon erlaubt",
     "denied": "Benachrichtigungen sind für NCC nicht erlaubt. Du kannst sie in den Einstellungen deines Handys erlauben.",
     "failed": "Benachrichtigungen konnten nicht eingeschaltet werden. Versuche es erneut oder nutze Einstellungen → Benachrichtigungen."
-  },
-  "share": {
-    "none": "Noch mit niemandem geteilt.",
-    "canEdit": "Kann bearbeiten",
-    "readOnly": "Nur lesen"
   },
   "sync": {
     "status": "Synchronisierungsstatus",

@@ -51,7 +51,9 @@ import { fileURLToPath } from 'node:url';
 // v2 (NCC#462): the Rack theme's meters load only when that theme is active
 // (-4.7 KiB). The home widgets' sizes used 0.8 KiB of it, and the budget goes
 // back down to the measured size, rounded up to the next 0.1 KiB.
-const BUDGET_KIB = 935.0; // measured 957351 B on feature/462-widget-sizes (2026-12-19)
+// v2.2 (NCC#601): the sharing code is gone (-0.8 KiB) and develop had already
+// shrunk to 906.7 KiB, so the budget follows, rounded up to the next 0.1 KiB.
+const BUDGET_KIB = 906.0; // measured 927636 B on feature/remove-sharing (2027-01-02)
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');

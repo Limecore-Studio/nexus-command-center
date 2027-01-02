@@ -146,7 +146,7 @@ export async function adoptCloudBaseCurrency(userId: string): Promise<string | n
       db.watchlistItems.filter((w) => pendingIds.has(w.id)).toArray(),
     ]);
     const fx = await ensureFxRates();
-    const plan = planCurrencyRebase({ from, to, rates: fx?.rates ?? null, accounts, transactions, budgets, rules, watchlist, userId });
+    const plan = planCurrencyRebase({ from, to, rates: fx?.rates ?? null, accounts, transactions, budgets, rules, watchlist });
     // No rate offline: adopt anyway (the label must follow the account), and
     // leave these few rows as they are rather than block every sync. Logged so
     // it can be traced.

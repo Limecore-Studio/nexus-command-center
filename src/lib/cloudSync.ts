@@ -42,7 +42,6 @@ import { selectRequeue, selectPrunable, REQUEUE_TAG, PRUNE_AFTER_DAYS } from './
 import { hydrateBodyMetricsFromCloud, hydrateBraindumpFromCloud, hydrateHabitsFromCloud, hydratePortfolioCashFromCloud, hydrateStockSalesFromCloud, hydrateStudiesTables, hydrateWorkQualityFromCloud, putFromCloud, removeTombstoned } from './cloudSyncHydrate';
 import { pushHandlers } from './cloudSyncPush';
 import { dueFromServer } from './taskDue';
-import { SHARING_ENABLED } from './sharing';
 import { ENTITY_TABLES } from './liveHints';
 export { hydrateBodyMetricsFromCloud, hydrateBraindumpFromCloud, hydrateHabitsFromCloud, hydrateStudiesFromCloud, hydrateWorkQualityFromCloud } from './cloudSyncHydrate';
 
@@ -398,10 +397,10 @@ export async function pullAll(
     db.transactions
   );
 
-  // v1.22 (limecore#99): while sharing is off, only this account's own rows
-  // come down. RLS still lets a share row expose another account's task or
-  // category, and nothing on this device has accepted one.
-  const ownRowsOnly = SHARING_ENABLED ? [] : [{ column: 'user_id', op: 'eq' as const, value: _userId }];
+  // v1.22 (limecore#99): only this account's own rows come down. RLS still
+  // lets a share row expose another account's task or category, and nothing on
+  // this device has accepted one.
+  const ownRowsOnly = [{ column: 'user_id', op: 'eq' as const, value: _userId }];
 
   result.budgetCategories = await pullTable<any, BudgetCategory>(
     'budget_categories',
@@ -410,14 +409,13 @@ export async function pullAll(
       id: r.id,
       name: r.name,
       monthlyLimit: Number(r.monthly_limit ?? 0),
-      currency: r.currency ?? undefined,
       icon: r.color ?? undefined,
       createdAt: r.created_at,
       ownerId: r.user_id,
     }),
     async (rows) => {
       await putPulled(db.budgetCategories, rows, ['linkedManualAssetId']);
-      if (!SHARING_ENABLED) await dropForeignRows(db.budgetCategories, _userId);
+      await dropForeignRows(db.budgetCategories, _userId);
     },
     db.budgetCategories
   );
@@ -562,7 +560,7 @@ export async function pullAll(
     async (rows) => {
       const serverHasLinks = rows.length > 0 && 'goalId' in rows[0];
       await putPulled(db.tasks, rows, serverHasLinks ? ['category'] : ['category', 'goalId', 'tags']);
-      if (!SHARING_ENABLED) await dropForeignRows(db.tasks, _userId);
+      await dropForeignRows(db.tasks, _userId);
     },
     db.tasks
   );
@@ -951,8 +949,8 @@ export async function hasLocalData(): Promise<boolean> {
   return counts.some((c) => c > 0);
 }
 
-/** v1.22 (limecore#99): rows another account owns that an earlier pull
- *  brought in through a share. Rows with no ownerId (made on this device) and
+/** v1.22 (limecore#99): rows another account owns, left by an account
+ *  switch or brought in by a share in an old version. Rows with no ownerId (made on this device) and
  *  this account's own rows stay. */
 async function dropForeignRows(table: Table<{ id: string; ownerId?: string }, string>, userId: string): Promise<void> {
   const foreign = (await table.toArray()).filter((r) => r.ownerId && r.ownerId !== userId).map((r) => r.id);

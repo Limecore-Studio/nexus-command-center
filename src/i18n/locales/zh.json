@@ -36,10 +36,7 @@
     "retry": "重试",
     "loading": "加载中…",
     "wipeTestData": "清除所有本地测试数据？此操作无法撤销。",
-    "revokeAccess": "移除 {{name}} 的访问权限？",
-    "thisUser": "该用户",
     "deleteItem": "删除此项？",
-    "share": "共享",
     "remove": "移除",
     "wipe": "清除",
     "resync": "重新同步"
@@ -226,7 +223,6 @@
     "currencyConvertBody": "你的金额以 {{from}} 存储。将按今日汇率换算（1 {{from}} = {{rate}} {{to}}），并四舍五入到分。",
     "currencyConvertCounts": "交易：{{tx}} · 预算：{{budgets}} · 定期规则：{{rules}}",
     "currencyConvertTargets": "自选列表目标价：{{n}}",
-    "currencyConvertShared": "与你共享的预算（{{n}} 个）将保持其所有者设置的金额。",
     "currencyConvertConfirm": "换算",
     "currencyRateMissing": "无法加载今日 {{from}} → {{to}} 汇率，因此货币未更改。请联网后重试。",
     "currencyConvertOtherDevices": "你的其他设备将在下次同步时切换为 {{to}}。",
@@ -481,9 +477,7 @@
     "days365": "365 天",
     "upcoming": "即将到来",
     "completed": "已完成",
-    "shared": "已共享",
     "done": "完成",
-    "shareTitle": "共享“{{title}}”",
     "emptyAll": "没有未完成的任务。你在这里或在快速记录中添加的内容都会显示在此列表中。",
     "emptyFilter": "此视图中没有内容。",
     "newTask": "新建任务"
@@ -658,10 +652,8 @@
       "linkedOff": "不自动更新。此类别的净资产余额保持手动。",
       "categories": "类别",
       "empty": "还没有类别 — 点击 + 新建添加",
-      "shared": "已共享",
       "autoUpdates": "自动更新 {{name}}",
-      "perMonth": "{{amount}} / 月",
-      "shareTitle": "共享“{{name}}”"
+      "perMonth": "{{amount}} / 月"
     },
     "ov": {
       "addTransaction": "添加交易",
@@ -1472,11 +1464,6 @@
     "alreadyGranted": "我已经允许通知",
     "denied": "NCC 的通知未被允许。你可以在手机设置中允许。",
     "failed": "无法开启通知。请重试，或前往“设置 → 通知”。"
-  },
-  "share": {
-    "none": "尚未与任何人共享。",
-    "canEdit": "可编辑",
-    "readOnly": "只读"
   },
   "sync": {
     "status": "同步状态",

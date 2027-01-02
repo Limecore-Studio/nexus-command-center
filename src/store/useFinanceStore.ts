@@ -289,7 +289,7 @@ export const useFinanceStore = create<FinanceStore>((set, get) => ({
     // Budget alert hook — fire-and-forget. Recomputes spend% per category
     // and notifies on any newly-crossed 80%/100% threshold. The helper is
     // idempotent so re-running on every txn is fine.
-    void checkBudgetThresholds(get().transactions, get().budgetCategories, get().fxRates);
+    void checkBudgetThresholds(get().transactions, get().budgetCategories);
   },
 
   async updateTransaction(id, patch) {
@@ -330,7 +330,7 @@ export const useFinanceStore = create<FinanceStore>((set, get) => ({
     // derived from the transaction set, so changing accountId (or any
     // other field) is automatically reflected in every account's
     // computeAccountBalance the next time a selector reads it.
-    void checkBudgetThresholds(get().transactions, get().budgetCategories, get().fxRates);
+    void checkBudgetThresholds(get().transactions, get().budgetCategories);
   },
 
   async deleteTransaction(id) {
@@ -345,7 +345,7 @@ export const useFinanceStore = create<FinanceStore>((set, get) => ({
     // derived balance recomputes without its contribution.
     // Delete can drop spend below 80% → wipe the tracker so future re-cross
     // fires again. checkBudgetThresholds handles that bookkeeping itself.
-    void checkBudgetThresholds(get().transactions, get().budgetCategories, get().fxRates);
+    void checkBudgetThresholds(get().transactions, get().budgetCategories);
   },
 
   async deletePortfolioMove(cashEntryId) {
@@ -384,7 +384,7 @@ export const useFinanceStore = create<FinanceStore>((set, get) => ({
       a.date === b.date ? b.createdAt.localeCompare(a.createdAt) : b.date.localeCompare(a.date),
     );
     set({ transactions: merged });
-    void checkBudgetThresholds(merged, get().budgetCategories, get().fxRates);
+    void checkBudgetThresholds(merged, get().budgetCategories);
     return txs.length;
   },
 
@@ -409,7 +409,7 @@ export const useFinanceStore = create<FinanceStore>((set, get) => ({
       budgetCategories: get().budgetCategories.map((c) => (c.id === id ? updated : c)),
     });
     // Lowering a monthlyLimit can push current spend over a threshold — re-check.
-    void checkBudgetThresholds(get().transactions, get().budgetCategories, get().fxRates);
+    void checkBudgetThresholds(get().transactions, get().budgetCategories);
   },
 
   async deleteBudgetCategory(id) {

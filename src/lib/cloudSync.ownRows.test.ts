@@ -1,8 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { fakeClient } from '../test/fakePostgrest';
 
-// v1.22 (limecore#99) — while sharing is off, the pull takes only this
-// account's own tasks and budget categories, and drops another account's rows
+// v1.22 (limecore#99) — the pull takes only this account's own tasks and budget categories, and drops another account's rows
 // that an earlier pull brought in.
 
 const holder = vi.hoisted(() => ({ client: null as any }));
@@ -23,7 +22,7 @@ beforeEach(async () => {
   await Promise.all(db.tables.map((t) => t.clear()));
 });
 
-describe('pull while sharing is off', () => {
+describe('pull of tasks and budget categories', () => {
   it('filters tasks and budget categories to this account and drops foreign rows', async () => {
     const mine = crypto.randomUUID();
     const theirs = crypto.randomUUID();

@@ -148,7 +148,7 @@ export default function Signup() {
       <Head title={t('si.create')} />
       <form className="si-form" ref={form} onSubmit={onSubmit} noValidate>
         <div className="si-fields">
-          <Field label={t('si.name')} helper={t('si.nameHelp')} type="text" name="name" autoComplete="name" value={fullName} {...field('name', setFullName)} />
+          <Field label={t('si.name')} type="text" name="name" autoComplete="name" value={fullName} {...field('name', setFullName)} />
           <Field label={t('auth.emailLabel')} type="email" name="email" autoComplete="email" value={email} {...field('email', (v) => setEmail(v.trim()))} />
           <div className="si-group">
             <Field label={t('auth.passwordLabel')} type="password" name="password" autoComplete="new-password" value={password}

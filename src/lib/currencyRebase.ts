@@ -35,8 +35,6 @@ export interface CurrencyRebasePlan {
   rules: RecurringRule[];
   /** Watchlist items with a price target. */
   watchlist: WatchlistItem[];
-  /** Budgets shared with this user, left as their owner set them. */
-  sharedSkipped: number;
 }
 
 /** Rounded to the cent, which is how every amount is entered. */
@@ -57,10 +55,9 @@ export function planCurrencyRebase(input: {
   budgets: BudgetCategory[];
   rules: RecurringRule[];
   watchlist: WatchlistItem[];
-  userId: string | null;
   now?: string;
 }): CurrencyRebasePlan | null {
-  const { from, to, rates, userId } = input;
+  const { from, to, rates } = input;
   const rate = convertSync(1, from, to, rates);
   if (rate == null || !(rate > 0)) return null;
   const conv = (n: number) => round2(n * rate);
@@ -94,15 +91,7 @@ export function planCurrencyRebase(input: {
     return { ...rest, ...original, amount: conv(t.amount), syncStatus: 'pending' };
   });
 
-  let sharedSkipped = 0;
-  const budgets: BudgetCategory[] = [];
-  for (const b of input.budgets) {
-    if (b.ownerId && b.ownerId !== userId) {
-      sharedSkipped++;
-      continue;
-    }
-    budgets.push({ ...b, monthlyLimit: conv(b.monthlyLimit) });
-  }
+  const budgets = input.budgets.map((b): BudgetCategory => ({ ...b, monthlyLimit: conv(b.monthlyLimit) }));
 
   const rules: RecurringRule[] = [];
   for (const r of input.rules) {
@@ -127,7 +116,7 @@ export function planCurrencyRebase(input: {
       updatedAt: now,
     }));
 
-  return { from, to, rate, transactions, budgets, rules, watchlist, sharedSkipped };
+  return { from, to, rate, transactions, budgets, rules, watchlist };
 }
 
 /** How many rows a change would touch, so the caller can skip the dialog

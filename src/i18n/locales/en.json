@@ -36,10 +36,7 @@
     "retry": "Retry",
     "loading": "Loading…",
     "wipeTestData": "Wipe all local test data? This cannot be undone.",
-    "revokeAccess": "Remove {{name}}'s access?",
-    "thisUser": "this user",
     "deleteItem": "Delete this item?",
-    "share": "Share",
     "remove": "Remove",
     "wipe": "Wipe",
     "resync": "Re-sync"
@@ -226,7 +223,6 @@
     "currencyConvertBody": "Your amounts are stored in {{from}}. They will be converted at today's rate, 1 {{from}} = {{rate}} {{to}}, and rounded to the cent.",
     "currencyConvertCounts": "Transactions: {{tx}} · Budgets: {{budgets}} · Recurring rules: {{rules}}",
     "currencyConvertTargets": "Watchlist price targets: {{n}}",
-    "currencyConvertShared": "Budgets shared with you ({{n}}) stay as their owner set them.",
     "currencyConvertConfirm": "Convert",
     "currencyRateMissing": "Couldn't load today's {{from}} → {{to}} rate, so the currency wasn't changed. Try again when you're online.",
     "currencyConvertOtherDevices": "Your other devices switch on their next sync.",
@@ -483,9 +479,7 @@
     "days365": "365 days",
     "upcoming": "Upcoming",
     "completed": "Completed",
-    "shared": "Shared",
     "done": "Done",
-    "shareTitle": "Share \"{{title}}\"",
     "emptyAll": "No open tasks. Anything you add, here or from Quick Log, shows up in this list.",
     "emptyFilter": "Nothing in this view.",
     "newTask": "New task"
@@ -661,10 +655,8 @@
       "linkedOff": "No auto-update. Net worth balances stay manual for this category.",
       "categories": "Categories",
       "empty": "No categories yet — tap + New to add one",
-      "shared": "Shared",
       "autoUpdates": "Auto-updates {{name}}",
-      "perMonth": "{{amount}} / month",
-      "shareTitle": "Share “{{name}}”"
+      "perMonth": "{{amount}} / month"
     },
     "ov": {
       "addTransaction": "Add transaction",
@@ -1494,11 +1486,6 @@
     "alreadyGranted": "I already allowed notifications",
     "denied": "Notifications are not allowed for NCC. You can allow them in your phone’s settings.",
     "failed": "Couldn't turn on notifications. Try again, or use Settings → Notifications."
-  },
-  "share": {
-    "none": "Not shared with anyone yet.",
-    "canEdit": "Can edit",
-    "readOnly": "Read only"
   },
   "sync": {
     "status": "Sync status",

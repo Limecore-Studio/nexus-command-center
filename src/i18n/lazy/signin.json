@@ -48,8 +48,7 @@
       "deskOk": "Signed in",
       "deskOkBody": "You can close this tab and go back to Nexus Command Center.",
       "deskFail": "Sign-in failed",
-      "deskFailBody": "Close this tab and try again from Nexus Command Center.",
-      "nameHelp": "Shown to people you share with."
+      "deskFailBody": "Close this tab and try again from Nexus Command Center."
     }
   },
   "fi": {
@@ -101,8 +100,7 @@
       "deskOk": "Olet kirjautunut sisään",
       "deskOkBody": "Voit sulkea tämän välilehden ja palata Nexus Command Centeriin.",
       "deskFail": "Kirjautuminen epäonnistui",
-      "deskFailBody": "Sulje tämä välilehti ja yritä uudelleen Nexus Command Centerissä.",
-      "nameHelp": "Näkyy niille, joiden kanssa jaat."
+      "deskFailBody": "Sulje tämä välilehti ja yritä uudelleen Nexus Command Centerissä."
     }
   },
   "de": {
@@ -154,8 +152,7 @@
       "deskOk": "Angemeldet",
       "deskOkBody": "Du kannst diesen Tab schließen und zu Nexus Command Center zurückkehren.",
       "deskFail": "Anmeldung fehlgeschlagen",
-      "deskFailBody": "Schließe diesen Tab und versuche es in Nexus Command Center erneut.",
-      "nameHelp": "Wird Personen angezeigt, mit denen du teilst."
+      "deskFailBody": "Schließe diesen Tab und versuche es in Nexus Command Center erneut."
     }
   },
   "es": {
@@ -207,8 +204,7 @@
       "deskOk": "Sesión iniciada",
       "deskOkBody": "Puedes cerrar esta pestaña y volver a Nexus Command Center.",
       "deskFail": "No se pudo iniciar sesión",
-      "deskFailBody": "Cierra esta pestaña y vuelve a intentarlo desde Nexus Command Center.",
-      "nameHelp": "Lo ven las personas con las que compartes."
+      "deskFailBody": "Cierra esta pestaña y vuelve a intentarlo desde Nexus Command Center."
     }
   },
   "fr": {
@@ -260,8 +256,7 @@
       "deskOk": "Vous êtes connecté",
       "deskOkBody": "Vous pouvez fermer cet onglet et revenir à Nexus Command Center.",
       "deskFail": "La connexion a échoué",
-      "deskFailBody": "Fermez cet onglet et réessayez depuis Nexus Command Center.",
-      "nameHelp": "Visible par les personnes avec qui vous partagez."
+      "deskFailBody": "Fermez cet onglet et réessayez depuis Nexus Command Center."
     }
   },
   "pt": {
@@ -313,8 +308,7 @@
       "deskOk": "Você entrou",
       "deskOkBody": "Você pode fechar esta aba e voltar ao Nexus Command Center.",
       "deskFail": "Falha no login",
-      "deskFailBody": "Feche esta aba e tente novamente pelo Nexus Command Center.",
-      "nameHelp": "Aparece para as pessoas com quem você compartilha."
+      "deskFailBody": "Feche esta aba e tente novamente pelo Nexus Command Center."
     }
   },
   "id": {
@@ -366,8 +360,7 @@
       "deskOk": "Kamu sudah masuk",
       "deskOkBody": "Kamu bisa menutup tab ini dan kembali ke Nexus Command Center.",
       "deskFail": "Gagal masuk",
-      "deskFailBody": "Tutup tab ini dan coba lagi dari Nexus Command Center.",
-      "nameHelp": "Terlihat oleh orang yang kamu ajak berbagi."
+      "deskFailBody": "Tutup tab ini dan coba lagi dari Nexus Command Center."
     }
   },
   "hi": {
@@ -419,8 +412,7 @@
       "deskOk": "साइन इन हो गया",
       "deskOkBody": "आप यह टैब बंद करके Nexus Command Center पर लौट सकते हैं।",
       "deskFail": "साइन इन नहीं हो सका",
-      "deskFailBody": "यह टैब बंद करें और Nexus Command Center से फिर कोशिश करें।",
-      "nameHelp": "जिनके साथ आप साझा करते हैं, उन्हें दिखता है।"
+      "deskFailBody": "यह टैब बंद करें और Nexus Command Center से फिर कोशिश करें।"
     }
   },
   "zh": {
@@ -472,8 +464,7 @@
       "deskOk": "已登录",
       "deskOkBody": "你可以关闭此标签页并返回 Nexus Command Center。",
       "deskFail": "登录失败",
-      "deskFailBody": "请关闭此标签页，然后在 Nexus Command Center 中重试。",
-      "nameHelp": "会向与你共享的人显示。"
+      "deskFailBody": "请关闭此标签页，然后在 Nexus Command Center 中重试。"
     }
   },
   "ar": {
@@ -525,8 +516,7 @@
       "deskOk": "تم تسجيل الدخول",
       "deskOkBody": "يمكنك إغلاق علامة التبويب هذه والعودة إلى Nexus Command Center.",
       "deskFail": "تعذّر تسجيل الدخول",
-      "deskFailBody": "أغلق علامة التبويب هذه وحاول مرة أخرى من Nexus Command Center.",
-      "nameHelp": "يظهر للأشخاص الذين تشارك معهم."
+      "deskFailBody": "أغلق علامة التبويب هذه وحاول مرة أخرى من Nexus Command Center."
     }
   }
 }

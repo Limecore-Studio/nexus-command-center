@@ -28,8 +28,8 @@ const plan = (over: Partial<Parameters<typeof planCurrencyRebase>[0]> = {}) =>
   planCurrencyRebase({
     from: 'EUR', to: 'INR', rates: RATES, accounts: [],
     transactions: [tx('t1', 1200), tx('t2', 0.333)],
-    budgets: [budget('b-mine', 300), budget('b-own-pulled', 50, 'me'), budget('b-shared', 400, 'someone-else')],
-    rules, watchlist: [], userId: 'me', now: NOW, ...over,
+    budgets: [budget('b-mine', 300), budget('b-pulled', 50, 'me')],
+    rules, watchlist: [], now: NOW, ...over,
   });
 
 describe('planCurrencyRebase', () => {
@@ -39,10 +39,9 @@ describe('planCurrencyRebase', () => {
     expect(p.transactions.map((t) => [t.amount, t.syncStatus])).toEqual([[108000, 'pending'], [29.97, 'pending']]);
   });
 
-  it('converts own budgets and leaves budgets shared by someone else alone', () => {
+  it('converts budgets', () => {
     const p = plan()!;
-    expect(p.budgets.map((b) => [b.id, b.monthlyLimit])).toEqual([['b-mine', 27000], ['b-own-pulled', 4500]]);
-    expect(p.sharedSkipped).toBe(1);
+    expect(p.budgets.map((b) => [b.id, b.monthlyLimit])).toEqual([['b-mine', 27000], ['b-pulled', 4500]]);
   });
 
   it('converts only base-currency recurring templates; buy and yield carry their own currency', () => {
@@ -92,11 +91,10 @@ describe('applyCurrencyRebase', () => {
     await applyCurrencyRebase(p);
     expect((await db.transactions.get('t1'))?.amount).toBe(108000);
     expect((await db.budgetCategories.get('b-mine'))?.monthlyLimit).toBe(27000);
-    expect(await db.budgetCategories.get('b-shared')).toBeUndefined();
     const q = await db.syncQueue.toArray();
     expect(q.map((i) => `${i.entityType}:${i.entityId}:${i.operation}`).sort()).toEqual([
       'budget_category:b-mine:update',
-      'budget_category:b-own-pulled:update',
+      'budget_category:b-pulled:update',
       'recurring_rule:r-dep:update',
       'recurring_rule:r-tx:update',
       'transaction:t1:update',

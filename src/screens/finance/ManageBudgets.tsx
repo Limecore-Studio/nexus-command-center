@@ -6,20 +6,11 @@ import { RowActions } from '../../components/kit/Menu';
 import { useConfirm } from '../../components/ConfirmDialog';
 import { deleteWithUndo, useUndoStore } from '../../store/useUndoStore';
 import '../../i18n/lazy/del'; // del.*
-import ShareModal from '../../components/ShareModal';
 import { useFinanceStore } from '../../store/useFinanceStore';
-import { limitInBase } from '../../lib/budgetLimit';
-import { useSessionStore } from '../../store/useSessionStore';
 import { useSettingsStore } from '../../store/useSettingsStore';
 import { currencySymbol, formatMoney } from '../../lib/currencies';
 import { formatLocale } from '../../utils/formatters';
 import { BudgetCategory } from '../../types/finance';
-import {
-  SHARING_ENABLED,
-  listBudgetCategoryShares,
-  shareBudgetCategoryByEmail,
-  revokeBudgetCategoryShare,
-} from '../../lib/sharing';
 import Glyph, { CATEGORY_ICON_KEYS } from '../../components/Glyph';
 // v1.18.1 (NCC#144): typed amounts accept a decimal comma.
 import { numberInput } from '@/lib/numberInput';
@@ -38,7 +29,6 @@ export default function ManageBudgets() {
   const categories = allCategories.filter((c) => !undoHidden.has(c.id));
   const transactions = useFinanceStore((s) => s.transactions);
   const confirm = useConfirm();
-  const fxRates = useFinanceStore((s) => s.fxRates);
   const addCategory = useFinanceStore((s) => s.addBudgetCategory);
   const updateCategory = useFinanceStore((s) => s.updateBudgetCategory);
   const deleteCategory = useFinanceStore((s) => s.deleteBudgetCategory);
@@ -47,8 +37,6 @@ export default function ManageBudgets() {
   // is an expense AND reduces the loan balance (which lives as a negative
   // contribution to net worth). So we don't filter; the picker shows all.
   const manualAssets = useFinanceStore((s) => s.manualAssets);
-
-  const currentUserId = useSessionStore((s) => s.user?.id);
 
   // NCC#526: deleting a category untags its transactions, so one with any
   // asks and says how many; an unused one goes at once, with Undo.
@@ -65,7 +53,6 @@ export default function ManageBudgets() {
   const [icon, setIcon] = useState<string>('🏠');
   const [linkedAssetId, setLinkedAssetId] = useState<string>('');
   const [adding, setAdding] = useState(false);
-  const [sharing, setSharing] = useState<BudgetCategory | null>(null);
 
   const startAdd = () => {
     setEditing(null);
@@ -220,7 +207,6 @@ export default function ManageBudgets() {
             </div>
           )}
           {categories.map((c) => {
-            const sharedFromOther = c.ownerId && currentUserId && c.ownerId !== currentUserId;
             // v1.2 follow-up — BUG-6. Surface the link target on the row so
             // the user can see at a glance which categories propagate to net
             // worth.
@@ -235,11 +221,6 @@ export default function ManageBudgets() {
                 <div className="flex-1 min-w-0">
                   <div className="text-sm flex items-center gap-1.5">
                     <span dir="auto" className="user-text truncate">{c.name}</span>
-                    {sharedFromOther && (
-                      <span className="text-[0.5625rem] px-1.5 py-0.5 rounded-sm bg-primary/15 text-primary border border-primary/30 whitespace-nowrap">
-                        {t('fin.budg.shared')}
-                      </span>
-                    )}
                     {linkedAsset && (
                       <span
                         className="text-[0.5625rem] px-1.5 py-0.5 rounded-sm bg-success/10 text-success border border-success/30 whitespace-nowrap"
@@ -249,29 +230,18 @@ export default function ManageBudgets() {
                       </span>
                     )}
                   </div>
-                  <div className="text-[0.625rem] text-text-muted">{t('fin.budg.perMonth', { amount: formatMoney(limitInBase(c, baseCurrency, fxRates, currentUserId), baseCurrency, { locale: formatLocale() }) })}</div>
+                  <div className="text-[0.625rem] text-text-muted">{t('fin.budg.perMonth', { amount: formatMoney(c.monthlyLimit, baseCurrency, { locale: formatLocale() }) })}</div>
                 </div>
                 <RowActions
                   label={c.name}
-                  onShare={SHARING_ENABLED && !sharedFromOther ? () => setSharing(c) : undefined}
                   onEdit={() => startEdit(c)}
-                  onDelete={!sharedFromOther ? () => void removeCategory(c) : undefined}
+                  onDelete={() => void removeCategory(c)}
                 />
               </div>
             );
           })}
         </div>
       </div>
-      {sharing && (
-        <ShareModal
-          title={t('fin.budg.shareTitle', { name: sharing.name })}
-          subjectId={sharing.id}
-          onClose={() => setSharing(null)}
-          list={listBudgetCategoryShares}
-          invite={shareBudgetCategoryByEmail}
-          revoke={revokeBudgetCategoryShare}
-        />
-      )}
     </>
   );
 }

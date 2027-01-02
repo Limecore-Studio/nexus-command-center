@@ -196,9 +196,8 @@ export default function Life() {
         profile: scoreProfile,
         currentWorkScore: workScore,
         workHasData: workLogs.length > 0,
-        userId, // v1.22 (NCC#253): a budget shared to this user is not theirs
       }),
-    [workouts, studies, txns, budgets, habits, completions, scoreProfile, workScore, workLogs.length, userId],
+    [workouts, studies, txns, budgets, habits, completions, scoreProfile, workScore, workLogs.length],
   );
 
   const thisWeek = report.weeks.lifeScores[0];

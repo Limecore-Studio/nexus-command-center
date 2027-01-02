@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NCC#595: Capacitor finds res/xml/config.xml by name at start, which the
+     resource shrinker cannot see. This file itself is not packaged. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@xml/config" />

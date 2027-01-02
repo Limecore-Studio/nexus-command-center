@@ -18,13 +18,13 @@ import { useStudiesStore } from '../store/useStudiesStore';
 import { useFitnessStore } from '../store/useFitnessStore';
 import { useTaskStore } from '../store/useTaskStore';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { buildYearReview } from '../lib/yearReview';
+import { buildYearReview, highlightText } from '../lib/yearReview';
 import Glyph from '../components/Glyph';
 import '../i18n/lazy/kit';
+import '../i18n/lazy/yearReview'; // yearReview.hl.*
 
 const TONE_STYLES = {
   positive: 'border-success/40 bg-success/5 text-success',
-  warn: 'border-warning/40 bg-warning/5 text-warning',
   neutral: 'border-border bg-surface2/40 text-text-muted',
 };
 
@@ -115,7 +115,7 @@ export default function YearReview() {
                 key={i}
                 className={`text-xs px-2 py-1.5 rounded-sm border ${TONE_STYLES[h.tone]}`}
               >
-                {h.text}
+                {highlightText(t, h)}
               </div>
             ))}
           </div>
